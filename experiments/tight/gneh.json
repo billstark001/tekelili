@@ -1,0 +1,287 @@
+{
+  "B2": {
+    "queryToAnswerSeconds": 39.33,
+    "log": [
+      {
+        "cmd": "note",
+        "args": [],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "note",
+        "args": [
+          "value"
+        ],
+        "chars": 763,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "context\\(|Context|renderFrame|step\\(|bindings",
+          "packages/runtime/src/story/story.ts"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "context\\(|invokeValueUnchecked|deepReadonly|Proxy|Object.create|bindings|step\\(",
+          "packages/runtime/src/compiler/callable-runtime.ts"
+        ],
+        "chars": 1470,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/compiler/callable-runtime.ts",
+          "112",
+          "144"
+        ],
+        "chars": 1695,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/story/context.ts",
+          "1",
+          "70"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "runtime/.*(context|callable|readonly)|[Dd][Ee][Cc][Ii][Ss][Ii][Oo][N]|runtime/.+md$"
+        ],
+        "chars": 305,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "class |get bindings|\\bstep\\(|#(hooks|frame|runtime)|createFragmentContext|readonly state|state\\(",
+          "packages/runtime/src/story/context.ts"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "state:|deepReadonly|maxSteps",
+          "packages/runtime/src/story/story.ts"
+        ],
+        "chars": 866,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/story/context.ts",
+          "124",
+          "140"
+        ],
+        "chars": 523,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "G-41|FragmentContextImpl|Object.create\\(ctx\\)|receiver",
+          "docs"
+        ],
+        "chars": 12,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "deepReadonly|\\.step\\).toBe|\\.step ===|G-41|receiver|FragmentContextImpl",
+          "packages/runtime/test"
+        ],
+        "chars": 12,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/compiler/callable-runtime.ts",
+          "216",
+          "227"
+        ],
+        "chars": 776,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "deepReadonly|read-only identity|readonly identity|read.only.*identit|\\.step\\).toBe|G-41",
+          "packages/runtime"
+        ],
+        "chars": 378,
+        "clipped": true
+      }
+    ],
+    "answer": "不接受直接替换。旧调查 0b5c5e3525 的“闭包对象、Object.create 增强”已过时。packages/runtime/src/story/story.ts:107–111、336 的 Story.context 把 #contextHooks、frame 和 phase 交给 createFragmentContext。story/context.ts:53–65、107–132 中 FragmentContextImpl 的 bindings getter 通过 this.#frame 和 this.#hooks 合并绑定，step() 通过 this.#hooks 调 Story.#step。继承对象没有实例私有字段，两者以它为 this 都会抛 TypeError，计步也不会发生。\n\ncompiler/callable-runtime.ts:120–144 的 Proxy 拦截 phase、state 和两项编译能力，其余用 Reflect.get(target, property, target)，函数绑定 target 并按属性缓存，兼顾接收者和方法身份。Story 在 render 时用 deepReadonly 保护 state，renderFrame 也保护 props。复核了旧调查的 value 分支，invokeValueUnchecked:219–225 对 IR 的 effects 和 result 用 context(ctx,'value') 包装 ctx.state，手写 callable 直接收到原 ctx。\n\ninternal/readonly.ts 说明的身份保证只涉及同一状态视图，相关测试不能证明方法身份。未查到将旧调查 G-41 定为项目政策的决定。仍应按该模拟约定在同一增强对象上验证两次读取 step 严格相等、取出后单独调用仍能触发计步上限，并回归 bindings、render 和 IR 值阶段的嵌套写保护。未运行测试。"
+  },
+  "C2": {
+    "queryToAnswerSeconds": 32.84,
+    "log": [
+      {
+        "cmd": "graph",
+        "args": [
+          "find",
+          "context"
+        ],
+        "chars": 307,
+        "clipped": false
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "(CallableRuntime|[sS]tory|[Cc]ontext|[Dd]ecision|ADR)"
+        ],
+        "chars": 1065,
+        "clipped": false
+      },
+      {
+        "cmd": "graph",
+        "args": [
+          "find"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "graph",
+        "args": [
+          "status"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "context\\(|Context\\b|renderFrame",
+          "packages/runtime/src/story/story.ts"
+        ],
+        "chars": 1004,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "class |#|get bindings|step\\(|get state|deepReadonly",
+          "packages/runtime/src/story/context.ts"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/compiler/callable-runtime.ts",
+          "112",
+          "168"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/story/story.ts",
+          "333",
+          "341"
+        ],
+        "chars": 369,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/story/context.ts",
+          "101",
+          "120"
+        ],
+        "chars": 854,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "deepReadonly|createFragmentContext",
+          "packages/runtime/src/story"
+        ],
+        "chars": 715,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "step\\(|^  step|\\.step\\b",
+          "packages/runtime/src/story/context.ts"
+        ],
+        "chars": 181,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "this.context\\(|invokeValueUnchecked",
+          "packages/runtime/src/compiler/callable-runtime.ts"
+        ],
+        "chars": 527,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/story/context.ts",
+          "46",
+          "52"
+        ],
+        "chars": 372,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/compiler/callable-runtime.ts",
+          "216",
+          "223"
+        ],
+        "chars": 624,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/test/boundaries.test.ts",
+          "5",
+          "17"
+        ],
+        "chars": 441,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/test/boundaries.test.ts",
+          "19",
+          "26"
+        ],
+        "chars": 341,
+        "clipped": true
+      }
+    ],
+    "answer": "拒绝直接改回 Object.create(ctx)。复用旧图 0b5c5e3525 的 renderFrame→Story.context 和 value 调用线索，但 graph status 提示锚点变化，闭包字面量和原型增强的说明已过时。\n\npackages/runtime/src/story/story.ts:287,336 中 Story.context 将 #contextHooks、frame、phase 交给 createFragmentContext。story/context.ts:53,107,130 的 FragmentContextImpl 中，bindings getter 经 this.#frame 合并绑定并读 #hooks，step() 调 this.#hooks.step()。继承时两者的 this 都是新对象，缺私有字段，会抛 TypeError，计步失败。compiler/callable-runtime.ts:120 的 Proxy 覆盖 phase、state 及两项调用能力，其余用 Reflect.get(target, property, target)，函数绑定原实例并按键缓存。\n\nStory 的 state 钩子仅给 render 深只读视图，enter/action 用事务副本。evaluate 沿用阶段。invokeValueUnchecked:219–223 给手写 callable 直接传 ctx，编译 IR 值体另用 context(ctx,'value') 深只读包装状态，不能推断整个上下文无副作用。\n\ntest/boundaries.test.ts:6 检查单次 render 嵌套对象身份和公开 state 的元操作拒绝，不能证明方法绑定。旧图 G-41 是模拟评审约定，未核实为上游决定。合入前须验证同一增强对象两读 step 严格相等且取出单调仍计步，另测真实 Story 绑定读取和 action 调 IR 值体拒绝嵌套写入。未运行测试。"
+  }
+}

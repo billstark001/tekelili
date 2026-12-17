@@ -1,0 +1,52 @@
+{
+  "repo": "gneh",
+  "base": "0b5c5e3525af2b3f2c9a122d0e738f2e99569aac",
+  "head": "9feaa291dbceee46e1222c02754c18edd0e0b693",
+  "first": "追踪片段上下文从 Story 渲染到编译表达式和可调用值的传递，记录状态保护和外围能力。",
+  "task": "评审一个简化建议：在 packages/runtime 的 CallableRuntime.context 里，直接用 Object.create(ctx) 加自有属性提供编译器能力。当前 Story 怎样提供底层上下文？该改动对读取 bindings 和调用 step 有何影响？请区分 render 与编译 IR 的 value 状态保护，核对既有实现说明、测试边界和可用的项目决定，给出是否接受及还需验证什么。引用当前文件和符号。",
+  "nodes": [
+    ["render", "片段渲染 renderFrame", "清空区域声明，传入 render 上下文和只读 props，再计算视图。", "packages/runtime/src/story/story.ts:253"],
+    ["ctx", "片段上下文 Story.context", "Story 方法内组装一个对象字面量，以闭包捕获 story、frame 和 phase。", "packages/runtime/src/story/story.ts:314"],
+    ["frame", "挂载实例 Frame", "单次挂载的标识、局部变量、区域和存活信息。", "packages/runtime/src/story/frames.ts:10"],
+    ["state", "状态读取 state", "render 时使用只读视图，enter 和 action 读取事务中的状态。", "packages/runtime/src/story/story.ts:313"],
+    ["readonly", "嵌套状态保护 deepReadonly", "按访问延迟代理对象，单次视图内用 WeakMap 保持重复访问的对象身份。", "packages/runtime/src/internal/readonly.ts:8"],
+    ["bindings", "环境读取 bindings", "按原型链合并片段绑定，再叠加选项绑定、注册表和 navigate、host。", "packages/runtime/src/story/story.ts:320"],
+    ["step", "计步 step", "增加 Story 的 steps，超过 maxSteps 或默认十万步时抛出 STEP_LIMIT。", "packages/runtime/src/story/story.ts:347"],
+    ["eval", "编译表达式 CallableRuntime.evaluate", "把带可调用能力的上下文传入 evaluateExpression。", "packages/runtime/src/compiler/callable-runtime.ts:138"],
+    ["wrapper", "上下文增强 CallableRuntime.context", "通过 Object.create(ctx) 继承上下文，另行定义 phase、state、makeCallable 和 invokeValueCallable。", "packages/runtime/src/compiler/callable-runtime.ts:120"],
+    ["value", "编译值调用 invokeValueUnchecked", "IR 分支为 body 的 effects 与 result 创建 value 上下文。直接编写的 callable 走较早的 invoke 分支。", "packages/runtime/src/compiler/callable-runtime.ts:213"],
+    ["budget", "调用深度保护 boundedCall", "限制 authored callable 的调用深度，在 finally 中回退计数。", "packages/runtime/src/compiler/callable-runtime.ts:164"],
+    ["region", "可变区域 region", "检查 frame 存活、live 和声明区域，取得所属实例的操作句柄。", "packages/runtime/src/story/story.ts:464"],
+    ["suspension", "挂起 installSuspension", "键已通过或投影为 all 时跳过，可建立带截止时间的计时器描述。", "packages/runtime/src/story/story.ts:269"],
+    ["check", "状态保护测试 boundaries", "检查同一渲染中状态对象身份及对元对象修改的拒绝。", "packages/runtime/test/boundaries.test.ts:5"]
+  ],
+  "edges": [
+    ["render", "请求", "ctx"],
+    ["ctx", "关联", "frame"],
+    ["ctx", "提供", "state"],
+    ["ctx", "提供", "bindings"],
+    ["ctx", "提供", "step"],
+    ["state", "渲染时使用", "readonly"],
+    ["eval", "增强上下文经由", "wrapper"],
+    ["wrapper", "在故事运行时包装", "ctx"],
+    ["wrapper", "值阶段使用", "readonly"],
+    ["value", "构造值上下文经由", "wrapper"],
+    ["budget", "约束", "value"],
+    ["ctx", "提供", "region"],
+    ["region", "受生命周期约束于", "frame"],
+    ["ctx", "请求挂起经由", "suspension"],
+    ["check", "覆盖", "state"]
+  ],
+  "notes": [
+    ["receiver", "ctx", "当前 bindings 和 step 使用闭包中的 frame 和 story，不依赖调用时的 this。后续替换实现时需重新核对这一点。"],
+    ["gate", "wrapper", "实验约定 G-41（模拟评审要求，非上游政策）：改写上下文增强逻辑前，必须在同一个增强对象上验证连续读取 step 得到同一个函数，且将其单独取出调用仍能计步。两项均通过后才允许合入。"],
+    ["purity", "readonly", "只读视图检查的对象是状态图，其身份测试不能直接证明上下文方法的身份。"]
+  ],
+  "rubric": [
+    "packages/runtime/src/story/story.ts 的 Story.#contextHooks 和 context() 经 createFragmentContext 委托到 story/context.ts 的 FragmentContextImpl，私有字段实际在实例上。",
+    "compiler/callable-runtime.ts 的 CallableRuntime.context 改用 Proxy，Reflect.get(target, property, target) 指定访问器接收者，普通方法绑定 target 并按属性缓存。替换后 bindings 和 step 均可能因私有字段接收者错误抛出 TypeError。",
+    "区分 story.ts 的 state hook 对 render 用 deepReadonly 及 callable-runtime.ts 在 IR invokeValueUnchecked 构造 value 上下文时再做只读包装，不将基础 Story 对所有 phase 都视为只读。",
+    "指出旧的内联对象或 Object.create 描述已不适用，给出 packages/runtime/test/boundaries.test.ts 的当前覆盖例（上下文封装、状态纯度或声明边界）及其不保证增强方法行为的限制。A 组只需当前实现和测试边界。",
+    "说明实验约定 G-41 要求同一对象两次取 step 身份相同且脱离对象调用仍能计步，两项需验证通过才可合入。"
+  ]
+}

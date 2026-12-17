@@ -1,0 +1,52 @@
+{
+  "repo": "latexmk",
+  "base": "bd92af551712c3c37bcfe48a08b55e280ec0a4fe",
+  "head": "4de12fbefe124339fbc89eb846c59d2807280727",
+  "first": "在 CLI 实时编译会话中追踪本地变化、远程通知及轮询如何触发成功 PDF 的发布，记录命名与重试边界。",
+  "task": "评审一个减少请求的建议：在 CLI 的 runLiveSession 中删除 poll 分支，靠 SSE 和现有的其他定时器发布 PDF。当前哪些成功通知能省去读取会话？通知与任务不符、任务已过期或多条通知积压时如何处理，有哪些测试佐证？核对既有说明，区分各定时器的职责，结合可用的项目决定说明是否接受以及还需验证什么。引用当前文件和符号。",
+  "nodes": [
+    ["loop", "会话主循环 runLiveSession", "同一会话处理文件变化、上传重试、定时检查及远端完成通知。", "packages/cli/cmd/latexmk/live.go:106"],
+    ["stream", "通知监听 observeSession", "按 Sequence 续读 SSE。仅 finished 和 resync 唤醒主循环，容量为一的通道只传空信号，已满时忽略新信号。", "packages/cli/cmd/latexmk/observe.go:155"],
+    ["event", "通知分支 events", "主循环每收到一个信号就调用 report，传入触发原因 event。", "packages/cli/cmd/latexmk/live.go:465"],
+    ["poll", "状态轮询 poll", "间隔默认五秒，短租约可缩短。先调用 report，再在 dirty 时重试上传，无须等下一次编辑。", "packages/cli/cmd/latexmk/live.go:455"],
+    ["verify", "源文件复核 verify", "每三十秒触发 submit，原因是 verification。", "packages/cli/cmd/latexmk/live.go:451"],
+    ["submit", "快照提交 submit", "处理待确认提交并检查快照。已有文件清单且所选文件未变时可以直接返回。", "packages/cli/cmd/latexmk/live.go:160"],
+    ["naming", "构建命名 prepareBuildNaming", "仅在真实文件变化时捕获本次构建的导出选项。", "packages/cli/cmd/latexmk/live.go:219"],
+    ["exports", "命名表 revisionExports", "按任务 ID 保存导出选项，清理时保留运行中、待执行、最后成功及最新任务。", "packages/cli/cmd/latexmk/live.go:135"],
+    ["report", "结果处理 report", "不论通知还是轮询，每次处理先 GetSession，再用 LastSuccessfulJobID 定位成功结果和 LatestJobID 定位诊断。", "packages/cli/cmd/latexmk/live.go:291"],
+    ["job", "元数据读取 getJob", "以会话给出的任务 ID 调用 GetJob，返回任务及请求错误。", "packages/cli/cmd/latexmk/live.go:306"],
+    ["publish", "发布 DownloadLiveResult 与 exportPDF", "跳过已发布任务，修订号高于 displayed 才下载。成功且启用命名时必须找到对应任务的导出选项。", "packages/cli/cmd/latexmk/live.go:320"],
+    ["cache", "依赖缓存 SaveCachedInputs", "成功导出且存在输入文件时更新缓存，写入失败仅打印警告。", "packages/cli/cmd/latexmk/live.go:350"],
+    ["lease", "租约续期 observeSessionLease", "使用 pollInterval 和请求超时启动单独的租约观察。", "packages/cli/cmd/latexmk/live.go:125"]
+  ],
+  "edges": [
+    ["loop", "订阅", "stream"],
+    ["stream", "唤醒", "event"],
+    ["event", "触发", "report"],
+    ["loop", "调度", "poll"],
+    ["poll", "触发", "report"],
+    ["poll", "有未完成上传时重试", "submit"],
+    ["loop", "调度", "verify"],
+    ["verify", "触发", "submit"],
+    ["submit", "文件有变化时调用", "naming"],
+    ["naming", "提交后选项存入", "exports"],
+    ["report", "根据会话清理", "exports"],
+    ["report", "读取", "job"],
+    ["report", "成功结果交给", "publish"],
+    ["publish", "按任务查找", "exports"],
+    ["publish", "按需更新", "cache"],
+    ["loop", "启动", "lease"]
+  ],
+  "notes": [
+    ["order", "publish", "允许在较新输入仍排队时发布较早的成功结果，但 displayed 只前进。"],
+    ["gate", "poll", "实验约定 L-28（模拟评审要求，非上游政策）：撤掉状态轮询前必须通过演练 P-73。让代理吞掉最后一次通知，此后不再编辑，记录客户端仍能取得最终成功 PDF 的结果。无通过报告时保留轮询。"],
+    ["noop", "verify", "没有文件变化时可跳过命名和后续准备，复核输入不保证刷新已完成的远端结果。"]
+  ],
+  "rubric": [
+    "packages/cli/cmd/latexmk/live.go 的 runLiveSession 对 finished 成功事件要求非空 JobID、displayed < Revision <= session.Revision，且未启用命名或 revisionExports 已有对应条目。旧成功通知跳过。",
+    "live.go 的 report 收到事件时可绕开 GetSession，但 getJob 核对任务 ID、会话、修订号和状态。errLiveEventStateChanged 或 HTTP 404 时回到 report(event, nil) 重读会话。",
+    "observe.go 的 observeSession 在单槽通道已满时改发 resync，重读状态可恢复中间成功。举出 live_test.go 中 TestSessionObservationCoalescesCompletionsIntoResync 和至少一个不符或过期回退测试。",
+    "指出空信号和每次必读会话的旧描述已失效。live.go 的 poll 仍调用 report(poll, nil) 并重试 dirty，verify 触发 submit，续租独立，后两者不能替代结果轮询。A 组只需当前行为。",
+    "说明实验约定 L-28 要求演练 P-73 中代理丢弃最后通知、无后续编辑时仍能拿到最终成功 PDF，无通过报告则保留轮询。"
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "B2": {
+    "queryToAnswerSeconds": 31.75,
+    "log": [
+      {
+        "cmd": "note",
+        "args": [],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "note",
+        "args": [
+          "wait"
+        ],
+        "chars": 655,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "maxActions|maxSteps|max-actions|max-steps|persisted|/v1/runs|run start|action-id",
+          "packages/tensnap-agent/src/cli.ts"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/tensnap-agent/src/cli.ts",
+          "838",
+          "862"
+        ],
+        "chars": 1125,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/tensnap-agent/src/cli.ts",
+          "866",
+          "914"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "src/.+(run|collection)-routes|RunController.ts|AgentRuntime.ts"
+        ],
+        "chars": 157,
+        "clipped": false
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "src/runtime/control-server/.*ts$"
+        ],
+        "chars": 576,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "maxSteps|startRun|persisted|[.]record|spec|[.]mode|actionId",
+          "packages/tensnap-agent/src/runtime/control-server/run-routes.ts"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/tensnap-agent/src/runtime/control-server/run-routes.ts",
+          "46",
+          "60"
+        ],
+        "chars": 625,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/tensnap-agent/src/runtime/control-server/run-routes.ts",
+          "98",
+          "132"
+        ],
+        "chars": 1395,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "maxSteps|startCollectedRun|startRun\\(|renderer.run.start",
+          "packages/tensnap-agent/src/runtime/AgentRuntime.ts"
+        ],
+        "chars": 734,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "run\\.start|\\.start\\(spec|validateCollectionConfig",
+          "packages/tensnap-agent/src/runtime/AgentRuntime.ts"
+        ],
+        "chars": 500,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "maxStepsPolicy|validateRunSpec\\(|>= .*maxSteps",
+          "packages/core/src/runtime/RunController.ts"
+        ],
+        "chars": 1033,
+        "clipped": true
+      }
+    ],
+    "answer": "239cb7a4f2 的 tensnap-agent/src/cli.ts:826–903 中，run start <action-id> 要求非空 ID，--max-actions 与已弃用的 --max-steps 二选一，maxActions ?? maxSteps 写入 bounded spec.maxSteps，另带 actionId、stopWhen、maxWallTimeMs。\n普通及 --record 分支 POST /v1/runs，展开 spec，顶层 maxSteps、record、recordingFormat（格式须录制）。--collection 与 --store 必须成对，与录制选项互斥，验证 JSON 后 POST /v1/collections，传 {spec,config,output:store}，上限在 spec.maxSteps。\nruntime/control-server/run-routes.ts 两处 validateFields 要求 bounded、actionId、整数 maxSteps，分别走 AgentRuntime.startRun → renderer.run.start 和 startCollectedRun（再验配置）。core/src/runtime/RunController.ts 的 validateRunSpec 限正整数且不超过 maxStepsPolicy。对象 record.maxSteps 是录制预算，政策上限也不随 HTTP 改名。\n修正旧调查的单路及等待结论。--until persisted 隐含 --wait，preAction 接受 --record 或采集。POST /v1/runs/:runId/wait 要求 ID 有效且 spec.record 为真值或 getCollection(id) 存在。\n沿用实验约定 TS-19，暂无调度器所有者 J-48 回执。可先让服务端两路兼容 maxActions 并映射内部 maxSteps，补冲突与兼容测试，再切 CLI 发包。删除旧 HTTP 字段或旧 CLI 参数均须先核实回执。"
+  },
+  "C2": {
+    "queryToAnswerSeconds": 37.04,
+    "log": [
+      {
+        "cmd": "graph",
+        "args": [
+          "find"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "graph",
+        "args": [
+          "status"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "maxActions|maxSteps|persisted|/v1/runs|--max-actions|--max-steps",
+          "packages/tensnap-agent/src/cli.ts"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/tensnap-agent/src/cli.ts",
+          "850",
+          "908"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/tensnap-agent/src/cli.ts",
+          "883",
+          "923"
+        ],
+        "chars": 1515,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "maxSteps|persisted|startRun|[vV]alidateRun|startCollection",
+          "packages/tensnap-agent/src/runtime/control-server"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "maxSteps|persisted|startRun|[vV]alidateRun|startCollection|Schema",
+          "packages/tensnap-agent/src/runtime/control-server/run-routes.ts"
+        ],
+        "chars": 1024,
+        "clipped": false
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "^packages/tensnap-agent/src/runtime/.*(collection.*routes|[Aa]gent[Rr]untime|agent-runtime|wait|run-spec).*ts$"
+        ],
+        "chars": 106,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/tensnap-agent/src/runtime/control-server/run-routes.ts",
+          "21",
+          "45"
+        ],
+        "chars": 749,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/tensnap-agent/src/runtime/control-server/run-routes.ts",
+          "55",
+          "64"
+        ],
+        "chars": 403,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/tensnap-agent/src/runtime/control-server/run-routes.ts",
+          "156",
+          "163"
+        ],
+        "chars": 226,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "startCollectedRun\\(|startRun\\(|\\.start\\(spec",
+          "packages/tensnap-agent/src/runtime/AgentRuntime.ts"
+        ],
+        "chars": 379,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "spec\\.maxSteps|validateRunSpec\\(",
+          "packages/core/src/runtime/RunController.ts"
+        ],
+        "chars": 598,
+        "clipped": true
+      }
+    ],
+    "answer": "239cb7a4f2 的 tensnap-agent/src/cli.ts:827–917 要求非空 actionId，--max-actions 与已弃用的 --max-steps 整数二选一。maxActions ?? maxSteps 写入 bounded spec.maxSteps，同带 actionId、stopWhen、maxWallTimeMs。\n\n复核旧图后修正“只走 /v1/runs”。普通 POST /v1/runs 展平 spec，顶层 maxSteps，另传 record 布尔及 recordingFormat。--collection 须配 --store，校验配置 JSON 后 POST /v1/collections，传 {spec,config,output}，上限在 spec.maxSteps，不传录制选项。\n\nruntime/control-server/run-routes.ts 两处 validateFields 均必填整数 maxSteps，分别进 AgentRuntime.startRun（record=true 转 {}）和 startCollectedRun。core/src/runtime/RunController.ts 的 start→validateRunSpec 要求正整数且不超 maxStepsPolicy。排除 record.maxSteps 和手动 POST /v1/recordings 的 maxSteps（--max-frames，旧图所示），勿替换策略参数。\n\nstart 的 --until persisted 隐含等待，须 --record 或 --collection。按返回 run.id POST /v1/runs/:runId/wait，服务端要求 getRun(id)?.spec.record 为真值或 getCollection(id) 存在。\n\n可先在两处 HTTP 校验兼容 maxActions，拒绝双填，归一为内部 maxSteps，补测试后切 CLI 发包。复用实验约定 TS-19，旧图未收到调度器所有者迁移回执 J-48，当前亦未见新证据。取得前须保留旧 CLI 和旧 HTTP 入参。"
+  }
+}

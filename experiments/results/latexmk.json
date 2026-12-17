@@ -1,0 +1,416 @@
+{
+  "A": {
+    "queryToAnswerSeconds": 36.46,
+    "log": [
+      {
+        "cmd": "search",
+        "args": [
+          "runLiveSession"
+        ],
+        "chars": 1017,
+        "clipped": false
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "README|docs/|DECISION|AGENTS|live|session"
+        ],
+        "chars": 1140,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live.go",
+          "107",
+          "265"
+        ],
+        "chars": 5500,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live.go",
+          "266",
+          "435"
+        ],
+        "chars": 5500,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live.go",
+          "423",
+          "595"
+        ],
+        "chars": 4487,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "func observeSession|func Test.*(Live|Session|Timing|Event)",
+          "packages/cli/cmd/latexmk"
+        ],
+        "chars": 1066,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "SSE|poll|heartbeat|renew|reconcil|periodic",
+          "docs/REALTIME.md"
+        ],
+        "chars": 4658,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/observe.go",
+          "155",
+          "233"
+        ],
+        "chars": 2510,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "^func Test|t.Fatal(f)?\\(\".*(state|session|job|notification|resync)|name:",
+          "packages/cli/cmd/latexmk/live_test.go"
+        ],
+        "chars": 1952,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "report_state|states|GetSession|stateReads|direct",
+          "packages/cli/cmd/latexmk/live_timing_test.go"
+        ],
+        "chars": 379,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live_test.go",
+          "201",
+          "207"
+        ],
+        "chars": 354,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live_test.go",
+          "304",
+          "310"
+        ],
+        "chars": 364,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live_test.go",
+          "194",
+          "198"
+        ],
+        "chars": 297,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live_timing_test.go",
+          "126",
+          "132"
+        ],
+        "chars": 268,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live_test.go",
+          "355",
+          "359"
+        ],
+        "chars": 221,
+        "clipped": false
+      }
+    ],
+    "answer": "不接受删 poll。docs/REALTIME.md:56 明定轮询用于恢复，未见取消该保障的项目决定。\n\npackages/cli/cmd/latexmk/live.go 的 runLiveSession（516–539）对 finished/succeeded、JobID 非空、0 < Revision ≤ session.Revision 且高于 displayed 的事件，可跳过 GetSession。启用命名还须有该任务的 revisionExports。不要求是最新任务，已显示的有效成功直接忽略。report 仍以 GetJob 核对任务 ID、会话、修订号和状态，再下载发布。字段不符、直接读任务或结果遇 404、不可直用的通知均转 report(\"event\", nil)，重读会话，取最后成功和最新任务诊断。observe.go 的 observeSession 单槽积压时替换为最新序号的 resync，走同一路径。\n\n同目录 live_timing_test.go:126,250 断言计时开关两种情况下正常发布均零次读会话。live_test.go:138 不符时一次读会话、两次查任务并报真实失败；:201 分测任务和结果过期，刷新一次发布新成功；:324 验证成功、失败积压产生序号 2 的 resync。\n\npoll 每 5 秒（TTL 小于 15 秒时取正 TTL 的 1/3，最低 1ms）查状态并重试 dirty 上传。observeSessionLease 同间隔独立续租，30 秒 verify 只重新核验并提交源文件，SSE 45 秒超时后等 1 秒重连，均不保证补发。建议先测无后续编辑且 SSE 静默、丢事件或下载暂败时能否补发、重试上传，再比较请求量和发布延迟。以上为静态核对，未运行测试。"
+  },
+  "B": {
+    "queryToAnswerSeconds": 31.86,
+    "log": [
+      {
+        "cmd": "note",
+        "args": [],
+        "chars": 2288,
+        "clipped": false
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "live|observe|decision|adr"
+        ],
+        "chars": 551,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "report|observeSession|poll|verify|event|submit|displayed|GetSession",
+          "packages/cli/cmd/latexmk/live.go"
+        ],
+        "chars": 5066,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live.go",
+          "320",
+          "454"
+        ],
+        "chars": 5036,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live.go",
+          "455",
+          "551"
+        ],
+        "chars": 2964,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/observe.go",
+          "130",
+          "305"
+        ],
+        "chars": 5500,
+        "clipped": true
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "^func Test",
+          "packages/cli/cmd/latexmk/live_test.go"
+        ],
+        "chars": 1046,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "^func Test",
+          "packages/cli/cmd/latexmk/observe_test.go"
+        ],
+        "chars": 235,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "func observeSessionLease|RenewSession|selectedFilesChanged|ttl :=",
+          "packages/cli/cmd/latexmk"
+        ],
+        "chars": 835,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live_test.go",
+          "138",
+          "200"
+        ],
+        "chars": 2701,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live_test.go",
+          "296",
+          "362"
+        ],
+        "chars": 2581,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live_test.go",
+          "201",
+          "209"
+        ],
+        "chars": 399,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "P-73|L-28"
+        ],
+        "chars": 12,
+        "clipped": false
+      }
+    ],
+    "answer": "保留 poll。复用 bd92af5517 对轮询和发布顺序的判断，修正“只传空信号、每次先读会话”。当前 packages/cli/cmd/latexmk/live.go:516–539 的 runLiveSession 对 finished/succeeded、JobID 非空、0 < Revision ≤ session.Revision 且高于 displayed、未启用命名或已有 revisionExports[JobID] 的通知，直接 report(event)，无需 GetSession，也无需是最新任务。已显示的成功跳过。report/getJob（320–420）按发布 ID 去重，核对任务 ID、会话、修订和状态，成功导出才推进 displayed。\n\n不符触发 errLiveEventStateChanged，任务或结果返回 404 也立即改走 report(nil)，同 resync、信息不足等情况，读会话按 LastSuccessfulJobID 补成功、LatestJobID 查诊断。observe.go:155 observeSession 按 Sequence 续读，单槽积压时换成最新序号的 resync。live_test.go:138、201、324 分别断言误报成功后读一次会话、两次任务并报实际失败，两种过期均发布 job_2，成功和失败合并为 resync(2)。\n\nlive.go:120、241、502 的 poll 默认 5 秒，短租约缩至约 TTL/3，先查结果再重试 dirty 上传。30 秒 verify 只 submit，输入未变可早退。observeSessionLease 仅续租。旧调查的模拟评审约定 L-28 非上游政策，未见 P-73 通过记录。删前须让代理吞掉末条通知，停止编辑，验证并记录仍取得最终成功 PDF，另验断网上传重试。"
+  },
+  "C": {
+    "queryToAnswerSeconds": 34.94,
+    "log": [
+      {
+        "cmd": "graph",
+        "args": [
+          "find",
+          "poll"
+        ],
+        "chars": 226,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "runLiveSession"
+        ],
+        "chars": 1017,
+        "clipped": false
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "(decision|ADR|adr|README|CHANGELOG|docs/)"
+        ],
+        "chars": 360,
+        "clipped": false
+      },
+      {
+        "cmd": "graph",
+        "args": [
+          "find"
+        ],
+        "chars": 2636,
+        "clipped": false
+      },
+      {
+        "cmd": "graph",
+        "args": [
+          "status"
+        ],
+        "chars": 2469,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live.go",
+          "272",
+          "437"
+        ],
+        "chars": 5500,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live.go",
+          "438",
+          "575"
+        ],
+        "chars": 3963,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/observe.go",
+          "135",
+          "255"
+        ],
+        "chars": 4043,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "func Test.*(Event|SSE|[Pp]oll|[Cc]oalesc|[Ss]ession|[Rr]esync)|expired|mismatch",
+          "packages/cli/cmd/latexmk"
+        ],
+        "chars": 1730,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "pollInterval|verify :=|observeSessionLease|NewTicker|RenewSession",
+          "packages/cli/cmd/latexmk"
+        ],
+        "chars": 1356,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "轮询|SSE|poll|事件流|P-73|L-28",
+          "docs/REALTIME.md"
+        ],
+        "chars": 4421,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "^func Test|states.Load\\(\\)|event.Type !=|event.Sequence !=",
+          "packages/cli/cmd/latexmk/live_test.go"
+        ],
+        "chars": 1427,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live.go",
+          "120",
+          "123"
+        ],
+        "chars": 198,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live_test.go",
+          "194",
+          "198"
+        ],
+        "chars": 297,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "report_state|stateReads.Load|states.Load",
+          "packages/cli/cmd/latexmk/live_timing_test.go"
+        ],
+        "chars": 227,
+        "clipped": false
+      }
+    ],
+    "answer": "不接受删除 poll。docs/REALTIME.md:56 明列轮询兜底。旧图 gate 的 L-28 是模拟评审约定，未见 P-73 通过报告。应让代理吞掉最后通知，停止编辑，验证去掉 poll 后仍取得最终成功 PDF 并留证，还要验证断传重试。\n\n修正 bd92af5517 的“空信号、满则丢、必读会话”。在 packages/cli/cmd/latexmk/live.go:516 的 runLiveSession，finished 成功须 JobID 非空、displayed < Revision ≤ session.Revision，启用命名时有对应 revisionExports，才可直达 report，省 GetSession。有效旧成功忽略，较新输入排队不阻止发布。report 跳过已发布 ID，getJob 核对任务 ID、当前会话 ID、修订和状态，再下载导出。任一不符、直取任务或结果 404、不可直取的非忽略事件均改读会话，按 LastSuccessfulJobID 和 LatestJobID 分查成功与诊断。observe.go:155 observeSession 的单槽满时换成最新序号 resync，触发同一回读。\n\n同目录 live_timing_test.go:250 断言正常发布零会话读取，live_test.go:138、201、324 分别验证不符时读一次状态两次任务并报真实失败、两种过期均追回较新成功、积压合成序号 2 的 resync。\n\n沿用旧图对定时器的区分。live.go:120、502 的 poll 默认 5 秒，短租约缩至约 TTL/3，先 report 再重试 dirty 上传。30 秒 verify 只调 submit，输入未变可返回。observeSessionLease 独立同频续租，SSE 超时仅重连，均不保证补发 PDF。"
+  }
+}

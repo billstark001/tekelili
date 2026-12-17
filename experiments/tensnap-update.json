@@ -1,0 +1,397 @@
+{
+  "baseRevision": 1,
+  "author": "agent",
+  "inputs": [
+    {
+      "path": "packages/tensnap-agent/src/cli.ts",
+      "sha256": "ea8d7822bb6ed0feca62d73f571f21ebd5216bc5063d804d4cd49cf1285f4b2b"
+    },
+    {
+      "path": "packages/tensnap-agent/src/runtime/control-server/run-routes.ts",
+      "sha256": "f842baa3f14cd2edb9cf0a917b23d3c46d6f3ab8b765b74d59ddb642e05411f9"
+    },
+    {
+      "path": "packages/tensnap-agent/src/runtime/AgentRuntime.ts",
+      "sha256": "ad6076fce82f9f82a22e820a762cd73b59126745b4e501f7c03071cf62c0450a"
+    },
+    {
+      "path": "packages/core/src/runtime/RunController.ts",
+      "sha256": "5807860a2ecb2d6a4d4837c437354f6ab9d40ca423c6df25e6d1a2cafe7d5b6e"
+    },
+    {
+      "path": "packages/tensnap-agent/src/runtime/control-server/validation.ts",
+      "sha256": "1ef4ecfc2d9203592b56f37fd359886534f1416dc6b981e1adc660b8d0c6b3ca"
+    }
+  ],
+  "operations": [
+    {
+      "op": "update",
+      "id": "run",
+      "item": {
+        "description": "启动指定 action-id 的有界运行。采集时须同时提供 --collection 和 --store，且 --collection 与 --record、--recording-format 互斥。",
+        "name": "run start 命令",
+        "sources": [
+          {
+            "end": 828,
+            "path": "packages/tensnap-agent/src/cli.ts",
+            "sha256": "6bfd8bd588b7e9248d0bd68fa22715ac36776bbadb903b196f52a6e5f7358d54",
+            "start": 825
+          },
+          {
+            "end": 850,
+            "path": "packages/tensnap-agent/src/cli.ts",
+            "sha256": "8ebe761f8b6ed6467ff4d9cf8b34d656756b24f409c2daacdb73ef91b06c53c3",
+            "start": 843
+          },
+          {
+            "end": 871,
+            "path": "packages/tensnap-agent/src/cli.ts",
+            "sha256": "fe8c42a2e82418cd531a07117539d1da99b5b4b962502ed8cf26f95223e5fbcf",
+            "start": 866
+          }
+        ],
+        "type": "abstraction"
+      }
+    },
+    {
+      "op": "update",
+      "id": "limit",
+      "item": {
+        "description": "与已弃用的 --max-steps 互斥，至少提供一项。",
+        "name": "CLI 动作上限 --max-actions",
+        "sources": [
+          {
+            "end": 836,
+            "path": "packages/tensnap-agent/src/cli.ts",
+            "sha256": "030af85620aa41633e971aac8fa86fe5376928fb560c1988f73a1ad418582fcc",
+            "start": 829
+          },
+          {
+            "end": 865,
+            "path": "packages/tensnap-agent/src/cli.ts",
+            "sha256": "c3bb4dfe8d584b7cf69133149ccc9bd4ec8ca91e89d337f6a9acd1c7c7a15633",
+            "start": 861
+          }
+        ],
+        "type": "abstraction"
+      }
+    },
+    {
+      "op": "update",
+      "id": "client",
+      "item": {
+        "description": "取 maxActions ?? maxSteps 构造有界运行 spec。普通请求 POST /v1/runs 将 maxSteps 放在顶层，另传 record 及可选的 recordingFormat。指定 --collection 时校验配置，POST /v1/collections 发送 { spec, config, output }，动作上限为 spec.maxSteps，output 取自 --store。",
+        "name": "启动请求 requestJson",
+        "sources": [
+          {
+            "end": 904,
+            "path": "packages/tensnap-agent/src/cli.ts",
+            "sha256": "9f1388ef9087f6d7fe45a20f8ca3e127c4ccf52e5aee45d27864157ec7bc79a3",
+            "start": 873
+          }
+        ],
+        "type": "abstraction"
+      }
+    },
+    {
+      "op": "update",
+      "id": "route",
+      "item": {
+        "description": "POST /v1/runs 要求顶层 mode 为 bounded、actionId 非空、maxSteps 为正安全整数。record 单独校验，可为布尔值或选项对象。record 为 true 时转为空对象，调用 startRun。",
+        "name": "运行路由 registerRunRoutes",
+        "sources": [
+          {
+            "end": 118,
+            "path": "packages/tensnap-agent/src/runtime/control-server/run-routes.ts",
+            "sha256": "ae7863ba66ffe5117a661eb6c1c01a84a746411be49d4100c8d9504295f89d4b",
+            "start": 95
+          },
+          {
+            "end": 163,
+            "path": "packages/tensnap-agent/src/runtime/control-server/run-routes.ts",
+            "sha256": "20abbdd23515ac53360e6c2bb82c2a3dc9c43075b18771debcb204e422c8710f",
+            "start": 154
+          }
+        ],
+        "type": "abstraction"
+      }
+    },
+    {
+      "op": "update",
+      "id": "start",
+      "item": {
+        "description": "普通路径检查采集冲突后调用 startRunInternal。该方法确认连接，按需处理录制，再经 dispatchRun 调用 renderer.run.start。",
+        "name": "AgentRuntime.startRun",
+        "sources": [
+          {
+            "end": 1082,
+            "path": "packages/tensnap-agent/src/runtime/AgentRuntime.ts",
+            "sha256": "c0f8f0dd34e860cc12cbf65c2f604c9682959207708d7f55a984238301f68e7d",
+            "start": 1063
+          }
+        ],
+        "type": "abstraction"
+      }
+    },
+    {
+      "op": "update",
+      "id": "controller",
+      "item": {
+        "description": "先校验运行要求，再编译可选的停止条件。",
+        "name": "RunController.start",
+        "sources": [
+          {
+            "end": 391,
+            "path": "packages/core/src/runtime/RunController.ts",
+            "sha256": "10730bfcce81a03129b5692a2a86136b9a5e5e5246c81366c61ed200fa426abb",
+            "start": 386
+          }
+        ],
+        "type": "abstraction"
+      }
+    },
+    {
+      "op": "update",
+      "id": "wait",
+      "item": {
+        "description": "run start 的 --until 隐含 --wait。persisted 要求 --record 或 --collection，采集还须配对 --store。两条路径都用返回的 run.id 调用 requestWait。",
+        "name": "run start --until persisted",
+        "sources": [
+          {
+            "end": 854,
+            "path": "packages/tensnap-agent/src/cli.ts",
+            "sha256": "f11081d7fb5dcd0817010f881b884f9f712fb701b4a81ef9f6cdcbc4cb31e815",
+            "start": 851
+          },
+          {
+            "end": 872,
+            "path": "packages/tensnap-agent/src/cli.ts",
+            "sha256": "075824ff4d91d34f16dd78e60eb914b631d8628bf613d145c7664a3165246c9a",
+            "start": 861
+          },
+          {
+            "end": 916,
+            "path": "packages/tensnap-agent/src/cli.ts",
+            "sha256": "54cea0e90f1944ebaf2ed9421ef53ee703847d52a5011e57d6d5d3d914373d3d",
+            "start": 897
+          },
+          {
+            "end": 110,
+            "path": "packages/tensnap-agent/src/cli.ts",
+            "sha256": "d217156e6195fb189d3e3e75ff36aa162d18a662681abf19aa118721bd74bee5",
+            "start": 100
+          }
+        ],
+        "type": "abstraction"
+      }
+    },
+    {
+      "op": "update",
+      "id": "waitroute",
+      "item": {
+        "description": "先拒绝未知或过期的运行 ID。请求 persisted 时，若该运行的 spec.record 为真值或 getCollection(id) 返回采集记录，则允许进入 waitRun。两者均无时拒绝。",
+        "name": "POST /v1/runs/:runId/wait",
+        "sources": [
+          {
+            "end": 61,
+            "path": "packages/tensnap-agent/src/runtime/control-server/run-routes.ts",
+            "sha256": "283ab480139ce6285fb7c639f27a9371d4d98a7bac72f04bcc93278303211260",
+            "start": 47
+          }
+        ],
+        "type": "abstraction"
+      }
+    },
+    {
+      "op": "create",
+      "id": "collectionroute",
+      "item": {
+        "type": "abstraction",
+        "name": "POST /v1/collections",
+        "description": "要求 spec、config 和 output，校验 spec.mode 为 bounded、spec.actionId 非空、spec.maxSteps 为正安全整数。将三项传给 startCollectedRun。",
+        "sources": [
+          {
+            "end": 41,
+            "path": "packages/tensnap-agent/src/runtime/control-server/run-routes.ts",
+            "sha256": "6becfb658772dc20543582f4699881ca787a7901f7be7f57b0619f3fd719f765",
+            "start": 15
+          }
+        ]
+      }
+    },
+    {
+      "op": "create",
+      "id": "collectionstart",
+      "item": {
+        "type": "abstraction",
+        "name": "AgentRuntime.startCollectedRun",
+        "description": "经 beginCollectedRun 校验有界运行和采集配置，拒绝同时录制。启动采集后调用共用的 startRunInternal，再以 run.id 登记采集。",
+        "sources": [
+          {
+            "end": 970,
+            "path": "packages/tensnap-agent/src/runtime/AgentRuntime.ts",
+            "sha256": "23e78ec5b5208a664445fd73cda60d18730f4fec6adf8e3acb09f5d1d8ac63c8",
+            "start": 952
+          },
+          {
+            "end": 1011,
+            "path": "packages/tensnap-agent/src/runtime/AgentRuntime.ts",
+            "sha256": "0f23a0d96000199e2235621ec283f291258e7dccce3df9b77a61e3d3e9b4b3db",
+            "start": 987
+          },
+          {
+            "end": 1082,
+            "path": "packages/tensnap-agent/src/runtime/AgentRuntime.ts",
+            "sha256": "e9fbdea636cb7b3af26da22b26316920b3e8e290efada0b45a750441716f98b6",
+            "start": 1068
+          }
+        ]
+      }
+    },
+    {
+      "op": "create",
+      "id": "collections",
+      "item": {
+        "type": "abstraction",
+        "name": "AgentRuntime.collections 采集记录",
+        "description": "按 run.id 登记采集，getCollection(id) 可返回活动采集或保留的已结束采集。条目被清理后返回 undefined。",
+        "sources": [
+          {
+            "end": 1011,
+            "path": "packages/tensnap-agent/src/runtime/AgentRuntime.ts",
+            "sha256": "1b458b0f98e0075c10197635fef6e725f8e59199aa485e7f8465fd7ba5fb9099",
+            "start": 1005
+          },
+          {
+            "end": 1034,
+            "path": "packages/tensnap-agent/src/runtime/AgentRuntime.ts",
+            "sha256": "ea8316dc48802fa95c055d2ca45f61988838b23c3d2df7892c56c56a0cc347f6",
+            "start": 1031
+          },
+          {
+            "end": 1061,
+            "path": "packages/tensnap-agent/src/runtime/AgentRuntime.ts",
+            "sha256": "b2544636a81c908b3f22f821ccc3350ad93f11381febbebe6fce96a2cd901b24",
+            "start": 1049
+          }
+        ]
+      }
+    },
+    {
+      "op": "create",
+      "id": "waitruntime",
+      "item": {
+        "type": "abstraction",
+        "name": "AgentRuntime.waitRun",
+        "description": "先等待运行 settled。persisted 再检查 settled.spec.record 或 collections.has(id)，若有待完成的持久化任务，按剩余超时等待。",
+        "sources": [
+          {
+            "end": 785,
+            "path": "packages/tensnap-agent/src/runtime/AgentRuntime.ts",
+            "sha256": "8a31a9dc4bb85f370bc2a3c6560e8c6cdcc5733b15c3cb694720b40f468fde8b",
+            "start": 760
+          }
+        ]
+      }
+    },
+    {
+      "op": "create",
+      "id": "e15",
+      "item": {
+        "type": "relation",
+        "from": "client",
+        "predicate": "请求",
+        "to": "collectionroute",
+        "description": "指定 --collection 时将动作上限写入 spec.maxSteps。"
+      }
+    },
+    {
+      "op": "create",
+      "id": "e16",
+      "item": {
+        "type": "relation",
+        "from": "collectionroute",
+        "predicate": "校验",
+        "to": "spec",
+        "description": "对 body.spec 要求 maxSteps。"
+      }
+    },
+    {
+      "op": "create",
+      "id": "e17",
+      "item": {
+        "type": "relation",
+        "from": "collectionroute",
+        "predicate": "调用",
+        "to": "collectionstart",
+        "description": "传入 body.spec、body.config、body.output。"
+      }
+    },
+    {
+      "op": "create",
+      "id": "e18",
+      "item": {
+        "type": "relation",
+        "from": "collectionstart",
+        "predicate": "调用",
+        "to": "validation",
+        "description": "beginCollectedRun 在创建采集存储前按 maxRunStepsPolicy 校验。"
+      }
+    },
+    {
+      "op": "create",
+      "id": "e19",
+      "item": {
+        "type": "relation",
+        "from": "collectionstart",
+        "predicate": "委托",
+        "to": "controller",
+        "description": "由 beginCollectedRun 经 startRunInternal 和 dispatchRun 启动。"
+      }
+    },
+    {
+      "op": "create",
+      "id": "e20",
+      "item": {
+        "type": "relation",
+        "from": "collectionstart",
+        "predicate": "登记",
+        "to": "collections",
+        "description": "以运行 ID 保存采集和存储路径。"
+      }
+    },
+    {
+      "op": "create",
+      "id": "e21",
+      "item": {
+        "type": "relation",
+        "from": "waitroute",
+        "predicate": "读取",
+        "to": "collections",
+        "description": "请求 persisted 且运行未录制时，按 ID 调用 getCollection。"
+      }
+    },
+    {
+      "op": "create",
+      "id": "e22",
+      "item": {
+        "type": "relation",
+        "from": "waitroute",
+        "predicate": "调用",
+        "to": "waitruntime",
+        "description": "运行和请求通过校验后等待。"
+      }
+    },
+    {
+      "op": "create",
+      "id": "e23",
+      "item": {
+        "type": "relation",
+        "from": "waitruntime",
+        "predicate": "读取",
+        "to": "collections",
+        "description": "请求 persisted 且 settled.spec.record 为假值时检查 collections.has(id)。"
+      }
+    }
+  ]
+}

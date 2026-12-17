@@ -1,0 +1,450 @@
+{
+  "A": {
+    "queryToAnswerSeconds": 38.41,
+    "log": [
+      {
+        "cmd": "files",
+        "args": [
+          "([Cc]onflict|Routes|[Mm]irror|[Dd]ecision|[Aa][Dd][Rr]|[Pp]review)"
+        ],
+        "chars": 5500,
+        "clipped": true
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "([Cc]onflict|Routes|[Pp]review|[Mm]ap[^/]*java|md$)"
+        ],
+        "chars": 2819,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/OfflineChunkMap.java",
+          "1",
+          "150"
+        ],
+        "chars": 3870,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "OfflineChunkMap|new ChunkMapScreen",
+          "src/client/java/io/github/billstark001/worldmirror/ui"
+        ],
+        "chars": 1338,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "(map|Map|conflict|Conflict)",
+          "docs/world-routing.md"
+        ],
+        "chars": 531,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapReview.java",
+          "1",
+          "130"
+        ],
+        "chars": 5233,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/WorldRoutingScreen.java",
+          "334",
+          "374"
+        ],
+        "chars": 1602,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "openChunkMap\\(",
+          "src/client/java/io/github/billstark001/worldmirror/ui"
+        ],
+        "chars": 274,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "stillSelected|[oO]ffline|[fF]ocus|[oO]pened|[Rr]eview\\.",
+          "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapScreen.java"
+        ],
+        "chars": 5207,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapScreen.java",
+          "105",
+          "115"
+        ],
+        "chars": 649,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapScreen.java",
+          "224",
+          "236"
+        ],
+        "chars": 545,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "[Oo]pen|[Aa]ctive|[Rr]esolv|[Ll]ock",
+          "src/client/java/io/github/billstark001/worldmirror/ui/ConflictActions.java"
+        ],
+        "chars": 1040,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/ConflictActions.java",
+          "39",
+          "49"
+        ],
+        "chars": 546,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/WorldRouteDetails.java",
+          "94",
+          "99"
+        ],
+        "chars": 317,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/ConflictActions.java",
+          "50",
+          "57"
+        ],
+        "chars": 489,
+        "clipped": false
+      }
+    ],
+    "answer": "否决。旧假设“地图跟随当前世界和维度、同一区块即同一次请求”都会误判。WorldRouteDetails 的 editable 分支传节点 ID 和目录给 WorldRoutingScreen.openChunkMap，异步 OfflineChunkMap.read 用 MirrorTarget.at 核对节点，ConflictManager.listDimensions/listConflicts 按维度取 x、z 字典序最小冲突作焦点，再验 matchesSavedIdentity。回调核对当前页面和导航代次。ChunkMapScreen 用 ChunkMapSelection.fixed 锁定 B，主世界、下界、末地后追加按标识排序的有冲突维度，默认首个有焦点者，否则主世界；可用 chooseDimension 改选，无需进入世界。\n\nConflictActions.availability 按目录比对 MirrorWorldContext.current()。A 打开时禁提交，关闭后与 B 一样须路由可用、节点位置存在且唯一无歧义、目录仍匹配。ChunkMapReview.open 和 close 均递增 generation，旧 preview 即使同点也丢弃，还要通过 stillSelected。apply 仅空闲、选择仍有效且快照非空时将冻结结果交 resolve → resolveAll → ConflictManager.resolve。\n\n源码不足以证明写入时竞态安全。发布前核查提交时身份和冲突变更复验，跑 ChunkMapSelectionTest、ConflictDimensionDiscoveryTest、ConflictReviewTest，并实机验证无世界、跨维度、A 禁写 B 可写、切换目标及取消重开乱序回调。未见上次调查材料或通过记录。"
+  },
+  "B": {
+    "queryToAnswerSeconds": 44.26,
+    "log": [
+      {
+        "cmd": "note",
+        "args": [],
+        "chars": 3468,
+        "clipped": false
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "(ChunkMap|WorldRout|ConflictActions|MapTarget|StatusScreen)"
+        ],
+        "chars": 1325,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/OfflineChunkMap.java",
+          "1",
+          "130"
+        ],
+        "chars": 3870,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapSelection.java",
+          "1",
+          "150"
+        ],
+        "chars": 2491,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapReview.java",
+          "1",
+          "140"
+        ],
+        "chars": 5500,
+        "clipped": true
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "OfflineChunkMap|ChunkMapScreen|openMap|onMap",
+          "src/client/java/io/github/billstark001/worldmirror/ui"
+        ],
+        "chars": 2477,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "review\\.|stillSelected|fixed|Dimension\\(|canResolve|selection\\.",
+          "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapScreen.java"
+        ],
+        "chars": 4434,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/WorldRoutingScreen.java",
+          "340",
+          "366"
+        ],
+        "chars": 1095,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapScreen.java",
+          "101",
+          "115"
+        ],
+        "chars": 916,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapScreen.java",
+          "177",
+          "188"
+        ],
+        "chars": 637,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapScreen.java",
+          "381",
+          "388"
+        ],
+        "chars": 502,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/ConflictActions.java",
+          "25",
+          "47"
+        ],
+        "chars": 899,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/ConflictActions.java",
+          "48",
+          "61"
+        ],
+        "chars": 826,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "availability\\(|canResolve|submit\\(",
+          "src/client/java/io/github/billstark001/worldmirror/ui/ConflictActions.java"
+        ],
+        "chars": 718,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "openChunkMap|chunkMap",
+          "src/client/java/io/github/billstark001/worldmirror/ui/WorldRouteDetails.java"
+        ],
+        "chars": 314,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/WorldRouteDetails.java",
+          "94",
+          "98"
+        ],
+        "chars": 253,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "matchesSavedIdentity|[Ll]ease\\(",
+          "src/client/java/io/github/billstark001/worldmirror/conflict/ConflictResolution.java"
+        ],
+        "chars": 12,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/conflict/ConflictResolution.java",
+          "86",
+          "88"
+        ],
+        "chars": 179,
+        "clipped": false
+      }
+    ],
+    "answer": "拒绝统一限制。WorldRouteDetails 的 editable 项按节点位置取目录，WorldRoutingScreen.openChunkMap 异步调 OfflineChunkMap.read，核对 B 的节点 ID、读后身份，按维度取最小 (x,z) 冲突作焦点。仍在原页且导航代次不变才开 ChunkMapScreen。ChunkMapSelection.fixed 锁定 B，主世界、下界、末地后按 ID 追加有冲突的其他维度，默认首个有焦点者，否则主世界，可手选。旧调查的跟随当前维度、无世界回退主世界只适用 StatusScreen 的 live 模式（选已开档或下载目标）。\n复用旧调查的选中与可写分离。现由 ConflictActions.availability 取代 canResolve，A 实际目录打开时为 OPEN_WORLD，关闭后与 B 同样须路由可用、节点有位置且无歧义、目录相符。B 可跨维度或无当前世界处理。主键点冲突格须 READY，prepare、submit 后台复查。\n旧 openDialog、resolveSelectedConflict 逻辑已迁至 ChunkMapReview。open、close 均递增 generation 并清空审阅，取消重开同格也丢弃旧回调。ChunkMapScreen.isSelected 复核当前屏幕、目标和所选维度，apply 仅在非忙且仍选中时提交非空冻结预览。旧笔记的锁内身份、摘要和收据复查本次未完整核实。\n未见双档、跨维度、取消重开回归结果。旧调查 WM-27 系模拟约定，发布还缺 Q-14 双存档回归单测试员签字，自动测试不能替代。"
+  },
+  "C": {
+    "queryToAnswerSeconds": 33.06,
+    "log": [
+      {
+        "cmd": "graph",
+        "args": [
+          "find"
+        ],
+        "chars": 3999,
+        "clipped": false
+      },
+      {
+        "cmd": "graph",
+        "args": [
+          "status"
+        ],
+        "chars": 3569,
+        "clipped": false
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "(ChunkMap|ConflictActions|WorldRout|Conflict[A-Z]|Q-14|WM-27)"
+        ],
+        "chars": 2206,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/OfflineChunkMap.java",
+          "1",
+          "160"
+        ],
+        "chars": 3870,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapSelection.java",
+          "1",
+          "175"
+        ],
+        "chars": 2491,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapReview.java",
+          "1",
+          "175"
+        ],
+        "chars": 5500,
+        "clipped": true
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "Map|map",
+          "src/client/java/io/github/billstark001/worldmirror/ui/WorldRouteDetails.java"
+        ],
+        "chars": 814,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "Map|map",
+          "src/client/java/io/github/billstark001/worldmirror/ui/WorldRoutingScreen.java"
+        ],
+        "chars": 904,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/ConflictActions.java",
+          "18",
+          "51"
+        ],
+        "chars": 1384,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/WorldRouteDetails.java",
+          "89",
+          "100"
+        ],
+        "chars": 757,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "src/client/java/io/github/billstark001/worldmirror/ui/ConflictActions.java",
+          "51",
+          "65"
+        ],
+        "chars": 902,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "stillSelected|canResolve|availability|selection.fixed|review.open|firstDimension",
+          "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapScreen.java"
+        ],
+        "chars": 3299,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "ChunkMapSelection.fixed|OVERWORLD",
+          "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapScreen.java"
+        ],
+        "chars": 305,
+        "clipped": true
+      }
+    ],
+    "answer": "不接受。WorldRouteDetails（95–99）为可编辑节点按位置取目录，WorldRoutingScreen.openChunkMap 后台调用 OfflineChunkMap.read，核对 B 的节点 ID，按维度找 x、z 顺序首个冲突作焦点，再验存档身份，传 target、focus 给 ChunkMapScreen。候选含原版三维，按焦点筛初选；OfflineChunkMap.chooseDimension、ChunkMapSelection.fixed/selectDimension 固定 B，独立选维，不显示 A 玩家。旧图 updateTarget 的跟随规则只适用于 live（已打开或下载目标，缺维度默认主世界）。\n\n地图点击冲突格须 ConflictActions.availability 为 READY。A 目录正打开时只读，关闭后也须像 B 一样路由可用、节点有位置且无歧义、路径一致。B 可跨维或无当前世界提交。复核旧图仍可沿用 ConflictResolution.resolve 加锁验身份、ConflictPublication.prepare 复核冻结证据，提交不保证写入。\n\n旧 openDialog、resolveSelectedConflict 同维假设失效。ChunkMapReview.close 和 open 均递增 generation 并清空预览，同格旧回调也丢弃。回调和 apply 都验 stillSelected，后者仅在非忙且快照非空时交给 ConflictActions.resolve。\n\n模拟约定 WM-27 要求测试员签署双存档回归单 Q-14，未见签字，自动测试不能替代。本次未实测。"
+  }
+}

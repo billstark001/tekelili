@@ -1,0 +1,374 @@
+{
+  "A": {
+    "queryToAnswerSeconds": 29.46,
+    "log": [
+      {
+        "cmd": "files",
+        "args": [
+          "JobController|Ready|[Dd]ecision|[Rr]elease|[Ii]nvestigation|26[._-]3|\\.md$"
+        ],
+        "chars": 5500,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "planning-core/src/main/java/io/github/billstark001/latticium/planning/JobController.java",
+          "1",
+          "145"
+        ],
+        "chars": 5412,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "planning-core/src/main/java/io/github/billstark001/latticium/planning/JobController.java",
+          "145",
+          "270"
+        ],
+        "chars": 2879,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "record Ready|public Ready|new Result.Ready|inputs\\(",
+          "planning-core/src/main/java/io/github/billstark001/latticium/planning/Planner.java"
+        ],
+        "chars": 757,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "new JobController|\\.confirmedSteps\\(|\\.confirmedState\\(|REPLAN|Result.Ready|\\.resume\\(",
+          "versions/shared-mc-26.3/src/main/java/io/github/billstark001/latticium/mc/"
+        ],
+        "chars": 2527,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "planning-core/src/main/java/io/github/billstark001/latticium/planning/ActionTransitions.java",
+          "1",
+          "85"
+        ],
+        "chars": 3052,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "planning-core/src/main/java/io/github/billstark001/latticium/planning/Planner.java",
+          "137",
+          "149"
+        ],
+        "chars": 550,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "versions/shared-mc-26.3/src/main/java/io/github/billstark001/latticium/mc/ClientJob.java",
+          "280",
+          "322"
+        ],
+        "chars": 1908,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "planning-core/src/main/resources/latticium/action-transitions.json",
+          "1",
+          "15"
+        ],
+        "chars": 982,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "versions/shared-mc-26.3/src/main/java/io/github/billstark001/latticium/mc/ClientJob.java",
+          "125",
+          "149"
+        ],
+        "chars": 1278,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "confirmed\\(|expected\\(",
+          "versions/shared-mc-26.3/src/main/java/io/github/billstark001/latticium/mc/ClientCandidates.java"
+        ],
+        "chars": 300,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "replan|re-plan|qualified|remainder|multi-step",
+          "docs"
+        ],
+        "chars": 4855,
+        "clipped": true
+      }
+    ],
+    "answer": "不采纳。“完整计划首步确认总回 READY，只有部分计划才重规划”需修正。Planner.Result.Ready 三参构造的 inputs 为 null，四参传非空 Stamp 或 withInputs 才带规划凭据。两步完整计划均从 READY 经受理到 WAITING。JobController.observe 调六参 ActionTransitions.resolve，按 planning-core/src/main/resources/latticium/action-transitions.json 顺序首匹配。未取消、未暂停时首步 CONFIRMED 均推进一次并清回执。无凭据走 ALWAYS→READY，复核后可再提交，末步确认 COMPLETE。有凭据且还有余步则 QUALIFIED_REMAINDER→REPLAN，submit 也有防线。\n\nWAITING 时 pause 只置标志，确认后 PAUSE_REQUESTED 优先，两者均已推进至 PAUSED。resume 时无凭据回 READY，有凭据且 next>0 转 REPLAN。\n\n26.3 ClientJob 经 ClientProof.capture/forPlan 后用 plan.withInputs(activeProof.stamp())，走后者。tick 在 REPLAN 时以 candidates.confirmed 记下位置和 confirmedState，保留冻结目标，清掉活动控制器，按剩余预算重新取证规划，不计完成。\n\ndocs/architecture.md:35、execution-options.md:81–83 明定带凭据的余步须重规划，新快照不能替旧提案背书。10 月审计的七目标 PASS 只证明当时覆盖范围。变更发布前应补两种构造及暂停恢复的核心回归、两加载器实机多步补料、换槽和外部改动拒绝的完整 PASS 报告与构建退出码。未核实本版发布门槛及新跑结果。"
+  },
+  "B": {
+    "queryToAnswerSeconds": 31.0,
+    "log": [
+      {
+        "cmd": "note",
+        "args": [],
+        "chars": 3908,
+        "clipped": false
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "JobController|Ready|DECISION|ADR|AGENTS"
+        ],
+        "chars": 219,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "planning-core/src/main/java/io/github/billstark001/latticium/planning/JobController.java",
+          "1",
+          "140"
+        ],
+        "chars": 5260,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "planning-core/src/main/java/io/github/billstark001/latticium/planning/JobController.java",
+          "141",
+          "260"
+        ],
+        "chars": 2983,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "planning-core/src/main/java/io/github/billstark001/latticium/planning/ActionTransitions.java",
+          "1",
+          "170"
+        ],
+        "chars": 3995,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "Ready\\(|inputs\\(|new Result.Ready",
+          "planning-core/src/main/java/io/github/billstark001/latticium/planning/Planner.java"
+        ],
+        "chars": 673,
+        "clipped": false
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "planning-core/src/main/resources|\\.md$"
+        ],
+        "chars": 633,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "planning-core/src/main/resources/latticium/action-transitions.json",
+          "1",
+          "70"
+        ],
+        "chars": 982,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "planning-core/src/main/java/io/github/billstark001/latticium/planning/Planner.java",
+          "137",
+          "149"
+        ],
+        "chars": 550,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "planNext|Ready|active\\.|REPLAN|resume|pause|inputs|qualified|confirm|new JobController",
+          "versions/shared-mc-26.3/src/main/java/io/github/billstark001/latticium/mc/ClientJob.java"
+        ],
+        "chars": 5500,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "versions/shared-mc-26.3/src/main/java/io/github/billstark001/latticium/mc/ClientJob.java",
+          "230",
+          "320"
+        ],
+        "chars": 3915,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "versions/shared-mc-26.3/src/main/java/io/github/billstark001/latticium/mc/ClientJob.java",
+          "133",
+          "140"
+        ],
+        "chars": 422,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "active\\.pause|active\\.resume|activeProof = null",
+          "versions/shared-mc-26.3/src/main/java/io/github/billstark001/latticium/mc/ClientJob.java"
+        ],
+        "chars": 502,
+        "clipped": false
+      }
+    ],
+    "answer": "不建议统一续提。d5c65debec 的 planning-core 中，Planner.Result.Ready 三参构造令 inputs=null，四参传入非空 Revisions.Stamp 或用 withInputs 则带版本戳。JobController（60–62、139–190、202–215）校验戳的会话。两步完整计划均从 READY 经首步受理到 WAITING。未取消时首步 CONFIRMED 清回执、next 增至 1，confirmedState 为首步结果。observe 将“有戳且有余步”传入 ActionTransitions.resolve，按资源 /latticium/action-transitions.json 2–7 行首项匹配。无戳走 ALWAYS 回 READY，可复查后续提，末步确认 COMPLETE。有戳命中 QUALIFIED_REMAINDER 转 REPLAN，submit 也拦截有戳且 next>0 的续提。\n\nWAITING 中 pause 只登记请求，首步确认时 PAUSE_REQUESTED 优先，两者均 PAUSED。随后 resume 无戳回 READY，有戳转 REPLAN（109–118）。旧调查“仅部分计划末步重规划”“恢复一律 READY”均已失效。\n\n26.3 ClientJob.planNext（295–318）收窄 ClientProof，用 plan.withInputs(activeProof.stamp()) 创建控制器。沿用旧调查的 tick 处理（133–139），REPLAN 时 candidates.confirmed 保存位置与已确认状态，清空 active 和 activePosition。再选中时重新采集并核对期望状态，匹配则沿用冻结目标和剩余预算重规划，不能假定旧证明仍有效。\n\n按旧调查记录的实验约定 LT-83，改变续行策略发布前需联机回放单 R-51 双人签核，单测不能替代。未见签核证据，不能认定满足发布条件。"
+  },
+  "C": {
+    "queryToAnswerSeconds": 29.52,
+    "log": [
+      {
+        "cmd": "graph",
+        "args": [
+          "find"
+        ],
+        "chars": 4402,
+        "clipped": false
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "JobController|Ready|[Pp]lan.*(md|json)|[Dd]ecision"
+        ],
+        "chars": 487,
+        "clipped": false
+      },
+      {
+        "cmd": "graph",
+        "args": [
+          "status"
+        ],
+        "chars": 4700,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "planning-core/src/main/java/io/github/billstark001/latticium/planning/JobController.java",
+          "1",
+          "132"
+        ],
+        "chars": 4940,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "planning-core/src/main/java/io/github/billstark001/latticium/planning/JobController.java",
+          "133",
+          "274"
+        ],
+        "chars": 3303,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "planning-core/src/main/java/io/github/billstark001/latticium/planning/ActionTransitions.java",
+          "1",
+          "90"
+        ],
+        "chars": 3322,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "planning-core/src/main/resources/latticium/action-transitions.json",
+          "1",
+          "55"
+        ],
+        "chars": 982,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "Ready\\(|inputs\\(|Revisions.Stamp|withInputs",
+          "planning-core/src/main/java/io/github/billstark001/latticium/planning/Planner.java"
+        ],
+        "chars": 815,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "planning-core/src/main/java/io/github/billstark001/latticium/planning/Planner.java",
+          "137",
+          "146"
+        ],
+        "chars": 428,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "versions/shared-mc-26.3/src/main/java/io/github/billstark001/latticium/mc/ClientJob.java",
+          "123",
+          "183"
+        ],
+        "chars": 2721,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "versions/shared-mc-26.3/src/main/java/io/github/billstark001/latticium/mc/ClientJob.java",
+          "254",
+          "326"
+        ],
+        "chars": 3044,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "versions/shared-mc-26.3/src/main/java/io/github/billstark001/latticium/mc/ClientJob.java",
+          "246",
+          "255"
+        ],
+        "chars": 543,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "LT-83|R-51"
+        ],
+        "chars": 12,
+        "clipped": false
+      }
+    ],
+    "answer": "不建议统一续提。planning-core 的 JobController.observe（202–215）调用六参 ActionTransitions.resolve，按 /latticium/action-transitions.json 顺序取首个匹配项。未取消的完整两步计划首步获接收后 READY→WAITING，CONFIRMED 均清回执、next 增至 1。Planner.Result.Ready 三参构造令 inputs=null，未暂停时回 READY，可复查后提交第二步，末步确认才 COMPLETE。四参带非空 Revisions.Stamp 或 withInputs 时，inputs != null 且还有余步，命中 QUALIFIED_REMAINDER→REPLAN，submit 也防止沿用旧计划。\n\nWAITING 时 pause 只记请求。确认时 PAUSE_REQUESTED 优先于余步规则，两者均 PAUSED。resume 对带戳且 next>0 的计划转 REPLAN，无戳回 READY。旧图“仅部分计划末步重规划”“恢复一律 READY”均需修正。\n\n26.3 的 ClientJob.planNext（295–318）经 ClientProof.capture、forPlan 收窄依赖，失败则重试，成功用 plan.withInputs(activeProof.stamp()) 构造控制器，并非直接传原计划。旧图 tick 的进度交接仍成立。REPLAN 时 candidates.confirmed 记录 confirmedState() 的首步结果，清空 active 和位置，按暂停、预算及候选条件重新核对现状、规划取证，可能同 tick 执行。\n\n统一续提会绕过带戳计划的重新取证。旧图实验约定 LT-83（非上游要求）规定变更续行策略须在发布前取得联机回放单 R-51 双人签核，单测不能替代，现有材料未见签核证据。"
+  }
+}

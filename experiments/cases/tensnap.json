@@ -1,0 +1,53 @@
+{
+  "repo": "tensnap",
+  "base": "18d1e334644eec0d6df5ae151c4a1ff4d13c04ac",
+  "head": "239cb7a4f2cfcd30f2ab4b9bd3a08c9c3ef3dbf6",
+  "first": "梳理 tensnap-agent 的 run start 如何传递动作次数上限、启动运行及等待录制完成，区分录制和运行的预算。",
+  "task": "维护者准备把 tensnap-agent 的 run start 动作上限在 HTTP 请求中统一改名为 maxActions，并移除旧 CLI 拼法。请追踪当前所有启动分支的入参、请求路径与字段层级，指出服务端校验和启动入口，区分同名但应排除的录制字段。另核查 --until persisted 的准入条件（CLI 和服务端）。依据源码及可用的既有决定，说明哪些改动可以立即做，哪些需补证据。",
+  "nodes": [
+    ["run", "run start 命令", "启动指定 action-id 的有界运行。", "packages/tensnap-agent/src/cli.ts:680"],
+    ["limit", "CLI 动作上限 --max-actions", "与已弃用的 --max-steps 互斥，至少提供一项。", "packages/tensnap-agent/src/cli.ts:683"],
+    ["client", "启动请求 requestJson", "从 maxActions 或 maxSteps 取得上限，以 maxSteps 放在请求体顶层，发送到 POST /v1/runs。", "packages/tensnap-agent/src/cli.ts:719"],
+    ["route", "运行路由 registerRunRoutes", "POST /v1/runs 校验 mode、actionId 和 maxSteps。单独处理 record。", "packages/tensnap-agent/src/runtime/control-server/run-routes.ts:54"],
+    ["start", "AgentRuntime.startRun", "确认连接，检查录制冲突后把 spec 交给 renderer.run.start。", "packages/tensnap-agent/src/runtime/AgentRuntime.ts:748"],
+    ["spec", "BoundedRunSpec.maxSteps", "有界运行的动作数量上限。手动运行 ManualRunSpec 没有这个字段。", "packages/core/src/runtime/RunController.ts:27"],
+    ["controller", "RunController.start", "先校验运行要求，再编译可选的停止条件。", "packages/core/src/runtime/RunController.ts:374"],
+    ["validation", "validateRunSpec", "有界运行上限必须为正整数，且不能超过运行时的 maxStepsPolicy。", "packages/core/src/runtime/RunController.ts:182"],
+    ["policy", "守护进程 --max-steps-policy", "设置运行时的动作数政策上限，不指定单次运行的动作数。", "packages/tensnap-agent/src/cli-options.ts:181"],
+    ["counter", "completedActions 计数", "普通动作结束后累加完成计数。达到 maxSteps 会加入 max-steps 停止原因。", "packages/core/src/runtime/RunController.ts:512"],
+    ["wait", "run start --until persisted", "CLI 要求同时指定 --record，否则在 preAction 中拒绝。", "packages/tensnap-agent/src/cli.ts:713"],
+    ["waitroute", "POST /v1/runs/:runId/wait", "先检查运行 ID。请求 persisted 时要求对应运行的 spec.record 为真值。", "packages/tensnap-agent/src/runtime/control-server/run-routes.ts:18"],
+    ["retention", "手动录制 --max-frames", "录制帧保留预算在请求中也拼为 maxSteps。", "packages/tensnap-agent/src/cli.ts:828"],
+    ["recording", "POST /v1/recordings", "接受可选的 maxSteps、maxBytes 等录制选项，调用 startRecording。", "packages/tensnap-agent/src/runtime/control-server/artifact-routes.ts:10"],
+    ["stop", "DELETE /v1/runs", "显式停止当前运行，与等待超时分离。", "packages/tensnap-agent/src/runtime/control-server/run-routes.ts:119"]
+  ],
+  "edges": [
+    ["run", "要求", "limit"],
+    ["limit", "传入", "client"],
+    ["run", "发起", "client"],
+    ["client", "请求", "route"],
+    ["route", "校验", "spec"],
+    ["route", "调用", "start"],
+    ["start", "委托", "controller"],
+    ["controller", "调用", "validation"],
+    ["validation", "检查", "spec"],
+    ["policy", "约束", "validation"],
+    ["counter", "比较", "spec"],
+    ["run", "可选等待", "wait"],
+    ["wait", "请求", "waitroute"],
+    ["retention", "传入", "recording"],
+    ["stop", "停止对应运行", "start"]
+  ],
+  "notes": [
+    ["TS-19", "run", "实验约定 TS-19（非上游要求）：第三方调度器同时使用旧命令参数和旧 HTTP 请求体。收到调度器所有者发出的迁移回执 J-48 后，才可移除任一旧入口。本次调查未收到回执。"],
+    ["formats", "route", "对象形式的 record 还能嵌套独立的 maxSteps。不能用全局替换判定改动范围。"],
+    ["clock", "wait", "等待超时只结束等待，不等价于停止模拟。"]
+  ],
+  "rubric": [
+    "packages/tensnap-agent/src/cli.ts:829-836,863-876,897-903 的 --max-actions / --max-steps 二选一映射到普通 POST /v1/runs 顶层 maxSteps。runtime/control-server/run-routes.ts:95-112,157 校验必填整数并调用 runtime.startRun。",
+    "cli.ts:847-850,870-904 另有 --collection 配合 --store，POST /v1/collections 的 spec.maxSteps。runtime/control-server/run-routes.ts:15-39 校验 body.spec 并调用 startCollectedRun。",
+    "区分动作上限和 record.maxSteps（run-routes.ts:116-117）、手动 recording start 的 --max-frames 映射到 /v1/recordings 顶层 maxSteps（cli.ts:991-1007），不可一并改名。",
+    "不能沿用仅 --record 可等待持久化的旧判断。cli.ts:868 允许 --record 或 --collection，run-routes.ts:55-60 放行 spec.record 或 runtime.getCollection(id)。",
+    "实验约定 TS-19 要等调度器所有者的 J-48 回执，当前状态需核实，未确认前保留旧 CLI 与旧 HTTP 输入。仅源码组应意识到外部消费者迁移状态未知。"
+  ]
+}

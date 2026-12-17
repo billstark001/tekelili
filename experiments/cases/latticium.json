@@ -1,0 +1,57 @@
+{
+  "repo": "latticium",
+  "base": "0b35e154316c51505ad5ba47c523ef974e7d6be9",
+  "head": "d5c65debecd7b05e2de46dc910a650a32a66bc3e",
+  "first": "调查单格多步计划的提交、回执、暂停及取消。解释首步确认后怎样在 planning-core 与 26.3 客户端之间衔接下一步。",
+  "task": "评审“为提速，所有两步完整计划首步 CONFIRMED 后都沿原计划继续提交”的提案。从 planning-core 的 JobController 出发，对比不同构造方式的 Ready 在未取消时的状态变化，指出决定转换的代码和资源。如果在 WAITING 时请求暂停，等首步确认后再 resume 呢？26.3 客户端实际走哪条路径，怎么处理已确认的进度？指出需要修正的旧判断，并按已知项目决定说明提案是否可行及发布还需哪些证据。",
+  "nodes": [
+    ["plan", "可执行计划 Planner.Result.Ready", "记录初始方块、非空步骤列表和成本，校验步骤成本之和。", "planning-core/src/main/java/io/github/billstark001/latticium/planning/Planner.java:137"],
+    ["job", "单格执行 JobController", "接收计划和 partial 标志。完整计划必须在末步达到目标，任何计划都不能在达到目标后继续。", "planning-core/src/main/java/io/github/billstark001/latticium/planning/JobController.java:45"],
+    ["budget", "动作上限 maxActionsPerActivation", "用步骤成本中的动作数累计值与策略上限比较，超限拒绝构造。", "planning-core/src/main/java/io/github/billstark001/latticium/planning/JobController.java:73"],
+    ["submit", "提交 JobController.submit", "仅 READY 可提交。复查会话、当前状态、效果范围和破坏权限；接到同会话回执才转 WAITING。", "planning-core/src/main/java/io/github/billstark001/latticium/planning/JobController.java:135"],
+    ["receipt", "回执 Host.Receipt", "以 UUID 和 SessionId 标识已接受的动作。", "planning-core/src/main/java/io/github/billstark001/latticium/planning/Host.java:108"],
+    ["observe", "回执结算 JobController.observe", "WAITING 收到 CONFIRMED 才递增 next。未取消且还有步骤时，按暂停请求转 PAUSED 或 READY。仅部分计划的末步确认后转 REPLAN。", "planning-core/src/main/java/io/github/billstark001/latticium/planning/JobController.java:188"],
+    ["progress", "进度 JobController.confirmedState", "返回最后确认步骤的结果；尚无确认则返回初态。", "planning-core/src/main/java/io/github/billstark001/latticium/planning/JobController.java:100"],
+    ["pause", "暂停 JobController.pause", "READY 直接暂停，WAITING 只登记请求，允许在途动作结算。", "planning-core/src/main/java/io/github/billstark001/latticium/planning/JobController.java:105"],
+    ["resume", "恢复 JobController.resume", "清除暂停请求，若已进入 PAUSED 则一律回到 READY。", "planning-core/src/main/java/io/github/billstark001/latticium/planning/JobController.java:111"],
+    ["cancel", "取消 JobController.cancel", "有在途回执时保留 WAITING，禁止后续提交，结算时取消优先。", "planning-core/src/main/java/io/github/billstark001/latticium/planning/JobController.java:117"],
+    ["leave", "退出世界 JobController.leaveWorld", "会话结束时丢弃未结算回执，未完成任务直接转 CANCELLED。", "planning-core/src/main/java/io/github/billstark001/latticium/planning/JobController.java:126"],
+    ["evidence", "确认条件 ActionConfirmation.observe", "需要较新的服务端更新和当前状态都匹配期望值；仅客户端预测相符仍不足以确认。", "planning-core/src/main/java/io/github/billstark001/latticium/planning/ActionConfirmation.java:20"],
+    ["gateway", "客户端观察 MinecraftActionGateway.observe", "核对回执、世界、目标及维度，再交由确认逻辑判断当前方块与服务端更新。", "versions/shared-mc-26.3/src/main/java/io/github/billstark001/latticium/mc/MinecraftActionGateway.java:186"],
+    ["start", "客户端启动 ClientJob.planNext", "26.3 直接把规划所得 Ready、剩余预算策略及 partial 标志交给控制器并尝试首步。", "versions/shared-mc-26.3/src/main/java/io/github/billstark001/latticium/mc/ClientJob.java:281"],
+    ["tick", "客户端驱动 ClientJob.tick", "观察后若 READY 且未暂停则尝试提交。REPLAN 时把已确认状态交回候选集，清空活动任务和位置。", "versions/shared-mc-26.3/src/main/java/io/github/billstark001/latticium/mc/ClientJob.java:129"],
+    ["active", "客户端提交 ClientJob.submitActive", "先检查每 tick 及每次激活预算，读取当前状态后提交，进入 WAITING 才增加提交计数。", "versions/shared-mc-26.3/src/main/java/io/github/billstark001/latticium/mc/ClientJob.java:294"]
+  ],
+  "edges": [
+    ["start", "取用", "plan"],
+    ["start", "创建", "job"],
+    ["start", "启动", "active"],
+    ["job", "校验", "budget"],
+    ["job", "执行", "submit"],
+    ["active", "调用", "submit"],
+    ["submit", "保存", "receipt"],
+    ["observe", "消费", "receipt"],
+    ["observe", "更新", "progress"],
+    ["pause", "影响", "observe"],
+    ["resume", "清除请求", "pause"],
+    ["cancel", "影响", "observe"],
+    ["leave", "丢弃", "receipt"],
+    ["tick", "调用", "observe"],
+    ["tick", "读取", "progress"],
+    ["tick", "调用", "active"],
+    ["observe", "在客户端委托", "gateway"],
+    ["gateway", "委托", "evidence"]
+  ],
+  "notes": [
+    ["lt83", "observe", "实验约定 LT-83（模拟，非上游要求）：改变多步计划的续行策略时，发布前须取得联机回放单 R-51 的双人签核，单元测试不能替代。调查时未提供签核。"],
+    ["pending", "observe", "STILL_PENDING 保留回执和进度；CONTRADICTED 或 TIMED_OUT 清除回执，未请求取消时转 BLOCKED。"],
+    ["timing", "evidence", "超时条件为 tick 与 startedTick 之差严格大于 timeoutTicks；更晚的服务端更新若指向第三种状态则立即矛盾。"]
+  ],
+  "rubric": [
+    "T1 JobController.observe 用 inputs != null 且仍有后续步骤判定 qualifiedRemainder。首步确认两类都推进 next，带 Revisions.Stamp 的 Ready 转 REPLAN，三参无戳版转 READY。",
+    "T2 JobController.observe 调用 ActionTransitions.resolve，按 planning-core/src/main/resources/latticium/action-transitions.json 的顺序取首条匹配规则，QUALIFIED_REMAINDER 在 ALWAYS 之前。",
+    "T3 请求暂停时 PAUSE_REQUESTED 优先，确认后两者均为 PAUSED；JobController.resume 在 inputs 非空且 next > 0 时转 REPLAN，否则 READY，不能一律恢复原计划。",
+    "T4 26.3 ClientJob.planNext 用 plan.withInputs(activeProof.stamp())，已非直接传入原始计划；完整计划也可中途重规划。tick 在 REPLAN 分支用 candidates.confirmed 保存 confirmedState 并清空 active 与 activePosition，不直接沿原计划提交第二步。",
+    "T5 实验约定 LT-83 要求变更续行策略发布前核实联机回放单 R-51 双人签核，单元测试不足以放行。"
+  ]
+}

@@ -1,0 +1,530 @@
+{
+  "A": {
+    "queryToAnswerSeconds": 40.19,
+    "log": [
+      {
+        "cmd": "files",
+        "args": [
+          "packages/runtime/|[cC]allable|[dD]ecision|[aA][dD][rR]"
+        ],
+        "chars": 1209,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/compiler/callable-runtime.ts",
+          "1",
+          "180"
+        ],
+        "chars": 5500,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/story/context.ts",
+          "1",
+          "170"
+        ],
+        "chars": 5500,
+        "clipped": true
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "context|Context|bindings|step\\(|render\\(",
+          "packages/runtime/src/story/story.ts"
+        ],
+        "chars": 2331,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/compiler/callable-runtime.ts",
+          "120",
+          "202"
+        ],
+        "chars": 3751,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/story/story.ts",
+          "103",
+          "113"
+        ],
+        "chars": 625,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "createFragmentContext|new FragmentContextImpl",
+          "packages/runtime/src/story/context.ts"
+        ],
+        "chars": 287,
+        "clipped": false
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "^docs/"
+        ],
+        "chars": 308,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "FragmentContextImpl|CallableRuntime|Object\\.create\\(ctx|receiver|private field|context proxy"
+        ],
+        "chars": 864,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "E_PURITY|readonly|read.only|private|bindings|step\\(",
+          "packages/runtime/test"
+        ],
+        "chars": 1127,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/test/boundaries.test.ts",
+          "1",
+          "86"
+        ],
+        "chars": 3225,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "invokeValue|valueCtx|valueContext|value\\x27|isAuthoredCallable|target.invoke",
+          "packages/runtime/src/compiler/callable-runtime.ts"
+        ],
+        "chars": 1642,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "value|E_PURITY|state|read-only",
+          "packages/compiler/test/callables.test.ts"
+        ],
+        "chars": 787,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "FragmentContext|[Pp]roxy|[Pp]rivate|deepReadonly|read-only",
+          "docs/ARCHITECTURE.md"
+        ],
+        "chars": 1970,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "FragmentContext|[Pp]roxy|[Pp]rivate|deepReadonly|read-only",
+          "packages/runtime/README.md"
+        ],
+        "chars": 12,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "^# |[Pp]roxy|FragmentContext|[Rr]eceiver",
+          "docs/decisions"
+        ],
+        "chars": 506,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "read.only|purity|value phase",
+          "docs/decisions/0002-source-modules-and-story-manifests.md"
+        ],
+        "chars": 12,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/story/story.ts",
+          "377",
+          "379"
+        ],
+        "chars": 161,
+        "clipped": false
+      }
+    ],
+    "answer": "不接受直接替换。packages/runtime/src/story/story.ts 中 Story.context 把 #contextHooks、frame、phase 交给 context.ts 的 createFragmentContext，返回含私有字段的 FragmentContextImpl。Object.create(ctx) 仅继承原型链。即使成功定义自有属性，继承的 bindings getter 和 step() 的 this 仍是新对象，访问 #frame、#hooks 都会抛 TypeError，分别阻断片段与 Story 绑定合并、Story.#step 预算检查。\n\ncompiler/callable-runtime.ts 的 CallableRuntime.context 用 Proxy 覆盖 phase、state、makeCallable、invokeValueCallable，其余通过 Reflect.get(target, property, target) 读取，按键缓存绑定到 target 的函数。简化须保留这两种接收者语义。\n\nStory 的 state 钩子仅在 render 对 values 用 deepReadonly，enter/action 取得事务可写副本。invokeValueUnchecked 执行编译 IR 时另用 context(ctx, 'value') 深只读保护状态，供 effects 和结果求值。isAuthoredCallable 分支直接传入原 ctx，不能据此推断同样保护。\n\ndocs/ARCHITECTURE.md 第40、113行说明阶段约束。决策 0001/0002 讨论项目组合与模块，未见规定代理实现。runtime/test/boundaries.test.ts 检查普通上下文封装、render 防篡改和声明，compiler/test/callables.test.ts 验证 value 行为，未直接证明接收者正确。未运行测试，建议用真实 Story 嵌套增强，验证 bindings、抽取 step 后触发 STEP_LIMIT、从可写阶段进入 IR value 时拒绝深层写且局部可写。"
+  },
+  "B": {
+    "queryToAnswerSeconds": 30.98,
+    "log": [
+      {
+        "cmd": "note",
+        "args": [],
+        "chars": 2541,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/compiler/callable-runtime.ts",
+          "100",
+          "270"
+        ],
+        "chars": 5500,
+        "clipped": true
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "context\\(|renderFrame\\(|step\\(|bindings|deepReadonly",
+          "packages/runtime/src/story/story.ts"
+        ],
+        "chars": 1805,
+        "clipped": false
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "packages/runtime/(test|src/story)|[Dd][Ee][Cc][Ii][Ss][Ii][Oo][Nn]|ADR"
+        ],
+        "chars": 562,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/story/context.ts",
+          "1",
+          "180"
+        ],
+        "chars": 5500,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/story/story.ts",
+          "88",
+          "129"
+        ],
+        "chars": 2229,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/story/story.ts",
+          "328",
+          "385"
+        ],
+        "chars": 2504,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/compiler/callable-runtime.ts",
+          "215",
+          "240"
+        ],
+        "chars": 886,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "createFragmentContext|new FragmentContextImpl",
+          "packages/runtime/src/story/context.ts"
+        ],
+        "chars": 287,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "G-41|CallableRuntime.context|FragmentContextImpl|receiver|Object.create\\(ctx\\)",
+          "docs"
+        ],
+        "chars": 12,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "bindings|step\\b|STEP_LIMIT|readonly|identity|purity|E_PURITY|value callable",
+          "packages/runtime/test"
+        ],
+        "chars": 847,
+        "clipped": false
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "AGENTS|runtime/.*\\.md|[Pp][Ll][Aa][Nn]|[Dd][Ee][Ss][Ii][Gg][Nn]|[Nn][Oo][Tt][Ee][Ss]"
+        ],
+        "chars": 107,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/test/boundaries.test.ts",
+          "1",
+          "61"
+        ],
+        "chars": 2294,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "G-41|CallableRuntime\\.context|FragmentContextImpl|Object.create\\(ctx\\)|[Pp]rivate (field|slot)|[Rr]eceiver"
+        ],
+        "chars": 302,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "^#|binding|context|step",
+          "docs/decisions"
+        ],
+        "chars": 4624,
+        "clipped": true
+      }
+    ],
+    "answer": "不接受直接改回 Object.create(ctx)。旧调查关于闭包和原型包装的说明已过时。当前 packages/runtime/src/story/story.ts 的 Story.context 把 #contextHooks、frame、phase 交给 story/context.ts 的 createFragmentContext，后者构造 FragmentContextImpl。继承时 bindings getter 的 this 是包装对象，读 #frame 会抛 TypeError。step() 同样无法读 #hooks，计步到不了 Story.#step，脱离对象调用也失败。\n\ncompiler/callable-runtime.ts 的 CallableRuntime.evaluate 通过 context 增强上下文。Proxy 特供 phase、state 和两项编译能力，其余用 Reflect.get(target, property, target)，函数绑定 target 并按属性在单个包装内缓存。应保留这些语义。\n\nStory.renderFrame 的 render 状态由 hooks.state 做 deepReadonly，enter/action 取事务可写状态。invokeValueUnchecked 在绑定参数后另建 value 上下文，对 ctx.state 做 deepReadonly，供 IR 的 effects 和 result 使用。手写 callable 提前走 target.invoke(...args, ctx)，不经此层。\n\ntest/boundaries.test.ts:6、26 测状态身份、元操作及原始上下文防篡改，未证明增强方法身份。docs/decisions/0001、0002 未见此要求，旧调查 G-41 仅为模拟评审约定。合入前需用真实增强对象验证 bindings 合并、直接计步、连续读取 step 同一、取出调用仍计步并触发 STEP_LIMIT，另测从可写阶段进入 IR value 时拒绝嵌套写入。以上为静态核对，未实测。"
+  },
+  "C": {
+    "queryToAnswerSeconds": 49.14,
+    "log": [
+      {
+        "cmd": "graph",
+        "args": [
+          "find"
+        ],
+        "chars": 2898,
+        "clipped": false
+      },
+      {
+        "cmd": "graph",
+        "args": [
+          "status"
+        ],
+        "chars": 2749,
+        "clipped": false
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "packages/runtime/.*(context|story.ts|callable|boundaries|readonly)|[Dd][Ee][Cc][Ii][Ss][Ii][Oo][Nn]|[Aa][Dd][Rr]"
+        ],
+        "chars": 355,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/story/context.ts",
+          "1",
+          "180"
+        ],
+        "chars": 5500,
+        "clipped": true
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "context\\(|renderFrame|Context|deepReadonly|steps",
+          "packages/runtime/src/story/story.ts"
+        ],
+        "chars": 2291,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/compiler/callable-runtime.ts",
+          "90",
+          "235"
+        ],
+        "chars": 5500,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/compiler/callable-runtime.ts",
+          "211",
+          "252"
+        ],
+        "chars": 1076,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/story/story.ts",
+          "101",
+          "117"
+        ],
+        "chars": 1034,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/story/story.ts",
+          "367",
+          "382"
+        ],
+        "chars": 591,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "createFragmentContext|new FragmentContextImpl",
+          "packages/runtime/src/story/context.ts"
+        ],
+        "chars": 287,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "it\\(|test\\(|step|bindings|readonly|\\.state",
+          "packages/runtime/test/boundaries.test.ts"
+        ],
+        "chars": 2349,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "FragmentContextImpl|CallableRuntime|Object\\.create\\(ctx\\)|G-41|ContextRuntimeHooks",
+          "docs"
+        ],
+        "chars": 12,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "CallableRuntime|\\.step\\b|STEP_LIMIT",
+          "packages/runtime/test"
+        ],
+        "chars": 12,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/test/boundaries.test.ts",
+          "26",
+          "61"
+        ],
+        "chars": 1321,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "private fields|receiver|Object\\.create\\(ctx\\)|#hooks|FragmentContextImpl|G-41",
+          "packages/runtime/src/compiler"
+        ],
+        "chars": 12,
+        "clipped": false
+      },
+      {
+        "cmd": "files",
+        "args": [
+          "(runtime/.+md|CHANGELOG|changelog|[cC]ontext.+md|[rR]untime.+md)"
+        ],
+        "chars": 39,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/internal/readonly.ts",
+          "1",
+          "36"
+        ],
+        "chars": 1275,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "FragmentContext|receiver|CallableRuntime|[pP]rivate field|[cC]ontext.*[pP]roxy|G-41",
+          "CHANGELOG.md"
+        ],
+        "chars": 12,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "FragmentContext|receiver|CallableRuntime|[pP]rivate field|[cC]ontext.*[pP]roxy|G-41",
+          "packages/runtime/README.md"
+        ],
+        "chars": 12,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "receiver|[pP]rivate field|[cC]ontext.*[pP]roxy|[pP]roxy.*[cC]ontext",
+          "docs"
+        ],
+        "chars": 12,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/runtime/src/story/context.ts",
+          "309",
+          "325"
+        ],
+        "chars": 499,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "Object\\.create\\(ctx\\)|[pP]rivate (field|slot).*(receiver|context)|[cC]ontext.*(receiver|private field)|[pP]roxy.*receiver|G-41"
+        ],
+        "chars": 12,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "CallableRuntime|\\.step\\b|STEP_LIMIT",
+          "packages/runtime/src/compiler"
+        ],
+        "chars": 569,
+        "clipped": false
+      }
+    ],
+    "answer": "拒绝。旧图 0b5c5e3525 的 ctx、wrapper 锚点已变，“闭包不依赖 this”已失效。现 packages/runtime/src/story/story.ts:103–111、336 的 Story.context 将 #contextHooks、frame、phase 交给 story/context.ts:318 的 createFragmentContext，构造 FragmentContextImpl。其 bindings（107）沿 #frame 合并片段绑定，再叠加 #hooks 提供的选项、注册表及 navigate、host。step（130）经 #hooks 调 Story.#step，超限抛 STEP_LIMIT。Object.create(ctx) 令继承的 getter 和方法以派生对象为 this，缺少私有字段，读 bindings、调 step 都会抛 TypeError，计步前即失败。\n\n保留 compiler/callable-runtime.ts:120 的 CallableRuntime.context 代理。它特供 phase、state 和两项 callable 能力，用 Reflect.get(target, property, target) 读取其余属性，按键缓存绑定到 target 的方法。Story.renderFrame 通过状态钩子为 render 提供 deepReadonly，enter/action 用事务状态。invokeValueUnchecked（215）对编译 IR 的 effects 和 result 另用 value 上下文包装 ctx.state，直接编写的 callable 提前调用原 ctx。\n\n沿用旧图 purity 提醒。internal/readonly.ts 的 WeakMap 保证单个视图内对象身份。test/boundaries.test.ts:6–89 检查状态身份、元操作、渲染防篡改和声明隐藏，不能证明方法身份。旧图 G-41 是模拟评审约定，未见上游决定。合入前须用真实 Story 在同一增强对象验证两次读取 step 恒等、摘出调用仍计步并触发限额，另测 bindings、直接调用及从可写阶段进入 IR value 时拒绝嵌套写入。仅静态核对，未实测。"
+  }
+}

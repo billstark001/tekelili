@@ -1,0 +1,256 @@
+{
+  "B2": {
+    "queryToAnswerSeconds": 29.0,
+    "log": [
+      {
+        "cmd": "note",
+        "args": [],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "runLiveSession"
+        ],
+        "chars": 1017,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "func |poll|verify|event|report|dirty",
+          "packages/cli/cmd/latexmk/live.go"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "func |event|Event|chan",
+          "packages/cli/cmd/latexmk/observe.go"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live.go",
+          "320",
+          "380"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live.go",
+          "501",
+          "565"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/observe.go",
+          "166",
+          "205"
+        ],
+        "chars": 1117,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "^func Test.*(Expired|Coalesc|Event|Session|Fallback|Mismatch|Poll)",
+          "packages/cli/cmd/latexmk/"
+        ],
+        "chars": 598,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live_test.go",
+          "122",
+          "136"
+        ],
+        "chars": 856,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live_test.go",
+          "303",
+          "323"
+        ],
+        "chars": 940,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "^func TestRealtime.*(Success|Completion|Notice|Read)",
+          "packages/cli/cmd/latexmk/live_test.go"
+        ],
+        "chars": 233,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live_test.go",
+          "201",
+          "204"
+        ],
+        "chars": 203,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live.go",
+          "242",
+          "245"
+        ],
+        "chars": 36,
+        "clipped": true
+      }
+    ],
+    "answer": "保留 poll。复用旧调查 bd92af5517 的定时器分工和实验约定 L-28（非上游政策），修正“空信号、每次必读会话”。\n\npackages/cli/cmd/latexmk/live.go:516 的 runLiveSession 对 finished 成功通知要求 JobID 非空、Revision 正且高于 displayed、不超过 session.Revision，且未启用命名或 revisionExports 有该任务。已展示的旧成功跳过，符合条件的直接 report，省 GetSession，仍 GetJob。任务 ID、会话、修订或状态不符触发 errLiveEventStateChanged，任务或结果 404 也立即回退 report(nil)，同不满足直读条件的通知一样，按 LastSuccessfulJobID 发布、LatestJobID 查诊断。observe.go:155 observeSession 传实际事件，单槽满时换成最新序号的 resync，靠读状态补回成功和失败。\n\nlive_test.go:138、201、324 分别覆盖不符回退、两种过期后 current.json 指向 job_2、积压转 resync。\n\nlive.go:120、502 的 poll 默认 5 秒，短租约可缩短，先查状态再重试 dirty 上传。30 秒 verify 只做 submit，输入未变可跳过。observeSessionLease 独立续租，SSE 重连也不保证补发。未见 P-73 通过报告，按 L-28 须让代理吞掉最后通知、停止编辑，记录仍取得最终成功 PDF，并验证断线上传无编辑也能重试，再评估删除。"
+  },
+  "C2": {
+    "queryToAnswerSeconds": 29.18,
+    "log": [
+      {
+        "cmd": "graph",
+        "args": [
+          "find"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "runLiveSession"
+        ],
+        "chars": 1017,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "report|poll|verify|ticker|Timer|[Ee]vent|[Jj]ob|[Nn]otif",
+          "packages/cli/cmd/latexmk/live.go"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "^func Test|t.Run\\(",
+          "packages/cli/cmd/latexmk/live_test.go"
+        ],
+        "chars": 1206,
+        "clipped": false
+      },
+      {
+        "cmd": "graph",
+        "args": [
+          "show",
+          "poll"
+        ],
+        "chars": 718,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live.go",
+          "292",
+          "350"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live.go",
+          "414",
+          "504"
+        ],
+        "chars": 1800,
+        "clipped": true
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live.go",
+          "349",
+          "379"
+        ],
+        "chars": 1368,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live.go",
+          "493",
+          "536"
+        ],
+        "chars": 1687,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live_test.go",
+          "202",
+          "202"
+        ],
+        "chars": 56,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live_test.go",
+          "345",
+          "356"
+        ],
+        "chars": 428,
+        "clipped": false
+      },
+      {
+        "cmd": "search",
+        "args": [
+          "^func Test",
+          "packages/cli/cmd/latexmk/naming_live_test.go"
+        ],
+        "chars": 237,
+        "clipped": false
+      },
+      {
+        "cmd": "read",
+        "args": [
+          "packages/cli/cmd/latexmk/live_test.go",
+          "358",
+          "358"
+        ],
+        "chars": 74,
+        "clipped": false
+      }
+    ],
+    "answer": "建议保留 poll。复用 bd92af5517 对轮询兼顾上传重试的说明，修正其“通知总先 GetSession”的说法。packages/cli/cmd/latexmk/live.go 的 runLiveSession（516–535）跳过 JobID 非空、正修订号且已显示或更旧的 finished 成功通知。若 displayed < Revision ≤ session.Revision，未启用命名或 revisionExports 有该任务的选项，即可直接 report(\"event\", &event)，无需是最新任务。未发布者仍 GetJob 核对任务 ID、会话 ID、修订号、状态，仅向前发布。\n\n不满足直取条件的未跳过事件、核对不符（errLiveEventStateChanged）、任务或结果 HTTP 404 均立即 report(\"event\", nil)，GetSession 后按 LastSuccessfulJobID 和 LatestJobID 找成功结果和诊断。observeSession 将积压完成通知合为 resync，也走此路径。见 live_test.go:138、201（job/result 两例）、324（断言 resync、Sequence 2），命名见 naming_live_test.go:24。\n\npoll 默认 5 秒，短租约可缩短，主动查状态并在 dirty 时重试提交。30 秒 verify 只复查源文件并尝试提交，同周期的 observeSessionLease 仅续租。尾通知丢失且不再编辑时，二者均不保证取回 PDF。旧图 gate 的 L-28 是模拟评审约定，未见 P-73 通过报告。撤前须用代理吞掉最后通知，停止编辑并记录仍取得最终成功 PDF，另验证断线上传重试。以上为静态核对。"
+  }
+}

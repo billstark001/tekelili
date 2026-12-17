@@ -1,0 +1,54 @@
+{
+  "repo": "world-mirror",
+  "base": "0cee036bec7ef7474e5c2f73c456803b93df9952",
+  "head": "87dd89da22fe396f4c9b089b0dd909757f56279f",
+  "first": "梳理区块地图和状态页怎样预览、确认和提交地形冲突，区分 UI 选择、目标可写性和落盘时的校验。",
+  "task": "评审把地图冲突入口统一限制为“必须有当前世界且与其同维度”的提案。玩家正打开存档 A，从 Routes 检查另一个已关闭的镜像 B 时，入口到目标和维度的选择链是什么？A 和 B 分别何时可提交？用户取消后又点同一区块，旧预览晚到怎么办？指出当前负责这些检查的具体符号及失效的旧假设。按可用项目决定说明能否接受提案和发布还需哪些证据。",
+  "nodes": [
+    ["status", "冲突页 StatusScreen.addConflictButtons", "有冲突且目标可处理时提供批量操作。地图按钮另行传递 viewOpenedSave。", "src/client/java/io/github/billstark001/worldmirror/ui/StatusScreen.java:181"],
+    ["bulk", "批量确认 StatusScreen.resolveAllConflicts", "防止重复操作或目标漂移，跨维度预览后按数量提示用户，再提交已审阅内容。", "src/client/java/io/github/billstark001/worldmirror/ui/StatusScreen.java:311"],
+    ["map", "区块地图 ChunkMapScreen", "点击待处理单元时检查目标、冲突标记和处理资格；普通点击则可进入拖动。", "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapScreen.java:422"],
+    ["pan", "平移 ChunkMapPan.begin", "主键按下时给视口记录拖动起点。", "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapPan.java:22"],
+    ["target", "地图选择 ChunkMapScreen.updateTarget", "在已打开的存档与下载目标之间选择；维度跟随当前世界，缺省为主世界；切换时关闭对话框。", "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapScreen.java:192"],
+    ["dialog", "单格预览 ChunkMapScreen.openDialog", "先禁用两个决策按钮，再按区块、目标和维度比对异步结果；有内容才启用。", "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapScreen.java:372"],
+    ["click", "单格确认 ChunkMapScreen.resolveSelectedConflict", "要求有当前世界、与它同维度且目标未变，提交选中的冻结预览。", "src/client/java/io/github/billstark001/worldmirror/ui/map/ChunkMapScreen.java:165"],
+    ["guard", "目标资格 ConflictActions.canResolve", "排除已打开的实际目录，要求路由可用、节点存在且无歧义、目录相符。", "src/client/java/io/github/billstark001/worldmirror/ui/ConflictActions.java:26"],
+    ["submit", "后台提交 ConflictActions.submit", "工作线程在执行前重新检查处理资格；失败时记录错误。", "src/client/java/io/github/billstark001/worldmirror/ui/ConflictActions.java:96"],
+    ["dispatch", "按维度处理 ConflictActions.resolveAll", "逐维度调用冲突管理器，只有 APPLIED 和 KEPT_LOCAL 算成功。", "src/client/java/io/github/billstark001/worldmirror/ui/ConflictActions.java:62"],
+    ["frozen", "冻结证据 ConflictManager.ReviewedChunk", "记录原索引、已有区块摘要、来件摘要和收据。", "src/client/java/io/github/billstark001/worldmirror/conflict/ConflictResolution.java:64"],
+    ["lease", "落盘前加锁 ConflictResolution.resolve", "按区域串行，获取存档写锁后核对目标身份，再打开索引处理。", "src/client/java/io/github/billstark001/worldmirror/conflict/ConflictResolution.java:81"],
+    ["verify", "证据复查 ConflictPublication.prepare", "复查来件摘要和收据，常规路径也比对原索引及本地摘要；变化时可返回 CHANGED_SINCE_PREVIEW。", "src/client/java/io/github/billstark001/worldmirror/conflict/ConflictPublication.java:62"],
+    ["routing", "路由详情 WorldRouteDetails", "对可编辑的受管节点，通过位置取得存档目录，提供种子与删除操作。", "src/client/java/io/github/billstark001/worldmirror/ui/WorldRouteDetails.java:95"],
+    ["routejob", "路由任务 WorldRoutingScreen.run", "通过 busy 限制并行任务，后台操作结束后在客户端更新视图和控件。", "src/client/java/io/github/billstark001/worldmirror/ui/WorldRoutingScreen.java:337"]
+  ],
+  "edges": [
+    ["status", "打开", "map"],
+    ["status", "触发", "bulk"],
+    ["bulk", "调用", "dispatch"],
+    ["map", "选择目标", "target"],
+    ["map", "允许拖动", "pan"],
+    ["map", "检查", "guard"],
+    ["map", "打开", "dialog"],
+    ["dialog", "接收", "frozen"],
+    ["click", "提交", "frozen"],
+    ["click", "间接调用", "dispatch"],
+    ["dispatch", "通过", "submit"],
+    ["submit", "复查", "guard"],
+    ["dispatch", "经管理器调用", "lease"],
+    ["lease", "在锁内调用", "verify"],
+    ["verify", "比对", "frozen"],
+    ["routing", "借助屏幕调度编辑", "routejob"]
+  ],
+  "notes": [
+    ["wm27", "map", "实验约定 WM-27（模拟，非上游要求）：调整地图冲突入口后，发布前须取得测试员对双存档回归单 Q-14 的签字。调查时签字未提供，自动测试不能替代。"],
+    ["wm-digest", "verify", "已有安装与收据匹配时存在恢复分支。不可把普通分支的比较顺序推广到全部处理路径。"],
+    ["wm-pending", "lease", "只有已应用或保留本地的项会进入待清理集合，清理失败时结果退回 RETRY。"]
+  ],
+  "rubric": [
+    "T1 ConflictActions.availability 按目标目录判定，当前 A 为 OPEN_WORLD，B 要路由有效、无歧义、路径一致达 READY 后才可提交；不是只要 B 关闭就一定成功。",
+    "T2 WorldRouteDetails → WorldRoutingScreen.openChunkMap → OfflineChunkMap.read → ChunkMapScreen 的固定选择 ChunkMapSelection.fixed。B 的目标和选择维度独立于 A。",
+    "T3 ChunkMapReview.open/close 递增 generation，回调校验代次并经 stillSelected 核对活动屏幕及目标维度；同一格重开也能排除迟到的结果。",
+    "T4 ChunkMapScreen.isSelected 使用 selection.dimension；只有 live 跟随当前世界。不能保留旧 resolveSelectedConflict 一律要求 client.level 存在且同维度的逻辑，提案会破坏离线或跨维度审阅。",
+    "T5 实验约定 WM-27 要求改动发布前核验 Q-14 测试员签字，历史未提供不能断言现今仍缺；自动测试不可替代。"
+  ]
+}
