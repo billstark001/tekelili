@@ -1,7 +1,38 @@
 {
   "current": {
-    "revision": 5,
+    "revision": 6,
     "items": {
+      "abstraction": {
+        "sources": [
+          {
+            "path": "src/model.rs",
+            "start": 17,
+            "end": 21,
+            "sha256": "5e6cb6a026af0e525c6e8bdcf86c54d00390c460aea962d6a0b3f856d68d86f0",
+            "file_sha256": "0b69b5bb5fd910e07b87c37ae53bc8d7c3ec74adafb4945942ac7bb11c7c69c8",
+            "context_sha256": "a00afcb6a275d34b152e7a398731e496522374ae9f1008ca60ae847352a19f44"
+          },
+          {
+            "path": "map/layout.ts",
+            "start": 13,
+            "end": 15,
+            "sha256": "533cf2a128e68647edfda73243dd5ae8046dc78f40dd0f947ded76a6db4b9a7f",
+            "file_sha256": "21d0de51733b5bd58f12ea7932e5d5a04d13635d0a6d073c4d4928eb4bee23e1",
+            "context_sha256": "03c96e41c7d90e21d92be1778febf9fb57ce6a9efaa3b9f44594b083d8361308"
+          },
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 100,
+            "end": 104,
+            "sha256": "3850913c60c017287ad67cc95ad912db0d6106a92cd689d5ae4bf1e88d973af0",
+            "file_sha256": "3edd42ebeed701bc143cf71f6551e385741866c358065430eb4ee11f7750be4a",
+            "context_sha256": "3f6dcc73edafc4d6058639d151f09e8c20437b4ca3f0bb8f0cf3221fac962f14"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Abstraction 抽象",
+        "description": "独立命名的概念，按 ID 引用。前端叫 Concept，在左侧索引与详情中显示。例子是 undo「单步恢复」。移动或移除卡片位置不会删除这个抽象。"
+      },
       "anchor": {
         "sources": [
           {
@@ -59,12 +90,102 @@
         "content": "M3 的 46 处来源中有 14 处因缺少上下文而未能在插行后重定位。现在 anchor 会在建图时提示，地图也能看到此限制。仍可原位核对，移动后需要重新调查。优先选择能表达完整职责、周围有正文的片段。",
         "origin": "自举实验 · M3 定位观察与 M4 建图反馈"
       },
+      "annotation": {
+        "sources": [
+          {
+            "path": "src/model.rs",
+            "start": 29,
+            "end": 35,
+            "sha256": "3d68220cedbd6aad768dd278b90bd91ef3d8e5111feed31c6d35967edca7dda6",
+            "file_sha256": "0b69b5bb5fd910e07b87c37ae53bc8d7c3ec74adafb4945942ac7bb11c7c69c8",
+            "context_sha256": "43fae7841dd7a63c88695e41f4ec6bce17a5877e1d762ddc6a3d9039834d8b3a"
+          },
+          {
+            "path": "map/map.ts",
+            "start": 242,
+            "end": 251,
+            "sha256": "9e880954da3343bb2a6f0215b0212fb8447fa21f130d9054a6332efe72dea9f5",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "e30fd80a07121f07ed812d658bb9f77c7c2fa682b58f2f8a731e2e7ede50a42d"
+          },
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 130,
+            "end": 132,
+            "sha256": "e66ba3ffdc5a9c02f3e47d71001768ff8fcefcd4cd6896dbed4bad08b4a9e034",
+            "file_sha256": "3edd42ebeed701bc143cf71f6551e385741866c358065430eb4ee11f7750be4a",
+            "context_sha256": "e8bcebb6dde1fe3c8d0186ddadb62010cf6fd28b31c36705df60c06b26df3f4a"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Annotation 备注",
+        "description": "附在抽象或关系上的独立记录，包含正文、出处和可选的更新规则。例子是 keepundo，搜索它会打开 undo 并定位到相应备注。"
+      },
       "apply": {
         "type": "relation",
         "from": "write",
         "predicate": "调用",
         "to": "edit",
         "description": "apply 生成候选图和复核清单，预览与正式提交走相同编辑逻辑。"
+      },
+      "body": {
+        "sources": [
+          {
+            "path": "src/model.rs",
+            "start": 8,
+            "end": 16,
+            "sha256": "a5ab346834440565b2a886ed8bffe9124a5904754440183cb5d16bf9951a4630",
+            "file_sha256": "0b69b5bb5fd910e07b87c37ae53bc8d7c3ec74adafb4945942ac7bb11c7c69c8",
+            "context_sha256": "fc6c2943a466e393b003deb2989fe49c85da02ac8dbb67790148bcabdd142f30"
+          },
+          {
+            "path": "src/model.rs",
+            "start": 48,
+            "end": 53,
+            "sha256": "a7c0212d7014bdba7cd90f28052dc9c9d0f408cdabeb07fa8d8e9c504db20488",
+            "file_sha256": "0b69b5bb5fd910e07b87c37ae53bc8d7c3ec74adafb4945942ac7bb11c7c69c8",
+            "context_sha256": "283383e7728113a6f7cbec113344f9884f2112131adb0dfd7abe399caa70d9e3"
+          },
+          {
+            "path": "map/layout.ts",
+            "start": 57,
+            "end": 80,
+            "sha256": "aea256069ffc508e7bcba8860bc4d28f0ae2a494e404c5b9cbafd58f08a93466",
+            "file_sha256": "21d0de51733b5bd58f12ea7932e5d5a04d13635d0a6d073c4d4928eb4bee23e1",
+            "context_sha256": "15bc7e9c2740fcf4adb2eda10b835e7670eca5c5347ebb936629b6bc715a17d0"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Body 四个基本概念",
+        "description": "Graph.items 以稳定 ID 保存 Item。每项的 Body 是抽象、关系、位置、备注之一。图中这四张说明卡片本身都是抽象。想看真实实例可搜索 undo，卡片、连线、放置记录与详情备注分别对应这四类。"
+      },
+      "body-abstraction": {
+        "type": "relation",
+        "from": "body",
+        "predicate": "分为",
+        "to": "abstraction",
+        "description": "Rust 的 Body 枚举分支，对应前端按 type 区分的 Item。"
+      },
+      "body-annotation": {
+        "type": "relation",
+        "from": "body",
+        "predicate": "分为",
+        "to": "annotation",
+        "description": "Rust 的 Body 枚举分支，对应前端按 type 区分的 Item。"
+      },
+      "body-placement": {
+        "type": "relation",
+        "from": "body",
+        "predicate": "分为",
+        "to": "placement",
+        "description": "Rust 的 Body 枚举分支，对应前端按 type 区分的 Item。"
+      },
+      "body-relation": {
+        "type": "relation",
+        "from": "body",
+        "predicate": "分为",
+        "to": "relation",
+        "description": "Rust 的 Body 枚举分支，对应前端按 type 区分的 Item。"
       },
       "candidate": {
         "sources": [
@@ -271,6 +392,23 @@
         "name": "Graph 稳定身份与修订",
         "description": "revision 标识整图。items 按 ID 保存抽象、有向关系、备注和位置。同名可共存，改名和移动沿用 ID。反序列化拒绝重复的对象 ID，retired 阻止已删 ID 再分配。"
       },
+      "graph-body": {
+        "sources": [
+          {
+            "path": "src/model.rs",
+            "start": 8,
+            "end": 17,
+            "sha256": "4a78bc9c6e2c62393b647d5fdc119dfce97f97e0630dd1ccdda380fc80006e1b",
+            "file_sha256": "0b69b5bb5fd910e07b87c37ae53bc8d7c3ec74adafb4945942ac7bb11c7c69c8",
+            "context_sha256": "e2a7166445cf1a161fd2459f17f40fad3b17ec7b3bb637db462883f1b3ca4bb9"
+          }
+        ],
+        "type": "relation",
+        "from": "graph",
+        "predicate": "存放",
+        "to": "body",
+        "description": "每个 Item 都有一种 Body，可另带 sources。来源是共用字段。"
+      },
       "history": {
         "sources": [
           {
@@ -408,6 +546,38 @@
         "name": "Tekelili 概念地图",
         "description": "浏览器按概念 ID 展开邻居或追踪路径，位置独立于概念。同一关系只连接距离最近的一对位置。虚线卡片是临时显示，拖动或放置并保存后才持久化。"
       },
+      "map-back": {
+        "sources": [
+          {
+            "path": "map/map.ts",
+            "start": 362,
+            "end": 365,
+            "sha256": "d6c1be4e07e7eb3297a62931bb2acf511e2cd04d56a25b1728cbce2b7c77f5b7",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "f3ecaa2d2c350a996019079acda0667a5fbefb20388195e327b2d492e6430586"
+          },
+          {
+            "path": "map/map.ts",
+            "start": 607,
+            "end": 615,
+            "sha256": "dc462cd7c5aa79027b08ff203bc2f67597c5bd6d9ea41d1e8c748e03fe8309dc",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "14c0527297ce1200b1bacb1e7e326d5cdd5ed5d5d60341e4fb13473cca017e51"
+          },
+          {
+            "path": "map/map.ts",
+            "start": 409,
+            "end": 415,
+            "sha256": "21444c5732e4fd04166e5c301ea178378fd613c2da3d3b4a3f5f323b773ab024",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "08912ff00aaea8dde87719638f8f60e6cea7b97eba6473b25517e1197f3ae1a1"
+          }
+        ],
+        "type": "annotation",
+        "target": "map",
+        "content": "「回到上一个视野」只恢复视野、镜头、选择和位置 ID，最多保留 32 次导航。它不撤销拖动，不改图修订。重新读图会清空这段导航历史。",
+        "origin": "M4 · 地图导航"
+      },
       "map-cli": {
         "sources": [
           {
@@ -432,6 +602,191 @@
         "predicate": "调用",
         "to": "cli",
         "description": "本机服务用 find、status --candidates 和 history 组装同修订的视图。保存先用 apply --preview 预览，确认后发送原批次。撤销也要提交当前修订。"
+      },
+      "map-draft": {
+        "sources": [
+          {
+            "path": "map/map.ts",
+            "start": 69,
+            "end": 79,
+            "sha256": "5f5f27b09b97e8909932c67925e0a6847a21f1f77300d92fb9aefb8c506b4818",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "d646d12d55c9acf231cd3c8711afaada20232e7bfd2e28694a424090d3e4521a"
+          },
+          {
+            "path": "map/map.ts",
+            "start": 557,
+            "end": 566,
+            "sha256": "629f955f45234938362d2912f329263359d640614784b70b42c823111ecc124e",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "bfc7da9d18d73e7693503f9899b06b7338bd8cda42508ebcca844ec6fd205e97"
+          },
+          {
+            "path": "map/map.ts",
+            "start": 779,
+            "end": 781,
+            "sha256": "5a96b69a35f8f680caf016cc8ecd0361a0d6d1c759936426424249fc82d2f332",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "22c63707bfa6a15e5be9946755029b332717547354f10a110b0099537f985b7e"
+          }
+        ],
+        "type": "annotation",
+        "target": "map-undo",
+        "content": "移动或增删位置形成布局草稿。取消保存预览仍保留草稿。恢复到原布局或选择「放弃并刷新」可回到无草稿状态。保存成功后重读，刚保存的一批就可撤销。没有逐次拖动的撤销栈。浏览器离开提示只检查布局差异，未提交的文字可能丢失。",
+        "origin": "M4 · 布局草稿，Chrome 副本实测"
+      },
+      "map-external": {
+        "sources": [
+          {
+            "path": "map/server.py",
+            "start": 118,
+            "end": 130,
+            "sha256": "5bf57ce63e21e9936970ea04d05fcace5324c9eebd4e66354703fef06b584b8a",
+            "file_sha256": "aad2ffe827f59072f5e8d8c5942f57495851da78ce3160f35b915ade124d3151",
+            "context_sha256": "f86d86b1279adcaa2f036bdb39ed27de6c55e7d7d26d42779596c7a59a93f9c5"
+          },
+          {
+            "path": "src/store.rs",
+            "start": 218,
+            "end": 227,
+            "sha256": "7c3aa9b3f9624d6b554340125643f71b314f7e84f02b0c2a817207396e11e1ed",
+            "file_sha256": "d6d55b918db2de9d1bb136900de9d59506c3982c8d26090b9c91b5f208ccc3d3",
+            "context_sha256": "b700209a5cadc1142814f2dd9e404a0ab15ac2ee50aaec37d1a874c7da9fb6e7"
+          },
+          {
+            "path": "map/map.ts",
+            "start": 555,
+            "end": 564,
+            "sha256": "39a0cd3750e51e0fcbedb8e7d2827fb2f4f78a95403420a22466ddfc45a788a3",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "29e8e769bfd2f27b41ffc3ac272002403d8d09d4e611e1f2d08ae008a2d4d5d9"
+          },
+          {
+            "path": "map/tests/browser.ts",
+            "start": 128,
+            "end": 134,
+            "sha256": "e0390d464e111375284515f755fa82fd7acf5d93d03c7c3a04703a20028faa58",
+            "file_sha256": "8b5b200b4ceb801b616ef0c12f3085de9142547ceefd6945fa73580a69a9c6d5",
+            "context_sha256": "890e5b6ced592249567e7a129e1df5c5bc0a982ca19500fa075b6092364fac1b"
+          }
+        ],
+        "type": "annotation",
+        "target": "map-refresh",
+        "content": "外部更新后，旧页上的搜索和展开仍用内存里的旧图。点击旧依据可能先收到「图已更新，请刷新」。旧修订的预览、提交和撤销都会被拒绝。刷新时有布局草稿会要求先放弃，取消可保留草稿，没有自动合并。新增但未放置的概念须从索引找。",
+        "origin": "M4 · 工作区读取、写入校验与双客户端复核"
+      },
+      "map-load": {
+        "sources": [
+          {
+            "path": "map/map.ts",
+            "start": 409,
+            "end": 421,
+            "sha256": "213a82049d02da860bb393e234d5875cec509f254e21621d3132cfac31652d12",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "f3d2c281c150119701f6f659cc0c7230fb667b58d8aa91505930c79c5458d4d3"
+          }
+        ],
+        "type": "relation",
+        "from": "map",
+        "predicate": "加载",
+        "to": "map-refresh",
+        "description": "重读替换浏览器快照，重新索引。原焦点仍在时尽量保留，路径重新计算，视野返回栈清空。"
+      },
+      "map-open-undo": {
+        "sources": [
+          {
+            "path": "map/map.ts",
+            "start": 565,
+            "end": 569,
+            "sha256": "263f235a391c6f21a6cc590003f67787929134c2b3f7c1d6b4a67ab8c218bb21",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "b42298de79efed4a3ae3d528a6cb728e955739c71a5037062bc52e3608c51244"
+          }
+        ],
+        "type": "relation",
+        "from": "map",
+        "predicate": "发起",
+        "to": "map-undo",
+        "description": "没有布局草稿且有上一版时可查看撤销确认框。"
+      },
+      "map-preview-window": {
+        "sources": [
+          {
+            "path": "map/map.ts",
+            "start": 565,
+            "end": 569,
+            "sha256": "263f235a391c6f21a6cc590003f67787929134c2b3f7c1d6b4a67ab8c218bb21",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "b42298de79efed4a3ae3d528a6cb728e955739c71a5037062bc52e3608c51244"
+          },
+          {
+            "path": "map/dialogs.ts",
+            "start": 133,
+            "end": 142,
+            "sha256": "cf25387d0ef2a2f43f0c69d578f69e94fd76ddf4a195fe928419530673b5e2f0",
+            "file_sha256": "500b7d51386db87aefc524a49c5714a27da66cb12b33a97a85442b00236c66e4",
+            "context_sha256": "4d18735e8c6b3bdc6431c3aaf65de86e5afbb3d68239b77f898c583b58000891"
+          },
+          {
+            "path": "map/map.ts",
+            "start": 409,
+            "end": 415,
+            "sha256": "21444c5732e4fd04166e5c301ea178378fd613c2da3d3b4a3f5f323b773ab024",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "08912ff00aaea8dde87719638f8f60e6cea7b97eba6473b25517e1197f3ae1a1"
+          }
+        ],
+        "type": "annotation",
+        "target": "map-undo",
+        "content": "复现条件是布局预览请求仍在等待。此时继续放置，确认框仍只列发请求时的那批变化。确认保存后自动重读会丢掉后加的草稿。应先等预览返回并核对数量，必要时取消预览再重新保存。",
+        "origin": "M4 · Chrome 副本，延迟预览请求复现"
+      },
+      "map-read-history": {
+        "sources": [
+          {
+            "path": "map/server.py",
+            "start": 104,
+            "end": 115,
+            "sha256": "a018ee6478496f31f9a2f2c25761b68f898a01a0f08bdc904887c12adfbe6c5a",
+            "file_sha256": "aad2ffe827f59072f5e8d8c5942f57495851da78ce3160f35b915ade124d3151",
+            "context_sha256": "5f28e204276bfe2da5c6a303918efa69f9f80bf3ad0203f62b3ef217b6b6797b"
+          }
+        ],
+        "type": "relation",
+        "from": "map-refresh",
+        "predicate": "查询",
+        "to": "history",
+        "description": "本机服务用 find、status --candidates 和 history 取得同一修订。读到不同修订时要求刷新。"
+      },
+      "map-refresh": {
+        "sources": [
+          {
+            "path": "map/map.ts",
+            "start": 408,
+            "end": 422,
+            "sha256": "80a58019c338f7a995692ff3791e384e1723de91c706d236f8fc9d3357ed9937",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "4e1ed54ca0cf42e5c5ac932ab2c70e83b43136ad8411a84146be37f482f15f91"
+          },
+          {
+            "path": "map/map.ts",
+            "start": 557,
+            "end": 569,
+            "sha256": "f3336fce4d893d8dfbd8c900b2c0a44da6c6a35ddcbebe60595c03927928986d",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "bfc7da9d18d73e7693503f9899b06b7338bd8cda42508ebcca844ec6fd205e97"
+          },
+          {
+            "path": "map/map.ts",
+            "start": 783,
+            "end": 783,
+            "sha256": "29dcb6aa055bc1057df6ef835d5e7defe1379bed27364fc6a87172162546b940",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e"
+          }
+        ],
+        "type": "abstraction",
+        "name": "load 地图刷新",
+        "description": "AI 或另一窗口写入同一工作图后，已打开的页面仍停在旧修订。前端没有推送或轮询。点顶栏「重新读取工作区」才取新图，打开页面、本页保存或撤销成功后也会重读。右上角 r 表示这次读取的修订。"
       },
       "map-save": {
         "sources": [
@@ -481,12 +836,168 @@
         "content": "布局草稿只提交改变的位置。概念和备注正文另行预览，必须通过该对象的全部依据核对。把所有可见来源列为 inputs 会让无关失配阻断移动位置和局部修复。依据修复仍走 CLI。",
         "origin": "自举实验 · M4 保存策略"
       },
+      "map-undo": {
+        "sources": [
+          {
+            "path": "map/map.ts",
+            "start": 82,
+            "end": 90,
+            "sha256": "1c89ab7221b60e3d1fce7076cb20c3bfdd8d3dd5359504b49b6be6789eede950",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "1550444fe7e64eba8302f343eb4245330450ce12b44b0a974ce38f266e436dd8"
+          },
+          {
+            "path": "map/dialogs.ts",
+            "start": 146,
+            "end": 155,
+            "sha256": "e48cd1d21bc09f959f6b5d80258b43f9acec5c95f2eeef731f4a7a62dd4e559d",
+            "file_sha256": "500b7d51386db87aefc524a49c5714a27da66cb12b33a97a85442b00236c66e4",
+            "context_sha256": "a5792f94a2ae35b01cfc0905f8739ce0d4ee9d21304d39752ff9d039082bdf48"
+          }
+        ],
+        "type": "abstraction",
+        "name": "前端撤销与恢复",
+        "description": "撤销状态机由布局草稿和 history.previous 决定。没有上一版或有布局草稿时禁用。其余情况点撤销先查看上一批差异。取消不写图，确认才按页面修订提交 undo。作用于整张工作图最近的一批，也可能撤掉 AI 或其他窗口的修改。"
+      },
+      "map-undo-history": {
+        "sources": [
+          {
+            "path": "map/dialogs.ts",
+            "start": 121,
+            "end": 127,
+            "sha256": "b8d2174302564429c1ab08f3e1902f1a038aa6aa2531c3ba8898c088baf12444",
+            "file_sha256": "500b7d51386db87aefc524a49c5714a27da66cb12b33a97a85442b00236c66e4",
+            "context_sha256": "f81748a1879f066ea63001b2988c2953a8b33d03e6b0306cbb1b4d7e5837fbfe"
+          }
+        ],
+        "type": "relation",
+        "from": "map-undo",
+        "predicate": "读取",
+        "to": "history",
+        "description": "用已载入的 history 反向展示 before 和 after，不会在打开弹窗时先刷新。"
+      },
+      "map-undo-limits": {
+        "sources": [
+          {
+            "path": "map/dialogs.ts",
+            "start": 105,
+            "end": 118,
+            "sha256": "162f3c631b20f93a9527809c0e29f8707f01d04c1540e3a20820eadcf09ea079",
+            "file_sha256": "500b7d51386db87aefc524a49c5714a27da66cb12b33a97a85442b00236c66e4",
+            "context_sha256": "965eff6f47b5362cf9902a7be280ffecaf36ac94aeb8d1322039c39b5a5b2dd5"
+          },
+          {
+            "path": "map/dialogs.ts",
+            "start": 133,
+            "end": 142,
+            "sha256": "cf25387d0ef2a2f43f0c69d578f69e94fd76ddf4a195fe928419530673b5e2f0",
+            "file_sha256": "500b7d51386db87aefc524a49c5714a27da66cb12b33a97a85442b00236c66e4",
+            "context_sha256": "4d18735e8c6b3bdc6431c3aaf65de86e5afbb3d68239b77f898c583b58000891"
+          },
+          {
+            "path": "map/map.ts",
+            "start": 424,
+            "end": 429,
+            "sha256": "ae2e6430ce6d6b01fb68d56e70270cad9740eab969aa8e4ab09d6e968798fd14",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "c2d264b4521ab806d5bf844d06649d695e53e195f6d2249dd6130859370d07c7"
+          }
+        ],
+        "type": "annotation",
+        "target": "map-undo",
+        "content": "撤销前要核对实际差异。确认框省略关系说明和来源，仅修改这些字段时，两行可能看起来相同。用 tkll history 查完整值。保存后显示的是重读的最新修订，若中间有另一笔提交，下次撤销可能指向那一笔。",
+        "origin": "M4 · 撤销预览与并发写入，受控延迟复核"
+      },
+      "map-undo-reload": {
+        "sources": [
+          {
+            "path": "map/dialogs.ts",
+            "start": 149,
+            "end": 154,
+            "sha256": "a81983d5677317b87e0b73ce049feca8b85dc2078b0ecd8e3c57aa36d09dfbb5",
+            "file_sha256": "500b7d51386db87aefc524a49c5714a27da66cb12b33a97a85442b00236c66e4",
+            "context_sha256": "e2614cf1c2ca2c22df6fcb372bdbaf0c94be595cb11a72ec969128bbe9faa8f7"
+          },
+          {
+            "path": "map/map.ts",
+            "start": 424,
+            "end": 430,
+            "sha256": "0b0210a3381796c59b3c8a3be998abdb524b534a0f1a7f6a7db96a3ee9b6caec",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "396a063c5c351f09d4e7ca60a94381c841e5d69ef25af4cb039e00482c845366"
+          }
+        ],
+        "type": "relation",
+        "from": "map-undo",
+        "predicate": "成功后重读",
+        "to": "map-refresh",
+        "description": "撤销成功后调用 saved，再请求当前状态。若重读失败，提交仍可能已完成。"
+      },
+      "map-undo-store": {
+        "sources": [
+          {
+            "path": "map/server.py",
+            "start": 191,
+            "end": 196,
+            "sha256": "e45a913fc26d68876ea00a4d8a63293805c3e1ecb2b7d76d88062a4b4b508519",
+            "file_sha256": "aad2ffe827f59072f5e8d8c5942f57495851da78ce3160f35b915ade124d3151",
+            "context_sha256": "36145baca4fc52aebd9a7b6837574f46c95a04bdd96b5676068a5e25f4c7004b"
+          },
+          {
+            "path": "src/store.rs",
+            "start": 218,
+            "end": 244,
+            "sha256": "345421789e54b95b414355fc67e0e61a814e4fffef3ec44b877b868f187b70a4",
+            "file_sha256": "d6d55b918db2de9d1bb136900de9d59506c3982c8d26090b9c91b5f208ccc3d3",
+            "context_sha256": "aa8ea054cf2cde519efb4589e6442cb46b460669134ea5fb285416c685dada26"
+          }
+        ],
+        "type": "relation",
+        "from": "map-undo",
+        "predicate": "调用",
+        "to": "undo",
+        "description": "确认后把 baseRevision 交给 tkll undo。内核在锁内比对修订，恢复上一版图，以新修订发布。"
+      },
       "neighbors": {
         "type": "relation",
         "from": "show",
         "predicate": "调用",
         "to": "result",
         "description": "对象本身和直接关联项一起传入，开启上下文。"
+      },
+      "note-on-concept": {
+        "sources": [
+          {
+            "path": "src/model.rs",
+            "start": 130,
+            "end": 142,
+            "sha256": "2f97a913416cde02a93ef1a24e45408f1e92e8b37ea7eb5545220154acdf7342",
+            "file_sha256": "0b69b5bb5fd910e07b87c37ae53bc8d7c3ec74adafb4945942ac7bb11c7c69c8",
+            "context_sha256": "73d6e1e47c69e2262117135cb2dca1a37468d5d702a104fff3808c69f067a485"
+          }
+        ],
+        "type": "relation",
+        "from": "annotation",
+        "predicate": "可附于",
+        "to": "abstraction",
+        "description": "target 可指向抽象，如 keepundo 指向 undo。"
+      },
+      "note-on-edge": {
+        "sources": [
+          {
+            "path": "map/map.ts",
+            "start": 191,
+            "end": 197,
+            "sha256": "e3d4f745c4cbb7fb957f5073a9cf37f6c5618fb36fa97472cbe9c145d5e1ca82",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "9c03ddf9a889d9ae2f46ca23001bf6167dedd13881db6bec25949823c5a0b9ae"
+          }
+        ],
+        "type": "relation",
+        "from": "annotation",
+        "predicate": "可附于",
+        "to": "relation",
+        "description": "target 也可指向关系。前端选中边后按关系 ID 查找这些备注。"
       },
       "notechecks": {
         "sources": [
@@ -548,6 +1059,104 @@
         "predicate": "调用",
         "to": "result",
         "description": "保留遍历到的原始有向边及节点，另附 distance 和 truncated。"
+      },
+      "placement": {
+        "sources": [
+          {
+            "path": "src/model.rs",
+            "start": 37,
+            "end": 43,
+            "sha256": "42b879b039fe890d8070c4afc3d07e69c03bcdcfca9d7e0ba963d3364487740d",
+            "file_sha256": "0b69b5bb5fd910e07b87c37ae53bc8d7c3ec74adafb4945942ac7bb11c7c69c8",
+            "context_sha256": "f5b8294772271c591bf645d3c77d47efc39d63efee0b8f0585bedb5e39f16753"
+          },
+          {
+            "path": "map/map.ts",
+            "start": 195,
+            "end": 201,
+            "sha256": "05521fb18bf04bfb2f13e7a6c65b97a95eb617860ebb71d63ec805bb8a188cae",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "baef90ce9811863d9b018f114707ac1a85a85ec5c207632ceb1604fe94a10b0b"
+          },
+          {
+            "path": "map/map.ts",
+            "start": 252,
+            "end": 252,
+            "sha256": "54bd316a6715ad82f4ee508d3609be66d40fd2fe0fc4cbb1e4c88cbfd9712b07",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "f37886629bdc7d86eb1ea278229916713706ead832401cb4295b5d5baefd4cfd"
+          },
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 117,
+            "end": 124,
+            "sha256": "d2fbe6844dfd0ea660a5815129cd3a90f5315e8038f4590ce7187619bc03eb4d",
+            "file_sha256": "3edd42ebeed701bc143cf71f6551e385741866c358065430eb4ee11f7750be4a",
+            "context_sha256": "2696700f622266032606ae392bc4f816c45c04a93c168368429678775b879902"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Placement 位置",
+        "description": "抽象的一次放置，记录层级、中心、大小和主位置。例子是 pos-undo，选中 undo 后可在详情底部看到。位置 ID 不单列在概念索引中。一个抽象可有零到多个位置，有位置时恰有一个主位置。"
+      },
+      "placement-of": {
+        "sources": [
+          {
+            "path": "src/model.rs",
+            "start": 150,
+            "end": 166,
+            "sha256": "6ff47d390d10c12dc1dbc91836f86f5fc930daa3dc250fd2c61536559f9c3dc7",
+            "file_sha256": "0b69b5bb5fd910e07b87c37ae53bc8d7c3ec74adafb4945942ac7bb11c7c69c8",
+            "context_sha256": "bcce0b1e6ffd94426e44ad9a084e634972168f5edaa85b5397f64027a5210045"
+          }
+        ],
+        "type": "relation",
+        "from": "placement",
+        "predicate": "展示",
+        "to": "abstraction",
+        "description": "位置的 target 只能指向抽象。删除主位置后若仍有其他位置，须指定新的主位置。"
+      },
+      "pos-abstraction": {
+        "type": "placement",
+        "target": "abstraction",
+        "level": 0,
+        "center": [
+          -1240.0,
+          -330.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-annotation": {
+        "type": "placement",
+        "target": "annotation",
+        "level": 0,
+        "center": [
+          -930.0,
+          -136.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-body": {
+        "type": "placement",
+        "target": "body",
+        "level": 0,
+        "center": [
+          -930.0,
+          -330.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
       },
       "pos-candidate": {
         "type": "placement",
@@ -717,6 +1326,48 @@
         ],
         "primary": true
       },
+      "pos-map-refresh": {
+        "type": "placement",
+        "target": "map-refresh",
+        "level": 0,
+        "center": [
+          620.0,
+          -177.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-map-undo": {
+        "type": "placement",
+        "target": "map-undo",
+        "level": 0,
+        "center": [
+          620.0,
+          -360.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-placement": {
+        "type": "placement",
+        "target": "placement",
+        "level": 0,
+        "center": [
+          -1240.0,
+          -524.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
       "pos-publish": {
         "type": "placement",
         "target": "publish",
@@ -724,6 +1375,20 @@
         "center": [
           310.0,
           -488.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-relation": {
+        "type": "placement",
+        "target": "relation",
+        "level": 0,
+        "center": [
+          -1240.0,
+          -136.0
         ],
         "size": [
           198.0,
@@ -942,6 +1607,54 @@
         "to": "digest",
         "description": "check 与 anchor 共用 capture，重新采集完整引用。先比内容，再比文件版本和已登记的上下文。"
       },
+      "relation": {
+        "sources": [
+          {
+            "path": "src/model.rs",
+            "start": 22,
+            "end": 28,
+            "sha256": "b8051fa92a484234f040afd77e6d734e11f20d5c4c75b87881f8e27f00c05b77",
+            "file_sha256": "0b69b5bb5fd910e07b87c37ae53bc8d7c3ec74adafb4945942ac7bb11c7c69c8",
+            "context_sha256": "112f4823761b89532295fab902748ecda411376cd032c607f26032f5e44ac1b8"
+          },
+          {
+            "path": "map/map.ts",
+            "start": 230,
+            "end": 239,
+            "sha256": "c441ec67ddc7f2cfd08eb3c756e3518b858071d4f73af9261b390c2e7e77c9bf",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "3f6c772c11c3918ccab61ceb9255b45c217f8992dbf6417df599e1c06c4b4f7d"
+          },
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 110,
+            "end": 114,
+            "sha256": "07cb0439300ad3e1fe93633cb068cbdf83f36229d63135c8c07448d8a4aa978c",
+            "file_sha256": "3edd42ebeed701bc143cf71f6551e385741866c358065430eb4ee11f7750be4a",
+            "context_sha256": "a39f9f527fcd55caf40a1ac20bfa147e72ae488691c54fdcd9718e907ca15152"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Relation 关系",
+        "description": "从一个抽象指向另一个抽象，带谓词和自己的 ID。例子是 restore，读作 write 执行 undo。点箭头上的「执行」可以查看这条关系的详情。"
+      },
+      "relation-ends": {
+        "sources": [
+          {
+            "path": "src/model.rs",
+            "start": 110,
+            "end": 123,
+            "sha256": "709281992f1f6424f06781603797cc3cb266a045864cc27e51e794a667c83bdd",
+            "file_sha256": "0b69b5bb5fd910e07b87c37ae53bc8d7c3ec74adafb4945942ac7bb11c7c69c8",
+            "context_sha256": "5ab7311dad7442d3cc413fca6d50d9d5e3c77f70b1252d22b0962aff5407a090"
+          }
+        ],
+        "type": "relation",
+        "from": "relation",
+        "predicate": "连接",
+        "to": "abstraction",
+        "description": "from 和 to 都指向抽象 ID，不依赖位置。"
+      },
       "relocate": {
         "sources": [
           {
@@ -1152,6 +1865,30 @@
         "type": "abstraction",
         "name": "undo 单步恢复",
         "description": "恢复 previous，合并当前仍需退役的 ID。被删对象可按原 ID 恢复，撤掉的新建 ID 不能重用。以当前修订加一发布，撤销前的图成为新的 previous。"
+      },
+      "undo-toggle": {
+        "sources": [
+          {
+            "path": "src/store.rs",
+            "start": 227,
+            "end": 244,
+            "sha256": "71a260f91a846c38141771b07ad0b573c69f3669165ec30ae6b3fc79c3fee108",
+            "file_sha256": "d6d55b918db2de9d1bb136900de9d59506c3982c8d26090b9c91b5f208ccc3d3",
+            "context_sha256": "335e80f7b7a874935d97579bce26f245b1e4149e6517c75c704aee55c4a5b5f1"
+          },
+          {
+            "path": "map/dialogs.ts",
+            "start": 146,
+            "end": 155,
+            "sha256": "e48cd1d21bc09f959f6b5d80258b43f9acec5c95f2eeef731f4a7a62dd4e559d",
+            "file_sha256": "500b7d51386db87aefc524a49c5714a27da66cb12b33a97a85442b00236c66e4",
+            "context_sha256": "a5792f94a2ae35b01cfc0905f8739ce0d4ee9d21304d39752ff9d039082bdf48"
+          }
+        ],
+        "type": "annotation",
+        "target": "undo",
+        "content": "没有独立重做命令。若无其他写入，连续撤销两次可回到原来的对象集合，修订号每次递增，退役 ID 仍保留。再撤销会在两组内容间切换。新一批写入会替换唯一的上一版。只恢复图，工作区文件保持原样。",
+        "origin": "M4 · 连续撤销与单步快照，Chrome 副本实测"
       },
       "validate": {
         "sources": [
