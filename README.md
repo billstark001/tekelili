@@ -4,6 +4,12 @@
 
 目前实现了 M0–M2。M0 提供五个仓库的配对调查材料和[跨任务实验报告](experiments/RESULTS.md)，M1 提供 Rust 查询 CLI，M2 支持成组编辑、冲突检查、一次撤销和 [Agent Skill](skills/tekelili/SKILL.md)。[完整 spec](artifacts/tekelili_spec.md) 中的桌面地图、自动重定位和项目规则仍待开发。
 
+## 实验
+
+- [多轮调查与维护成本](experiments/longitudinal/RESULTS.md)跟踪同一项目的四个版本，比较按主题写的笔记、图和从图导出的 Markdown。
+- [源码锚点的复核](experiments/longitudinal/ANCHORS.md)在五对版本上比较原位置、邻近上下文和 Git 差异映射。
+- [实验协议与复现](experiments/longitudinal/PROTOCOL.md)说明怎样从日志重建各轮材料、核查评审时实际读到的内容。
+
 ## 从空图开始
 
 需要 Rust 1.89 或以上。在本仓库执行下面的示例，数据只写入新建的临时项目。
