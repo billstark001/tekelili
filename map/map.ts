@@ -2,6 +2,11 @@ import { icon, type Icon } from './icons.js'
 import {
   index,
   project,
+  ratio,
+  maxVisibleGap,
+  zoomAt,
+  convert,
+  highlights,
   cardSize,
   connector,
   freeSpace,
@@ -100,7 +105,7 @@ function header() {
   el('back').hidden = !past.length
   action('map').classList.toggle('active', view.all)
   action('focus').classList.toggle('active', !view.all)
-  const levels = [...new Set([0, view.level, ...graph.positions.map((p) => p.level)])].sort((a, b) => a - b)
+  const levels = [...new Set([view.level, ...graph.levels])].sort((a, b) => a - b)
   level.hidden = levels.length < 2
   level.innerHTML = levels.map((n) => `<option value="${n}">第 ${n} 层</option>`).join('')
   level.value = String(view.level)
@@ -127,13 +132,11 @@ function list() {
       row.type === 'annotation'
         ? [row.origin, row.content]
         : [row.type === 'relation' ? row.predicate : row.name, row.description]
-    if (
-      term &&
-      ![id, ...fields, ...checks(id).map((c) => c.at)].some((s) => s.toLowerCase().includes(term))
-    )
+    if (term && ![id, ...fields, ...checks(id).map((c) => c.at)].some((s) => s.toLowerCase().includes(term)))
       continue
     const target = row.type === 'annotation' ? row.target : id
     if (term) {
+      queryHits.add(id)
       queryHits.add(target)
       const edge = items[target]
       if (edge.type === 'relation') {
@@ -196,9 +199,10 @@ function inspector() {
   const notes = graph.notes.filter((n) => n.target === selected)
   const links = graph.links.get(selected) ?? []
   const row = currentRow()
-  placement = row?.id ?? null
   const copies = graph.positions.filter((p) => p.target === selected)
-  const isMain = copies.find((p) => p.id === placement)?.primary
+  const active = copies.find((p) => p.id === placement) ?? copies.find((p) => p.id === row?.id)
+  placement = active?.id ?? null
+  const isMain = active?.primary
   const title = concept ? label(selected).name : item.predicate
   const idLine = concept ? label(selected).code : selected
   const count = checks(selected).length
@@ -213,7 +217,7 @@ function inspector() {
         ? `<div class="actions">${button('visit', '聚焦此概念', 'focus', selected, '聚焦')}
       ${button('path', '选择路径起点', 'path', selected, '追踪路径')}
       ${
-        row?.id
+        active
           ? button(
               'position',
               '管理位置',
@@ -222,7 +226,8 @@ function inspector() {
               copies.length > 1 ? '位置 × ' + copies.length : '位置',
             )
           : button('place', '放到当前层', 'pin', selected, '放置')
-      }</div>`
+      }
+      ${active && graph.children.has(active.id) ? button('drill', '查看内部细节', 'next', active.id, '看内部') : ''}</div>`
         : ''
     }
     <div class="block"><h3>原文依据 <small>${count}</small></h3>
@@ -243,13 +248,13 @@ function inspector() {
       ${button('addNote', '添加备注', 'plus')}</h3>${
         notes
           .map(
-            (n) => `<div class="note" data-note="${esc(n.id)}">
+            (n) => `<div class="note ${queryHits.has(n.id) ? 'matched' : ''}" data-note="${esc(n.id)}">
       <div class="row">${esc(n.origin)}${button('editNote', '编辑备注', 'edit', n.id)}</div>
       ${n.rule ? `<small>规则 · ${esc(n.rule)}</small>` : ''}<p>${esc(n.content)}</p>${evidence(n.id)}</div>`,
           )
           .join('') || '<small>暂无备注</small>'
       }</div>
-    ${concept ? `<p class="muted"><small>${row?.id ? `第 ${view.level} 层 · ${isMain ? '主位置' : '副位置'} · ${esc(row.id)}` : '临时显示 · 拖动即可放置'}</small></p>` : ''}`
+    ${concept ? `<p class="muted"><small>${active ? `第 ${active.level} 层 · ${isMain ? '主位置' : '副位置'} · ${esc(active.id)}` : '临时显示 · 拖动即可放置'}</small></p>` : ''}`
 }
 
 function direction(id: string) {
@@ -270,7 +275,7 @@ function edgeSvg(line: Line, offset: number) {
   const width = Math.min(Array.from(edge.predicate).length * 12 + 18, 116)
   return `<g data-action="edge" ${attr(edge.id)} class="edge ${color} ${queryHits.has(edge.id) ? 'matched' : ''}">
     <title>${esc(edge.id + ' · ' + edge.predicate + ' ' + edge.description)}</title>
-    <path class="hit" d="${d}"/><path class="curve" d="${d}" marker-end="url(#arrow-${color})"/>
+    <path class="hit" d="${d}"/><path class="curve" d="${d}" marker-end="url(#arrow-${queryHits.has(edge.id) ? 'selected' : color})"/>
     <g class="edge-label" transform="translate(${mx},${my})">
     <rect x="${-width / 2}" y="-11" width="${width}" height="22" rx="6"/>
     <text y="4" text-anchor="middle">${esc(edge.predicate.length > 8 ? edge.predicate.slice(0, 7) + '…' : edge.predicate)}</text></g></g>`
@@ -285,6 +290,27 @@ const markers =
     .join('') +
   '</defs>'
 function draw() {
+  for (const note of details.querySelectorAll<HTMLElement>('[data-note]'))
+    note.classList.toggle('matched', queryHits.has(note.dataset.note!))
+  const hits = highlights(graph, queryHits)
+  const route = highlights(graph, new Set(view.path?.nodes))
+  const filtering = !!search.value.trim()
+  const chip = el('slice')
+  chip.hidden = !filtering
+  chip.innerHTML = filtering
+    ? icon('search', 14) +
+      '<span>' +
+      esc(search.value.trim()) +
+      '</span>' +
+      button('clearSearch', '清除搜索', 'close')
+    : ''
+  el('regions').innerHTML = scene.regions
+    .map(({ id, target, level, center: [x, y], size: [w, h] }) => {
+      return `<div class="region ${hits.has(id) || route.has(id) ? 'relevant' : ''}" style="left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px">
+      <button data-action="up" ${attr(id)} title="回到第 ${level} 层">${icon('back', 15)} ${esc(label(target).name)}</button></div>`
+    })
+    .join('')
+
   const groups = Map.groupBy(scene.lines, ({ a, b }) =>
     JSON.stringify([a.id ?? a.target, b.id ?? b.target].sort()),
   )
@@ -301,15 +327,24 @@ function draw() {
         .get(id)!
         .filter((l) => !scene.lines.some((line) => line.edge === l.edge)).length
       const expanded = view.expanded.has(id)
+      const children = pid && graph.children.get(pid)
+      const matches = children && children.filter((p) => hits.has(p.id)).length
+      const marker = pid && (route.has(pid) || hits.has(pid))
       const glyph =
         color === 'selected' ? 'focus' : color === 'in' ? 'branch' : color === 'out' ? 'code' : 'cube'
-      return `<button class="node ${color} ${pid ? '' : 'temporary'} ${queryHits.has(id) ? 'matched' : ''}" data-action="select"
+      return `<button class="node ${color} ${pid ? '' : 'temporary'} ${children ? 'grouped' : ''} ${queryHits.has(id) || marker ? 'matched' : filtering ? 'muted-hit' : ''}" data-action="select"
       ${attr(id)} data-row="${i}" title="${esc(name + ' · ' + code)}" style="left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px">
       <span class="tile">${icon(glyph, 20)}</span><span class="text"><span>${esc(name)}</span><code>${esc(code)}</code></span>
       ${
         !view.all && (hidden || expanded)
           ? `<span class="expand" data-action="expand" ${attr(id)}
         title="${expanded ? '折叠' : '展开相邻概念'}">${expanded ? '−' : '+' + hidden}</span>`
+          : ''
+      }
+      ${
+        children
+          ? `<span class="drill" data-action="drill" ${attr(pid!)} title="查看内部细节">
+          ${matches ? matches + ' 处相关' : children.length + ' 个细节'} ${icon('next', 15)}</span>`
           : ''
       }
       ${checks(id).some(issues) ? '<span class="flag">' + icon('warning', 14) + '</span>' : ''}</button>`
@@ -344,13 +379,77 @@ function fit() {
   camera = { x: w / 2 - k * x.mid, y: h / 2 - k * y.mid, k }
   transform()
 }
+function inViewport(row: Row, at: typeof camera) {
+  const [x, y] = row.center,
+    [w, h] = row.size
+  return (
+    Math.abs(at.x + x * at.k - canvas.clientWidth / 2) < (canvas.clientWidth + w * at.k) / 2 &&
+    Math.abs(at.y + y * at.k - canvas.clientHeight / 2) < (canvas.clientHeight + h * at.k) / 2
+  )
+}
 function zoom(k: number, x = canvas.clientWidth / 2, y = canvas.clientHeight / 2) {
-  k = Math.max(0.08, Math.min(3, k))
-  camera = { x: x - ((x - camera.x) * k) / camera.k, y: y - ((y - camera.y) * k) / camera.k, k }
+  if (!view || canvas.onpointermove) return
+  const next = zoomAt(camera, view.level, k, [x, y], graph.levels)
+  if (next.level !== view.level) {
+    const candidate = { ...view, level: next.level }
+    const projected = project(graph, candidate, placement)
+    // A blank or unrelated part of a sparse map shouldn't take over the viewport.
+    const readable = projected.shown.some((row) => {
+      if (!inViewport(row, next.camera)) return false
+      if (next.level < view.level) return true
+      return row.id && (items[row.id] as Placement).level === next.level
+    })
+    if (!readable) {
+      camera = zoomAt(camera, view.level, k, [x, y], []).camera
+      return transform()
+    }
+    camera = next.camera
+    view = candidate
+    render(false, projected)
+    return
+  }
+  camera = next.camera
   transform()
 }
-function render(refit = true) {
-  scene = project(graph, view)
+
+// Explicit navigation centers a chosen place. Wheel zoom above never snaps
+// to the primary placement, nor does it replace the route or refit the map.
+function navigate(n: number, pos?: Placement, spatial = false) {
+  remember()
+  if (spatial) view.all = true
+  const x = canvas.clientWidth / 2,
+    y = canvas.clientHeight / 2
+  const pivot: Point = [(x - camera.x) / camera.k, (y - camera.y) / camera.k]
+  const center = pos?.center ?? pivot
+  const from = pos?.level ?? view.level
+  let [cx, cy] = Math.abs(n - from) <= maxVisibleGap ? convert(center, from, n) : [0, 0]
+  const k =
+    pos && n > pos.level
+      ? Math.max(
+          0.5,
+          Math.min(
+            1.12,
+            (canvas.clientWidth - 70) / (pos.size[0] * ratio),
+            (canvas.clientHeight - 172) / (pos.size[1] * ratio),
+          ),
+        )
+      : 1
+  view.level = n
+  const projected = project(graph, view, placement)
+  // Jumping over a level can land in the gap between two components.
+  // Preserve the chosen area when possible, otherwise use its nearest card.
+  const next = { x: x - cx * k, y: y - cy * k, k }
+  if (projected.shown.length && !projected.shown.some((row) => inViewport(row, next))) {
+    const distance = (r: Row) => Math.hypot(r.center[0] - cx, r.center[1] - cy)
+    const closest = projected.shown.reduce((a, b) => (distance(a) < distance(b) ? a : b))
+    ;[cx, cy] = closest.center
+  }
+  camera = { x: x - cx * k, y: y - cy * k, k }
+  render(false, projected)
+}
+
+function render(refit = true, projected = project(graph, view, placement)) {
+  scene = projected
   header()
   list()
   draw()
@@ -365,11 +464,11 @@ function remember() {
 }
 function focus(id: string) {
   selected = id
-  const primary = graph.primary(id)
-  placement = primary?.id ?? null
+  const location = graph.positions.find((p) => p.id === placement && p.target === id) ?? graph.primary(id)
+  placement = location?.id ?? null
   view = {
     root: id,
-    level: primary?.level ?? view?.level ?? 0,
+    level: location?.level ?? view?.level ?? 0,
     expanded: new Set([id]),
     all: false,
     path: null,
@@ -413,9 +512,13 @@ async function load(after?: string) {
   past.length = 0
   pathStart = ''
   if (after && graph.links.has(after)) focus(after)
-  else if (!view || !graph.links.has(view.root)) focus(graph.home)
-  else {
+  else if (!view || !graph.links.has(view.root)) {
+    focus(graph.home)
+    view.all = graph.levels.length > 1
+    if (view.all) view.level = graph.levels[0]
+  } else {
     if (!Object.hasOwn(items, selected)) selected = view.root
+    if (view.all && !graph.levels.includes(view.level)) view.level = graph.levels[0] ?? 0
     if (view.path) view.path = pathBetween(graph, view.root, view.path.nodes.at(-1)!)
   }
   render()
@@ -438,8 +541,7 @@ function edit(kind: string, id: string) {
   const note = kind === 'editNote' || kind === 'addNote'
   const old = !create ? items[id] : undefined
   const first = old?.type === 'annotation' ? old.origin : old?.type === 'abstraction' ? old.name : ''
-  const second =
-    old?.type === 'annotation' ? old.content : old?.type === 'abstraction' ? old.description : ''
+  const second = old?.type === 'annotation' ? old.content : old?.type === 'abstraction' ? old.description : ''
   const title = (create ? '新建' : '编辑') + (note ? '备注' : '概念')
   const rule = old?.type === 'annotation' ? old.rule : undefined
   modal(
@@ -495,17 +597,21 @@ function positionDialog() {
     `<p>${esc(label(selected).name)} · ${esc(id)}</p><div class="row">
     ${field('level', '层级', old.level)}${field('width', '宽度', old.size[0], 1)}${field('height', '高度', old.size[1], 1)}</div>
     <label class="row"><input name="primary" type="checkbox" ${old.primary ? 'checked disabled' : ''}>设为主位置</label>
-    <p>移动或移除位置会保留概念及其关系。</p>
+    <p>宽高为展开预留空间。调整层级会换算中心坐标，保持地图位置。</p>
     <div class="actions"><button type="button" data-action="duplicate">${icon('plus')}再放一处</button>
     <button type="button" class="danger" data-action="remove">${icon('remove')}移除此处</button></div>`,
     '更新布局',
     (form) => {
       const n = Number(form.get('level'))
-      if (!Number.isInteger(n) || n > 4294967295) throw Error('层级需要非负整数')
+      if (!Number.isInteger(n) || n < 0 || n > 4294967295) throw Error('层级需要非负整数')
+      const center = convert(old.center, old.level, n)
+      if (!center.every(Number.isFinite) || convert(center, n, old.level).some((v, i) => v !== old.center[i]))
+        throw Error('层级跨度超出可表示的坐标范围')
       if (form.has('primary'))
         for (const p of others) items[p.id] = { ...(items[p.id] as Placement), primary: false }
       items[id] = {
         ...old,
+        center,
         primary: old.primary || form.has('primary'),
         level: n,
         size: [Number(form.get('width')), Number(form.get('height'))],
@@ -580,6 +686,17 @@ async function run(button: HTMLElement) {
     case 'details':
       toggle(op)
       break
+    case 'clearSearch':
+      search.value = ''
+      list()
+      draw()
+      break
+    case 'drill':
+    case 'up': {
+      const pos = items[id] as Placement
+      navigate(pos.level + (op === 'drill' ? 1 : 0), pos, true)
+      break
+    }
     case 'list':
     case 'unplaced':
       unplaced = op === 'unplaced'
@@ -623,14 +740,14 @@ async function run(button: HTMLElement) {
       pathStart = ''
       view.path = null
       view.expanded.add(view.root)
-      render()
+      render(!view.all)
       break
     case 'expand':
       remember()
       if (view.expanded.has(id)) view.expanded.delete(id)
       else view.expanded.add(id)
       selected = id
-      placement = null
+      placement = scene.shown[Number(button.closest<HTMLElement>('.node')?.dataset.row)]?.id ?? null
       render()
       break
     case 'focus':
@@ -639,8 +756,7 @@ async function run(button: HTMLElement) {
     case 'map':
       remember()
       view.all = true
-      view.path = null
-      pathStart = ''
+      view.level = graph.levels[0] ?? 0
       render()
       break
     case 'scale':
@@ -685,12 +801,10 @@ document.addEventListener('click', (event) => {
     )
 })
 level.onchange = () => {
-  remember()
-  view.level = Number(level.value)
-  view.all = true
-  view.path = null
-  pathStart = ''
-  render()
+  const n = Number(level.value)
+  const here = scene.shown.find((p) => p.id === placement && inViewport(p, camera))
+  const pos = here?.id ? graph.positions.find((p) => p.id === here.id) : undefined
+  navigate(n, pos && n === pos.level + 1 ? pos : undefined)
 }
 search.oninput = () => {
   list()
@@ -724,7 +838,12 @@ canvas.addEventListener(
 )
 canvas.addEventListener('pointerdown', (e) => {
   const hit = e.target as Element
-  if (e.button !== 0 || !e.isPrimary || hit.closest('.tools,#trail,#empty,.expand,.edge')) return
+  if (
+    e.button !== 0 ||
+    !e.isPrimary ||
+    hit.closest('.tools,#trail,#empty,#slice,.expand,.drill,.edge,.region button')
+  )
+    return
   if (innerWidth <= 1100) main.classList.add('hide-library')
   if (narrow()) main.classList.add('hide-details')
   const node = hit.closest<HTMLElement>('.node')
@@ -760,8 +879,9 @@ canvas.addEventListener('pointerdown', (e) => {
     if (ev.type !== 'pointercancel') {
       selected = row.target
       placement = row.id ?? uid('pos')
-      items[placement] = row.id
-        ? { ...(items[row.id] as Placement), center: row.center }
+      const original = row.id ? (items[row.id] as Placement) : null
+      items[placement] = original
+        ? { ...original, center: convert(row.center, view.level, original.level) }
         : {
             type: 'placement',
             target: selected,
@@ -779,5 +899,16 @@ canvas.addEventListener('pointerdown', (e) => {
 window.addEventListener('beforeunload', (e) => {
   if (snapshot && dirty().length) e.preventDefault()
 })
-new ResizeObserver(fit).observe(canvas)
+// Opening an inspector should not reset a semantic zoom.
+let viewport: Point = [canvas.clientWidth, canvas.clientHeight]
+new ResizeObserver(() => {
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight
+  if (scene) {
+    camera.x += (w - viewport[0]) / 2
+    camera.y += (h - viewport[1]) / 2
+    transform()
+  }
+  viewport = [w, h]
+}).observe(canvas)
 load().catch((err) => modal('无法打开地图', `<p>${esc(String(err))}</p>`))

@@ -43,6 +43,7 @@
       </aside>
       <section id="canvas" aria-label="概念地图">
         <div id="world">
+          <div id="regions"></div>
           <svg id="edges" xmlns="http://www.w3.org/2000/svg"></svg>
           <div id="nodes"></div>
         </div>
@@ -58,11 +59,12 @@
           <button data-action="details" title="切换详情" data-icon="rightPanel"></button>
         </div>
         <div id="trail" hidden></div>
+        <div id="slice" hidden></div>
         <div id="empty" hidden></div>
         <div class="tools bottom">
           <div class="group">
             <button data-action="minus" title="缩小" data-icon="minus"></button>
-            <button data-action="scale" title="还原到 100%" id="scale"></button>
+            <button data-action="scale" title="还原本层到 100%" id="scale"></button>
             <button data-action="plus" title="放大" data-icon="plus"></button>
             <span class="sep"></span>
             <button data-action="fit" title="适应画布 (F)" data-icon="fit"></button>

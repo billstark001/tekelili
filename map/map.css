@@ -974,3 +974,94 @@ main.hide-details #details {
   overflow-wrap: anywhere;
   white-space: normal;
 }
+
+/* Places at a coarser scale become quiet reference frames behind the edges. */
+.region {
+  position: absolute;
+  border: 2px solid #d8dbea;
+  border-radius: 22px;
+  background: #e9ecf560;
+  pointer-events: none;
+}
+.region button {
+  position: absolute;
+  top: 10px;
+  left: 13px;
+  background: #f8f9fc;
+  border: 1px solid #d8dbea;
+  color: #606779;
+  font-size: 15px;
+  font-weight: 600;
+  pointer-events: auto;
+}
+.region.relevant {
+  border-color: #ab98f4;
+  background: #ede8ff52;
+}
+.region.relevant button {
+  color: var(--purple);
+}
+.node.grouped {
+  padding: 18px 17px 54px;
+  border-radius: 15px;
+  font-size: 17px;
+}
+.node.grouped .text code {
+  font-size: 13px;
+}
+.drill {
+  position: absolute;
+  bottom: 8px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 8px 5px 4px;
+  color: #696c82;
+  font-size: 13px;
+  font-weight: 500;
+}
+.drill:hover,
+.matched .drill {
+  color: var(--purple);
+  background: var(--soft);
+  border-radius: 6px;
+}
+.node.muted-hit:not(:hover):not(.selected) {
+  opacity: 0.58;
+}
+#slice {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: absolute;
+  top: 68px;
+  left: 17px;
+  padding-left: 10px;
+  color: var(--purple);
+  background: white;
+  border: 1px solid #d8cffb;
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  cursor: default;
+}
+#slice span {
+  max-width: min(220px, 44vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#trail:not([hidden]) + #slice {
+  top: 120px;
+}
+.note.matched {
+  background: var(--soft);
+  border-color: #b6a2ff;
+}
+.node.grouped .flag {
+  top: 6px;
+  bottom: auto;
+}
