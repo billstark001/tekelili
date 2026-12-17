@@ -1,0 +1,16 @@
+{
+  "map-save": {
+    "type": "annotation",
+    "target": "inputs",
+    "origin": "自举实验 · M4 设计建议，尚未实现地图",
+    "content": "M4 保存时按编辑意图组织批次，只把这次额外依赖的来源放入 inputs。把所有可见来源都加进去会让无关失配阻断移动位置和局部修复。改名仍须核对全部保留来源。若写入规则改变，重跑保存探针。",
+    "sources": ["experiments/bootstrap/README.md:41-49", "experiments/bootstrap/probe.py:96-106", "src/store.rs:124-151"]
+  },
+  "anchor-choice": {
+    "type": "annotation",
+    "target": "source",
+    "origin": "自举实验 · M3 定位观察",
+    "content": "自举图 46 处来源中有 14 处在插入空行后因缺少上下文而无候选。记录长期依据时检查 context_sha256，必要时选择能表达完整职责的片段。仅凭摘要一致无法确认解释仍成立。",
+    "sources": ["experiments/bootstrap/README.md:55-57", "experiments/bootstrap/probe.py:141-169", "src/source.rs:33-52"]
+  }
+}

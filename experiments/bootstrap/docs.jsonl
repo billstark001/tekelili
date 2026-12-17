@@ -1,0 +1,12 @@
+{"query": ["ls"], "chars": 318, "cut": false, "sha256": "550313ea13ef58195b7e0c3f2a82998c2dbf64c8f90eb7b9f8376cc268325674"}
+{"query": ["g", "M4|repair|rebind|撤销|失配|修复|保存", "README.md"], "chars": 1131, "cut": false, "sha256": "f2ffe8c2c80e4b3ec464e077ae982a765fcedf7dfad9bf98c0ddc5ec2f5104e9"}
+{"query": ["g", "fn |inputs|sources", "src/store.rs"], "chars": 1007, "cut": false, "sha256": "dce80e7964cad80c5c941025d6e4fac75eff2e4d1588fdbec1541622146289ff"}
+{"query": ["r", "src/store.rs", "79", "180"], "chars": 3500, "cut": true, "sha256": "d71442c7e2488718661c150b25c1f02935d19d32f81d243222ba2f6d2e938b2d"}
+{"query": ["r", "src/store.rs", "155", "259"], "chars": 3500, "cut": true, "sha256": "e17602e8a5e81e3f03014ece390f973f92a6357c732e9a6acf41bee325201c58"}
+{"query": ["r", "src/store.rs", "245", "265"], "chars": 412, "cut": false, "sha256": "ff865eb2218c24217364da4305a9da11fcf5e4ef6836d6613908158f776feead"}
+{"query": ["g", "fn |matches|file_sha256|check\\(", "src/source.rs"], "chars": 2418, "cut": false, "sha256": "65d84672f5afda66e9f0d96570915690969e15b071e4a5569a4106e371252a4c"}
+{"query": ["r", "src/source.rs", "171", "196"], "chars": 1138, "cut": false, "sha256": "86c1fb072b236ca054f6b7be34458d359d45442a14ad1b07592451c1ab1cc9ae"}
+{"query": ["g", "^fn ", "tests/cli.rs"], "chars": 1417, "cut": false, "sha256": "4db5fc4a4969028b4986f01d4e138896b02991ff17ee355f0436377ee686a743"}
+{"query": ["r", "tests/cli.rs", "422", "489"], "chars": 3177, "cut": false, "sha256": "3fc3754f9e424b23cea619bfb0955f057434a3eabb95d6b9a817c047a237f36b"}
+{"query": ["g", "Placement|sources|source\\.", "src/model.rs"], "chars": 555, "cut": false, "sha256": "b05a8a8365ae600d027cf8dba1f4235a3645b0af539bda86306e70971229283a"}
+{"query": ["r", "src/model.rs", "145", "168"], "chars": 1054, "cut": false, "sha256": "38ef704c50a0b6552f21d4a7f0de75db07fef00a05ddb284a723e404de16959b"}

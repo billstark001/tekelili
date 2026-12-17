@@ -1,0 +1,145 @@
+{
+  "anchor": {
+    "description": "anchor 从命令参数构造 Source，调用 capture 返回带摘要和版本的引用，无需先读图。",
+    "sources": ["src/main.rs:164-171"]
+  },
+  "check": {
+    "name": "Source::check 写入复核",
+    "description": "按原坐标核对内容、整文件版本和已保存的上下文。片段缺版本、文件不可读、越界或任一不符都拒绝写入。即使选区未变，文件别处的改动也会使候选失效。",
+    "sources": ["src/source.rs:171-188"]
+  },
+  "conflict": {
+    "sources": ["tests/cli.rs:86-90"]
+  },
+  "decisions": {
+    "content": "Markdown 约定以原文为准，备注保留摘要、原文位置、旧编号和解除条件。用 find --notes 搜旧编号，用 --target 查同一目标的并行约定。核对原文中的替代关系，区分要求签收与已有回执。",
+    "sources": ["artifacts/tekelili_spec.md:134-136", "artifacts/tekelili_spec.md:194", "tests/cli.rs:514-525"]
+  },
+  "digest": {
+    "name": "Source::capture 与 snapshot 取样",
+    "description": "capture 解析真实路径，排除项目外、.tekelili 内、图及其锁文件。snapshot 按原字节算整文件 SHA-256。片段以 UTF-8 解码、LF 拼接，单行可按 Unicode 标量截列，另记文件版本和可用上下文。",
+    "sources": ["src/source.rs:126-135", "src/source.rs:156-166"]
+  },
+  "expand": {
+    "sources": ["src/query.rs:175"]
+  },
+  "find": {
+    "description": "按 ID、名称、说明、谓词或备注内容做不分大小写的子串检索，可叠加 --source。--notes 只查备注的 ID、内容和 origin。--target 按抽象或关系 ID 精确限定直接备注，隐含 --notes。无条件列全图。",
+    "sources": ["src/query.rs:91-102", "src/main.rs:183"]
+  },
+  "history": {
+    "sources": ["src/store.rs:89-90"]
+  },
+  "hits": {
+    "description": "matches 只列直接命中。仅普通 --source 查询给 items 补上下文，备注模式即使带 --source 也只返回命中的备注。",
+    "sources": ["src/query.rs:115-116"]
+  },
+  "inputs": {
+    "description": "先取全部显式 inputs，再追加每次创建或更新时需复核的 sources。正文未改可跳过原样保留的引用。新提交的来源片段缺版本时，可从 inputs 中同路径的整文件摘要补足，不推算上下文。显式输入本身不享受补版本或免查。",
+    "sources": ["src/store.rs:98-104", "src/store.rs:142-151"]
+  },
+  "keepundo": {
+    "sources": ["src/store.rs:155-156"]
+  },
+  "limits": {
+    "sources": ["skills/tekelili/SKILL.md:15-16"]
+  },
+  "overlap": {
+    "description": "Source::matches 按登记路径和行列范围相交筛选，可粘贴 location 输出。筛选本身不读当前文件，备注模式另查命中备注的全部依据。"
+  },
+  "partial": {
+    "content": "只修来源时，同一对象其余失配引用可原样保留，status 仍能查到失配。每条旧引用只抵一次，新增的重复项也须复核。改动 body 时复核提交的全部来源，显式 inputs 一律检查。",
+    "origin": "项目要求 §4.3 与局部修复回归测试",
+    "sources": ["artifacts/tekelili_spec.md:170", "src/store.rs:124-129", "tests/cli.rs:479-484"]
+  },
+  "publish": {
+    "sources": ["src/store.rs:170"]
+  },
+  "race": {
+    "sources": ["README.md:108"]
+  },
+  "recheck": {
+    "description": "正式提交重验清单。预览后显式输入变动，或候选仍在原位但文件中多出一份副本，都会拒绝替换原图。",
+    "sources": ["tests/cli.rs:229-234", "tests/cli.rs:457-459"]
+  },
+  "rehash": {
+    "description": "check 与 anchor 共用 capture，重新采集完整引用。先比内容，再比文件版本和已登记的上下文。"
+  },
+  "relocate": {
+    "content": "旧引用仍可读，摘要无法复原历史原文。status --candidates 只给同文件唯一精确候选。复查归属与判断后，在同一修订按 sourceIndex 核对并替换原引用，用普通 update 预览、提交。缺上下文、多解、改写或移文件时保留原引用，查证后用 anchor 手工重绑。",
+    "sources": ["artifacts/tekelili_spec.md:138", "artifacts/tekelili_spec.md:180-184", "skills/tekelili/SKILL.md:28-30"]
+  },
+  "report": {
+    "to": "inspect",
+    "description": "status 逐条调用 inspect，附对象 ID。--candidates 同时给出原引用和从 0 起算的 sourceIndex，单处失败不打断其余检查。",
+    "sources": ["src/main.rs:220-226"]
+  },
+  "result": {
+    "sources": ["src/query.rs:51"]
+  },
+  "scopeplan": {
+    "content": "快照已实现 M0–M3，支持输入版本、候选定位、局部修复、文档引用和约定检索。已有位置数据结构与外部 Agent Skill，尚无规则执行器。M4 做最小地图，M5 验证人类交接及对照。",
+    "sources": ["README.md:5", "artifacts/tekelili_spec.md:319-321"]
+  },
+  "source": {
+    "description": "相对路径和 sha256，省略范围即整文件。片段行列从 1 开始且含两端，列限单行。新片段另存整文件版本 file_sha256，可选 context_sha256 须有版本。旧片段仅有选区摘要也可读。",
+    "sources": ["src/source.rs:12-26"]
+  },
+  "status": {
+    "description": "按 ID 或全图只读报告登记依据，返回 revision、scope 和 checks。逐条看 at、matches、problem 和警告，失配不改变成功退出码。--candidates 在失配时尝试定位，不改图。",
+    "sources": ["src/main.rs:229-237"]
+  },
+  "store": {
+    "sources": ["src/store.rs:20-22"]
+  },
+  "undo": {
+    "sources": ["src/store.rs:227-236", "tests/cli.rs:120-125"]
+  },
+  "write": {
+    "sources": ["src/store.rs:205-212"]
+  },
+  "inspect": {
+    "type": "abstraction",
+    "name": "Source::inspect 只读核对",
+    "description": "matches 只看原位置的内容摘要。按已有基准另报 fileMatches 和 contextMatches，原文仍匹配也可能警告文件或周边变化。读取失败、越界或内容变化记入 problem。旧片段缺文件版本时，--candidates 会提示只能核对选区。",
+    "sources": ["src/source.rs:227-238"]
+  },
+  "sample": {
+    "type": "relation",
+    "from": "inspect",
+    "predicate": "调用",
+    "to": "digest",
+    "description": "inspect 读取一次文件，调用 snapshot 取样，查候选时复用同一份字节。",
+    "sources": ["src/source.rs:210"]
+  },
+  "notechecks": {
+    "type": "relation",
+    "from": "find",
+    "predicate": "调用",
+    "to": "inspect",
+    "description": "只有 --notes 或 --target 触发。CLI 用 inspect 核对每条命中备注自身的所有来源，按 ID 返回 noteChecks，无来源时为空数组。不查候选或目标的依据。",
+    "sources": ["src/main.rs:190-199"]
+  },
+  "candidate": {
+    "type": "abstraction",
+    "name": "Source::candidate 同文件定位",
+    "description": "按原行数滑窗，选区摘要和上下文均一致且仅一处才返回。列范围不横移。上下文含完整首行和上下邻行，邻行合计须有字母、数字或下划线。Markdown（.md）独立段落还可用空行前的井号标题。",
+    "sources": ["src/source.rs:40-50", "src/source.rs:263-271"]
+  },
+  "suggest": {
+    "type": "relation",
+    "from": "inspect",
+    "predicate": "调用",
+    "to": "candidate",
+    "description": "启用候选且原位置失配、文件可读时才搜索。返回 candidate、candidateAt 和 reason，整文件、缺上下文、无匹配或多解均不给候选。",
+    "sources": ["src/source.rs:240-248"]
+  },
+  "proposed": {
+    "type": "relation",
+    "from": "candidate",
+    "predicate": "生成",
+    "to": "source",
+    "description": "复制原引用，只更新行号和文件版本。候选是待复查的 Source，提交时仍须通过写入复核。",
+    "sources": ["src/source.rs:272-276"]
+  }
+}

@@ -1,0 +1,13 @@
+{"query": ["tk", "find", "M4"], "chars": 196, "cut": false, "sha256": "2e57caca06414683351ef524ff9f6a9ec3dde87f707081bc9128d0d948132250"}
+{"query": ["tk", "find", "修复"], "chars": 196, "cut": false, "sha256": "2e57caca06414683351ef524ff9f6a9ec3dde87f707081bc9128d0d948132250"}
+{"query": ["tk", "find", "--notes", "修复"], "chars": 401, "cut": false, "sha256": "cce0598ddb236c776b464396c07b6256b1de7ca8520f84306933f3e6f0dfaa5e"}
+{"query": ["tk", "expand", "inputs", "--depth", "1"], "chars": 609, "cut": false, "sha256": "55ec2e302691fe23bdff462123f689fadaaa7642e59f3841715030aa0d9abe8e"}
+{"query": ["tk", "expand", "edit", "--depth", "2"], "chars": 3127, "cut": false, "sha256": "c2f7644223bf5c1f5c55b6e089f6ff9fcf40268760f2f4005556d5ec3e1c9bb6"}
+{"query": ["r", "src/store.rs", "95", "167"], "chars": 3212, "cut": false, "sha256": "b78065f5bff40f879a9dd269e09887949bf1714c5e7a9bd8f43c1b65fb9b3979"}
+{"query": ["r", "src/store.rs", "168", "258"], "chars": 3334, "cut": false, "sha256": "9a28ce46c868ae9221058952dab8aa0c97d352fc5f8834d3a7b8ed6b80a31882"}
+{"query": ["tk", "expand", "check", "--depth", "1"], "chars": 1161, "cut": false, "sha256": "a028778d2dc0275c02811438c9424c955812b331b135ab4234957c3262719767"}
+{"query": ["tk", "find", "status"], "chars": 1049, "cut": false, "sha256": "876a311ce065f82ec9bb36077cc06e6dcc51527f54c5ee5ec0937ea1f4534493"}
+{"query": ["r", "src/source.rs", "171", "237"], "chars": 3182, "cut": false, "sha256": "94a28b73ed01be830b20ac45afa7f62a06b3d9cd8276ea4c64451303ce424023"}
+{"query": ["r", "tests/cli.rs", "447", "501"], "chars": 2549, "cut": false, "sha256": "1c9745f153b68a02810373fe224911561e1ac06b248291681d9b37d244cf892e"}
+{"query": ["g", "position|location|placement", "tests/cli.rs"], "chars": 194, "cut": false, "sha256": "fe6fe0520fa781639062438614c8243340b946143055d78d1b8c920cf293faaf"}
+{"query": ["r", "tests/cli.rs", "130", "141"], "chars": 556, "cut": false, "sha256": "bd4df3cb0b7a1d76ea83101dbed2a20da2345747da65b4e2794846402e6d27c1"}
