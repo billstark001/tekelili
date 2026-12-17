@@ -76,12 +76,21 @@ impl Graph {
         json!({"revision":self.revision,"items":items})
     }
 
-    pub fn find(&self, term: &str, source: Option<&str>) -> Value {
+    pub fn find(
+        &self,
+        term: &str,
+        source: Option<&str>,
+        notes: bool,
+        target: Option<&str>,
+    ) -> Value {
         let text = term.to_lowercase();
         let hits: BTreeSet<_> = self
             .items
             .iter()
             .filter(|(id, item)| {
+                if notes && !matches!(&item.body, Annotation { target: t, .. } if target.is_none_or(|id| id == t)) {
+                    return false;
+                }
                 source.is_none_or(|s| item.sources.iter().any(|a| a.matches(s)))
                     && (text.is_empty()
                         || id.to_lowercase().contains(&text)
@@ -89,7 +98,8 @@ impl Graph {
                             Abstraction { name, description } => [name, description]
                                 .iter()
                                 .any(|s| s.to_lowercase().contains(&text)),
-                            Annotation { content, .. } => content.to_lowercase().contains(&text),
+                            Annotation { content, origin, .. } => content.to_lowercase().contains(&text)
+                                || (notes && origin.to_lowercase().contains(&text)),
                             Relation {
                                 predicate,
                                 description,
@@ -102,7 +112,7 @@ impl Graph {
             })
             .map(|(id, _)| id.clone())
             .collect();
-        let mut out = self.result(hits.clone(), source.is_some());
+        let mut out = self.result(hits.clone(), source.is_some() && !notes);
         out["matches"] = json!(hits);
         out
     }

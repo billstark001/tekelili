@@ -345,3 +345,291 @@ fn split_and_merge_retarget_existing_edges_as_one_change() {
     ws.ok(&["undo", "--base-revision", "3"], None);
     assert_eq!(ws.ok(&["show", "why"], None)["items"], split_view["items"]);
 }
+
+#[test]
+fn sql_migration_preserves_the_api_contract_and_unresolved_report() {
+    let ws = Workspace::init();
+    let contract = "旧客户端全部退役前，接口必须返回 old_name。";
+    let gap = "缺少部署配置，待确认 ${table} 指向 users 还是 archive_users。";
+    let report_sql = "SELECT old_name FROM ${table}";
+    fs::write(ws.0.path().join("report.sql"), report_sql).unwrap();
+    let report = ws.ok(&["anchor", "report.sql", "1"], None);
+    let mut ops = vec![
+        node("api"),
+        node("query"),
+        node("report"),
+        link("uses", "api", "使用", "query"),
+        link("value", "field", "取值自", "column"),
+        json!({"op":"create","id":"contract","item":{"type":"annotation","target":"api",
+            "origin":"接口约定","content":contract}}),
+        json!({"op":"create","id":"gap","item":{"type":"annotation","target":"report",
+            "origin":"待调查","content":gap,"sources":[report]}}),
+    ];
+    for (rev, column, alias) in [
+        (0, "old_name", Some("old_name")),
+        (1, "new_name", Some("old_name")),
+        (2, "new_name", None),
+    ] {
+        let suffix = alias.map(|name| format!(" AS {name}")).unwrap_or_default();
+        let sql = format!("SELECT {column}{suffix} FROM users");
+        fs::write(ws.0.path().join("query.sql"), sql).unwrap();
+        let op = if rev == 0 { "create" } else { "update" };
+        let field = alias.unwrap_or(column);
+        let physical = format!("users.{column}");
+        for (id, name) in [("column", physical.as_str()), ("field", field)] {
+            ops.push(json!({"op":op,"id":id,"item":{"type":"abstraction","name":name}}));
+        }
+        let read = ["8", "15"];
+        let output = if alias.is_some() { ["20", "27"] } else { read };
+        for (mut edge, [start, end]) in [
+            (link("reads", "query", "读取", "column"), read),
+            (link("outputs", "query", "输出", "field"), output),
+        ] {
+            let source = ws.ok(&["anchor", "query.sql", "1", "--columns", start, end], None);
+            edge["op"] = json!(op);
+            edge["item"]["sources"] = json!([source]);
+            ops.push(edge);
+        }
+        ws.ok(&["apply"], Some(batch(rev, std::mem::take(&mut ops))));
+        let view = ws.ok(&["expand", "api", "--outgoing", "--depth", "2"], None);
+        assert_eq!(view["items"]["contract"]["content"], contract);
+        assert_eq!(view["items"]["column"]["name"], physical);
+        assert_eq!(view["items"]["field"]["name"], field);
+        if alias.is_some() {
+            for (at, id, target) in [
+                ("query.sql:1:8", "reads", "column"),
+                ("query.sql:1:20", "outputs", "field"),
+            ] {
+                let hit = ws.ok(&["find", "--source", at], None);
+                assert_eq!(hit["matches"], json!([id]));
+                assert_eq!(hit["items"]["query"]["name"], "query");
+                assert_eq!(hit["items"][target], view["items"][target]);
+            }
+        }
+    }
+    let merged = ws.ok(&["find", "--source", "query.sql:1:8"], None);
+    assert_eq!(merged["matches"], json!(["outputs", "reads"]));
+    let readers = ws.ok(
+        &["expand", "column", "--incoming", "--relation", "读取"],
+        None,
+    );
+    assert_eq!(readers["distance"], json!({"column":0,"query":1}));
+    let unresolved = ws.ok(&["find", "--source", "report.sql:1"], None);
+    assert_eq!(unresolved["items"]["gap"]["content"], gap);
+}
+
+#[test]
+fn repair_one_range_without_accepting_an_ambiguous_sibling() {
+    let ws = Workspace::init();
+    let path = ws.0.path().join("input");
+    let block = "head\n列值 old AS old\ntail\n";
+    let repeat = "begin\nsame\nend\n";
+    fs::write(&path, format!("{block}{repeat}")).unwrap();
+    let first = ws.ok(&["anchor", "input", "2", "--columns", "11", "13"], None);
+    let second = ws.ok(&["anchor", "input", "5"], None);
+    let mut record = node("alias");
+    record["item"]["sources"] = json!([first, second]);
+    ws.ok(&["apply"], Some(batch(0, vec![record.clone()])));
+    let modified = format!("intro\n{block}{repeat}{repeat}");
+    fs::write(&path, &modified).unwrap();
+    let before = ws.snapshot();
+    let status = ws.ok(&["status", "alias", "--candidates"], None);
+    let checks = &status["checks"];
+    assert_eq!(checks[0]["source"], first);
+    assert_eq!(checks[0]["sourceIndex"], 0);
+    assert_eq!(checks[0]["matches"], false);
+    assert_eq!(checks[0]["candidateAt"], "input:3:11-13");
+    assert_eq!(
+        checks[0]["candidate"],
+        ws.ok(&["anchor", "input", "3", "--columns", "11", "13"], None)
+    );
+    assert_eq!(checks[1]["matches"], false);
+    assert!(checks[1]["candidate"].is_null());
+    assert_eq!(checks[1]["reason"], "ambiguous context");
+    assert_eq!(ws.snapshot(), before);
+
+    record["op"] = json!("update");
+    record["item"]["sources"][0] = checks[0]["candidate"].clone();
+    let change = batch(1, vec![record.clone()]);
+    let preview = ws.ok(&["apply", "--preview"], Some(change.clone()));
+    assert_eq!(ws.snapshot(), before);
+
+    // The candidate did not move again, but it is no longer unique.
+    fs::write(&path, format!("{modified}{block}")).unwrap();
+    ws.rejected(&["apply"], Some(change.clone()), "file version changed");
+    fs::write(&path, modified).unwrap();
+
+    // Explicit inputs, changed claims and new duplicates are never exempt.
+    let mut input = change.clone();
+    input["inputs"] = json!([second]);
+    ws.rejected(&["apply"], Some(input), "content changed");
+    let mut edit = record.clone();
+    edit["item"]["name"] = json!("new claim");
+    ws.rejected(&["apply"], Some(batch(1, vec![edit])), "content changed");
+    record["item"]["sources"]
+        .as_array_mut()
+        .unwrap()
+        .push(second.clone());
+    ws.rejected(
+        &["apply", "--preview"],
+        Some(batch(1, vec![record])),
+        "content changed",
+    );
+
+    ws.ok(&["apply"], Some(change));
+    assert_eq!(ws.ok(&["history"], None), preview["preview"]);
+    let partial = ws.ok(&["status", "alias", "--candidates"], None);
+    assert_eq!(partial["checks"][0]["matches"], true);
+    assert_eq!(partial["checks"][1]["matches"], false);
+    assert_eq!(partial["checks"][1]["source"], second);
+    ws.ok(&["undo", "--base-revision", "2"], None);
+    assert_eq!(ws.ok(&["status", "--candidates"], None)["checks"], *checks);
+}
+
+#[test]
+fn markdown_decision_lookup_survives_supersession_and_warns_on_stale_evidence() {
+    let ws = Workspace::init();
+    let path = ws.0.path().join("decisions.md");
+    fs::write(&path, "# 发布\nY-55 要求阶段检查\n签收记录\n").unwrap();
+    let mut note = json!({"op":"create","id":"release","item":{
+        "type":"annotation","target":"api","origin":"平台组","content":"Y-55 要求阶段检查",
+        "sources":[ws.ok(&["anchor","decisions.md","2"],None)]
+    }});
+    let parallel = json!({"op":"create","id":"manual","item":{
+        "type":"annotation","target":"api","origin":"维护者","content":"保留兼容别名"
+    }});
+    ws.ok(
+        &["apply"],
+        Some(batch(0, vec![node("api"), note.clone(), parallel])),
+    );
+    let rule = "Y-67 取代 Y-55，移除前要取得平台签收。\n未附回执。";
+    let document = format!("# 发布\n\n{rule}\n\n## 下一节\n");
+    fs::write(&path, &document).unwrap();
+    note["op"] = json!("update");
+    note["item"]["content"] = json!(rule);
+    note["item"]["sources"][0] = ws.ok(&["anchor", "decisions.md", "3", "4"], None);
+    ws.ok(&["apply"], Some(batch(1, vec![note.clone()])));
+    ws.ok(&["apply"], Some(batch(2, vec![node("unrelated-Y-55")])));
+    let before = ws.snapshot();
+    let by_target = ws.ok(&["find", "--target", "api"], None);
+    assert_eq!(by_target["matches"], json!(["manual", "release"]));
+    assert_eq!(by_target["noteChecks"]["manual"], json!([]));
+    for args in [
+        &["find", "--notes", "y-55"][..],
+        &["find", "--notes", "Y-67", "--target", "api"],
+        &["find", "--notes", "平台组", "--source", "decisions.md:3"],
+    ] {
+        let found = ws.ok(args, None);
+        assert_eq!(found["matches"], json!(["release"]));
+        assert_eq!(found["items"]["release"], note["item"]);
+        assert_eq!(found["noteChecks"]["release"][0]["matches"], true);
+    }
+    assert_eq!(
+        ws.ok(&["find", "--source", "decisions.md:4"], None)["items"]["api"]["name"],
+        "api"
+    );
+    fs::write(&path, document.replace("# 发布", "# 已废止")).unwrap();
+    let moved = ws.ok(&["find", "--notes", "Y-55"], None);
+    let check = &moved["noteChecks"]["release"][0];
+    assert_eq!(check["matches"], true);
+    assert_eq!(check["contextMatches"], false);
+    assert!(check["warning"].is_string());
+
+    fs::write(&path, format!("说明\n{document}")).unwrap();
+    let result = ws.ok(&["status", "release", "--candidates"], None);
+    assert_eq!(result["checks"][0]["candidateAt"], "decisions.md:4-5");
+    fs::write(&path, document.replace("平台签收", "管理员签收")).unwrap();
+    let stale = ws.ok(&["find", "--notes", "Y-55"], None);
+    assert_eq!(stale["noteChecks"]["release"][0]["matches"], false);
+    let check = ws.ok(&["status", "release", "--candidates"], None);
+    assert!(check["checks"][0]["candidate"].is_null());
+    assert_eq!(ws.snapshot(), before);
+
+    let renamed = ws.0.path().join("policy.md");
+    fs::rename(&path, &renamed).unwrap();
+    let check = ws.ok(&["status", "release", "--candidates"], None);
+    assert_eq!(check["checks"][0]["matches"], false);
+    assert!(check["checks"][0]["candidate"].is_null());
+    assert_eq!(check["checks"][0]["source"], note["item"]["sources"][0]);
+    note["item"]["sources"][0] = ws.ok(&["anchor", "policy.md", "3", "4"], None);
+    note["item"]["content"] = json!(rule.replace("平台签收", "管理员签收"));
+    ws.ok(&["apply"], Some(batch(3, vec![note])));
+    let fixed = ws.ok(&["find", "--target", "api", "Y-55"], None);
+    assert_eq!(fixed["noteChecks"]["release"][0]["matches"], true);
+    assert_eq!(fixed["noteChecks"]["release"][0]["at"], "policy.md:3-4");
+}
+
+#[test]
+fn legacy_references_require_a_real_baseline_for_new_writes() {
+    let ws = Workspace::init();
+    let path = ws.0.path().join("input");
+    fs::write(&path, "before\nkey\nafter\n").unwrap();
+    let file = ws.ok(&["anchor", "input"], None);
+    let range = ws.ok(&["anchor", "input", "2"], None);
+    assert_eq!(file["sha256"], range["file_sha256"]);
+    let old = json!({"path":"input","start":2,"sha256":range["sha256"]});
+    let mut op = node("legacy");
+    op["item"]["sources"] = json!([old]);
+    ws.rejected(
+        &["apply"],
+        Some(batch(0, vec![op.clone()])),
+        "missing file version",
+    );
+    let mut invalid = file.clone();
+    invalid["file_sha256"] = json!("0".repeat(64));
+    let mut with_input = batch(0, vec![op.clone()]);
+    with_input["inputs"] = json!([invalid]);
+    ws.rejected(&["apply"], Some(with_input.clone()), "whole-file source");
+    with_input["inputs"] = json!([file]);
+    let preview = ws.ok(&["apply", "--preview"], Some(with_input));
+    assert_eq!(
+        preview["preview"]["changes"][0]["after"]["sources"][0]["file_sha256"],
+        file["sha256"]
+    );
+
+    let graph = json!({"current":{"revision":1,"items":{"legacy":op["item"]}}});
+    fs::write(ws.0.path().join(".tekelili/graph.json"), graph.to_string()).unwrap();
+    fs::write(&path, "intro\nbefore\nkey\nafter\n").unwrap();
+    let check = ws.ok(&["status", "--candidates"], None);
+    assert_eq!(check["checks"][0]["matches"], false);
+    assert_eq!(check["checks"][0]["source"], old);
+    assert!(check["checks"][0]["candidate"].is_null());
+    assert!(check["checks"][0]["warning"].is_string());
+}
+
+#[test]
+fn location_check_does_not_validate_configuration_or_discover_consumers() {
+    let ws = Workspace::init();
+    let root = ws.0.path();
+    fs::write(root.join("client"), "start\nread(field)\nfinish\n").unwrap();
+    fs::write(root.join("config"), "field = a").unwrap();
+    let mut op = node("reads-a");
+    op["item"]["sources"] = json!([
+        ws.ok(&["anchor", "client", "2"], None),
+        ws.ok(&["anchor", "config"], None)
+    ]);
+    ws.ok(&["apply"], Some(batch(0, vec![op])));
+    fs::write(root.join("config"), "field = b").unwrap();
+    fs::write(root.join("another"), "read(field)").unwrap();
+    let result = ws.ok(&["status", "--candidates"], None);
+    assert_eq!(result["checks"].as_array().unwrap().len(), 2);
+    assert_eq!(result["checks"][0]["matches"], true);
+    assert_eq!(result["checks"][1]["matches"], false);
+    assert_eq!(result["scope"], "recorded source ranges only");
+    assert!(result["review"].as_str().unwrap().contains("unverified"));
+}
+
+#[test]
+fn custom_graph_and_its_lock_are_excluded_from_sources() {
+    let ws = Workspace::init();
+    let graph = ws.0.path().join("state/graph.json");
+    let file = graph.to_str().unwrap();
+    ws.ok(&["--graph", file, "init"], None);
+    for path in ["state/graph.json", "state/.graph.json.lock"] {
+        ws.rejected(
+            &["--graph", file, "anchor", path],
+            None,
+            "outside graph storage",
+        );
+    }
+}
