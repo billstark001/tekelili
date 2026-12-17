@@ -1,0 +1,1188 @@
+{
+  "current": {
+    "revision": 5,
+    "items": {
+      "anchor": {
+        "sources": [
+          {
+            "path": "src/main.rs",
+            "start": 164,
+            "end": 177,
+            "sha256": "1cfcf77a3f0275bb700fe9889b8af41d0fbb25e6bddc9532dde4777c32296cf8",
+            "file_sha256": "8dae5c728d5fd929ba4eafda5001c4b920f3c93d31e4234cf570d34f1b00f5e9",
+            "context_sha256": "9dfde9878786d2f9473c60f68be16cf22167074fc08c93921e1b03e0c4ee3a2f"
+          }
+        ],
+        "type": "relation",
+        "from": "cli",
+        "predicate": "调用",
+        "to": "digest",
+        "description": "anchor 从参数构造 Source，调用 capture。片段缺少可用于重定位的上下文时同时写出 stderr 提示，stdout 仍是可写入图的 JSON，无需先读图。"
+      },
+      "anchor-choice": {
+        "sources": [
+          {
+            "path": "experiments/bootstrap/README.md",
+            "start": 55,
+            "end": 57,
+            "sha256": "62721426cf567fc88f97cb745e37b1c9b989a4002611a147c0dc7de05aaec3d6",
+            "file_sha256": "a1a3f31990b1763983c213b14c7afcbad3e22cc8510311c2871cad81ca77cd56",
+            "context_sha256": "b3288032956d80668d5ea39fc1516cd65dfe42a39c3d28c23ed1f9158b574605"
+          },
+          {
+            "path": "experiments/bootstrap/probe.py",
+            "start": 141,
+            "end": 169,
+            "sha256": "37881a69f421eed992e1ad9dd12ad6e1938a33e7e3f7e77a00aff43de900bd2c",
+            "file_sha256": "1440f8b9fe8ba14e740628a4bb0f5aec3559853d4b8604122e407f1b7e5edf5f",
+            "context_sha256": "f0a02b187af7d581914f4206e6d178c28229ef6ce7ba388be77c4e581590976e"
+          },
+          {
+            "path": "src/source.rs",
+            "start": 33,
+            "end": 52,
+            "sha256": "8177995e40ebd969db9080f2e48009c325ca24c82a5fbe5960f96916e80f1174",
+            "file_sha256": "41fbc5f12ee4c3f52ce93fb634422c4696bbe3cf97b8db19956bb1e825d965e7",
+            "context_sha256": "4f6f042a03cc75b9c6a1f8811a6b81678dd28b96dc5e76c6fb4a80c42743f972"
+          },
+          {
+            "path": "tests/cli.rs",
+            "start": 645,
+            "end": 665,
+            "sha256": "e775a047fc4529e1172cf78cb2ada19f2110d193de807ae2e035b27c11fe4e25",
+            "file_sha256": "68531fa823f951ecb5f1c48bfd2936be36ae44500a525b299cf1804b32887bf9",
+            "context_sha256": "e5f1eaadb164981d39c87657576964d7f283273a9907023e7977a12d5005cbb6"
+          }
+        ],
+        "type": "annotation",
+        "target": "source",
+        "content": "M3 的 46 处来源中有 14 处因缺少上下文而未能在插行后重定位。现在 anchor 会在建图时提示，地图也能看到此限制。仍可原位核对，移动后需要重新调查。优先选择能表达完整职责、周围有正文的片段。",
+        "origin": "自举实验 · M3 定位观察与 M4 建图反馈"
+      },
+      "apply": {
+        "type": "relation",
+        "from": "write",
+        "predicate": "调用",
+        "to": "edit",
+        "description": "apply 生成候选图和复核清单，预览与正式提交走相同编辑逻辑。"
+      },
+      "candidate": {
+        "sources": [
+          {
+            "path": "src/source.rs",
+            "start": 40,
+            "end": 50,
+            "sha256": "53ff912d2f997faba84338e5d9b0ead00c5909bdadb6b4e80df0b944af58ed6b",
+            "file_sha256": "41fbc5f12ee4c3f52ce93fb634422c4696bbe3cf97b8db19956bb1e825d965e7",
+            "context_sha256": "119304fc3c2584a30305d218cf35e17a2882c13793aa8fc6e57ebe4f1f3949d0"
+          },
+          {
+            "path": "src/source.rs",
+            "start": 263,
+            "end": 271,
+            "sha256": "6e3d71dedfe6ec6a227ea534f0530258a6ed2f1dba57f085f95fe76ef602759a",
+            "file_sha256": "41fbc5f12ee4c3f52ce93fb634422c4696bbe3cf97b8db19956bb1e825d965e7",
+            "context_sha256": "f9af8975d9e6de9b1298d34c93c733adc9c7a94d32b1e1cf40b0fb3b3afe0394"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Source::candidate 同文件定位",
+        "description": "按原行数滑窗，选区摘要和上下文均一致且仅一处才返回。列范围不横移。上下文含完整首行和上下邻行，邻行合计须有字母、数字或下划线。Markdown（.md）独立段落还可用空行前的井号标题。"
+      },
+      "check": {
+        "sources": [
+          {
+            "path": "src/source.rs",
+            "start": 171,
+            "end": 188,
+            "sha256": "c12fa35f216a64f6edbd494374d910f6da48dfe3d1884f322b071ed664053f61",
+            "file_sha256": "41fbc5f12ee4c3f52ce93fb634422c4696bbe3cf97b8db19956bb1e825d965e7",
+            "context_sha256": "d4024d68c44f9c205ec18bb32deed0c2be07037609bf7aeab4897bcb3d0f9c27"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Source::check 写入复核",
+        "description": "按原坐标核对内容、整文件版本和已保存的上下文。片段缺版本、文件不可读、越界或任一不符都拒绝写入。即使选区未变，文件别处的改动也会使候选失效。"
+      },
+      "cli": {
+        "type": "abstraction",
+        "name": "tkll 命令入口",
+        "description": "--root 是源码根目录，图默认在其 .tekelili/graph.json。相对 --graph 跟随命令执行目录。用 --json 保留命中 ID、对象与修订等结构化信息。"
+      },
+      "collect": {
+        "type": "relation",
+        "from": "edit",
+        "predicate": "收集",
+        "to": "inputs",
+        "description": "预览与发布共用这套收集规则。若同批多次替换，早先追加的引用仍在清单中。"
+      },
+      "commit": {
+        "type": "relation",
+        "from": "write",
+        "predicate": "调用",
+        "to": "publish",
+        "description": "正式提交传入候选 Store 和复核清单。预览不会替提交保留锁。"
+      },
+      "conflict": {
+        "sources": [
+          {
+            "path": "tests/cli.rs",
+            "start": 83,
+            "end": 90,
+            "sha256": "1afc8ccfc903a8cbac3b0e3ab26678b8e551d295e6ad419fc3fab8fa243faab9",
+            "file_sha256": "68531fa823f951ecb5f1c48bfd2936be36ae44500a525b299cf1804b32887bf9",
+            "context_sha256": "749a0410e7f47622fb3cb24945b36a15cb166e71d385d1f30abcb7e1554b830a"
+          }
+        ],
+        "type": "relation",
+        "from": "write",
+        "predicate": "读取",
+        "to": "store",
+        "description": "锁内检查图修订。并发争用同一修订最多一方能提交，冲突后需重新调查。"
+      },
+      "decisions": {
+        "sources": [
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 134,
+            "end": 136,
+            "sha256": "fdefff5b608c82d5a69e614d243d31426dc3e0df5e23a1578538c4447f4d9a82",
+            "file_sha256": "3edd42ebeed701bc143cf71f6551e385741866c358065430eb4ee11f7750be4a"
+          },
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 194,
+            "sha256": "431067be9ba2409e66bb07b17ad53c221baef3cde0b4c1a2e4f33ed00992b7b0",
+            "file_sha256": "3edd42ebeed701bc143cf71f6551e385741866c358065430eb4ee11f7750be4a",
+            "context_sha256": "fba93a1dc4b32040bc644ab5da9d4dd8d406f0690d558e7ab7a12a1ba0de4718"
+          },
+          {
+            "path": "tests/cli.rs",
+            "start": 514,
+            "end": 525,
+            "sha256": "d8cbb083451beb8b288ce8df6af9d406b61b8930b07b9746eb326ce307098986",
+            "file_sha256": "68531fa823f951ecb5f1c48bfd2936be36ae44500a525b299cf1804b32887bf9",
+            "context_sha256": "cad352987e252868407452feb6da7f66281995513a582a5833e7d6d5039c549f"
+          }
+        ],
+        "type": "annotation",
+        "target": "find",
+        "content": "Markdown 约定以原文为准，备注保留摘要、原文位置、旧编号和解除条件。用 find --notes 搜旧编号，用 --target 查同一目标的并行约定。核对原文中的替代关系，区分要求签收与已有回执。",
+        "origin": "项目要求 §3.4、§5.1"
+      },
+      "digest": {
+        "sources": [
+          {
+            "path": "src/source.rs",
+            "start": 126,
+            "end": 135,
+            "sha256": "26d1e8a1c0e19eb58e2f50ba5df1d9942d6671e8851302698f3a2a212616d06e",
+            "file_sha256": "41fbc5f12ee4c3f52ce93fb634422c4696bbe3cf97b8db19956bb1e825d965e7",
+            "context_sha256": "1c29a4bf6ba0439bb2a1c1331dfc25d863ea7029cb4057fb747136925b2e85e7"
+          },
+          {
+            "path": "src/source.rs",
+            "start": 156,
+            "end": 166,
+            "sha256": "531daebd8c4ba5d5696f0cc9935412f70b07ec7cc95ea122f012f4ca661c5d8e",
+            "file_sha256": "41fbc5f12ee4c3f52ce93fb634422c4696bbe3cf97b8db19956bb1e825d965e7",
+            "context_sha256": "114734abaf0f3b0a0ed2aa5c6a6889148a73faef91855967ec55219bda2a5804"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Source::capture 快照取样",
+        "description": "capture 解析真实路径，排除项目外、.tekelili 内、图及其锁文件。snapshot 按原字节算整文件 SHA-256。片段以 UTF-8 解码、LF 拼接，单行可按 Unicode 标量截列，另记文件版本和可用上下文。"
+      },
+      "dispatch": {
+        "type": "relation",
+        "from": "cli",
+        "predicate": "调用",
+        "to": "write",
+        "description": "init、apply（含 --preview）和 undo 共用写入口。"
+      },
+      "edit": {
+        "type": "abstraction",
+        "name": "edit 批次编辑",
+        "description": "在 current 副本上顺序执行 operations。create 禁用已有或退役 ID，update 完整替换同类对象，delete 退役原有 ID。不能同批创建再删除同一 ID。"
+      },
+      "evidence": {
+        "type": "relation",
+        "from": "graph",
+        "predicate": "记录",
+        "to": "source",
+        "description": "Item 的 sources 可空或多条。关系和备注可以各自挂依据，互不继承。"
+      },
+      "expand": {
+        "sources": [
+          {
+            "path": "src/query.rs",
+            "start": 175,
+            "sha256": "bd39eea0979a0dcd313a4a93e293c21f240e055e9f371a1d045b8ab407f35504",
+            "file_sha256": "46a8caa01297fa25feccd3261ea59c6bc4b30b9534299f747aabab7a337a34ce",
+            "context_sha256": "283b42f9fd5bef8119134655bf7fcac85cb597fe8bbb7b8a56b7bba8b4c2ee0e"
+          }
+        ],
+        "type": "abstraction",
+        "name": "expand 关系遍历",
+        "description": "从抽象出发，按精确谓词和方向建邻接表，默认双向一层。广度优先记录最短距离，保留回边。深度边界挡住未访问节点时才标 truncated。"
+      },
+      "finalcheck": {
+        "type": "relation",
+        "from": "write",
+        "predicate": "调用",
+        "to": "validate",
+        "description": "候选图升修订后整体验证，允许同批前向引用，最终不能悬空。"
+      },
+      "find": {
+        "sources": [
+          {
+            "path": "src/query.rs",
+            "start": 91,
+            "end": 102,
+            "sha256": "3f7b2a87aa518ffa14ae4dbdba87461c06a74387759079926211b20ec4cf8150",
+            "file_sha256": "46a8caa01297fa25feccd3261ea59c6bc4b30b9534299f747aabab7a337a34ce",
+            "context_sha256": "ea62b5baf4fae698cff3524743379c30e8e6cda2b3c85342bb7effcefacc58b6"
+          },
+          {
+            "path": "src/main.rs",
+            "start": 190,
+            "end": 196,
+            "sha256": "71a7d701b236bb8daf8cb0cddb0349d42b6cc7749e283661432a5f4082af5199",
+            "file_sha256": "8dae5c728d5fd929ba4eafda5001c4b920f3c93d31e4234cf570d34f1b00f5e9",
+            "context_sha256": "0162fe4b11bcea3c7bc113870779d0cf9afbe79af0caff3853f5f051163d9bcc"
+          }
+        ],
+        "type": "abstraction",
+        "name": "find 关键词与原文反查",
+        "description": "按 ID、名称、说明、谓词或备注内容做不分大小写的子串检索，可叠加 --source。--notes 只查备注的 ID、内容和 origin。--target 按抽象或关系 ID 精确限定直接备注，隐含 --notes。无条件列全图。"
+      },
+      "graph": {
+        "sources": [
+          {
+            "path": "src/model.rs",
+            "start": 48,
+            "end": 53,
+            "sha256": "a7c0212d7014bdba7cd90f28052dc9c9d0f408cdabeb07fa8d8e9c504db20488",
+            "file_sha256": "0b69b5bb5fd910e07b87c37ae53bc8d7c3ec74adafb4945942ac7bb11c7c69c8",
+            "context_sha256": "283383e7728113a6f7cbec113344f9884f2112131adb0dfd7abe399caa70d9e3"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Graph 稳定身份与修订",
+        "description": "revision 标识整图。items 按 ID 保存抽象、有向关系、备注和位置。同名可共存，改名和移动沿用 ID。反序列化拒绝重复的对象 ID，retired 阻止已删 ID 再分配。"
+      },
+      "history": {
+        "sources": [
+          {
+            "path": "src/store.rs",
+            "start": 89,
+            "end": 90,
+            "sha256": "c82c0def60015db40594ded0ae6b3d39519cdca7a33d941ea621b94dd28b01af",
+            "file_sha256": "d6d55b918db2de9d1bb136900de9d59506c3982c8d26090b9c91b5f208ccc3d3"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Store::history 最近差异",
+        "description": "比较两版 items，列出变更 ID 的 before 和 after。unchangedReferences 列出自身未改、直接引用变更对象的关系、位置或备注，便于复查改指后的含义。"
+      },
+      "hits": {
+        "sources": [
+          {
+            "path": "src/query.rs",
+            "start": 115,
+            "end": 116,
+            "sha256": "26237093ccb8bd05a649825f499bbcbc691b0bb3f03d8b623361888b8ceeb641",
+            "file_sha256": "46a8caa01297fa25feccd3261ea59c6bc4b30b9534299f747aabab7a337a34ce",
+            "context_sha256": "d431095fed4b7fdffe01f6d1fad7ebc4990f2b2cfa42676af11366b17f8096bf"
+          }
+        ],
+        "type": "relation",
+        "from": "find",
+        "predicate": "调用",
+        "to": "result",
+        "description": "matches 只列直接命中。仅普通 --source 查询给 items 补上下文，备注模式即使带 --source 也只返回命中的备注。"
+      },
+      "inputs": {
+        "sources": [
+          {
+            "path": "src/store.rs",
+            "start": 98,
+            "end": 104,
+            "sha256": "4930d17e3177735dcc245e4b4677f592d940ad2b309bf71365bbd471497a3136",
+            "file_sha256": "d6d55b918db2de9d1bb136900de9d59506c3982c8d26090b9c91b5f208ccc3d3",
+            "context_sha256": "6167168b3055cd133e9a756aaca0c769a2b0226bf5d547f2f421ddcec7f40e69"
+          },
+          {
+            "path": "src/store.rs",
+            "start": 142,
+            "end": 151,
+            "sha256": "4fa5cad6ae8a7b6676b4de1fd9e03478f73a53614b7f6014ae04cdfe8d6ab056",
+            "file_sha256": "d6d55b918db2de9d1bb136900de9d59506c3982c8d26090b9c91b5f208ccc3d3"
+          }
+        ],
+        "type": "abstraction",
+        "name": "批次的源码复核清单",
+        "description": "先取全部显式 inputs，再追加每次创建或更新时需复核的 sources。正文未改可跳过原样保留的引用。新提交的来源片段缺版本时，可从 inputs 中同路径的整文件摘要补足，不推算上下文。显式输入本身不享受补版本或免查。"
+      },
+      "inspect": {
+        "sources": [
+          {
+            "path": "src/source.rs",
+            "start": 225,
+            "end": 238,
+            "sha256": "f3b392904bd24a24e068cc9ed3f913e002e4822a70e5d1cef712ec1599391590",
+            "file_sha256": "41fbc5f12ee4c3f52ce93fb634422c4696bbe3cf97b8db19956bb1e825d965e7",
+            "context_sha256": "d27ce72fbe91d89fa206151701f59b87b1e8dca09f68739bdf12a5cf6635629e"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Source::inspect 只读核对",
+        "description": "matches 只看原位置的内容摘要。按已有基准另报 fileMatches 和 contextMatches，原文仍匹配也可能警告文件或周边变化。读取失败、越界或内容变化记入 problem。旧片段缺文件版本时，--candidates 会提示只能核对选区。"
+      },
+      "items": {
+        "type": "relation",
+        "from": "result",
+        "predicate": "读取",
+        "to": "graph",
+        "description": "从同一修订按 ID 取出完整 Item，连同 revision 返回。"
+      },
+      "keepundo": {
+        "sources": [
+          {
+            "path": "src/store.rs",
+            "start": 155,
+            "end": 156,
+            "sha256": "e4c661dc6f9bc0b94231f9a68d9e81baded22632db46448f538bda4fe4779e9a",
+            "file_sha256": "d6d55b918db2de9d1bb136900de9d59506c3982c8d26090b9c91b5f208ccc3d3",
+            "context_sha256": "8213f5f4a875c67535c04d5d4460e022e8ceef0ee2e8252862fbb4fb0f71afeb"
+          }
+        ],
+        "type": "annotation",
+        "target": "undo",
+        "content": "无实际变化的批次会被拒绝，以免挤掉唯一的撤销快照。撤销只恢复图，随后用 status 对照当前工作区重新检查。",
+        "origin": "store::edit 与 README 查询与维护"
+      },
+      "limits": {
+        "sources": [
+          {
+            "path": "skills/tekelili/SKILL.md",
+            "start": 15,
+            "end": 16,
+            "sha256": "214ea6730a875b58672fcb215528a8eccba2a67e0bcd7cc8b28259c9510eb0e1",
+            "file_sha256": "d02a3c8f826aec7901316af8ddb5218c3ac70b2a571640b59d26e1fd7027ba33",
+            "context_sha256": "ec7aa9abb409c5972abc5747528214480244f7366bb7030402f5bcbfe2b02cc3"
+          }
+        ],
+        "type": "annotation",
+        "target": "status",
+        "content": "空结果说明没有登记依据。即使全部匹配，也要复查判断所依赖的配置和被调逻辑，并另搜新增消费者。",
+        "origin": "外部 Agent 调查指引"
+      },
+      "loadcheck": {
+        "type": "relation",
+        "from": "store",
+        "predicate": "调用",
+        "to": "validate",
+        "description": "read 只对 current 做整图校验，检查来源格式和哈希形状，不读取工作区原文。"
+      },
+      "map": {
+        "sources": [
+          {
+            "path": "map/layout.ts",
+            "start": 132,
+            "end": 144,
+            "sha256": "ce17ae6904b6bc995743d5cf0e4dc14fb29bc927431cf8b559f6cb5be0df91aa",
+            "file_sha256": "21d0de51733b5bd58f12ea7932e5d5a04d13635d0a6d073c4d4928eb4bee23e1",
+            "context_sha256": "0cb30e6cfe17b6c6e74d08ea9d8ba6ad2e5670f6111ed14617b660d67671858b"
+          },
+          {
+            "path": "map/layout.ts",
+            "start": 190,
+            "end": 205,
+            "sha256": "c714cc87b295e6df72c8cdd562d9389f85222471fd2876de913c124c29f398b8",
+            "file_sha256": "21d0de51733b5bd58f12ea7932e5d5a04d13635d0a6d073c4d4928eb4bee23e1",
+            "context_sha256": "b959fa30595fc1606c23e5d0392a2baafd2f9417d988375222ff49ce0aac7ec3"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Tekelili 概念地图",
+        "description": "浏览器按概念 ID 展开邻居或追踪路径，位置独立于概念。同一关系只连接距离最近的一对位置。虚线卡片是临时显示，拖动或放置并保存后才持久化。"
+      },
+      "map-cli": {
+        "sources": [
+          {
+            "path": "map/server.py",
+            "start": 104,
+            "end": 115,
+            "sha256": "a018ee6478496f31f9a2f2c25761b68f898a01a0f08bdc904887c12adfbe6c5a",
+            "file_sha256": "aad2ffe827f59072f5e8d8c5942f57495851da78ce3160f35b915ade124d3151",
+            "context_sha256": "5f28e204276bfe2da5c6a303918efa69f9f80bf3ad0203f62b3ef217b6b6797b"
+          },
+          {
+            "path": "map/server.py",
+            "start": 185,
+            "end": 196,
+            "sha256": "d05f257b74dcc234589e6016da0883992c7353a1f8d84e3820c467629aa8b324",
+            "file_sha256": "aad2ffe827f59072f5e8d8c5942f57495851da78ce3160f35b915ade124d3151",
+            "context_sha256": "abd20d928cd1acb11b5208c1e5936a7a8603a659e34cb0be9d52027918f3f251"
+          }
+        ],
+        "type": "relation",
+        "from": "map",
+        "predicate": "调用",
+        "to": "cli",
+        "description": "本机服务用 find、status --candidates 和 history 组装同修订的视图。保存先用 apply --preview 预览，确认后发送原批次。撤销也要提交当前修订。"
+      },
+      "map-save": {
+        "sources": [
+          {
+            "path": "experiments/bootstrap/README.md",
+            "start": 41,
+            "end": 49,
+            "sha256": "5ba29599e3a119486e322300d2fb6413f5f683b712a3b85b332e01bc08af1e3a",
+            "file_sha256": "a1a3f31990b1763983c213b14c7afcbad3e22cc8510311c2871cad81ca77cd56",
+            "context_sha256": "c69ce9546a0e2f2b0df994d9ce77dbc789047d92473e3072bc48e442ba34def7"
+          },
+          {
+            "path": "experiments/bootstrap/probe.py",
+            "start": 96,
+            "end": 106,
+            "sha256": "320a6dfa6945fd02c97f194912c4d333ad53fa97f23dccc4278cc5e7372abbc1",
+            "file_sha256": "1440f8b9fe8ba14e740628a4bb0f5aec3559853d4b8604122e407f1b7e5edf5f",
+            "context_sha256": "d7d9e85ec8c63cb094377463449e249ff8ea815431e67f175620b9df26243d8f"
+          },
+          {
+            "path": "src/store.rs",
+            "start": 124,
+            "end": 152,
+            "sha256": "119696261cbde48f2e93fdac6fb882f5c8ec6c1a6d36f14670beeea4954948e5",
+            "file_sha256": "d6d55b918db2de9d1bb136900de9d59506c3982c8d26090b9c91b5f208ccc3d3",
+            "context_sha256": "342b2e2ea5021662b5fcf719cfb6e1bef6388f03f8c1234751a2a4f23fbb3a5d"
+          },
+          {
+            "path": "map/map.ts",
+            "start": 69,
+            "end": 79,
+            "sha256": "5f5f27b09b97e8909932c67925e0a6847a21f1f77300d92fb9aefb8c506b4818",
+            "file_sha256": "ee0ee97e110094e3f873b519f15bff486fc94480f30b2b8dbcd4a79f4083d84e",
+            "context_sha256": "d646d12d55c9acf231cd3c8711afaada20232e7bfd2e28694a424090d3e4521a"
+          },
+          {
+            "path": "map/dialogs.ts",
+            "start": 133,
+            "end": 142,
+            "sha256": "cf25387d0ef2a2f43f0c69d578f69e94fd76ddf4a195fe928419530673b5e2f0",
+            "file_sha256": "500b7d51386db87aefc524a49c5714a27da66cb12b33a97a85442b00236c66e4",
+            "context_sha256": "4d18735e8c6b3bdc6431c3aaf65de86e5afbb3d68239b77f898c583b58000891"
+          }
+        ],
+        "type": "annotation",
+        "target": "inputs",
+        "content": "布局草稿只提交改变的位置。概念和备注正文另行预览，必须通过该对象的全部依据核对。把所有可见来源列为 inputs 会让无关失配阻断移动位置和局部修复。依据修复仍走 CLI。",
+        "origin": "自举实验 · M4 保存策略"
+      },
+      "neighbors": {
+        "type": "relation",
+        "from": "show",
+        "predicate": "调用",
+        "to": "result",
+        "description": "对象本身和直接关联项一起传入，开启上下文。"
+      },
+      "notechecks": {
+        "sources": [
+          {
+            "path": "src/main.rs",
+            "start": 197,
+            "end": 207,
+            "sha256": "b7d50e828121166d6ce75dfae1979308fad4edc03c8a9d59a233b21f24511874",
+            "file_sha256": "8dae5c728d5fd929ba4eafda5001c4b920f3c93d31e4234cf570d34f1b00f5e9",
+            "context_sha256": "0447f257a08e16aba34d49726d3dae0b754377bf664871b62d032b89dc971694"
+          }
+        ],
+        "type": "relation",
+        "from": "find",
+        "predicate": "调用",
+        "to": "inspect",
+        "description": "只有 --notes 或 --target 触发。CLI 用 inspect 核对每条命中备注自身的所有来源，按 ID 返回 noteChecks，无来源时为空数组。不查候选或目标的依据。"
+      },
+      "overlap": {
+        "type": "relation",
+        "from": "find",
+        "predicate": "匹配",
+        "to": "source",
+        "description": "Source::matches 按登记路径和行列范围相交筛选，可粘贴 location 输出。筛选本身不读当前文件，备注模式另查命中备注的全部依据。"
+      },
+      "partial": {
+        "sources": [
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 170,
+            "sha256": "22275a182a76478eec446ea9bc032a566d8dd355427a2e6599d9eb6d1f2da523",
+            "file_sha256": "3edd42ebeed701bc143cf71f6551e385741866c358065430eb4ee11f7750be4a"
+          },
+          {
+            "path": "src/store.rs",
+            "start": 124,
+            "end": 129,
+            "sha256": "bb651065b8b76ecf48546f424f5161403b1afb77c18cf6b15fdfd3563bd2f399",
+            "file_sha256": "d6d55b918db2de9d1bb136900de9d59506c3982c8d26090b9c91b5f208ccc3d3",
+            "context_sha256": "c3216025bcae9d88a93497aad706b8b9b3d0e14b713aff46a7ed109d2f9fb603"
+          },
+          {
+            "path": "tests/cli.rs",
+            "start": 479,
+            "end": 484,
+            "sha256": "862cad148069b1b1d390529b4036e2f88ed4de09fb11f0feefa7faa8eb81f667",
+            "file_sha256": "68531fa823f951ecb5f1c48bfd2936be36ae44500a525b299cf1804b32887bf9",
+            "context_sha256": "9a6b3349ed06bf4a7a6b7858c19a0437565cd77b78bde0366163b3e1d816278d"
+          }
+        ],
+        "type": "annotation",
+        "target": "inputs",
+        "content": "只修来源时，同一对象其余失配引用可原样保留，status 仍能查到失配。每条旧引用只抵一次，新增的重复项也须复核。改动 body 时复核提交的全部来源，显式 inputs 一律检查。",
+        "origin": "项目要求 §4.3 与局部修复回归测试"
+      },
+      "paths": {
+        "type": "relation",
+        "from": "expand",
+        "predicate": "调用",
+        "to": "result",
+        "description": "保留遍历到的原始有向边及节点，另附 distance 和 truncated。"
+      },
+      "pos-candidate": {
+        "type": "placement",
+        "target": "candidate",
+        "level": 0,
+        "center": [
+          310.0,
+          94.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-cc3f4bdb-c01": {
+        "type": "placement",
+        "target": "map",
+        "level": 0,
+        "center": [
+          0.0,
+          -150.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-check": {
+        "type": "placement",
+        "target": "check",
+        "level": 0,
+        "center": [
+          310.0,
+          -300.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-cli": {
+        "type": "placement",
+        "target": "cli",
+        "level": 0,
+        "center": [
+          0.0,
+          -300.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-digest": {
+        "type": "placement",
+        "target": "digest",
+        "level": 0,
+        "center": [
+          310.0,
+          -94.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-edit": {
+        "type": "placement",
+        "target": "edit",
+        "level": 0,
+        "center": [
+          -310.0,
+          -676.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-expand": {
+        "type": "placement",
+        "target": "expand",
+        "level": 0,
+        "center": [
+          -930.0,
+          188.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-find": {
+        "type": "placement",
+        "target": "find",
+        "level": 0,
+        "center": [
+          -310.0,
+          94.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-graph": {
+        "type": "placement",
+        "target": "graph",
+        "level": 0,
+        "center": [
+          -620.0,
+          -94.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-history": {
+        "type": "placement",
+        "target": "history",
+        "level": 0,
+        "center": [
+          310.0,
+          -676.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-inputs": {
+        "type": "placement",
+        "target": "inputs",
+        "level": 0,
+        "center": [
+          -620.0,
+          -676.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-inspect": {
+        "type": "placement",
+        "target": "inspect",
+        "level": 0,
+        "center": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-publish": {
+        "type": "placement",
+        "target": "publish",
+        "level": 0,
+        "center": [
+          310.0,
+          -488.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-result": {
+        "type": "placement",
+        "target": "result",
+        "level": 0,
+        "center": [
+          -620.0,
+          94.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-show": {
+        "type": "placement",
+        "target": "show",
+        "level": 0,
+        "center": [
+          -930.0,
+          0.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-source": {
+        "type": "placement",
+        "target": "source",
+        "level": 0,
+        "center": [
+          620.0,
+          94.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-status": {
+        "type": "placement",
+        "target": "status",
+        "level": 0,
+        "center": [
+          -310.0,
+          -94.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-store": {
+        "type": "placement",
+        "target": "store",
+        "level": 0,
+        "center": [
+          -310.0,
+          -300.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-undo": {
+        "type": "placement",
+        "target": "undo",
+        "level": 0,
+        "center": [
+          0.0,
+          -676.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-validate": {
+        "type": "placement",
+        "target": "validate",
+        "level": 0,
+        "center": [
+          -310.0,
+          -488.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-write": {
+        "type": "placement",
+        "target": "write",
+        "level": 0,
+        "center": [
+          0.0,
+          -488.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "precheck": {
+        "type": "relation",
+        "from": "write",
+        "predicate": "调用",
+        "to": "check",
+        "description": "预览逐条核对 edit 收集的清单，任一失败即拒绝。"
+      },
+      "preview": {
+        "type": "relation",
+        "from": "write",
+        "predicate": "调用",
+        "to": "history",
+        "description": "apply --preview 对候选 Store 求差异。外层给出原修订，preview 内为拟提交修订，不发布。"
+      },
+      "proposed": {
+        "sources": [
+          {
+            "path": "src/source.rs",
+            "start": 272,
+            "end": 276,
+            "sha256": "45e67524738194b2de1a6bbe214df5cce2146522a02e4c0bb6f30c106b5443e7",
+            "file_sha256": "41fbc5f12ee4c3f52ce93fb634422c4696bbe3cf97b8db19956bb1e825d965e7",
+            "context_sha256": "7320df029f240ecbf790a6f0a95b8fa5e9fecb16acb9c5f7ab4197f4b8390ac7"
+          }
+        ],
+        "type": "relation",
+        "from": "candidate",
+        "predicate": "生成",
+        "to": "source",
+        "description": "复制原引用，只更新行号和文件版本。候选是待复查的 Source，提交时仍须通过写入复核。"
+      },
+      "publish": {
+        "sources": [
+          {
+            "path": "src/store.rs",
+            "start": 170,
+            "sha256": "bc1b2f9d44cbd67b33fcb1c296d8358cf96546c8cb6bdabdfed024f1b9e9b603",
+            "file_sha256": "d6d55b918db2de9d1bb136900de9d59506c3982c8d26090b9c91b5f208ccc3d3",
+            "context_sha256": "691877c6b7e3dc133cfd2d854e841b26abe64bf64f7be9e8bd43c238ffae269b"
+          }
+        ],
+        "type": "abstraction",
+        "name": "publish 原子发布",
+        "description": "在同目录写临时文件并同步，复核输入后替换图。init 以 revision 0 创建空图，禁止覆盖已有路径。"
+      },
+      "race": {
+        "sources": [
+          {
+            "path": "README.md",
+            "start": 123,
+            "sha256": "816ddaa81709650bd5b8f0b05aee17b2f8971bb29529da65779f3fe93dbcdea3",
+            "file_sha256": "4259ef9f579d79ecc1fa6efc895619473e2d7a570e912ad383bce00b0ac046e6",
+            "context_sha256": "8df626f4e0cc276263563db766e912a97fda5cdae5b9a244f999f0eb2ca6d323"
+          }
+        ],
+        "type": "annotation",
+        "target": "publish",
+        "content": "图写锁只协调写图者。源码未锁定，检查结束和替换图文件之间仍可能变化。把额外依赖放进 inputs，遇到冲突重新调查。",
+        "origin": "README 查询与维护"
+      },
+      "read": {
+        "type": "relation",
+        "from": "cli",
+        "predicate": "读取",
+        "to": "store",
+        "description": "find、show、expand、status 使用同一次 read 取到的 current，history 还需上一版。"
+      },
+      "recheck": {
+        "sources": [
+          {
+            "path": "tests/cli.rs",
+            "start": 229,
+            "end": 234,
+            "sha256": "bbdacc23d48546aacc8d4c5ba635f3111818c27294f06a74b904ec8b883696f0",
+            "file_sha256": "68531fa823f951ecb5f1c48bfd2936be36ae44500a525b299cf1804b32887bf9",
+            "context_sha256": "1aafa003bf99bd6dcefd2c3602f95172324d0b059cbe1cf95ba36f4a44fae8bc"
+          },
+          {
+            "path": "tests/cli.rs",
+            "start": 457,
+            "end": 459,
+            "sha256": "3140eff4909e7a8552cd73bd53b815a87ce2f141e3a2486bed8d550a8b90d1dd",
+            "file_sha256": "68531fa823f951ecb5f1c48bfd2936be36ae44500a525b299cf1804b32887bf9",
+            "context_sha256": "5af179460037a56e4f59a75822fd82814cd8b8315157dd449502853dc1fe2651"
+          }
+        ],
+        "type": "relation",
+        "from": "publish",
+        "predicate": "调用",
+        "to": "check",
+        "description": "正式提交重验清单。预览后显式输入变动，或候选仍在原位但文件中多出一份副本，都会拒绝替换原图。"
+      },
+      "rehash": {
+        "type": "relation",
+        "from": "check",
+        "predicate": "调用",
+        "to": "digest",
+        "description": "check 与 anchor 共用 capture，重新采集完整引用。先比内容，再比文件版本和已登记的上下文。"
+      },
+      "relocate": {
+        "sources": [
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 138,
+            "sha256": "3b68aa1b041693fb885b7e7dbcac46f88ed8fee52489310017695dedbc5495c3",
+            "file_sha256": "3edd42ebeed701bc143cf71f6551e385741866c358065430eb4ee11f7750be4a"
+          },
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 180,
+            "end": 184,
+            "sha256": "fbc1599447539c9fd30bdde746ba7bc484c89259abfbb8b39342fd6f4e525287",
+            "file_sha256": "3edd42ebeed701bc143cf71f6551e385741866c358065430eb4ee11f7750be4a"
+          },
+          {
+            "path": "skills/tekelili/SKILL.md",
+            "start": 28,
+            "end": 30,
+            "sha256": "563f50da3face1e31525a547ab90724c3b7548cacf4bb9001a71c94ebdfde152",
+            "file_sha256": "d02a3c8f826aec7901316af8ddb5218c3ac70b2a571640b59d26e1fd7027ba33",
+            "context_sha256": "53fccdb81d1d81ab7bfa0b1eb4c323dba5f3537e14d591b722e51bbe869f594d"
+          }
+        ],
+        "type": "annotation",
+        "target": "source",
+        "content": "旧引用仍可读，摘要无法复原历史原文。status --candidates 只给同文件唯一精确候选。复查归属与判断后，在同一修订按 sourceIndex 核对并替换原引用，用普通 update 预览、提交。缺上下文、多解、改写或移文件时保留原引用，查证后用 anchor 手工重绑。",
+        "origin": "项目要求 §3.4、§4.4"
+      },
+      "report": {
+        "sources": [
+          {
+            "path": "src/main.rs",
+            "start": 223,
+            "end": 235,
+            "sha256": "4b68e4d4229dcc5b5da2af37e6f32df1ca80225b40ef16d566a96d3edcb8eab4",
+            "file_sha256": "8dae5c728d5fd929ba4eafda5001c4b920f3c93d31e4234cf570d34f1b00f5e9",
+            "context_sha256": "e9e1658c4a2191a74abc3a7c93e675ed7466a3ec226532128613fa2e2bdf597a"
+          }
+        ],
+        "type": "relation",
+        "from": "status",
+        "predicate": "调用",
+        "to": "inspect",
+        "description": "status 逐条调用 inspect，附对象 ID。--candidates 同时给出原引用和从 0 起算的 sourceIndex，单处失败不打断其余检查。"
+      },
+      "restore": {
+        "type": "relation",
+        "from": "write",
+        "predicate": "执行",
+        "to": "undo",
+        "description": "从 previous 恢复时传空复核清单，允许恢复已经失配的旧依据。"
+      },
+      "result": {
+        "sources": [
+          {
+            "path": "src/query.rs",
+            "start": 51,
+            "sha256": "4bcc520d99fc15c5f0dae52bcf94c5f11b2d8765d37566e8deef01bea6cd4ffd",
+            "file_sha256": "46a8caa01297fa25feccd3261ea59c6bc4b30b9534299f747aabab7a337a34ce",
+            "context_sha256": "c7f225cfe478d179ab03aae0d2a2d237d4ecf119d301b01698451b3ea85311df"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Graph::result 组装结果",
+        "description": "需要上下文时先解析位置和备注的目标，再补关系两端，最后收集指向已选对象的备注。次序保证从边上备注能找到端点。"
+      },
+      "sample": {
+        "sources": [
+          {
+            "path": "src/source.rs",
+            "start": 210,
+            "sha256": "6756a8fe667ad32926f9d51a6f9d1682b5bac11050e1d9f39d3a2d73b0d0de1f",
+            "file_sha256": "41fbc5f12ee4c3f52ce93fb634422c4696bbe3cf97b8db19956bb1e825d965e7",
+            "context_sha256": "abe67ecbf94a4d2a8631a45adf745c2ff5dd12a6a1394d64b5bbbeaf84c1fd71"
+          }
+        ],
+        "type": "relation",
+        "from": "inspect",
+        "predicate": "调用",
+        "to": "digest",
+        "description": "inspect 读取一次文件，调用 snapshot 取样，查候选时复用同一份字节。"
+      },
+      "scope": {
+        "type": "relation",
+        "from": "status",
+        "predicate": "读取",
+        "to": "graph",
+        "description": "指定 ID 仅取该对象的 sources，不沿边追查邻居或备注。"
+      },
+      "scopeplan": {
+        "sources": [
+          {
+            "path": "README.md",
+            "start": 3,
+            "end": 5,
+            "sha256": "1ebe432e4749e76e18cbecac919658402d70439be9981ec4bd5006a7faaa3247",
+            "file_sha256": "4259ef9f579d79ecc1fa6efc895619473e2d7a570e912ad383bce00b0ac046e6",
+            "context_sha256": "df9e88a405d9c461a79d0eb456a64ecc85b19406109bf7bbe9cde4a8dfee9766"
+          },
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 319,
+            "end": 321,
+            "sha256": "b2ad00219c02a83b0f2125f31ecfe87932eebc0d08d6dda8312b8d70abfdcce6",
+            "file_sha256": "3edd42ebeed701bc143cf71f6551e385741866c358065430eb4ee11f7750be4a",
+            "context_sha256": "1ac109e9e7d5675b65a61c6b57a95c769b821a1708a5ae2bbae6f5e54fc04741"
+          }
+        ],
+        "type": "annotation",
+        "target": "cli",
+        "content": "M4 地图与 CLI 共用同一张图。CLI 负责查图、核对来源、预览和原子写入。地图提供局部浏览、放置和基础编辑。M5 仍需实际的人类交接及对照验证。",
+        "origin": "README 与项目要求 §9"
+      },
+      "show": {
+        "type": "abstraction",
+        "name": "show 对象上下文",
+        "description": "从指定 ID 加入直接相连的关系和指向它的位置，再补齐上下文。可从一条边的备注回到两端。"
+      },
+      "snapshots": {
+        "type": "relation",
+        "from": "store",
+        "predicate": "保存",
+        "to": "graph",
+        "description": "每次发布都同时写入新图和撤销所需的快照。"
+      },
+      "source": {
+        "sources": [
+          {
+            "path": "src/source.rs",
+            "start": 12,
+            "end": 26,
+            "sha256": "6654a1fa3133662f52efe1431f9b339ebb07a52c13e09bd08c7b8ace4da17a73",
+            "file_sha256": "41fbc5f12ee4c3f52ce93fb634422c4696bbe3cf97b8db19956bb1e825d965e7",
+            "context_sha256": "e30266d6193870eace695958f787a48ef4a82f53a1ebf532996870510ddacbb9"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Source 原文引用",
+        "description": "相对路径和 sha256，省略范围即整文件。片段行列从 1 开始且含两端，列限单行。新片段另存整文件版本 file_sha256，可选 context_sha256 须有版本。旧片段仅有选区摘要也可读。"
+      },
+      "status": {
+        "sources": [
+          {
+            "path": "src/main.rs",
+            "start": 236,
+            "end": 245,
+            "sha256": "ecf5baa7e6b54b7f605e96317911a3086c311092bb5451a5319c91d63851595c",
+            "file_sha256": "8dae5c728d5fd929ba4eafda5001c4b920f3c93d31e4234cf570d34f1b00f5e9",
+            "context_sha256": "fd66c530ca4090c2df455457c53ac6196528c898e9a484f4071ef6a98cde1b56"
+          }
+        ],
+        "type": "abstraction",
+        "name": "status 已登记依据检查",
+        "description": "按 ID 或全图只读报告登记依据，返回 revision、scope 和 checks。逐条看 at、matches、problem 和警告，失配不改变成功退出码。--candidates 在失配时尝试定位，不改图。"
+      },
+      "store": {
+        "sources": [
+          {
+            "path": "src/store.rs",
+            "start": 20,
+            "end": 22,
+            "sha256": "e65a86bc7c6b97b761a8256b95b788747962667f9ce1861713a46aa67118204c",
+            "file_sha256": "d6d55b918db2de9d1bb136900de9d59506c3982c8d26090b9c91b5f208ccc3d3",
+            "context_sha256": "f680c409d53d02c0e46f00bd126a69ca520b964b98ef2ff0f56841671f2eb918"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Store 图文件",
+        "description": "同一份 JSON 保存 current、可选 previous 和最近写入者 author。只留上一张图，不含历史源码。"
+      },
+      "suggest": {
+        "sources": [
+          {
+            "path": "src/source.rs",
+            "start": 240,
+            "end": 249,
+            "sha256": "7520f9206aba8c08cd28f24f08e6986d6f6df4874e1857dbac7896b3c09f887a",
+            "file_sha256": "41fbc5f12ee4c3f52ce93fb634422c4696bbe3cf97b8db19956bb1e825d965e7",
+            "context_sha256": "42e4be2692c8be75ce5cb78159704f4a31fa4d4502cb048864b4d247ae6fc675"
+          }
+        ],
+        "type": "relation",
+        "from": "inspect",
+        "predicate": "调用",
+        "to": "candidate",
+        "description": "启用候选且原位置失配、文件可读时才搜索。返回 candidate、candidateAt 和 reason，整文件、缺上下文、无匹配或多解均不给候选。"
+      },
+      "undo": {
+        "sources": [
+          {
+            "path": "src/store.rs",
+            "start": 227,
+            "end": 236,
+            "sha256": "caa170f5971aca091246ce9dd5553460a8904741da46b60a3eaf3e6d12c0b63d",
+            "file_sha256": "d6d55b918db2de9d1bb136900de9d59506c3982c8d26090b9c91b5f208ccc3d3",
+            "context_sha256": "389c2781d35aef9823d2c2b4a009a0b32bb4a4bad96eb2c95d079dd3529b5afe"
+          },
+          {
+            "path": "tests/cli.rs",
+            "start": 120,
+            "end": 125,
+            "sha256": "a570992ee69ae3b9b54fe45beffa4c42c7a12067d57b02f43d0429ac54581bd9",
+            "file_sha256": "68531fa823f951ecb5f1c48bfd2936be36ae44500a525b299cf1804b32887bf9",
+            "context_sha256": "855aaaec8506bae43a26e5de4bcabf9da7b780e5e3c399301253e5b61b373267"
+          }
+        ],
+        "type": "abstraction",
+        "name": "undo 单步恢复",
+        "description": "恢复 previous，合并当前仍需退役的 ID。被删对象可按原 ID 恢复，撤掉的新建 ID 不能重用。以当前修订加一发布，撤销前的图成为新的 previous。"
+      },
+      "validate": {
+        "sources": [
+          {
+            "path": "src/model.rs",
+            "start": 165,
+            "end": 167,
+            "sha256": "118d46c9197b377ac4da14d5a284407290ded633a3181fb80a252a93672e1b9e",
+            "file_sha256": "0b69b5bb5fd910e07b87c37ae53bc8d7c3ec74adafb4945942ac7bb11c7c69c8",
+            "context_sha256": "7e05c2aba0a5078de0995279550b6117c7da33b4f93fba5dd1a3c455f148cf23"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Graph::validate 整图约束",
+        "description": "关系两端须为抽象。备注须有内容和出处，可指向抽象或关系。位置引用抽象且尺寸为正，有位置的抽象恰有一个主位置。仅“包含”需无环。"
+      },
+      "write": {
+        "sources": [
+          {
+            "path": "src/store.rs",
+            "start": 205,
+            "end": 212,
+            "sha256": "668eefb1bab2096201077ac7dbe58807355bb117bfed82fce192fc809fdc8d64",
+            "file_sha256": "d6d55b918db2de9d1bb136900de9d59506c3982c8d26090b9c91b5f208ccc3d3",
+            "context_sha256": "d481abf9876a40464494d53d4e62d54f0a361b46b9a6d692d6f8664609b4fdd8"
+          }
+        ],
+        "type": "abstraction",
+        "name": "store::write 串行写入",
+        "description": "apply 在加锁前解析标准输入的 JSON 批次并检查 author。图文件会被替换，所以锁同目录的固定锁文件。除 init 外，在锁内重读并比对 baseRevision。"
+      }
+    }
+  }
+}

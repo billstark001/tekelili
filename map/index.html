@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tekelili · 概念地图</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/map.css" />
+    <script type="module" src="/map.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="/icon.svg" alt="" />Tekelili</div>
+      <div class="workspace">
+        <span data-icon="folder"></span><b id="workspace"></b><span>/</span>概念地图
+      </div>
+      <div class="spacer"></div>
+      <span id="revision"></span>
+      <button data-action="reload" title="重新读取工作区" data-icon="refresh"></button>
+      <button data-action="undo" title="撤销上一批修改" data-icon="undo" disabled></button>
+      <button data-action="save" class="primary" disabled>
+        <span data-icon="save"></span><span id="save-label">保存布局</span>
+      </button>
+    </header>
+    <main>
+      <aside id="library">
+        <div class="panel-head">
+          <h2>概念索引</h2>
+          <button data-action="new" title="新建概念" data-icon="plus"></button>
+        </div>
+        <label class="search"
+          ><span data-icon="search"></span
+          ><input id="search" type="search" placeholder="搜索概念、关系、备注" aria-label="搜索" /><kbd
+            >⌘ K</kbd
+          ></label
+        >
+        <div class="filter">
+          <button data-action="list" id="all">全部</button
+          ><button data-action="unplaced" id="unplaced">未放置</button>
+        </div>
+        <div id="results"></div>
+        <button id="health" data-action="review"></button>
+      </aside>
+      <section id="canvas" aria-label="概念地图">
+        <div id="world">
+          <svg id="edges" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div id="nodes"></div>
+        </div>
+        <div class="tools top">
+          <button data-action="library" title="切换概念索引" data-icon="leftPanel"></button>
+          <div class="group" id="modes">
+            <button data-action="focus"><span data-icon="focus"></span>局部</button>
+            <button data-action="map"><span data-icon="map"></span>全图</button>
+          </div>
+          <select id="level" title="地图层级" aria-label="地图层级" hidden></select>
+          <div class="spacer"></div>
+          <button data-action="back" id="back" title="回到上一个视野" data-icon="back" hidden></button>
+          <button data-action="details" title="切换详情" data-icon="rightPanel"></button>
+        </div>
+        <div id="trail" hidden></div>
+        <div id="empty" hidden></div>
+        <div class="tools bottom">
+          <div class="group">
+            <button data-action="minus" title="缩小" data-icon="minus"></button>
+            <button data-action="scale" title="还原到 100%" id="scale"></button>
+            <button data-action="plus" title="放大" data-icon="plus"></button>
+            <span class="sep"></span>
+            <button data-action="fit" title="适应画布 (F)" data-icon="fit"></button>
+          </div>
+          <div class="spacer"></div>
+          <div id="legend">
+            <span class="in">入向</span><span class="selected">选中</span><span class="out">出向</span>
+          </div>
+        </div>
+      </section>
+      <aside id="details"></aside>
+    </main>
+    <dialog id="dialog"></dialog>
+    <div id="message" role="status" hidden></div>
+  </body>
+</html>

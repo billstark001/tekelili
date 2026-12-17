@@ -1,0 +1,783 @@
+import { icon, type Icon } from './icons.js'
+import {
+  index,
+  project,
+  cardSize,
+  connector,
+  freeSpace,
+  pathBetween,
+  type Graph,
+  type Items,
+  type View,
+  type Row,
+  type Point,
+  type Line,
+  type Placement,
+} from './layout.js'
+import {
+  api,
+  dialog,
+  esc,
+  message,
+  modal,
+  preview,
+  source,
+  status,
+  undo,
+  type Snapshot,
+  type Operation,
+  type Check,
+} from './dialogs.js'
+
+const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
+const action = (name: string) => document.querySelector<HTMLButtonElement>(`[data-action="${name}"]`)!
+const main = document.querySelector('main')!
+const canvas = el('canvas'),
+  search = el<HTMLInputElement>('search'),
+  details = el('details')
+const level = el<HTMLSelectElement>('level')
+for (const button of document.querySelectorAll<HTMLElement>('[data-icon]')) {
+  button.innerHTML = icon(button.dataset.icon as Icon)
+  if (button.title) button.setAttribute('aria-label', button.title)
+}
+const narrow = () => window.innerWidth <= 760
+main.classList.toggle('hide-library', innerWidth <= 1100)
+main.classList.toggle('hide-details', narrow())
+
+let snapshot: Snapshot, graph: Graph, items: Items
+let scene: ReturnType<typeof project>
+let view: View
+let selected = '',
+  placement: string | null = null,
+  pathStart = ''
+let queryHits = new Set<string>(),
+  unplaced = false
+let camera = { x: 0, y: 0, k: 1 }
+const past: { view: View; camera: typeof camera; selected: string; placement: string | null }[] = []
+const issues = (c: Check) => !c.matches || !!c.warning
+const checks = (id: string) => snapshot.checks.filter((c) => c.id === id)
+const label = (id: string) => {
+  const item = items[id]
+  if (item?.type !== 'abstraction') return { name: id, code: id }
+  const parts = /^([a-zA-Z_][\w:.(), -]*?)\s+([\p{Script=Han}].*)$/u.exec(item.name)
+  return { name: parts?.[2] ?? item.name, code: parts?.[1] ?? id }
+}
+const button = (op: string, title: string, symbol: Icon, id = '', text = '') =>
+  `<button data-action="${op}" data-id="${esc(id)}" class="${text ? '' : 'plain'}" title="${esc(title)}" aria-label="${esc(title)}">${icon(symbol, 15)}${esc(text)}</button>`
+const uid = (prefix: string) => prefix + '-' + crypto.randomUUID().slice(0, 12)
+const attr = (id: string) => `data-id="${esc(id)}"`
+function dirty(): Operation[] {
+  const before = snapshot.items
+  const changes: Operation[] = []
+  for (const [id, item] of Object.entries(items)) {
+    if (item.type !== 'placement' || JSON.stringify(before[id]) === JSON.stringify(item)) continue
+    changes.push({ op: Object.hasOwn(before, id) ? 'update' : 'create', id, item })
+  }
+  for (const [id, item] of Object.entries(before)) {
+    if (item.type === 'placement' && !Object.hasOwn(items, id)) changes.push({ op: 'delete', id })
+  }
+  return changes
+}
+
+function header() {
+  const count = dirty().length
+  el('workspace').textContent = snapshot.workspace
+  el('revision').textContent = 'r' + snapshot.revision
+  el('revision').classList.toggle('dirty', !!count)
+  action('save').disabled = !count
+  el('save-label').textContent = count ? `保存布局 · ${count}` : '保存布局'
+  action('undo').disabled = !!count || snapshot.history.previous == null
+  action('undo').title = count ? '请先保存或放弃布局草稿' : '撤销上一批修改'
+  const failures = snapshot.checks.filter((c) => !c.matches)
+  const warnings = snapshot.checks.filter((c) => c.matches && c.warning)
+  const health = el('health')
+  health.innerHTML =
+    (failures.length ? `${failures.length} 处失配` : `${snapshot.checks.length} 处依据 · 无失配`) +
+    (warnings.length ? ' · ' + warnings.length + ' 处警告' : '') +
+    '<div class="spacer"></div>' +
+    icon('next', 14)
+  health.classList.toggle('issue', !!failures.length || !!warnings.length)
+  el('back').hidden = !past.length
+  action('map').classList.toggle('active', view.all)
+  action('focus').classList.toggle('active', !view.all)
+  const levels = [...new Set([0, view.level, ...graph.positions.map((p) => p.level)])].sort((a, b) => a - b)
+  level.hidden = levels.length < 2
+  level.innerHTML = levels.map((n) => `<option value="${n}">第 ${n} 层</option>`).join('')
+  level.value = String(view.level)
+  const trail = el('trail')
+  trail.hidden = !view.path && !pathStart
+  trail.innerHTML =
+    (view.path
+      ? `双向最短路径 · ${view.path.edges.length} 条关系`
+      : `从 ${esc(label(pathStart).name)} 出发，选择终点`) + button('clearPath', '取消路径', 'close')
+}
+
+function list() {
+  const term = search.value.trim().toLowerCase()
+  const rows = unplaced
+    ? graph.concepts.filter((c) => !graph.primary(c.id))
+    : term
+      ? [...graph.concepts, ...graph.relations, ...graph.notes]
+      : graph.concepts
+  queryHits = new Set()
+  const html: string[] = []
+  for (const row of rows) {
+    const { id } = row
+    const fields =
+      row.type === 'annotation'
+        ? [row.origin, row.content]
+        : [row.type === 'relation' ? row.predicate : row.name, row.description]
+    if (
+      term &&
+      ![id, ...fields, ...checks(id).map((c) => c.at)].some((s) => s.toLowerCase().includes(term))
+    )
+      continue
+    const target = row.type === 'annotation' ? row.target : id
+    if (term) {
+      queryHits.add(target)
+      const edge = items[target]
+      if (edge.type === 'relation') {
+        queryHits.add(edge.from)
+        queryHits.add(edge.to)
+      }
+    }
+    const { name, code } =
+      row.type === 'abstraction' ? label(id) : { name: fields[row.type === 'annotation' ? 1 : 0], code: id }
+    const degree = graph.links.get(id)?.length
+    const bad = checks(id).some(issues)
+    const glyph =
+      row.type === 'annotation'
+        ? 'note'
+        : row.type === 'relation'
+          ? 'branch'
+          : graph.primary(id)
+            ? 'cube'
+            : 'pin'
+    html.push(`<button class="result ${selected === target ? 'active' : ''}" data-action="visit" ${attr(id)}
+      title="${esc(fields[0] + ' · ' + id)}">${icon(glyph, 16)}
+      <span class="text"><span>${esc(name)}</span><code>${esc(code)}</code></span>
+      ${bad ? '<span class="flag">' + icon('warning', 13) + '</span>' : `<span class="degree">${degree ?? ''}</span>`}</button>`)
+  }
+  el('all').textContent = term && !unplaced ? '命中 ' + html.length : '全部 ' + graph.concepts.length
+  el('unplaced').textContent = '未放置 ' + graph.concepts.filter((c) => !graph.primary(c.id)).length
+  el('all').classList.toggle('active', !unplaced)
+  el('unplaced').classList.toggle('active', unplaced)
+  el('results').innerHTML = html.join('') || '<p class="hint">没有符合条件的概念。</p>'
+}
+
+function currentRow() {
+  const rows = scene.groups.get(selected)
+  return (
+    rows?.find((p) => p.id === placement) ??
+    rows?.find((p) => p.id === graph.primary(selected)?.id) ??
+    rows?.[0]
+  )
+}
+function evidence(id: string) {
+  return checks(id)
+    .map(
+      (c) => `<button class="ref" data-action="source" ${attr(id)} data-index="${c.sourceIndex}">
+    <span class="row">${icon(c.source.path.toLowerCase().endsWith('.md') ? 'file' : 'code', 15)}<code>${esc(c.at)}</code>${icon('next', 14)}</span>
+    ${status(c)}</button>`,
+    )
+    .join('')
+}
+function endpoint(id: string) {
+  return `<button class="clip" data-action="visit" ${attr(id)} title="${esc(id)}">${esc(label(id).name)}</button>`
+}
+function inspector() {
+  const item = items[selected]
+  details.scrollTop = 0
+  if (!item || (item.type !== 'abstraction' && item.type !== 'relation')) {
+    details.innerHTML = `<div class="panel-head">详情 ${button('details', '关闭详情', 'close')}</div><p>选择概念或关系以查看详情。</p>`
+    return
+  }
+  const concept = item.type === 'abstraction'
+  const notes = graph.notes.filter((n) => n.target === selected)
+  const links = graph.links.get(selected) ?? []
+  const row = currentRow()
+  placement = row?.id ?? null
+  const copies = graph.positions.filter((p) => p.target === selected)
+  const isMain = copies.find((p) => p.id === placement)?.primary
+  const title = concept ? label(selected).name : item.predicate
+  const idLine = concept ? label(selected).code : selected
+  const count = checks(selected).length
+  details.innerHTML = `<div class="panel-head"><span class="row">${icon(concept ? 'cube' : 'branch', 16)}${concept ? '概念详情' : '关系详情'}</span>
+    <div class="row">${concept ? button('edit', '编辑概念', 'edit') : ''}${button('details', '关闭详情', 'close')}</div></div>
+    <h1>${esc(title)}</h1><div class="identity"><code>${esc(idLine)}</code>
+    ${idLine !== selected ? `<small>· ID ${esc(selected)}</small>` : ''}</div>
+    ${concept ? '' : `<div class="line">${endpoint(item.from)}${icon('arrow')}${endpoint(item.to)}</div>`}
+    ${item.description ? `<p>${esc(item.description)}</p>` : ''}
+    ${
+      concept
+        ? `<div class="actions">${button('visit', '聚焦此概念', 'focus', selected, '聚焦')}
+      ${button('path', '选择路径起点', 'path', selected, '追踪路径')}
+      ${
+        row?.id
+          ? button(
+              'position',
+              '管理位置',
+              'pin',
+              selected,
+              copies.length > 1 ? '位置 × ' + copies.length : '位置',
+            )
+          : button('place', '放到当前层', 'pin', selected, '放置')
+      }</div>`
+        : ''
+    }
+    <div class="block"><h3>原文依据 <small>${count}</small></h3>
+      ${evidence(selected) || '<small>尚未登记原文</small>'}</div>
+    ${
+      links.length
+        ? `<div class="block"><h3>关联概念 <small>${links.length}</small></h3>
+      ${links
+        .map(
+          ({ other, edge, dir }) => `<div class="line ${dir}"><span class="dir">${icon('arrow', 16)}</span>
+      ${endpoint(other)}<button class="verb" data-action="edge" ${attr(edge.id)}
+      title="${esc(edge.id + ' · ' + edge.description)}">${esc(edge.predicate)}</button></div>`,
+        )
+        .join('')}</div>`
+        : ''
+    }
+    <div class="block"><h3>备注 <small>${notes.length}</small><div class="spacer"></div>
+      ${button('addNote', '添加备注', 'plus')}</h3>${
+        notes
+          .map(
+            (n) => `<div class="note" data-note="${esc(n.id)}">
+      <div class="row">${esc(n.origin)}${button('editNote', '编辑备注', 'edit', n.id)}</div>
+      ${n.rule ? `<small>规则 · ${esc(n.rule)}</small>` : ''}<p>${esc(n.content)}</p>${evidence(n.id)}</div>`,
+          )
+          .join('') || '<small>暂无备注</small>'
+      }</div>
+    ${concept ? `<p class="muted"><small>${row?.id ? `第 ${view.level} 层 · ${isMain ? '主位置' : '副位置'} · ${esc(row.id)}` : '临时显示 · 拖动即可放置'}</small></p>` : ''}`
+}
+
+function direction(id: string) {
+  if (id === selected || view.path?.nodes.includes(id)) return 'selected'
+  return graph.links.get(selected)?.find((link) => link.other === id)?.dir ?? ''
+}
+function edgeSvg(line: Line, offset: number) {
+  const { edge } = line
+  const color =
+    edge.id === selected || view.path?.edges.includes(edge.id)
+      ? 'selected'
+      : edge.from === selected
+        ? 'out'
+        : edge.to === selected
+          ? 'in'
+          : ''
+  const { d, mx, my } = connector(line, offset)
+  const width = Math.min(Array.from(edge.predicate).length * 12 + 18, 116)
+  return `<g data-action="edge" ${attr(edge.id)} class="edge ${color} ${queryHits.has(edge.id) ? 'matched' : ''}">
+    <title>${esc(edge.id + ' · ' + edge.predicate + ' ' + edge.description)}</title>
+    <path class="hit" d="${d}"/><path class="curve" d="${d}" marker-end="url(#arrow-${color})"/>
+    <g class="edge-label" transform="translate(${mx},${my})">
+    <rect x="${-width / 2}" y="-11" width="${width}" height="22" rx="6"/>
+    <text y="4" text-anchor="middle">${esc(edge.predicate.length > 8 ? edge.predicate.slice(0, 7) + '…' : edge.predicate)}</text></g></g>`
+}
+const markers =
+  '<defs>' +
+  ['', 'in', 'out', 'selected']
+    .map(
+      (name, i) =>
+        `<marker id="arrow-${name}" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" stroke="${['#afb5c7', '#64afa6', '#d9a862', '#623ee7'][i]}" stroke-width="1.5" fill="none"/></marker>`,
+    )
+    .join('') +
+  '</defs>'
+function draw() {
+  const groups = Map.groupBy(scene.lines, ({ a, b }) =>
+    JSON.stringify([a.id ?? a.target, b.id ?? b.target].sort()),
+  )
+  el('edges').innerHTML =
+    markers +
+    [...groups.values()]
+      .flatMap((lines) => lines.map((line, i) => edgeSvg(line, (i - (lines.length - 1) / 2) * 30)))
+      .join('')
+  el('nodes').innerHTML = scene.shown
+    .map(({ target: id, center: [x, y], size: [w, h], id: pid }, i) => {
+      const { name, code } = label(id)
+      const color = direction(id)
+      const hidden = graph.links
+        .get(id)!
+        .filter((l) => !scene.lines.some((line) => line.edge === l.edge)).length
+      const expanded = view.expanded.has(id)
+      const glyph =
+        color === 'selected' ? 'focus' : color === 'in' ? 'branch' : color === 'out' ? 'code' : 'cube'
+      return `<button class="node ${color} ${pid ? '' : 'temporary'} ${queryHits.has(id) ? 'matched' : ''}" data-action="select"
+      ${attr(id)} data-row="${i}" title="${esc(name + ' · ' + code)}" style="left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px">
+      <span class="tile">${icon(glyph, 20)}</span><span class="text"><span>${esc(name)}</span><code>${esc(code)}</code></span>
+      ${
+        !view.all && (hidden || expanded)
+          ? `<span class="expand" data-action="expand" ${attr(id)}
+        title="${expanded ? '折叠' : '展开相邻概念'}">${expanded ? '−' : '+' + hidden}</span>`
+          : ''
+      }
+      ${checks(id).some(issues) ? '<span class="flag">' + icon('warning', 14) + '</span>' : ''}</button>`
+    })
+    .join('')
+  el('empty').hidden = !!scene.shown.length
+  el('empty').innerHTML = graph.concepts.length
+    ? '本层没有位置<br>从概念索引选择后放置'
+    : '从第一个概念开始<br>' + button('new', '新建概念', 'plus', '', '新建概念')
+}
+
+function transform() {
+  const { x, y, k } = camera
+  el('world').style.transform = `translate(${x}px,${y}px) scale(${k})`
+  canvas.style.backgroundSize = (k < 0.65 ? 40 : 22) * k + 'px ' + (k < 0.65 ? 40 : 22) * k + 'px'
+  canvas.style.backgroundPosition = `${x}px ${y}px`
+  canvas.classList.toggle('far', k < 0.58)
+  el('scale').textContent = Math.round(k * 100) + '%'
+}
+function fit() {
+  if (!scene?.shown.length) return
+  const bounds = (dim: number) => {
+    const lo = Math.min(...scene.shown.map((p) => p.center[dim] - p.size[dim] / 2))
+    const hi = Math.max(...scene.shown.map((p) => p.center[dim] + p.size[dim] / 2))
+    return { mid: (lo + hi) / 2, span: hi - lo }
+  }
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight
+  const x = bounds(0),
+    y = bounds(1)
+  const k = Math.max(0.08, Math.min(1.12, (w - 66) / x.span, (h - 172) / y.span))
+  camera = { x: w / 2 - k * x.mid, y: h / 2 - k * y.mid, k }
+  transform()
+}
+function zoom(k: number, x = canvas.clientWidth / 2, y = canvas.clientHeight / 2) {
+  k = Math.max(0.08, Math.min(3, k))
+  camera = { x: x - ((x - camera.x) * k) / camera.k, y: y - ((y - camera.y) * k) / camera.k, k }
+  transform()
+}
+function render(refit = true) {
+  scene = project(graph, view)
+  header()
+  list()
+  draw()
+  inspector()
+  if (refit) fit()
+  else transform()
+}
+
+function remember() {
+  past.push(structuredClone({ view, camera, selected, placement }))
+  if (past.length > 32) past.shift()
+}
+function focus(id: string) {
+  selected = id
+  const primary = graph.primary(id)
+  placement = primary?.id ?? null
+  view = {
+    root: id,
+    level: primary?.level ?? view?.level ?? 0,
+    expanded: new Set([id]),
+    all: false,
+    path: null,
+  }
+}
+function visit(id: string) {
+  const item = items[id]
+  if (!item) return
+  if (item.type === 'annotation' || item.type === 'placement') {
+    visit(item.target)
+    if (item.type === 'annotation') showDetails()
+    for (const note of details.querySelectorAll<HTMLElement>('.note')) {
+      if (note.dataset.note === id) note.scrollIntoView({ block: 'nearest' })
+    }
+    return
+  }
+  if (innerWidth <= 1100) main.classList.add('hide-library')
+  if (pathStart && item.type === 'abstraction') {
+    const route = pathBetween(graph, pathStart, id)
+    if (!route) return message('这两个概念之间没有已登记的路径')
+    remember()
+    focus(pathStart)
+    view.expanded.clear()
+    view.path = route
+    pathStart = ''
+    selected = id
+  } else {
+    remember()
+    focus(item.type === 'relation' ? item.from : id)
+    selected = id
+  }
+  if (!narrow() || item.type === 'relation') showDetails()
+  render()
+}
+
+async function load(after?: string) {
+  const data = await api<Snapshot>('state')
+  snapshot = data
+  items = Object.assign(Object.create(null), snapshot.items)
+  graph = index(items)
+  past.length = 0
+  pathStart = ''
+  if (after && graph.links.has(after)) focus(after)
+  else if (!view || !graph.links.has(view.root)) focus(graph.home)
+  else {
+    if (!Object.hasOwn(items, selected)) selected = view.root
+    if (view.path) view.path = pathBetween(graph, view.root, view.path.nodes.at(-1)!)
+  }
+  render()
+}
+async function saved(after?: string) {
+  dialog.close()
+  try {
+    await load(after)
+    message('已保存 · r' + snapshot.revision)
+  } catch (err) {
+    message('图已写入，请重新读取。' + String(err))
+  }
+}
+
+// Layout gestures accumulate a draft. Text edits have their own explicit
+// preview; neither batch copies unrelated visible evidence into inputs.
+function edit(kind: string, id: string) {
+  if (dirty().length) return message('请先保存布局，或重新读取以放弃布局草稿。')
+  const create = kind === 'new' || kind === 'addNote'
+  const note = kind === 'editNote' || kind === 'addNote'
+  const old = !create ? items[id] : undefined
+  const first = old?.type === 'annotation' ? old.origin : old?.type === 'abstraction' ? old.name : ''
+  const second =
+    old?.type === 'annotation' ? old.content : old?.type === 'abstraction' ? old.description : ''
+  const title = (create ? '新建' : '编辑') + (note ? '备注' : '概念')
+  const rule = old?.type === 'annotation' ? old.rule : undefined
+  modal(
+    title,
+    `<label>${note ? '出处' : '名称'}<input name="first" required value="${esc(first)}"></label>
+    <label>${note ? '内容' : '说明'}<textarea name="second" ${note ? 'required' : ''}>${esc(second)}</textarea></label>
+    ${rule ? `<label class="row"><input name="take" type="checkbox" required>接管规则 ${esc(rule)} 的备注，改为人工维护</label>` : ''}
+    ${old?.sources?.length ? '<small>改动正文会复核此对象的全部依据。</small>' : ''}`,
+    '预览更改',
+    async (form) => {
+      const a = String(form.get('first')).trim(),
+        b = String(form.get('second')).trim()
+      if (!a || (note && !b)) throw Error('请填写必填项')
+      const key = create ? uid(note ? 'note' : 'concept') : id
+      const item = note
+        ? { ...old, type: 'annotation' as const, target: selected, origin: a, content: b, rule: undefined }
+        : { ...old, type: 'abstraction' as const, name: a, description: b }
+      await preview(snapshot.revision, [{ op: create ? 'create' : 'update', id: key, item }], () =>
+        saved(kind === 'new' ? key : undefined),
+      )
+    },
+  )
+}
+function draft(refit = true) {
+  graph = index(items)
+  render(refit)
+}
+function place(center?: Point) {
+  const current = currentRow()
+  const spot = center ?? current?.center ?? [0, 0]
+  const existing = graph.positions.filter((p) => p.level === view.level)
+  const primary = !graph.primary(selected)
+  placement = uid('pos')
+  items[placement] = {
+    type: 'placement',
+    target: selected,
+    center: freeSpace(existing, spot),
+    size: cardSize,
+    level: view.level,
+    primary,
+  }
+  draft()
+}
+function positionDialog() {
+  const id = placement
+  if (!id) return
+  const old = items[id] as Placement
+  const others = graph.positions.filter((p) => p.target === selected && p.id !== id)
+  const field = (name: string, title: string, value: number, min = 0) =>
+    `<label>${title}<input type="number" required step="any" name="${name}" min="${min}" value="${value}"></label>`
+  modal(
+    '管理位置',
+    `<p>${esc(label(selected).name)} · ${esc(id)}</p><div class="row">
+    ${field('level', '层级', old.level)}${field('width', '宽度', old.size[0], 1)}${field('height', '高度', old.size[1], 1)}</div>
+    <label class="row"><input name="primary" type="checkbox" ${old.primary ? 'checked disabled' : ''}>设为主位置</label>
+    <p>移动或移除位置会保留概念及其关系。</p>
+    <div class="actions"><button type="button" data-action="duplicate">${icon('plus')}再放一处</button>
+    <button type="button" class="danger" data-action="remove">${icon('remove')}移除此处</button></div>`,
+    '更新布局',
+    (form) => {
+      const n = Number(form.get('level'))
+      if (!Number.isInteger(n) || n > 4294967295) throw Error('层级需要非负整数')
+      if (form.has('primary'))
+        for (const p of others) items[p.id] = { ...(items[p.id] as Placement), primary: false }
+      items[id] = {
+        ...old,
+        primary: old.primary || form.has('primary'),
+        level: n,
+        size: [Number(form.get('width')), Number(form.get('height'))],
+      }
+      view.level = n
+      draft()
+    },
+  )
+}
+function removePosition() {
+  if (!placement) return
+  const old = items[placement] as Placement
+  delete items[placement]
+  const next = graph.positions.find((p) => p.target === selected && p.id !== placement)
+  if (old.primary && next) items[next.id] = { ...(items[next.id] as Placement), primary: true }
+  placement = null
+  if (view.all && !next) focus(selected)
+  draft()
+}
+function review() {
+  const rows = snapshot.checks
+    .slice()
+    .sort((a, b) => Number(a.matches) - Number(b.matches) || Number(issues(b)) - Number(issues(a)))
+  modal(
+    '已登记的依据',
+    `<p>共 ${rows.length} 处，${rows.filter(issues).length} 处待核对。匹配只说明原位置内容一致，未核对解释和新增分支。</p>
+    <div class="scroll">${rows
+      .map(
+        (c) => `<button class="ref" data-action="reviewItem" ${attr(c.id)}>
+      <span class="row"><b>${esc(c.id)}</b><code>${esc(c.at)}</code></span>${status(c)}</button>`,
+      )
+      .join('')}</div>`,
+  )
+}
+function showDetails() {
+  main.classList.remove('hide-details')
+  if (narrow()) main.classList.add('hide-library')
+}
+function toggle(name: string) {
+  main.classList.toggle('hide-' + name)
+  if (narrow() && !main.classList.contains('hide-' + name))
+    main.classList.add(name === 'library' ? 'hide-details' : 'hide-library')
+}
+
+async function run(button: HTMLElement) {
+  const { action: op, id = '' } = button.dataset
+  if (!snapshot) return load()
+  switch (op) {
+    case 'reload':
+      if (dirty().length)
+        return modal('放弃未保存的布局？', '<p>重新读取工作区会丢弃当前草稿。</p>', '放弃并刷新', () =>
+          load(),
+        )
+      await load()
+      message('已重新读取工作区')
+      break
+    case 'save':
+      await preview(snapshot.revision, dirty(), () => saved())
+      break
+    case 'undo':
+      undo(snapshot, () => saved())
+      break
+    case 'review':
+      review()
+      break
+    case 'reviewItem':
+      dialog.close()
+      visit(id)
+      showDetails()
+      break
+    case 'library':
+    case 'details':
+      toggle(op)
+      break
+    case 'list':
+    case 'unplaced':
+      unplaced = op === 'unplaced'
+      list()
+      draw()
+      break
+    case 'visit':
+      visit(id)
+      break
+    case 'select':
+    case 'edge':
+      if (pathStart && op === 'select') return visit(id)
+      selected = id
+      placement = scene.shown[Number(button.dataset.row)]?.id ?? null
+      showDetails()
+      list()
+      draw()
+      inspector()
+      break
+    case 'source': {
+      const check = checks(id).find((c) => c.sourceIndex === Number(button.dataset.index))
+      if (check) await source(snapshot, check)
+      break
+    }
+    case 'back': {
+      const prev = past.pop()
+      if (prev) {
+        ;({ view, camera, selected, placement } = prev)
+        pathStart = ''
+        render(false)
+      }
+      break
+    }
+    case 'path':
+      pathStart = selected
+      view.path = null
+      header()
+      if (narrow()) main.classList.add('hide-details')
+      break
+    case 'clearPath':
+      pathStart = ''
+      view.path = null
+      view.expanded.add(view.root)
+      render()
+      break
+    case 'expand':
+      remember()
+      if (view.expanded.has(id)) view.expanded.delete(id)
+      else view.expanded.add(id)
+      selected = id
+      placement = null
+      render()
+      break
+    case 'focus':
+      if (selected) visit(selected)
+      break
+    case 'map':
+      remember()
+      view.all = true
+      view.path = null
+      pathStart = ''
+      render()
+      break
+    case 'scale':
+      zoom(1)
+      break
+    case 'minus':
+      zoom(camera.k / 1.2)
+      break
+    case 'plus':
+      zoom(camera.k * 1.2)
+      break
+    case 'fit':
+      fit()
+      break
+    case 'edit':
+    case 'new':
+    case 'editNote':
+    case 'addNote':
+      edit(op, id || selected)
+      break
+    case 'position':
+      positionDialog()
+      break
+    case 'remove':
+      dialog.close()
+      removePosition()
+      break
+    case 'duplicate':
+      dialog.close()
+      place()
+      break
+    case 'place':
+      place()
+      break
+  }
+}
+document.addEventListener('click', (event) => {
+  const button = (event.target as Element).closest<HTMLElement>('[data-action]')
+  if (button)
+    run(button).catch((err) =>
+      modal('操作未完成', `<p>${esc(String(err))}</p><p>请重新读取工作区后复核。本次草稿尚未提交。</p>`),
+    )
+})
+level.onchange = () => {
+  remember()
+  view.level = Number(level.value)
+  view.all = true
+  view.path = null
+  pathStart = ''
+  render()
+}
+search.oninput = () => {
+  list()
+  draw()
+}
+document.addEventListener('keydown', (e) => {
+  if (dialog.open || !snapshot) return
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault()
+    main.classList.remove('hide-library')
+    if (narrow()) main.classList.add('hide-details')
+    search.focus()
+    search.select()
+  } else if (e.target === search) {
+    if (e.key === 'Enter') el('results').querySelector('button')?.click()
+  } else if (e.key === 'f') fit()
+  else if (e.key === 'Escape') {
+    if (pathStart || view.path) action('clearPath').click()
+    else if (narrow()) main.classList.add('hide-library', 'hide-details')
+    else if (innerWidth <= 1100) main.classList.add('hide-library')
+  }
+})
+canvas.addEventListener(
+  'wheel',
+  (e) => {
+    e.preventDefault()
+    const rect = canvas.getBoundingClientRect()
+    zoom(camera.k * Math.exp(-e.deltaY * 0.002), e.clientX - rect.x, e.clientY - rect.y)
+  },
+  { passive: false },
+)
+canvas.addEventListener('pointerdown', (e) => {
+  const hit = e.target as Element
+  if (e.button !== 0 || !e.isPrimary || hit.closest('.tools,#trail,#empty,.expand,.edge')) return
+  if (innerWidth <= 1100) main.classList.add('hide-library')
+  if (narrow()) main.classList.add('hide-details')
+  const node = hit.closest<HTMLElement>('.node')
+  const row: Row | undefined = node ? scene.shown[Number(node.dataset.row)] : undefined
+  const start = row?.center
+  const initial = { ...camera }
+  let moved = false
+  canvas.onpointermove = (event) => {
+    if (event.pointerId !== e.pointerId) return
+    const dx = event.clientX - e.clientX,
+      dy = event.clientY - e.clientY
+    if (!moved && Math.hypot(dx, dy) < 4) return
+    if (!moved) {
+      moved = true
+      canvas.setPointerCapture(e.pointerId)
+      canvas.classList.add('drag')
+    }
+    if (row && start) {
+      row.center = [Math.round(start[0] + dx / camera.k), Math.round(start[1] + dy / camera.k)]
+      draw()
+    } else {
+      camera.x = initial.x + dx
+      camera.y = initial.y + dy
+      transform()
+    }
+  }
+  function finish(ev: PointerEvent) {
+    canvas.onpointermove = null
+    window.removeEventListener('pointerup', finish)
+    window.removeEventListener('pointercancel', finish)
+    canvas.classList.remove('drag')
+    if (!moved || !row) return
+    if (ev.type !== 'pointercancel') {
+      selected = row.target
+      placement = row.id ?? uid('pos')
+      items[placement] = row.id
+        ? { ...(items[row.id] as Placement), center: row.center }
+        : {
+            type: 'placement',
+            target: selected,
+            size: row.size,
+            center: row.center,
+            level: view.level,
+            primary: !graph.primary(selected),
+          }
+    }
+    draft(false)
+  }
+  window.addEventListener('pointerup', finish)
+  window.addEventListener('pointercancel', finish)
+})
+window.addEventListener('beforeunload', (e) => {
+  if (snapshot && dirty().length) e.preventDefault()
+})
+new ResizeObserver(fit).observe(canvas)
+load().catch((err) => modal('无法打开地图', `<p>${esc(String(err))}</p>`))

@@ -633,3 +633,37 @@ fn custom_graph_and_its_lock_are_excluded_from_sources() {
         );
     }
 }
+
+#[test]
+fn anchor_warns_about_missing_relocation_context_without_changing_the_reference() {
+    let ws = Workspace::init();
+    fs::write(
+        ws.0.path().join("a.md"),
+        "# Title\n\nText\n\n---\nBody\n}\nEnd\n",
+    )
+    .unwrap();
+    for (line, weak) in [
+        ("1", true),
+        ("3", false),
+        ("6", true),
+        ("7", false),
+        ("8", true),
+    ] {
+        let out = ws.run(&["anchor", "a.md", line], None);
+        assert!(out.status.success());
+        let source: Value = serde_json::from_slice(&out.stdout).unwrap();
+        let warning = String::from_utf8(out.stderr).unwrap();
+        assert_eq!(source.get("context_sha256").is_none(), weak);
+        if weak {
+            assert!(warning.contains(&format!("a.md:{line}: no usable context")));
+            assert!(warning.contains("rebind manually"));
+        } else {
+            assert!(warning.is_empty());
+        }
+        let mut create = node(&format!("line-{line}"));
+        create["item"]["sources"] = json!([source]);
+        ws.ok(&["apply", "--preview"], Some(batch(0, vec![create])));
+    }
+    let whole = ws.run(&["anchor", "a.md"], None);
+    assert!(whole.status.success() && whole.stderr.is_empty());
+}

@@ -168,7 +168,14 @@ fn main() -> Result<()> {
                 columns: columns.map(|c| [c[0], c[1]]),
                 ..Default::default()
             };
-            json!(source.capture(&root, &file)?)
+            let captured = source.capture(&root, &file)?;
+            if captured.start.is_some() && captured.context_sha256.is_none() {
+                eprintln!(
+                    "warning: {}: no usable context for relocation. The original range can still be checked. Choose a range with meaningful neighboring lines or rebind manually if it moves.",
+                    captured.location()
+                );
+            }
+            json!(captured)
         }
         cmd => {
             let data = store::read(&file)?;
