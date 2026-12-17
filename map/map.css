@@ -343,6 +343,7 @@ kbd {
   color: #686d7f;
 }
 #canvas {
+  container-type: inline-size;
   flex: 1;
   min-width: 0;
   position: relative;
@@ -948,7 +949,14 @@ main.hide-details #details {
     justify-content: center;
   }
 }
-.far .edge-label {
+.far .region button {
+  font-size: 27px;
+  padding: 7px 13px;
+}
+.far .edge.ambiguous .edge-label > * {
+  transform: scale(2);
+}
+.far .edge:not(.ambiguous) .edge-label {
   display: none;
 }
 .far .node .text code,
@@ -956,7 +964,7 @@ main.hide-details #details {
   display: none;
 }
 .far .node .text span {
-  font-size: 20px;
+  font-size: 27px;
   white-space: normal;
   line-height: 1.3;
   display: -webkit-box;
@@ -985,6 +993,7 @@ main.hide-details #details {
 }
 .region button {
   position: absolute;
+  z-index: 1;
   top: 10px;
   left: 13px;
   background: #f8f9fc;
@@ -1064,4 +1073,94 @@ main.hide-details #details {
 .node.grouped .flag {
   top: 6px;
   bottom: auto;
+}
+
+/* Derived bundles keep a separate stroke and a link to their original edges. */
+.edge.summary .curve {
+  stroke-dasharray: 6 4;
+}
+.edge.summary rect {
+  stroke: currentColor;
+  stroke-dasharray: 4 3;
+}
+.edge.matched text {
+  fill: var(--purple);
+}
+.tools > button[data-action='relations'] {
+  width: auto;
+  padding: 0 12px;
+  color: #565c70;
+  font-size: 12px;
+}
+.original {
+  display: grid;
+  justify-content: stretch;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.5;
+  gap: 4px;
+  padding: 10px;
+}
+.original .condition {
+  color: #606779;
+  font-size: 12px;
+  font-weight: 400;
+}
+.original.matched,
+.offscreen.matched {
+  border-color: #b6a2ff;
+  color: var(--purple);
+  background: var(--soft);
+}
+.actions [data-action='locate'] {
+  white-space: normal;
+  text-align: left;
+}
+.offscreen {
+  position: absolute;
+  border-color: #cbd0df;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  color: #53596e;
+  max-width: min(215px, 40%);
+  font-size: 12px;
+  min-height: 29px;
+}
+.offscreen span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.offscreen.left,
+.offscreen.right {
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: min(195px, 31%);
+}
+.offscreen.left {
+  left: 8px;
+}
+.offscreen.right {
+  right: 8px;
+}
+.offscreen.top,
+.offscreen.bottom {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.offscreen.top {
+  top: 62px;
+}
+.offscreen.bottom {
+  bottom: 62px;
+}
+@container (max-width: 540px) {
+  #legend {
+    display: none;
+  }
+}
+
+.edge.ambiguous text,
+#details .notice {
+  fill: #ac640b;
+  color: #ac640b;
 }

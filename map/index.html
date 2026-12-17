@@ -47,6 +47,7 @@
           <svg id="edges" xmlns="http://www.w3.org/2000/svg"></svg>
           <div id="nodes"></div>
         </div>
+        <div id="outside"></div>
         <div class="tools top">
           <button data-action="library" title="切换概念索引" data-icon="leftPanel"></button>
           <div class="group" id="modes">
@@ -70,6 +71,11 @@
             <button data-action="fit" title="适应画布 (F)" data-icon="fit"></button>
           </div>
           <div class="spacer"></div>
+          <button
+            data-action="relations"
+            title="查看直接关系、区域汇总、内部关系和归属未定的原边"
+            hidden
+          ></button>
           <div id="legend">
             <span class="in">入向</span><span class="selected">选中</span><span class="out">出向</span>
           </div>

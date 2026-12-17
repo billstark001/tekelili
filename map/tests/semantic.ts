@@ -2,29 +2,131 @@
 import assert from 'node:assert/strict'
 import { copyFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import type { Locator } from 'playwright'
 import { cli, root, repo, run } from './driver.ts'
 
 await run(async (page, url) => {
   const graph = join(root, '.tekelili/graph.json')
   mkdirSync(join(root, '.tekelili'))
   copyFileSync(join(repo, 'map/tekelili.json'), graph)
+  mkdirSync(join(root, 'src'))
+  copyFileSync(join(repo, 'src/store.rs'), join(root, 'src/store.rs'))
+  copyFileSync(join(repo, 'src/main.rs'), join(root, 'src/main.rs'))
+  mkdirSync(join(root, 'tests'))
+  copyFileSync(join(repo, 'tests/cli.rs'), join(root, 'tests/cli.rs'))
   const before = readFileSync(graph)
   const card = (id: string) => page.locator(`#nodes .node[data-id="${id}"]`)
   const level = (n: number) =>
     page.locator(`#level option[value="${n}"]:checked`).waitFor({ state: 'attached' })
+  const direct = (id: string) => page.locator(`#edges .edge:not(.summary)[data-id="${id}"]`)
+  const summary = (id: string) => page.locator(`#edges .summary[data-ids~="${id}"]`)
+  const dash = (edge: Locator) =>
+    edge.locator('.curve').evaluate((path) => getComputedStyle(path).strokeDasharray)
+  const panel = page.locator('#details')
+  const details = panel.locator('h1')
+  const endpoints = () => panel.locator('.line .clip').allInnerTexts()
+  const summaryIds = () =>
+    panel
+      .locator('[data-kind="summary"] .original')
+      .evaluateAll((rows) => rows.map((r) => r.getAttribute('data-id')))
+  const original = (id: string) => panel.locator(`[data-action="edge"][data-id="${id}"]`)
 
   await page.goto(url)
   await level(0)
   const search = page.getByRole('searchbox')
+  // The direct call and the seven projected calls have the same visible endpoints.
+  const calls = summary('dispatch')
+  assert.equal(await dash(direct('cli-kernel')), 'none')
+  assert.notEqual(await dash(calls), 'none')
+  assert.equal(await calls.locator('.edge-label text').textContent(), '调用 ×7')
+  await direct('cli-kernel').locator('.edge-label').click()
+  assert.deepEqual(await endpoints(), ['命令入口', '图内核'])
+  await calls.locator('.edge-label').click()
+  assert.equal(await details.innerText(), '命令入口 → 图内核')
+  assert.deepEqual((await summaryIds()).sort(), [
+    'anchor',
+    'dispatch',
+    'hits',
+    'neighbors',
+    'notechecks',
+    'paths',
+    'report',
+  ])
+
+  // Drag empty space above the cards until the right column leaves the canvas.
+  const canvas = await page.locator('#canvas').boundingBox()
+  const cliBox = await card('cli').boundingBox()
+  assert.ok(canvas && cliBox)
+  const start = canvas.x + canvas.width / 5
+  const end = start + Math.ceil(canvas.x + canvas.width - cliBox.x) + 10
+  const yPan = (canvas.y + cliBox.y) / 2
+  const pan = async (from: number, to: number) => {
+    await page.mouse.move(from, yPan)
+    await page.mouse.down()
+    await page.mouse.move(to, yPan, { steps: 5 })
+    await page.mouse.up()
+  }
+  const hints = page.locator('#outside [data-action="outside"]')
+  assert.equal(await hints.count(), 0)
+  await pan(start, end)
+  await page.locator('#outside [data-side="right"]').click()
+  assert.equal(await original('map-cli').count(), 1)
+  await pan(end, start)
+  assert.equal(await hints.count(), 0)
+  assert.deepEqual(await card('cli').boundingBox(), cliBox)
+
   await search.fill('撤销')
   assert.equal(await page.locator('#nodes .matched').count(), 4)
   assert.equal(await page.locator('#edges .matched[data-id="map-cli"]').count(), 1)
   await card('kernel').locator('.drill').click()
   await level(1)
   assert.equal(await page.locator('#nodes .matched[data-id="write"]').count(), 1)
+
+  // The preview and publication checks point to different underlying callers.
+  const checks = summary('precheck')
+  await search.fill('precheck')
+  assert.equal(await checks.locator('.edge-label text').textContent(), '调用 1/2')
+  await checks.locator('.edge-label').click()
+  assert.equal(await details.innerText(), '串行写入 → 原文引用')
+  assert.deepEqual(await summaryIds(), ['precheck', 'recheck'])
+  assert.equal(await panel.locator('.original.matched').getAttribute('data-id'), 'precheck')
+  await original('precheck').click()
+  assert.deepEqual(await endpoints(), ['串行写入', '写入复核'])
+  assert.match(await panel.innerText(), /预览逐条核对/)
+  await panel.locator('.ref[data-id="precheck"]').click()
+  assert.match(await page.locator('#dialog[open] pre').innerText(), /source.check\(root, path\)/)
+  await page.keyboard.press('Escape')
+  await checks.locator('.edge-label').click()
+  await original('recheck').click()
+  assert.deepEqual(await endpoints(), ['原子发布', '写入复核'])
+  await panel.locator('.ref[data-id="recheck"]').first().click()
+  assert.match(await page.locator('#dialog[open] pre').innerText(), /content changed/)
+  await page.keyboard.press('Escape')
+  await search.fill('撤销')
+
   await card('write').locator('.drill').click()
   await level(2)
   assert.equal(await page.locator('#nodes .matched[data-id="publish"]').count(), 1)
+  for (const id of ['dispatch', 'commit']) assert.equal(await dash(direct(id)), 'none')
+  await direct('commit').locator('.edge-label').click()
+  assert.deepEqual(await endpoints(), ['串行写入', '原子发布'])
+  await search.fill('dispatch')
+  const remote = page.locator('#outside .matched').filter({ hasText: '来自 命令入口' })
+  await remote.click()
+  await original('dispatch').click()
+  assert.deepEqual(await endpoints(), ['命令入口', '串行写入'])
+  const publishBox = await card('publish').boundingBox()
+  await remote.click()
+  await panel.locator('[data-action="locate"][data-id="pos-cli"]').click()
+  await level(0)
+  assert.equal(await details.innerText(), '命令入口')
+  await page.locator('#back').click()
+  await level(2)
+  assert.deepEqual(await card('publish').boundingBox(), publishBox)
+  assert.equal(await search.inputValue(), 'dispatch')
+  assert.equal(await remote.count(), 1)
+  assert.deepEqual(readFileSync(graph), before, '平移、查看汇总、打开依据、定位和返回不写入图')
+
   await page.getByRole('button', { name: '全图', exact: true }).click()
   await level(0)
   await search.fill('原子发布')
@@ -38,7 +140,6 @@ await run(async (page, url) => {
 
   const publish = card('publish')
   await publish.click()
-  const details = page.locator('#details h1')
   const origin = await publish.boundingBox()
   assert.ok(origin)
   await page.mouse.wheel(0, 560)

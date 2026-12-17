@@ -17,6 +17,8 @@ import {
   type Row,
   type Point,
   type Line,
+  type Edge,
+  outsideGroups,
   type Placement,
 } from './layout.js'
 import {
@@ -196,6 +198,7 @@ function inspector() {
     return
   }
   const concept = item.type === 'abstraction'
+  const ambiguous = !concept && scene.lines.some((l) => l.ambiguous && l.edge.id === selected)
   const notes = graph.notes.filter((n) => n.target === selected)
   const links = graph.links.get(selected) ?? []
   const row = currentRow()
@@ -203,6 +206,7 @@ function inspector() {
   const active = copies.find((p) => p.id === placement) ?? copies.find((p) => p.id === row?.id)
   placement = active?.id ?? null
   const isMain = active?.primary
+  const inside = active && scene.internal.get(active.id)
   const title = concept ? label(selected).name : item.predicate
   const idLine = concept ? label(selected).code : selected
   const count = checks(selected).length
@@ -211,6 +215,7 @@ function inspector() {
     <h1>${esc(title)}</h1><div class="identity"><code>${esc(idLine)}</code>
     ${idLine !== selected ? `<small>· ID ${esc(selected)}</small>` : ''}</div>
     ${concept ? '' : `<div class="line">${endpoint(item.from)}${icon('arrow')}${endpoint(item.to)}</div>`}
+    ${ambiguous ? '<p class="notice">归属未定。连线指向当前阅读的一处位置，原始关系没有指定使用它的模块。</p>' : ''}
     ${item.description ? `<p>${esc(item.description)}</p>` : ''}
     ${
       concept
@@ -227,7 +232,8 @@ function inspector() {
             )
           : button('place', '放到当前层', 'pin', selected, '放置')
       }
-      ${active && graph.children.has(active.id) ? button('drill', '查看内部细节', 'next', active.id, '看内部') : ''}</div>`
+      ${active && graph.children.has(active.id) ? button('drill', '查看内部细节', 'next', active.id, '看内部') : ''}
+      ${inside ? button('internal', '查看区域内部关系', 'branch', active!.id, inside.length + ' 条内部关系') : ''}</div>`
         : ''
     }
     <div class="block"><h3>原文依据 <small>${count}</small></h3>
@@ -261,24 +267,132 @@ function direction(id: string) {
   if (id === selected || view.path?.nodes.includes(id)) return 'selected'
   return graph.links.get(selected)?.find((link) => link.other === id)?.dir ?? ''
 }
-function edgeSvg(line: Line, offset: number) {
-  const { edge } = line
-  const color =
-    edge.id === selected || view.path?.edges.includes(edge.id)
-      ? 'selected'
-      : edge.from === selected
-        ? 'out'
-        : edge.to === selected
-          ? 'in'
-          : ''
-  const { d, mx, my } = connector(line, offset)
-  const width = Math.min(Array.from(edge.predicate).length * 12 + 18, 116)
-  return `<g data-action="edge" ${attr(edge.id)} class="edge ${color} ${queryHits.has(edge.id) ? 'matched' : ''}">
-    <title>${esc(edge.id + ' · ' + edge.predicate + ' ' + edge.description)}</title>
-    <path class="hit" d="${d}"/><path class="curve" d="${d}" marker-end="url(#arrow-${queryHits.has(edge.id) ? 'selected' : color})"/>
+const original = (line: Line) => line.members ?? [line.edge]
+const relevant = ({ id }: Pick<Edge, 'id'>) =>
+  queryHits.has(id) || view.path?.edges.includes(id) || id === selected
+const names = (e: Edge) => `${label(e.from).name} ${e.predicate} → ${label(e.to).name}`
+function edgeSection(kind: string, heading: string, edges: Edge[], context?: Map<string, string[]>) {
+  if (!edges.length) return ''
+  const unique = [...new Map(edges.map((e) => [e.id, e])).values()]
+  return `<section class="block" data-kind="${kind}"><h3>${esc(heading)} <small>${unique.length}</small></h3>
+    ${unique
+      .toSorted((a, b) => Number(relevant(b)) - Number(relevant(a)))
+      .map(
+        (e) =>
+          `<button class="original ${relevant(e) ? 'matched' : ''}" data-action="edge" ${attr(e.id)}>
+      <span>${esc(names(e))}</span>
+      <small>${esc([...(context?.get(e.id) ?? []), e.id].join(' · '))}</small>
+      ${e.description ? `<span class="condition">${esc(e.description)}</span>` : ''}</button>`,
+      )
+      .join('')}</section>`
+}
+
+function showEdges(title: string, content: string) {
+  showDetails()
+  details.scrollTop = 0
+  details.innerHTML = `<div class="panel-head">${icon('branch', 16)} 原始关系 ${button('details', '关闭详情', 'close')}</div>
+    <h1>${esc(title)}</h1>${content}`
+}
+
+function relationList() {
+  const areas = new Map<string, string[]>()
+  for (const [id, edges] of scene.internal) {
+    const name = label((items[id] as Placement).target).name
+    for (const edge of edges) {
+      const list = areas.get(edge.id) ?? []
+      list.push(name)
+      areas.set(edge.id, list)
+    }
+  }
+  showEdges(
+    `第 ${view.level} 层 · ${graph.relations.length} 条关系`,
+    '<p>按原始关系 ID 计数。同一关系可在多处显示，点击可核对说明、备注和依据。</p>' +
+      edgeSection('unresolved', '归属未定', scene.unresolved) +
+      (scene.unresolved.length
+        ? '<p>缺少位置、区域重叠或存在多种归属。保留原始端点，不推断模块间的依赖。</p>'
+        : '') +
+      edgeSection('internal', '区域内部', [...scene.internal.values()].flat(), areas) +
+      edgeSection(
+        'summary',
+        '区域汇总 · 虚线',
+        scene.lines.flatMap((l) => l.members ?? []),
+      ) +
+      edgeSection(
+        'direct',
+        '直接关系 · 实线',
+        scene.lines.filter((l) => !l.members).map((l) => l.edge),
+      ),
+  )
+}
+
+let outside: ReturnType<typeof outsideGroups> = []
+function outsideLabel(row: Row) {
+  const area = row.id && graph.parents.get(row.id)
+  return (area ? label(area.target).name + ' / ' : '') + label(row.target).name
+}
+
+function drawOutside() {
+  const layer = el('outside')
+  outside = view.all ? outsideGroups(scene.lines, camera, canvas.clientWidth, canvas.clientHeight) : []
+  layer.innerHTML = outside
+    .map(({ side, entries }) => {
+      const edges = new Set(entries.flatMap(({ line }) => original(line)))
+      const active = entries.find(({ line }) => original(line).some(relevant))
+      const { outside: row, dir } = active ?? entries[0]
+      const text = (dir === 'in' ? '来自 ' : '到 ') + outsideLabel(row)
+      return `<button class="offscreen ${side} ${active ? 'matched' : ''}" data-action="outside" data-side="${side}"
+      title="${esc(text)} · 查看 ${edges.size} 条屏外关系"><span>${esc(text)}</span>${edges.size > 1 ? ' +' + (edges.size - 1) : ''}</button>`
+    })
+    .join('')
+}
+
+function outsideList(side: string) {
+  const group = outside.find((g) => g.side === side)
+  if (!group) return
+  const byPlace = Map.groupBy(group.entries, (entry) => entry.outside.id!)
+  const content = [...byPlace]
+    .map(
+      ([id, entries]) =>
+        `<div class="actions">${button('locate', '定位此处', 'pin', id, outsideLabel(entries[0].outside))}</div>` +
+        edgeSection(
+          'outside',
+          '屏外关系',
+          entries.flatMap(({ line }) => original(line)),
+        ),
+    )
+    .join('')
+  showEdges('屏外端点', content)
+}
+
+function edgeSvg(line: Line, offset: number, index: number) {
+  const { edge, members } = line
+  const edges = original(line)
+  const hits = edges.filter((e) => queryHits.has(e.id) || view.path?.edges.includes(e.id))
+  const matched = edges.some((e) => queryHits.has(e.id))
+  const color = edges.some((e) => e.id === selected || view.path?.edges.includes(e.id))
+    ? 'selected'
+    : edges.some((e) => e.from === selected)
+      ? 'out'
+      : edges.some((e) => e.to === selected)
+        ? 'in'
+        : ''
+  const { d, mx, my } = connector(line, offset, scene.shown)
+  const predicate = edge.predicate.length > 8 ? edge.predicate.slice(0, 7) + '…' : edge.predicate
+  const count =
+    hits.length && hits.length < edges.length ? `${hits.length}/${edges.length}` : '×' + edges.length
+  const text = predicate + (members ? ' ' + count : line.ambiguous ? ' · 归属未定' : '')
+  const width =
+    Array.from(predicate).length * 12 + 18 + (members ? 6 + count.length * 8 : line.ambiguous ? 66 : 0)
+  const attrs = members
+    ? `data-action="summary" data-index="${index}" data-ids="${esc(edges.map((e) => e.id).join(' '))}"`
+    : `data-action="edge" ${attr(edge.id)}`
+  const title = edges.map((e) => names(e) + ' · ' + e.id + ' ' + e.description).join('\n')
+  return `<g ${attrs} class="edge ${line.ambiguous ? 'ambiguous' : ''} ${members ? 'summary' : ''} ${color} ${matched ? 'matched' : ''}">
+    <title>${esc(title)}</title>
+    <path class="hit" d="${d}"/><path class="curve" d="${d}" marker-end="url(#arrow-${matched ? 'selected' : color})"/>
     <g class="edge-label" transform="translate(${mx},${my})">
     <rect x="${-width / 2}" y="-11" width="${width}" height="22" rx="6"/>
-    <text y="4" text-anchor="middle">${esc(edge.predicate.length > 8 ? edge.predicate.slice(0, 7) + '…' : edge.predicate)}</text></g></g>`
+    <text y="4" text-anchor="middle">${esc(text)}</text></g></g>`
 }
 const markers =
   '<defs>' +
@@ -289,7 +403,7 @@ const markers =
     )
     .join('') +
   '</defs>'
-function draw() {
+function draw(updateOutside = true) {
   for (const note of details.querySelectorAll<HTMLElement>('[data-note]'))
     note.classList.toggle('matched', queryHits.has(note.dataset.note!))
   const hits = highlights(graph, queryHits)
@@ -306,18 +420,24 @@ function draw() {
     : ''
   el('regions').innerHTML = scene.regions
     .map(({ id, target, level, center: [x, y], size: [w, h] }) => {
-      return `<div class="region ${hits.has(id) || route.has(id) ? 'relevant' : ''}" style="left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px">
+      return `<div ${attr(target)} class="region ${hits.has(id) || route.has(id) ? 'relevant' : ''}" style="left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px">
       <button data-action="up" ${attr(id)} title="回到第 ${level} 层">${icon('back', 15)} ${esc(label(target).name)}</button></div>`
     })
     .join('')
 
-  const groups = Map.groupBy(scene.lines, ({ a, b }) =>
+  const relations = action('relations')
+  relations.hidden = !view.all || !graph.relations.length
+  relations.textContent =
+    `关系 ${graph.relations.length}` + (scene.unresolved.length ? ` · 待定 ${scene.unresolved.length}` : '')
+  for (const row of details.querySelectorAll<HTMLElement>('.original'))
+    row.classList.toggle('matched', relevant({ id: row.dataset.id! }))
+  const groups = Map.groupBy(scene.lines.entries(), ([, { a, b }]) =>
     JSON.stringify([a.id ?? a.target, b.id ?? b.target].sort()),
   )
   el('edges').innerHTML =
     markers +
     [...groups.values()]
-      .flatMap((lines) => lines.map((line, i) => edgeSvg(line, (i - (lines.length - 1) / 2) * 30)))
+      .flatMap((lines) => lines.map(([index, line], i) => edgeSvg(line, i - (lines.length - 1) / 2, index)))
       .join('')
   el('nodes').innerHTML = scene.shown
     .map(({ target: id, center: [x, y], size: [w, h], id: pid }, i) => {
@@ -328,6 +448,7 @@ function draw() {
         .filter((l) => !scene.lines.some((line) => line.edge === l.edge)).length
       const expanded = view.expanded.has(id)
       const children = pid && graph.children.get(pid)
+      const inside = pid && scene.internal.get(pid)?.length
       const matches = children && children.filter((p) => hits.has(p.id)).length
       const marker = pid && (route.has(pid) || hits.has(pid))
       const glyph =
@@ -344,12 +465,13 @@ function draw() {
       ${
         children
           ? `<span class="drill" data-action="drill" ${attr(pid!)} title="查看内部细节">
-          ${matches ? matches + ' 处相关' : children.length + ' 个细节'} ${icon('next', 15)}</span>`
+          ${matches ? matches + ' 处相关' : children.length + ' 个细节'}${inside ? ' · ' + inside + ' 条内部关系' : ''} ${icon('next', 15)}</span>`
           : ''
       }
       ${checks(id).some(issues) ? '<span class="flag">' + icon('warning', 14) + '</span>' : ''}</button>`
     })
     .join('')
+  if (updateOutside) drawOutside()
   el('empty').hidden = !!scene.shown.length
   el('empty').innerHTML = graph.concepts.length
     ? '本层没有位置<br>从概念索引选择后放置'
@@ -362,13 +484,15 @@ function transform() {
   canvas.style.backgroundSize = (k < 0.65 ? 40 : 22) * k + 'px ' + (k < 0.65 ? 40 : 22) * k + 'px'
   canvas.style.backgroundPosition = `${x}px ${y}px`
   canvas.classList.toggle('far', k < 0.58)
+  drawOutside()
   el('scale').textContent = Math.round(k * 100) + '%'
 }
 function fit() {
-  if (!scene?.shown.length) return
+  if (!scene?.shown.length) return transform()
+  const rows = view.all ? [...scene.shown, ...scene.regions] : scene.shown
   const bounds = (dim: number) => {
-    const lo = Math.min(...scene.shown.map((p) => p.center[dim] - p.size[dim] / 2))
-    const hi = Math.max(...scene.shown.map((p) => p.center[dim] + p.size[dim] / 2))
+    const lo = Math.min(...rows.map((p) => p.center[dim] - p.size[dim] / 2))
+    const hi = Math.max(...rows.map((p) => p.center[dim] + p.size[dim] / 2))
     return { mid: (lo + hi) / 2, span: hi - lo }
   }
   const w = canvas.clientWidth,
@@ -414,8 +538,12 @@ function zoom(k: number, x = canvas.clientWidth / 2, y = canvas.clientHeight / 2
 
 // Explicit navigation centers a chosen place. Wheel zoom above never snaps
 // to the primary placement, nor does it replace the route or refit the map.
-function navigate(n: number, pos?: Placement, spatial = false) {
+function navigate(n: number, pos?: Placement, spatial = false, locate?: string) {
   remember()
+  if (locate && pos) {
+    selected = pos.target
+    placement = locate
+  }
   if (spatial) view.all = true
   const x = canvas.clientWidth / 2,
     y = canvas.clientHeight / 2
@@ -452,7 +580,7 @@ function render(refit = true, projected = project(graph, view, placement)) {
   scene = projected
   header()
   list()
-  draw()
+  draw(false)
   inspector()
   if (refit) fit()
   else transform()
@@ -706,11 +834,38 @@ async function run(button: HTMLElement) {
     case 'visit':
       visit(id)
       break
+    case 'internal':
+      showEdges(
+        label((items[id] as Placement).target).name,
+        edgeSection('internal', '区域内部', scene.internal.get(id)!),
+      )
+      break
+    case 'relations':
+      relationList()
+      break
+    case 'summary': {
+      const { a, b, members } = scene.lines[Number(button.dataset.index)]
+      showEdges(
+        `${label(a.target).name} → ${label(b.target).name}`,
+        edgeSection('summary', '区域汇总 · 虚线', members!),
+      )
+      break
+    }
+    case 'outside':
+      outsideList(button.dataset.side!)
+      break
+    case 'locate': {
+      const pos = items[id] as Placement
+      navigate(pos.level, pos, true, id)
+      if (narrow()) main.classList.add('hide-details')
+      break
+    }
     case 'select':
     case 'edge':
       if (pathStart && op === 'select') return visit(id)
       selected = id
       placement = scene.shown[Number(button.dataset.row)]?.id ?? null
+      if (placement && scene.groups.get(id)!.length > 1) scene = project(graph, view, placement)
       showDetails()
       list()
       draw()
@@ -841,7 +996,7 @@ canvas.addEventListener('pointerdown', (e) => {
   if (
     e.button !== 0 ||
     !e.isPrimary ||
-    hit.closest('.tools,#trail,#empty,#slice,.expand,.drill,.edge,.region button')
+    hit.closest('.tools,#trail,#empty,#slice,#outside,.expand,.drill,.edge,.region button')
   )
     return
   if (innerWidth <= 1100) main.classList.add('hide-library')
