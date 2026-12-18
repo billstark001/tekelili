@@ -574,17 +574,17 @@ kbd {
 }
 .edge .curve {
   stroke: currentColor;
-  stroke-width: 1.7;
+  stroke-width: calc(1.7 * var(--line-unit));
   fill: none;
 }
 .edge .hit {
   stroke: transparent;
-  stroke-width: 20;
+  stroke-width: min(20px, calc(20 * var(--line-unit)));
   fill: none;
 }
 .edge.selected .curve,
 .edge.matched .curve {
-  stroke-width: 2.7;
+  stroke-width: calc(2.7 * var(--line-unit));
 }
 .edge rect {
   fill: #fff;
@@ -1077,7 +1077,7 @@ main.hide-details #details {
 
 /* Derived bundles keep a separate stroke and a link to their original edges. */
 .edge.summary .curve {
-  stroke-dasharray: 6 4;
+  stroke-dasharray: calc(6 * var(--line-unit)) calc(4 * var(--line-unit));
 }
 .edge.summary rect {
   stroke: currentColor;
@@ -1163,4 +1163,34 @@ main.hide-details #details {
 #details .notice {
   fill: #ac640b;
   color: #ac640b;
+}
+
+/* Keep the full collision reserve when fitting a dense summary. */
+#canvas.compact .edge.summary .edge-label > * {
+  transform: scale(0.86);
+}
+
+.original .other-place,
+#details [data-action='multiple'] {
+  color: #146d67;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#details .alternatives button {
+  justify-content: start;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 8px;
+  font-size: 12px;
+}
+@container (max-width: 450px) {
+  .tools > button[data-action='relations'] {
+    white-space: normal;
+    padding: 0 6px;
+  }
+}
+
+.edge.through:not(:hover, .in, .out, .selected, .matched) {
+  opacity: 0.18;
 }

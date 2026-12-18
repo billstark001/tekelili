@@ -14,7 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 TKLL = HERE.parent / "target/debug/tkll"
 BUILD = HERE.parent / "target/map"
-SCRIPTS = ("map.js", "icons.js", "layout.js", "dialogs.js")
+SCRIPTS = ("map.js", "icons.js", "layout.js", "dialogs.js", "labels.js", "routing.js")
 STATIC = {
     "/": (HERE / "index.html", "text/html"),
     "/map.css": (HERE / "map.css", "text/css"),

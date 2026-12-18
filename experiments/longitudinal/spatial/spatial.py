@@ -2,10 +2,10 @@
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
@@ -204,54 +204,23 @@ def create(workspace, archive, mode):
     print(mode, graph, len(adds), "additions; original objects unchanged")
 
 
-def serve(workspace):
-    """Serve an isolated label experiment. No changes to the standard map build."""
-    sys.path.insert(0, str(REPO))
-    from map import server
-
-    graph = workspace / "shared.json"
+def serve(workspace, variant):
+    """Use the regular map and assets, including the built-in label layout."""
+    graph = workspace / (variant + ".json")
     if not graph.is_file():
         raise SystemExit("Generate a new C4 layout first.")
-    with tempfile.TemporaryDirectory() as tmp:
-        build = Path(tmp)
-        subprocess.run(
-            [
-                "pnpm",
-                "--dir",
-                str(REPO / "map"),
-                "exec",
-                "tsc",
-                "--ignoreConfig",
-                "--strict",
-                "--target",
-                "es2024",
-                "--module",
-                "esnext",
-                "--outDir",
-                tmp,
-                str(Path(__file__).with_name("labels.ts").resolve()),
-            ],
-            check=True,
-        )
-        js, css = build / "map.js", build / "map.css"
-        js.write_text("import './labels.js'\n" + (server.BUILD / "map.js").read_text())
-        css.write_text(
-            (server.HERE / "map.css").read_text()
-            + "\n#canvas.compact .edge.summary .edge-label > * { transform: scale(.86) }\n"
-        )
-        server.STATIC.update(
-            {
-                "/labels.js": (build / "labels.js", "text/javascript"),
-                "/map.js": (js, "text/javascript"),
-                "/map.css": (css, "text/css"),
-            }
-        )
-        with server.MapServer(workspace, graph) as app:
-            print(app.origin + "/", flush=True)
-            try:
-                app.serve_forever()
-            except KeyboardInterrupt:
-                pass
+    os.execv(
+        sys.executable,
+        [
+            sys.executable,
+            REPO / "map/server.py",
+            "--no-open",
+            "--root",
+            workspace,
+            "--graph",
+            graph,
+        ],
+    )
 
 
 def main():
@@ -262,12 +231,14 @@ def main():
     parser.add_argument("--lab", type=Path, default=REPO / "target/longitudinal")
     parser.add_argument(
         "--serve",
-        action="store_true",
-        help="Open an existing experiment on a loopback port",
+        nargs="?",
+        const="shared",
+        choices=("flat", "single", "shared", "stress"),
+        help="Serve an existing layout on a loopback port (default: shared)",
     )
     args = parser.parse_args()
     if args.serve:
-        return serve(args.output)
+        return serve(args.output, args.serve)
     archive = args.lab / "C4/graph.json"
     snapshot = archive.read_bytes()
     args.output.mkdir(parents=True, exist_ok=False)

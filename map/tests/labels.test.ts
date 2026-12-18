@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { labelPositions, slide } from '../labels.ts'
+
+const box = (x = 0, y = 0, w = 56, h = 22) => ({ x, y, w, h })
+const horizontal = Array.from({ length: 17 }, (_, i) => ({ x: (i - 8) * 24, y: 0 }))
+const vertical = horizontal.map(({ x }) => ({ x: 0, y: x }))
+
+test('直连与汇总沿原线错开，避开无关线和卡片，重绘保持投影', () => {
+  const routes = [
+    { box: box(), paths: [horizontal] },
+    { box: box(), paths: [vertical] },
+  ]
+  const cards = [box(-70, 0, 78, 54)]
+  const before = structuredClone({ routes, cards })
+  const chosen = labelPositions(routes, cards)
+  assert.equal(chosen[0].y, 0)
+  assert.ok(chosen[0].x > 30)
+  assert.equal(chosen[1].x, 0)
+  assert.ok(Math.abs(chosen[1].y) > 12)
+  assert.deepEqual(labelPositions(routes, cards), chosen)
+  assert.deepEqual({ routes, cards }, before)
+})
+
+test('不连续的分支不跨间隔挡住标签，长共享段可避开', () => {
+  const labels = [{ box: box(), paths: [horizontal] }]
+  assert.deepEqual(labelPositions(labels, [], [vertical.slice(0, 5), vertical.slice(12)]), [box()])
+  const [chosen] = labelPositions(labels, [], [[vertical[0], vertical.at(-1)!]])
+  assert.ok(Math.abs(chosen.x) > 30)
+  assert.equal(chosen.y, 0)
+})
+
+test('标签宽于整段可用路线时，仍让中心避开其它边的透明点击区', () => {
+  const short = horizontal.map(({ x, y }) => ({ x: x / 6, y }))
+  const [chosen] = labelPositions([{ box: box(), paths: [short] }], [], [vertical])
+  assert.ok(Math.abs(chosen.x) > 10 && Math.abs(chosen.x) < chosen.w / 2)
+})
+
+test('屏外提示沿边缘寻找最近可用间隔，同时避开其它提示和控件', () => {
+  const view = box(300, 240, 600, 480)
+  const hint = box(60, 240, 100, 30)
+  const card = box(40, 240, 80, 80)
+  const tools = box(300, 170, 600, 40)
+  assert.equal(slide(hint, true, view, [card, tools]), 60)
+  const top = box(300, 25, 120, 30)
+  assert.equal(slide(top, false, view, [box(310, 15, 90, 25)]), -100)
+  assert.equal(slide(top, false, view, [card, tools]), 0)
+  const shift = slide(hint, true, view, [view])
+  assert.ok(Math.abs(shift) + hint.h / 2 <= view.h / 2)
+})

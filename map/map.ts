@@ -1,3 +1,5 @@
+import { arrangeLabels, arrangeHints } from './labels.js'
+import { routeScene, type Stroke } from './routing.js'
 import { icon, type Icon } from './icons.js'
 import {
   index,
@@ -8,7 +10,6 @@ import {
   convert,
   highlights,
   cardSize,
-  connector,
   freeSpace,
   pathBetween,
   type Graph,
@@ -207,6 +208,8 @@ function inspector() {
   placement = active?.id ?? null
   const isMain = active?.primary
   const inside = active && scene.internal.get(active.id)
+  const multiCount = inside?.filter((e) => scene.multiple.has(e.id)).length
+  const other = scene.multiple.get(selected)
   const title = concept ? label(selected).name : item.predicate
   const idLine = concept ? label(selected).code : selected
   const count = checks(selected).length
@@ -216,7 +219,14 @@ function inspector() {
     ${idLine !== selected ? `<small>· ID ${esc(selected)}</small>` : ''}</div>
     ${concept ? '' : `<div class="line">${endpoint(item.from)}${icon('arrow')}${endpoint(item.to)}</div>`}
     ${ambiguous ? '<p class="notice">归属未定。连线指向当前阅读的一处位置，原始关系没有指定使用它的模块。</p>' : ''}
+    ${scene.unresolved.some((e) => e.id === selected) ? '<p class="notice">归属未定。缺少位置或存在多个可能的区域。</p>' : ''}
     ${item.description ? `<p>${esc(item.description)}</p>` : ''}
+    ${
+      other
+        ? `<div class="block alternatives"><h3>多处表达</h3>${multipleNote}
+      ${other.map((p) => button('locate', '定位至' + placeLabel(p), 'pin', p.id, placeLabel(p))).join('')}</div>`
+        : ''
+    }
     ${
       concept
         ? `<div class="actions">${button('visit', '聚焦此概念', 'focus', selected, '聚焦')}
@@ -233,7 +243,8 @@ function inspector() {
           : button('place', '放到当前层', 'pin', selected, '放置')
       }
       ${active && graph.children.has(active.id) ? button('drill', '查看内部细节', 'next', active.id, '看内部') : ''}
-      ${inside ? button('internal', '查看区域内部关系', 'branch', active!.id, inside.length + ' 条内部关系') : ''}</div>`
+      ${inside ? button('internal', '查看区域内部关系', 'branch', active!.id, inside.length + ' 条内部关系') : ''}
+      ${multiCount ? button('multiple', '查看本区的多处表达', 'map', active!.id, '多处表达 ' + multiCount) : ''}</div>`
         : ''
     }
     <div class="block"><h3>原文依据 <small>${count}</small></h3>
@@ -271,17 +282,31 @@ const original = (line: Line) => line.members ?? [line.edge]
 const relevant = ({ id }: Pick<Edge, 'id'>) =>
   queryHits.has(id) || view.path?.edges.includes(id) || id === selected
 const names = (e: Edge) => `${label(e.from).name} ${e.predicate} → ${label(e.to).name}`
+const multipleNote =
+  '<small>同一端点还在其他区域出现。就地显示不限定关系的适用范围，也不能证明跨区调用。请核对原边的条件和依据。</small>'
+function placeLabel(p: { id: string; target: string }) {
+  const names = [label(p.target).name]
+  for (let area = graph.parents.get(p.id); area; area = graph.parents.get(area.id)) {
+    names.unshift(label(area.target).name)
+  }
+  return names.join(' / ')
+}
 function edgeSection(kind: string, heading: string, edges: Edge[], context?: Map<string, string[]>) {
   if (!edges.length) return ''
   const unique = [...new Map(edges.map((e) => [e.id, e])).values()]
   return `<section class="block" data-kind="${kind}"><h3>${esc(heading)} <small>${unique.length}</small></h3>
     ${unique
-      .toSorted((a, b) => Number(relevant(b)) - Number(relevant(a)))
+      .toSorted(
+        (a, b) =>
+          Number(relevant(b)) - Number(relevant(a)) ||
+          Number(scene.multiple.has(b.id)) - Number(scene.multiple.has(a.id)),
+      )
       .map(
         (e) =>
           `<button class="original ${relevant(e) ? 'matched' : ''}" data-action="edge" ${attr(e.id)}>
       <span>${esc(names(e))}</span>
       <small>${esc([...(context?.get(e.id) ?? []), e.id].join(' · '))}</small>
+      ${scene.multiple.has(e.id) ? `<span class="other-place">多处表达 · ${esc(scene.multiple.get(e.id)!.map(placeLabel).join('、'))}</span>` : ''}
       ${e.description ? `<span class="condition">${esc(e.description)}</span>` : ''}</button>`,
       )
       .join('')}</section>`
@@ -294,7 +319,7 @@ function showEdges(title: string, content: string) {
     <h1>${esc(title)}</h1>${content}`
 }
 
-function relationList() {
+function relationList(multipleOnly = false, area = '') {
   const areas = new Map<string, string[]>()
   for (const [id, edges] of scene.internal) {
     const name = label((items[id] as Placement).target).name
@@ -304,9 +329,17 @@ function relationList() {
       areas.set(edge.id, list)
     }
   }
+  if (multipleOnly) {
+    const edges = (scene.internal.get(area) ?? graph.relations).filter((e) => scene.multiple.has(e.id))
+    const heading = area ? label((items[area] as Placement).target).name : `第 ${view.level} 层`
+    return showEdges('多处表达', multipleNote + edgeSection('multiple', heading, edges, areas))
+  }
   showEdges(
     `第 ${view.level} 层 · ${graph.relations.length} 条关系`,
-    '<p>按原始关系 ID 计数。同一关系可在多处显示，点击可核对说明、备注和依据。</p>' +
+    '<p>按原始关系 ID 计数。多处表达的关系只计一次。</p>' +
+      (scene.multiple.size
+        ? `<div class="actions">${button('multiple', '仅看多处表达', 'map', '', '多处表达 ' + scene.multiple.size)}</div>`
+        : '') +
       edgeSection('unresolved', '归属未定', scene.unresolved) +
       (scene.unresolved.length
         ? '<p>缺少位置、区域重叠或存在多种归属。保留原始端点，不推断模块间的依赖。</p>'
@@ -325,6 +358,9 @@ function relationList() {
   )
 }
 
+let routedScene: typeof scene | undefined
+let strokes: Stroke[] = []
+let routed: Line[] = []
 let outside: ReturnType<typeof outsideGroups> = []
 function outsideLabel(row: Row) {
   const area = row.id && graph.parents.get(row.id)
@@ -333,7 +369,14 @@ function outsideLabel(row: Row) {
 
 function drawOutside() {
   const layer = el('outside')
-  outside = view.all ? outsideGroups(scene.lines, camera, canvas.clientWidth, canvas.clientHeight) : []
+  for (const edge of el('edges').querySelectorAll<SVGGElement>('.edge')) {
+    const { lines } = strokes[Number(edge.dataset.index)]
+    edge.classList.toggle(
+      'through',
+      !lines.some(({ a, b }) => inViewport(a, camera) || inViewport(b, camera)),
+    )
+  }
+  outside = view.all ? outsideGroups(routed, camera, canvas.clientWidth, canvas.clientHeight) : []
   layer.innerHTML = outside
     .map(({ side, entries }) => {
       const edges = new Set(entries.flatMap(({ line }) => original(line)))
@@ -344,6 +387,7 @@ function drawOutside() {
       title="${esc(text)} · 查看 ${edges.size} 条屏外关系"><span>${esc(text)}</span>${edges.size > 1 ? ' +' + (edges.size - 1) : ''}</button>`
     })
     .join('')
+  arrangeHints(canvas, camera.k)
 }
 
 function outsideList(side: string) {
@@ -364,9 +408,11 @@ function outsideList(side: string) {
   showEdges('屏外端点', content)
 }
 
-function edgeSvg(line: Line, offset: number, index: number) {
+function edgeSvg({ lines, d, arrow, mid: [mx, my] }: Stroke, index: number) {
+  const line = lines[0]
+  const trunk = lines.length > 1
   const { edge, members } = line
-  const edges = original(line)
+  const edges = [...new Set(lines.flatMap(original))]
   const hits = edges.filter((e) => queryHits.has(e.id) || view.path?.edges.includes(e.id))
   const matched = edges.some((e) => queryHits.has(e.id))
   const color = edges.some((e) => e.id === selected || view.path?.edges.includes(e.id))
@@ -376,23 +422,27 @@ function edgeSvg(line: Line, offset: number, index: number) {
       : edges.some((e) => e.to === selected)
         ? 'in'
         : ''
-  const { d, mx, my } = connector(line, offset, scene.shown)
   const predicate = edge.predicate.length > 8 ? edge.predicate.slice(0, 7) + '…' : edge.predicate
   const count =
     hits.length && hits.length < edges.length ? `${hits.length}/${edges.length}` : '×' + edges.length
   const text = predicate + (members ? ' ' + count : line.ambiguous ? ' · 归属未定' : '')
-  const width =
-    Array.from(predicate).length * 12 + 18 + (members ? 6 + count.length * 8 : line.ambiguous ? 66 : 0)
-  const attrs = members
-    ? `data-action="summary" data-index="${index}" data-ids="${esc(edges.map((e) => e.id).join(' '))}"`
-    : `data-action="edge" ${attr(edge.id)}`
+  const digits = edges.length > 1 ? `${edges.length - 1}/${edges.length}`.length : 2
+  const width = Array.from(predicate).length * 12 + 18 + (members ? 6 + digits * 8 : line.ambiguous ? 66 : 0)
+  const attrs =
+    members || trunk
+      ? `data-action="${trunk ? 'trunk' : 'summary'}" data-ids="${esc(edges.map((e) => e.id).join(' '))}"`
+      : `data-action="edge" ${attr(edge.id)}`
   const title = edges.map((e) => names(e) + ' · ' + e.id + ' ' + e.description).join('\n')
-  return `<g ${attrs} class="edge ${line.ambiguous ? 'ambiguous' : ''} ${members ? 'summary' : ''} ${color} ${matched ? 'matched' : ''}">
+  return `<g ${attrs} data-index="${index}" class="edge ${trunk ? 'trunk' : ''} ${line.ambiguous ? 'ambiguous' : ''} ${members ? 'summary' : ''} ${color} ${matched ? 'matched' : ''}">
     <title>${esc(title)}</title>
-    <path class="hit" d="${d}"/><path class="curve" d="${d}" marker-end="url(#arrow-${matched ? 'selected' : color})"/>
-    <g class="edge-label" transform="translate(${mx},${my})">
+    ${d ? `<path class="hit" d="${d}"/><path class="curve" d="${d}" ${arrow ? `marker-end="url(#arrow-${matched ? 'selected' : color})"` : ''}/>` : ''}
+    ${
+      trunk
+        ? ''
+        : `<g class="edge-label" transform="translate(${mx},${my})">
     <rect x="${-width / 2}" y="-11" width="${width}" height="22" rx="6"/>
-    <text y="4" text-anchor="middle">${esc(text)}</text></g></g>`
+    <text y="4" text-anchor="middle">${esc(text)}</text></g>`
+    }</g>`
 }
 const markers =
   '<defs>' +
@@ -428,17 +478,18 @@ function draw(updateOutside = true) {
   const relations = action('relations')
   relations.hidden = !view.all || !graph.relations.length
   relations.textContent =
-    `关系 ${graph.relations.length}` + (scene.unresolved.length ? ` · 待定 ${scene.unresolved.length}` : '')
+    `关系 ${graph.relations.length}` +
+    (scene.multiple.size ? ` · 多处表达 ${scene.multiple.size}` : '') +
+    (scene.unresolved.length ? ` · 待定 ${scene.unresolved.length}` : '')
   for (const row of details.querySelectorAll<HTMLElement>('.original'))
     row.classList.toggle('matched', relevant({ id: row.dataset.id! }))
-  const groups = Map.groupBy(scene.lines.entries(), ([, { a, b }]) =>
-    JSON.stringify([a.id ?? a.target, b.id ?? b.target].sort()),
-  )
-  el('edges').innerHTML =
-    markers +
-    [...groups.values()]
-      .flatMap((lines) => lines.map(([index, line], i) => edgeSvg(line, i - (lines.length - 1) / 2, index)))
-      .join('')
+  if (routedScene !== scene) {
+    const { logical, trunks } = routeScene(graph, view, scene, placement)
+    routed = logical.map((r) => r.line)
+    strokes = [...trunks, ...logical.map((r) => r.stroke)]
+    routedScene = scene
+  }
+  el('edges').innerHTML = markers + strokes.map(edgeSvg).join('')
   el('nodes').innerHTML = scene.shown
     .map(({ target: id, center: [x, y], size: [w, h], id: pid }, i) => {
       const { name, code } = label(id)
@@ -471,6 +522,7 @@ function draw(updateOutside = true) {
       ${checks(id).some(issues) ? '<span class="flag">' + icon('warning', 14) + '</span>' : ''}</button>`
     })
     .join('')
+  arrangeLabels(canvas)
   if (updateOutside) drawOutside()
   el('empty').hidden = !!scene.shown.length
   el('empty').innerHTML = graph.concepts.length
@@ -481,6 +533,9 @@ function draw(updateOutside = true) {
 function transform() {
   const { x, y, k } = camera
   el('world').style.transform = `translate(${x}px,${y}px) scale(${k})`
+  // Preserve screen stroke and dash sizes when the world rebases by 4×.
+  // At very distant fits let ink shrink with the remaining space.
+  canvas.style.setProperty('--line-unit', 1 / Math.max(k, 0.5) + 'px')
   canvas.style.backgroundSize = (k < 0.65 ? 40 : 22) * k + 'px ' + (k < 0.65 ? 40 : 22) * k + 'px'
   canvas.style.backgroundPosition = `${x}px ${y}px`
   canvas.classList.toggle('far', k < 0.58)
@@ -843,8 +898,21 @@ async function run(button: HTMLElement) {
     case 'relations':
       relationList()
       break
+    case 'multiple':
+      relationList(true, id)
+      break
+    case 'trunk':
+      showEdges(
+        '共享线段',
+        edgeSection(
+          'trunk',
+          '经过此处的原始关系',
+          strokes[Number(button.dataset.index)].lines.flatMap(original),
+        ),
+      )
+      break
     case 'summary': {
-      const { a, b, members } = scene.lines[Number(button.dataset.index)]
+      const { a, b, members } = strokes[Number(button.dataset.index)].lines[0]
       showEdges(
         `${label(a.target).name} → ${label(b.target).name}`,
         edgeSection('summary', '区域汇总 · 虚线', members!),
@@ -1017,6 +1085,7 @@ canvas.addEventListener('pointerdown', (e) => {
       canvas.classList.add('drag')
     }
     if (row && start) {
+      routedScene = undefined
       row.center = [Math.round(start[0] + dx / camera.k), Math.round(start[1] + dy / camera.k)]
       draw()
     } else {

@@ -1,8 +1,9 @@
 // node experiments/longitudinal/spatial/drift.mts target/latexmk-c4/shared.json
 // Full map, no selection or viewport clipping. Distances use the coarser level's units.
+import { routeScene } from '../../../map/routing.ts'
 import { readFileSync } from 'node:fs'
 import { trace } from './readability.mts'
-import { connector, convert, index, project, type Point, type Row } from '../../../map/layout.ts'
+import { convert, index, project, type Point, type Row } from '../../../map/layout.ts'
 
 const file = process.argv[2]
 if (!file) throw Error('Usage: node drift.mts <graph.json>')
@@ -13,28 +14,20 @@ const round = (x: number) => Math.round(x * 100) / 100
 type Route = { a: Row; b: Row; points: Point[]; angle: number }
 
 function routes(level: number, coarse: number) {
-  const { shown, lines } = project(graph, {
-    level,
-    all: true,
-    root: graph.home,
-    expanded: new Set(),
-    path: null,
-  })
-  const groups = Map.groupBy(lines, ({ a, b }) => JSON.stringify([a.id, b.id].sort()))
+  const view = { level, all: true, root: graph.home, expanded: new Set<string>(), path: null }
+  const scene = project(graph, view)
+  const { logical } = routeScene(graph, view, scene)
   const result = new Map<string, Route | null>()
-  for (const group of groups.values()) {
-    for (const [i, line] of group.entries()) {
-      const { a, b } = line
-      const { d } = connector(line, i - (group.length - 1) / 2, shown)
-      const points = a.target === b.target ? [] : trace(d, 256).map((p) => convert(p, level, coarse))
-      const start = points[0],
-        end = points.at(-1)
-      const angle = end && (Math.atan2(end[1] - start[1], end[0] - start[0]) * 180) / Math.PI
-      for (const { id } of line.members ?? [line.edge]) {
-        // Do not choose a convenient copy or measure a loop as a directed chord.
-        const skip = result.has(id) || angle == null || start.every((x, j) => x === end![j])
-        result.set(id, skip ? null : { a, b, points, angle })
-      }
+  for (const { line, full: d } of logical) {
+    const { a, b } = line
+    const points = a.target === b.target ? [] : trace(d, 256).map((p) => convert(p, level, coarse))
+    const start = points[0],
+      end = points.at(-1)
+    const angle = end && (Math.atan2(end[1] - start[1], end[0] - start[0]) * 180) / Math.PI
+    for (const { id } of line.members ?? [line.edge]) {
+      // Do not choose a convenient copy or measure a loop as a directed chord.
+      const skip = result.has(id) || angle == null || start.every((x, j) => x === end![j])
+      result.set(id, skip ? null : { a, b, points, angle })
     }
   }
   return result

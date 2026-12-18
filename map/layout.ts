@@ -297,19 +297,21 @@ function spatialLines(
   const lines: Line[] = [],
     unresolved: Edge[] = []
   const internal = new Map<string, Edge[]>()
+  // A hint indexes unused regions by original edge, never by a new pair of endpoints.
+  const multiple = new Map<string, Position[]>()
   const bundles = new Map<string, Line>()
   const frames = new Set<Row>(regions)
   const visible = Map.groupBy([...shown, ...regions], (row) => row.target)
   const byId = new Map(shown.map((row) => [row.id, row]))
-  const hidden = Map.groupBy(
-    graph.positions.filter((p) => p.level > level),
-    (p) => p.target,
-  )
+  const positions = Map.groupBy(graph.positions, (p) => p.target)
   // A missing or overlapping link anywhere in the chain prevents attribution.
   const owners = new Map<string, Row[]>()
-  for (const [id, copies] of hidden) {
+  const folded = new Map<string, string>()
+  for (const [id, copies] of positions) {
     const areas = new Set<Row>()
-    for (let p of copies) {
+    for (const copy of copies) {
+      if (copy.level <= level) continue
+      let p = copy
       while (p.level > level && graph.parents.get(p.id)) p = graph.parents.get(p.id)!
       const area = byId.get(p.id)
       if (!area) {
@@ -317,20 +319,54 @@ function spatialLines(
         break
       }
       areas.add(area)
+      folded.set(copy.id, p.id)
     }
     if (areas.size) owners.set(id, [...areas])
+  }
+  // Once expanded, compare the regions of the actual endpoints we drew.
+  // When folded, compare the visible owners. Repeated copies in a single
+  // region or a pair drawn locally in *both* regions need no extra pairing.
+  function alternatives(edge: Edge, target: string, used: Row[]) {
+    const copies = positions.get(target)
+    if (!copies || copies.length < 2) return
+    const represented = new Set<string>()
+    const other = new Map<string, Position>()
+    for (const p of copies) {
+      const owner = folded.get(p.id)
+      const area = p.level > level ? owner : graph.parents.get(p.id)?.id
+      if (!area) return
+      if (used.some((row) => row.id === (owner ?? p.id))) represented.add(area)
+      else other.set(area, p)
+    }
+    for (const id of represented) other.delete(id)
+    if (other.size) multiple.set(edge.id, [...(multiple.get(edge.id) ?? []), ...other.values()])
   }
   for (const edge of graph.relations) {
     const from = visible.get(edge.from),
       to = visible.get(edge.to)
     if (from && to) {
-      for (const pair of localPairs(graph, from, to, preferred)) lines.push({ ...pair, edge })
+      const pairs = localPairs(graph, from, to, preferred)
+      for (const pair of pairs) lines.push({ ...pair, edge })
+      if (!pairs.some((pair) => 'ambiguous' in pair && pair.ambiguous)) {
+        alternatives(
+          edge,
+          edge.from,
+          pairs.map((p) => p.a),
+        )
+        alternatives(
+          edge,
+          edge.to,
+          pairs.map((p) => p.b),
+        )
+      }
       continue
     }
     const left = from ?? owners.get(edge.from) ?? []
     const right = to ?? owners.get(edge.to) ?? []
     const inside = left.filter((area) => right.includes(area))
     if (inside.length) {
+      alternatives(edge, edge.from, inside)
+      alternatives(edge, edge.to, inside)
       for (const area of inside) {
         if (!internal.has(area.id!)) internal.set(area.id!, [])
         internal.get(area.id!)!.push(edge)
@@ -350,7 +386,7 @@ function spatialLines(
     if (frames.has(a)) line.a = border(a, b)
     if (frames.has(b)) line.b = a === b ? line.a : border(b, a)
   }
-  return { lines, internal, unresolved }
+  return { lines, internal, unresolved, multiple }
 }
 
 export function project(graph: Graph, view: View, preferred?: string | null) {
@@ -462,64 +498,15 @@ export function project(graph: Graph, view: View, preferred?: string | null) {
     if (!from || !to) continue
     lines.push({ edge, ...closestPair(from, to, preferred) })
   }
-  return { shown, lines, groups, regions, internal: new Map<string, Edge[]>(), unresolved: [] as Edge[] }
-}
-
-// Draw in (along, across) coordinates so vertical and horizontal bundles
-// can spread their arrowheads and leave room for labels independently.
-export function connector({ a, b }: Pick<Line, 'a' | 'b'>, lane = 0, cards: Row[] = []) {
-  const [x, y] = a.center,
-    [u, v] = b.center
-  if (a === b) {
-    const top = y - a.size[1] / 2
-    return { d: `M${x - 18},${top}c-75,-75 111,-75 36,-4`, mx: x, my: top - 54 }
+  return {
+    shown,
+    lines,
+    groups,
+    regions,
+    internal: new Map<string, Edge[]>(),
+    unresolved: [] as Edge[],
+    multiple: new Map<string, Position[]>(),
   }
-  const horizontal =
-    Math.abs(u - x) >= 2 * Math.abs(v - y) ||
-    (Math.abs(u - x) > (a.size[0] + b.size[0]) / 2 + 10 &&
-      Math.abs(v - y) <= (a.size[1] + b.size[1]) / 2 + 10)
-  const along = horizontal ? 0 : 1,
-    across = 1 - along
-  const point = (s: number, t: number): Point => (horizontal ? [s, t] : [t, s])
-  const side = Math.sign(b.center[along] - a.center[along]) || 1
-  const start = a.center[along] + (side * a.size[along]) / 2
-  const end = b.center[along] - side * (b.size[along] / 2 + 3)
-  const port = (row: Row, other: Row) => {
-    const room = Math.max(0, row.size[across] / 2 - 14)
-    const shift = (other.center[across] - row.center[across]) * 0.2 + lane * (horizontal ? 20 : 44)
-    return row.center[across] + Math.max(-room, Math.min(room, shift))
-  }
-  const p = port(a, b),
-    q = port(b, a)
-  const mid = (start + end) / 2
-  let cross = (a.center[across] + b.center[across]) / 2 + lane * (horizontal ? 29 : 82)
-  let d = `M${point(start, p)}`
-  // Route long aligned connections around intervening cards. An edge
-  // running underneath a card can look like two unrelated assertions.
-  const blockers =
-    Math.abs(p - q) < 2 && Math.abs(end - start) > 200
-      ? cards.filter(
-          (r) =>
-            r !== a &&
-            r !== b &&
-            (r.center[along] - start) * side > 0 &&
-            (end - r.center[along]) * side > 0 &&
-            Math.abs(r.center[across] - cross) < r.size[across] / 2 + 10,
-        )
-      : []
-  if (blockers.length) {
-    const lo = Math.min(...blockers.map((r) => r.center[across] - r.size[across] / 2)) - 26
-    const hi = Math.max(...blockers.map((r) => r.center[across] + r.size[across] / 2)) + 26
-    cross = cross - lo <= hi - cross ? lo : hi
-    const step = side * 32
-    d += `C${point(start + step, p)} ${point(start + step, cross)} ${point(start + 2 * step, cross)}`
-    d += `L${point(end - 2 * step, cross)}C${point(end - step, cross)} ${point(end - step, q)} ${point(end, q)}`
-  } else {
-    const bend = ((cross - (p + q) / 2) * 4) / 3
-    d += `C${point(mid, p + bend)} ${point(mid, q + bend)} ${point(end, q)}`
-  }
-  const [mx, my] = point(mid, cross)
-  return { d, mx, my }
 }
 
 export function outsideGroups(lines: Line[], camera: Camera, width: number, height: number) {

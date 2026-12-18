@@ -1,23 +1,16 @@
 // node experiments/longitudinal/spatial/readability.mts <graph.json>
 // Full layer, no query, labels visible. Count geometric pairs, not pixels or
 // user outcomes. Ignore arrowheads, stroke widths, region frames and clipping.
+import { routeScene } from '../../../map/routing.ts'
 import { readFileSync } from 'node:fs'
-import {
-  connector,
-  index,
-  project,
-  type Edge,
-  type Graph,
-  type Point,
-  type Row,
-} from '../../../map/layout.ts'
+import { index, project, type Edge, type Graph, type Point, type Row } from '../../../map/layout.ts'
 
 const distinct = (edges: Edge[]) => new Set(edges.map((edge) => edge.id)).size
 
 type Segment = [Point, Point]
 type Box = Pick<Row, 'center' | 'size'>
 
-// Only the SVG commands emitted by connector(), including relative self loops.
+// Supports both the original connector and the current cubic paths.
 export function trace(d: string, samples: number) {
   const points: Point[] = []
   for (const [, cmd, args] of d.matchAll(/([MLCc])([^MLCc]*)/g)) {
@@ -67,30 +60,44 @@ function through(curve: Segment[], { center, size: [w, h] }: Box) {
 }
 
 export function audit(graph: Graph, level: number) {
-  const { shown, regions, lines, internal, unresolved } = project(graph, {
-    level,
-    all: true,
-    root: graph.home,
-    expanded: new Set(),
-    path: null,
-  })
+  const view = { level, all: true, root: graph.home, expanded: new Set<string>(), path: null }
+  const scene = project(graph, view)
+  const { logical, trunks } = routeScene(graph, view, scene)
+  const { shown, regions, lines, internal, unresolved, multiple } = scene
   const direct = lines.filter((l) => !l.members).map((l) => l.edge)
   const summary = lines.flatMap((l) => l.members ?? [])
   const inside = [...internal.values()].flat()
   const total = distinct([...direct, ...summary, ...inside, ...unresolved])
   if (total !== graph.relations.length) throw new Error(`Level ${level} lost original edges`)
 
-  // Mirror draw() lane grouping and edgeSvg() label dimensions in map/map.ts.
-  const groups = Map.groupBy(lines, ({ a, b }) => JSON.stringify([a.id, b.id].sort()))
-  const paths = [...groups.values()].flatMap((group) =>
-    group.map((line, i) => {
-      const { d, mx, my } = connector(line, i - (group.length - 1) / 2, shown)
+  // Count logical paths, including the section shared by several branches.
+  // The label estimates below precede DOM collision avoidance (see spatial.ts).
+  const pieces = new Map<Segment, string>()
+  const paths = logical.map(
+    ({
+      line,
+      full: d,
+      stroke: {
+        mid: [mx, my],
+      },
+    }) => {
       const { predicate } = line.edge
       const text = predicate.length > 8 ? predicate.slice(0, 7) + '…' : predicate
-      const extra = line.members ? 6 + ('×' + line.members.length).length * 8 : line.ambiguous ? 66 : 0
+      const extra = line.members
+        ? 6 + (line.members.length > 1 ? `${line.members.length - 1}/${line.members.length}`.length : 2) * 8
+        : line.ambiguous
+          ? 66
+          : 0
       const label: Box = { center: [mx, my], size: [Array.from(text).length * 12 + 18 + extra, 22] }
-      const points = trace(d, 64)
-      const curve = points.slice(1).map((p, i): Segment => [points[i], p])
+      const curve = d.split(/(?=M)/).flatMap((piece) => {
+        const points = trace(piece, 64)
+        return points.slice(1).map((p, i) => {
+          const segment: Segment = [points[i], p]
+          pieces.set(segment, piece)
+          return segment
+        })
+      })
+      const points = curve.flat()
       const xs = points.map((p) => p[0]),
         ys = points.map((p) => p[1])
       const bounds = {
@@ -100,7 +107,7 @@ export function audit(graph: Graph, level: number) {
         bottom: Math.max(...ys),
       }
       return { ends: [line.a.id, line.b.id], curve, bounds, label, summary: !!line.members }
-    }),
+    },
   )
 
   // Counterfactual: change only the summary label box and text around the
@@ -125,6 +132,15 @@ export function audit(graph: Graph, level: number) {
 
   let lineCardPairs = 0,
     lineCrossings = 0
+  // Count distinct crossing sites too. Multiple logical routes can share
+  // the same ink; the ends of an intentional trunk are junctions.
+  const site = (x: number, y: number) => Math.round(x * 10) + ':' + Math.round(y * 10)
+  const junctions = new Set<string>()
+  for (const { d } of trunks) {
+    const points = trace(d, 1)
+    for (const p of [points[0], points.at(-1)!]) junctions.add(site(...p))
+  }
+  const sites = new Set<string>()
   const hits = new Map<Row, number>()
   for (const [i, p] of paths.entries()) {
     for (const card of shown) {
@@ -139,7 +155,20 @@ export function audit(graph: Graph, level: number) {
       const a = p.bounds,
         b = q.bounds
       if (a.left > b.right || b.left > a.right || a.top > b.bottom || b.top > a.bottom) continue
-      if (p.curve.some((a) => q.curve.some((b) => crosses(a, b)))) lineCrossings++
+      let pair = false
+      for (const s of p.curve)
+        for (const t of q.curve) {
+          if (!crosses(s, t)) continue
+          pair = true
+          if (pieces.get(s) === pieces.get(t)) continue
+          const u = side(t, s[0]),
+            v = side(t, s[1])
+          if (Math.abs(u - v) < 1e-9) continue
+          const pos = (axis: number) => s[0][axis] + ((s[1][axis] - s[0][axis]) * u) / (u - v)
+          const key = site(pos(0), pos(1))
+          if (!junctions.has(key)) sites.add(key)
+        }
+      if (pair) lineCrossings++
     }
   }
   const normal = labels(1)
@@ -148,6 +177,8 @@ export function audit(graph: Graph, level: number) {
     cards: shown.length,
     regions: regions.length,
     lines: lines.length,
+    sharedPieces: trunks.length,
+    multiple: multiple.size,
     summaryLines: lines.filter((l) => l.members).length,
     originals: {
       total,
@@ -161,6 +192,7 @@ export function audit(graph: Graph, level: number) {
     lineCardPairs,
     cardsCrossed: hits.size,
     lineCrossings,
+    crossingSites: sites.size,
     ...normal,
     compact: summary.length ? labels(0.86) : normal,
     mostCrossed: [...hits]
