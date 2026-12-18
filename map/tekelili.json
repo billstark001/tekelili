@@ -1,6 +1,6 @@
 {
   "current": {
-    "revision": 12,
+    "revision": 13,
     "items": {
       "abstraction": {
         "sources": [
@@ -25,7 +25,7 @@
             "start": 100,
             "end": 104,
             "sha256": "3850913c60c017287ad67cc95ad912db0d6106a92cd689d5ae4bf1e88d973af0",
-            "file_sha256": "f4b89d8c68e23bd2c9aaba73bbab0baed625f7748d597be9b4d146730f262ef4",
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
             "context_sha256": "3f6dcc73edafc4d6058639d151f09e8c20437b4ca3f0bb8f0cf3221fac962f14"
           }
         ],
@@ -113,7 +113,7 @@
             "start": 140,
             "end": 142,
             "sha256": "e66ba3ffdc5a9c02f3e47d71001768ff8fcefcd4cd6896dbed4bad08b4a9e034",
-            "file_sha256": "f4b89d8c68e23bd2c9aaba73bbab0baed625f7748d597be9b4d146730f262ef4",
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
             "context_sha256": "e8bcebb6dde1fe3c8d0186ddadb62010cf6fd28b31c36705df60c06b26df3f4a"
           }
         ],
@@ -311,13 +311,13 @@
             "start": 144,
             "end": 146,
             "sha256": "fdefff5b608c82d5a69e614d243d31426dc3e0df5e23a1578538c4447f4d9a82",
-            "file_sha256": "f4b89d8c68e23bd2c9aaba73bbab0baed625f7748d597be9b4d146730f262ef4"
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae"
           },
           {
             "path": "artifacts/tekelili_spec.md",
             "start": 204,
             "sha256": "431067be9ba2409e66bb07b17ad53c221baef3cde0b4c1a2e4f33ed00992b7b0",
-            "file_sha256": "f4b89d8c68e23bd2c9aaba73bbab0baed625f7748d597be9b4d146730f262ef4",
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
             "context_sha256": "fba93a1dc4b32040bc644ab5da9d4dd8d406f0690d558e7ab7a12a1ba0de4718"
           },
           {
@@ -714,7 +714,7 @@
             "start": 221,
             "end": 230,
             "sha256": "4a468e4cb51d816efba155c10a43e59ac05a9d5af3f694300530ff053397e990",
-            "file_sha256": "f4b89d8c68e23bd2c9aaba73bbab0baed625f7748d597be9b4d146730f262ef4",
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
             "context_sha256": "4390fd67021c65c61a72375d8b47864c0f57ad3279bcb68a4195812b6e70737a"
           },
           {
@@ -730,7 +730,7 @@
             "start": 231,
             "end": 240,
             "sha256": "b53d2aaab4107b394824fd1fcbd5c1490117dd06ce68e040e3b6254a81be26d1",
-            "file_sha256": "f4b89d8c68e23bd2c9aaba73bbab0baed625f7748d597be9b4d146730f262ef4",
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
             "context_sha256": "c78db3d58650e53225b971b2c63fd299071442106b1d6c0b18ea956d24269e0d"
           }
         ],
@@ -1420,7 +1420,7 @@
             "path": "artifacts/tekelili_spec.md",
             "start": 180,
             "sha256": "22275a182a76478eec446ea9bc032a566d8dd355427a2e6599d9eb6d1f2da523",
-            "file_sha256": "f4b89d8c68e23bd2c9aaba73bbab0baed625f7748d597be9b4d146730f262ef4"
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae"
           },
           {
             "path": "src/kernel/store.rs",
@@ -1481,8 +1481,8 @@
             "path": "artifacts/tekelili_spec.md",
             "start": 118,
             "end": 134,
-            "sha256": "e6bbb4ca6e30b08a6fa1eeae84e4adb1f4763ba326f417dc2ff56c9b19d20c3f",
-            "file_sha256": "f4b89d8c68e23bd2c9aaba73bbab0baed625f7748d597be9b4d146730f262ef4",
+            "sha256": "2a25a383db7baf92adddce005515f95a48847ca2be5ef9e7ace9b1c18b459d8f",
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
             "context_sha256": "39afa0c3af9bee1131b6089d1131c7f6dc88ab77efc6820db6331cde020fb815"
           }
         ],
@@ -2089,8 +2089,8 @@
             "path": "artifacts/tekelili_spec.md",
             "start": 110,
             "end": 114,
-            "sha256": "1e93a13e85c4ecbcd31ba99690cf287fca5a784dfa166a61e7291a73ee029b9a",
-            "file_sha256": "f4b89d8c68e23bd2c9aaba73bbab0baed625f7748d597be9b4d146730f262ef4",
+            "sha256": "7a04dd10b164488058d3216cfcf09b06252067f61028570fde793b6ba36b869e",
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
             "context_sha256": "71c46c0065d3fbe7896e4f01bb41ef02e06fde5b5850cde737a211e87a41138c"
           }
         ],
@@ -2120,15 +2120,15 @@
           {
             "path": "artifacts/tekelili_spec.md",
             "start": 148,
-            "sha256": "3b68aa1b041693fb885b7e7dbcac46f88ed8fee52489310017695dedbc5495c3",
-            "file_sha256": "f4b89d8c68e23bd2c9aaba73bbab0baed625f7748d597be9b4d146730f262ef4"
+            "sha256": "5fff65d92790e823997b30f4aec416cd15c010ae156e0519ccdc7b25af0fc110",
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae"
           },
           {
             "path": "artifacts/tekelili_spec.md",
             "start": 190,
             "end": 194,
             "sha256": "fbc1599447539c9fd30bdde746ba7bc484c89259abfbb8b39342fd6f4e525287",
-            "file_sha256": "f4b89d8c68e23bd2c9aaba73bbab0baed625f7748d597be9b4d146730f262ef4"
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae"
           },
           {
             "path": ".agents/skills/tekelili/SKILL.md",
@@ -2219,10 +2219,10 @@
           },
           {
             "path": "artifacts/tekelili_spec.md",
-            "start": 378,
-            "end": 384,
-            "sha256": "f66b69e82b2331029c1441a5c4ac5e539f8d100a4060a38b4f2dee6dd802d90b",
-            "file_sha256": "f4b89d8c68e23bd2c9aaba73bbab0baed625f7748d597be9b4d146730f262ef4",
+            "start": 469,
+            "end": 481,
+            "sha256": "3e1963c740ed5d79395c1fb489eaff5ed1fa7e3019ba73a14a2e908cdb1fbffb",
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
             "context_sha256": "b4d406ac424a2f26f3893306266ca4abf948af188a216bd4cd1a61dd8991f8bd"
           }
         ],
