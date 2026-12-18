@@ -14,24 +14,27 @@ from tempfile import TemporaryDirectory
 
 REPO = Path(__file__).resolve().parents[1]
 ASSETS = Path(os.environ.get("TKLL_TEST_ASSETS", REPO / "target/map"))
-TKLL = Path(os.environ.get("TKLL_BIN", REPO / "target/debug/tkll")).resolve()
+WINDOWS = os.name == "nt"
+BIN = "tkll.exe" if WINDOWS else "tkll"
+TKLL = Path(os.environ.get("TKLL_BIN", REPO / "target/debug" / BIN)).resolve()
 
 
 class MapTest(unittest.TestCase):
     def setUp(self):
-        tmp = TemporaryDirectory()
+        tmp = TemporaryDirectory(prefix="tkll 地图 ")
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         home = self.root / "isolated-home"
         self.server_env = {
             **os.environ,
             "HOME": str(home),
-            "XDG_CONFIG_HOME": str(home / ".config"),
+            "XDG_CONFIG_HOME": "" if WINDOWS else str(home / ".config"),
+            "APPDATA": str(home / "AppData"),
         }
         self.config = home / (
             "Library/Application Support/Tekelili/config.json5"
             if sys.platform == "darwin"
-            else ".config/tekelili/config.json5"
+            else "AppData/Tekelili/config.json5" if WINDOWS else ".config/tekelili/config.json5"
         )
         self.graph = self.root / "my graph.json"
         self.cli("init")
@@ -97,8 +100,12 @@ class MapTest(unittest.TestCase):
 
     def stop(self):
         if self.server.poll() is None:
-            self.server.send_signal(signal.SIGINT)
-            self.assertEqual(self.server.wait(timeout=5), 0)
+            if WINDOWS:
+                self.server.terminate()
+                self.server.wait(timeout=5)
+            else:
+                self.server.send_signal(signal.SIGINT)
+                self.assertEqual(self.server.wait(timeout=5), 0)
         self.server.stdout.close()
 
     def request(self, path, data=None, status=200, headers=None, method="POST"):
@@ -328,8 +335,14 @@ class MapTest(unittest.TestCase):
             self.pref("theme", None, "light", 500)["code"], "preferences_unavailable"
         )
         self.assertEqual(self.config.read_text(), "{}")
+        self.config.chmod(0o600)
         self.config.unlink()
-        self.config.symlink_to(self.file)
+        try:
+            self.config.symlink_to(self.file)
+        except OSError as error:
+            if getattr(error, "winerror", None) == 1314:
+                return  # Creating a symlink requires Developer Mode or a privilege.
+            raise
         before = self.file.read_bytes()
         self.pref("theme", None, "light", 500)
         self.assertEqual(self.file.read_bytes(), before)
@@ -560,8 +573,24 @@ class MapTest(unittest.TestCase):
         self.request("/api/apply", self.batch)
         data = json.loads(self.graph.read_bytes())
         item = data["current"]["items"]["--root"]
-        (self.root / "link").symlink_to(self.file)
-        (self.root / "dir").symlink_to(self.root)
+        links = [("dir/raw", 403)]
+        if WINDOWS:
+            # Junctions also redirect directory lookups and need no symlink privilege.
+            subprocess.run(
+                ["powershell.exe", "-NoProfile", "-Command",
+                 "New-Item -ItemType Junction -Path dir -Target $PWD.Path | Out-Null"],
+                cwd=self.root, check=True,
+            )
+            links += [
+                (r"dir\raw", 403),
+                (".TEKELILI/secret", 409),
+                ("MY GRAPH.JSON", 403),
+                ("raw:stream", 409),
+            ]
+        else:
+            (self.root / "link").symlink_to(self.file)
+            (self.root / "dir").symlink_to(self.root)
+            links.append(("link", 403))
         (self.root / "hard").hardlink_to(self.file)
         (self.root / "raw").write_bytes(b"\xff")
         (self.root / "large").write_bytes(b"x" * (2 * 1024 * 1024 + 1))
@@ -571,8 +600,7 @@ class MapTest(unittest.TestCase):
             ("../outside", 409),
             (str(self.file), 409),
             (".tekelili/secret", 409),
-            ("link", 403),
-            ("dir/raw", 403),
+            *links,
             ("hard", 403),
             ("my graph.json", 403),
             (".my graph.json.lock", 403),
@@ -581,7 +609,7 @@ class MapTest(unittest.TestCase):
         ]:
             with self.subTest(path=path):
                 content = (
-                    (self.root / path).read_bytes() if path != "../outside" else b""
+                    (self.root / path).read_bytes() if status != 409 else b""
                 )
                 item["sources"] = [
                     {"path": path, "sha256": hashlib.sha256(content).hexdigest()}

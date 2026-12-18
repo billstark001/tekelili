@@ -237,3 +237,30 @@ fn predicate_identity_is_lossless_under_the_pinned_identifier_rules() {
     assert!(serde_json::from_str::<Predicate>(r#""\u0061:b""#).is_err());
     assert!(serde_json::to_string(&Text(" invalid".into())).is_err());
 }
+
+#[cfg(windows)]
+#[test]
+fn windows_sources_are_portable_and_do_not_alias_private_files() {
+    let dir = tempdir().unwrap();
+    let ws = Workspace::open(dir.path(), None).unwrap();
+    ws.init().unwrap();
+    fs::create_dir(dir.path().join("示例 dir")).unwrap();
+    let file = dir.path().join("示例 dir/x.txt");
+    fs::write(&file, "一\r\n二\r\n").unwrap();
+    let anchor = |name: &str| ws.anchor(name.into(), None, None, None);
+    assert_eq!(anchor(r".\示例 dir\x.txt").unwrap().path, "示例 dir/x.txt");
+    assert_eq!(
+        anchor("示例 dir/x.txt").unwrap(),
+        anchor(r"示例 dir\x.txt").unwrap()
+    );
+    for path in [
+        r".TEKELILI\graph.json",
+        r"示例 dir\x.txt:stream",
+        r"示例 dir\..\x.txt",
+        "C:relative",
+    ] {
+        assert!(anchor(path).is_err(), "{path}");
+    }
+    fs::hard_link(&file, dir.path().join("alias")).unwrap();
+    assert!(anchor("alias").is_err());
+}

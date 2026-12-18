@@ -5,6 +5,7 @@ import subprocess
 import tarfile
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 import release
@@ -34,6 +35,21 @@ class Archives(unittest.TestCase):
                     self.assertEqual(archive.extractfile(entry).read(), b"example")
 
 
+    def test_windows_archive_has_one_reproducible_executable(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "sample"
+            source.write_bytes(b"windows")
+            for name in ("first.zip", "again.zip"):
+                release.archive_files(root / name, [(source, "tkll.exe")])
+                os.utime(source, (100, 100))
+            self.assertEqual(release.digest(root / "first.zip"), release.digest(root / "again.zip"))
+            with zipfile.ZipFile(root / "first.zip") as archive:
+                self.assertEqual(archive.namelist(), ["tkll.exe"])
+                self.assertEqual(archive.read("tkll.exe"), b"windows")
+
+
+@unittest.skipIf(release.WINDOWS, "Bash installer")
 class Installer(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix="tkll 安装 ")
@@ -108,6 +124,69 @@ cp "$HOME/$ASSET" "$HOME/SHA256SUMS" "$7/"
         self.install("--release", release.TAG, "--local", self.cli, success=False)
         self.assertEqual(list(self.binary.parent.iterdir()), [self.binary])
         self.assertEqual(self.binary.read_bytes(), previous)
+
+
+@unittest.skipUnless(release.WINDOWS, "PowerShell installer")
+class WindowsInstaller(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="tkll 安装 ")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.bin = self.root / "custom dir" / "tkll.exe"
+        self.cli = release.ROOT / "target/debug/tkll.exe"
+        self.asset = self.root / release.platform_archive()
+        release.archive_files(self.asset, [(self.cli, "tkll.exe")])
+        self.checksum = f"{release.digest(self.asset)}  {self.asset.name}\n"
+        self.manifest = self.root / "SHA256SUMS"
+        self.manifest.write_text(self.checksum)
+        (self.root / "gh.ps1").write_text("""$ErrorActionPreference = 'Stop'
+if ("$args" -eq 'release view -R billstark001/tekelili --json tagName --jq .tagName') {
+    Write-Output $env:TAG
+    exit 0
+}
+if ("$args" -ne "release download $env:TAG -R billstark001/tekelili -D $($args[6]) -p SHA256SUMS -p $env:ASSET") {
+    throw "Unexpected gh arguments: $args"
+}
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot $env:ASSET), (Join-Path $PSScriptRoot 'SHA256SUMS') -Destination $args[6]
+exit 0
+""", encoding="ascii")
+
+    def install(self, *args, success=True):
+        env = {**os.environ, "PATH": str(self.root), "TAG": release.TAG, "ASSET": self.asset.name}
+        # Windows PowerShell must discover its own modules even under pwsh 7.
+        env.pop("PSMODULEPATH", None)
+        result = subprocess.run(
+            ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+             release.ROOT / "scripts/install-cli.ps1", "-BinDir", self.bin.parent, *args],
+            cwd=self.root,
+            env=env,
+            capture_output=True, timeout=30,
+        )
+        self.assertEqual(result.returncode == 0, success, result.stderr)
+
+    def test_latest_pinned_local_and_uninstall(self):
+        self.install()
+        self.assertEqual(release.digest(self.bin), release.digest(self.cli))
+        self.install("-Release", release.TAG)
+        self.install("-Local", self.cli)
+        self.assertEqual(release.digest(self.bin), release.digest(self.cli))
+        self.install("-Uninstall")
+        self.install("-Uninstall")
+        self.assertEqual(list(self.bin.parent.iterdir()), [])
+
+    def test_rejected_updates_keep_existing_cli(self):
+        self.bin.parent.mkdir()
+        self.bin.write_bytes(b"previous")
+        for bad in ("", self.checksum * 2, "0" * 64 + "  " + self.asset.name):
+            self.manifest.write_text(bad)
+            self.install("-Release", release.TAG, success=False)
+        self.install("-Release", "bad", success=False)
+        self.install("-Release", release.TAG, "-Local", self.cli, success=False)
+        release.archive_files(self.asset, [(self.cli, "../tkll.exe")])
+        self.manifest.write_text(f"{release.digest(self.asset)}  {self.asset.name}\n")
+        self.install(success=False)
+        self.assertEqual(list(self.bin.parent.iterdir()), [self.bin])
+        self.assertEqual(self.bin.read_bytes(), b"previous")
 
 
 class Changelog(unittest.TestCase):

@@ -71,6 +71,13 @@ fn config_path() -> io::Result<PathBuf> {
     {
         return Ok(dir.join("tekelili/config.json5"));
     }
+    #[cfg(windows)]
+    if let Some(dir) = env::var_os("APPDATA")
+        .map(PathBuf::from)
+        .filter(|p| p.is_absolute())
+    {
+        return Ok(dir.join("Tekelili/config.json5"));
+    }
     let home = env::home_dir()
         .filter(|p| p.is_absolute())
         .ok_or_else(|| io::Error::other("Home directory unavailable"))?;

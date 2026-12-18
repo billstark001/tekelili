@@ -352,7 +352,7 @@ HTTP 提供快照、登记原文、预览、提交和撤销。一次快照的对
 
 ### 7.4 分发和版本
 
-开发时用 TypeScript 7、pnpm 和打包工具将地图构建到 `target/map/`。界面依赖和三种语言的词典随静态资源一同构建，按清单提供，运行时无需 CDN 或外部翻译服务。普通 Rust 构建无需 Node，开发服务缺资源时明确提示构建步骤。发行构建用 `embed-ui` 将同版本静态资源编入二进制。首次目标是 macOS ARM64 和 Linux x86-64。工作区无需 Python、Node 或编译工具链。自举图及引用原文单独打包，按需提供。
+开发时用 TypeScript 7、pnpm 和打包工具将地图构建到 `target/map/`。界面依赖和三种语言的词典随静态资源一同构建，按清单提供，运行时无需 CDN 或外部翻译服务。普通 Rust 构建无需 Node，开发服务缺资源时明确提示构建步骤。发行构建用 `embed-ui` 将同版本静态资源编入二进制。自 0.0.2 起，Windows x86-64、macOS ARM64 和 Linux x86-64 都是一等支持目标。三个平台均检查内核、地图、Skill 和独立发行包，按平台提供经校验的安装脚本，发布后用实际下载的产物验证。工作区无需 Python、Node 或编译工具链。自举图及引用原文单独打包，按需提供。
 
 `Cargo.toml` 是软件版本的唯一手工来源。CLI、地图、`.agents/skills/tekelili` 元数据、发布标签及产物据此生成或校验。反馈中区分软件版本、构建标识和图修订。Skill 可按同一标签独立安装。按 Keep a Changelog 在 Unreleased 记录用户可见的改动，发布时填入版本和日期，从对应章节生成说明。已发布的标签和资产不可覆盖。
 
@@ -383,7 +383,7 @@ README 首屏放大展示 [Tekelili 标志](../assets/logo.svg) 和口号 “Giv
 
 ### 7.6 用户级配置
 
-用户偏好独立于工作区。macOS 使用 `~/Library/Application Support/Tekelili/config.json5`，Linux 使用 `$XDG_CONFIG_HOME/tekelili/config.json5`，未设置时使用 `~/.config/tekelili/config.json5`。第一版只定义两个键。
+用户偏好独立于工作区。Windows 默认使用 `%APPDATA%\Tekelili\config.json5`，也接受显式设置的绝对路径 `XDG_CONFIG_HOME`。macOS 使用 `~/Library/Application Support/Tekelili/config.json5`，Linux 使用 `$XDG_CONFIG_HOME/tekelili/config.json5`，未设置时使用 `~/.config/tekelili/config.json5`。第一版只定义两个键。
 
 | 键 | 可选值 | 缺省 |
 | --- | --- | --- |

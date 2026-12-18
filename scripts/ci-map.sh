@@ -2,8 +2,10 @@
 # Run on a hosted runner, after setup-node. Keep pnpm out of the global installation.
 set -euo pipefail
 manager=$(node -p "require('./map/package.json').packageManager")
-npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund "$manager"
-export PATH="$RUNNER_TEMP/tools/node_modules/.bin:$PATH"
+tools="$RUNNER_TEMP/tools"
+if [[ $RUNNER_OS == Windows ]]; then tools=$(cygpath -u "$tools"); fi
+npm install --prefix "$tools" --no-audit --no-fund "$manager"
+export PATH="$tools/node_modules/.bin:$PATH"
 echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
 pnpm --dir map install --frozen-lockfile
 pnpm --dir map build

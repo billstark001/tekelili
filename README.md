@@ -23,9 +23,25 @@ The first `old_name` reads a database column. The second names the output field.
 
 ## Try the map from source
 
-**0.0.1 is the first trial release.** One executable provides the standalone CLI and the map server, which runs only while `tkll serve` is active. You can [install the release](#install-a-release) or build it from a checkout. If you extracted the example archive, run `tkll serve` inside `tekelili-example` with the installed CLI. The [development plan](artifacts/tekelili_spec.md#9-开发顺序与后续能力的引入条件) reserves human handoff and controlled comparisons for M5. The existing [agent experiments](experiments/RESULTS.md) do not establish a benefit for human readers.
+**0.0.2 supports Windows, macOS and Linux.** One executable provides the standalone CLI and the map server, which runs only while `tkll serve` is active. You can [install the release](#install-a-release) or build it from a checkout. If you extracted the example archive, run `tkll serve` inside `tekelili-example` with the installed CLI. The [development plan](artifacts/tekelili_spec.md#9-开发顺序与后续能力的引入条件) reserves human handoff and controlled comparisons for M5. The existing [agent experiments](experiments/RESULTS.md) do not establish a benefit for human readers.
 
 From the repository root, use Rust 1.89+, Node.js 24+ and the pnpm version in [map/package.json](map/package.json). The following commands build the embedded map and open an editable copy of [Tekelili's own graph](map/tekelili.json). Source references still resolve against the checkout.
+
+**Windows · PowerShell**
+
+```powershell
+pnpm --dir map install --frozen-lockfile
+pnpm --dir map build
+$env:TKLL_BUILD_COMMIT = "$(git rev-parse --short HEAD)-dev"
+cargo build --release --locked --features embed-ui
+$env:Path = "$PWD\target\release;$env:Path"
+tkll --version
+$example = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid()))
+Copy-Item map/tekelili.json "$example/graph.json"
+tkll --graph "$example/graph.json" serve
+```
+
+**macOS / Linux · Bash**
 
 ```sh
 pnpm --dir map install --frozen-lockfile
@@ -40,19 +56,33 @@ tkll --graph "$example/graph.json" serve
 
 Search for `dispatch` to trace a write from the command entry point into the kernel. Check `precheck` and `recheck` to see what the preview and the final write each verify. The sample uses Chinese names. The interface supports English, Simplified Chinese and Japanese, with light, dark and system themes. See the [map guide](map/README.md) for navigation, preferences and recovery.
 
-Press Ctrl+C to stop the server. To reopen this copy in the same shell, repeat the last command. To install your build, run `bash scripts/install-cli.sh --local target/release/tkll`. For CLI development alone, `cargo build --locked` needs no frontend tools. During map development rebuild with `pnpm --dir map build`, then restart `cargo run --locked -- --graph "$example/graph.json" serve` to load files from `target/map/`.
+Press Ctrl+C to stop the server. To reopen this copy in the same shell, repeat the last command. Install your build with `.\scripts\install-cli.ps1 -Local target\release\tkll.exe` on Windows or `bash scripts/install-cli.sh --local target/release/tkll` on macOS and Linux. For CLI development alone, `cargo build --locked` needs no frontend tools. During map development rebuild with `pnpm --dir map build`, then restart `cargo run --locked -- --graph "$example/graph.json" serve` to load files from `target/map/`.
 
 ## Install a release
 
-Install [v0.0.1](https://github.com/billstark001/tekelili/releases/tag/v0.0.1) on macOS ARM64 or Linux x86-64 using the [GitHub CLI](https://cli.github.com/manual/gh_release_download) with access to the repository.
+Use the [GitHub CLI](https://cli.github.com/manual/gh_release_download) with repository access to install [v0.0.2](https://github.com/billstark001/tekelili/releases/tag/v0.0.2).
+
+**Windows x86-64 · PowerShell 5.1+**
+
+```powershell
+gh release download v0.0.2 -R billstark001/tekelili -p install-cli.ps1 -O install-cli.ps1
+if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
+.\install-cli.ps1 -Release v0.0.2
+$env:Path = "$HOME\.local\bin;$env:Path"
+tkll --version
+```
+
+The [PowerShell installer](scripts/install-cli.ps1) verifies the release SHA-256 and executable version before installing to `$HOME\.local\bin\tkll.exe`. Omit `-Release` for the latest release. Use `-BinDir DIR` to change the directory and `-Uninstall` to remove the CLI. Stop any running `tkll serve` before updating. The PATH command affects this shell only. You can also verify the ZIP against SHA256SUMS and extract it to a directory on PATH.
+
+**macOS ARM64 / Linux x86-64 · Bash**
 
 ```sh
-(installer=$(gh release download v0.0.1 -R billstark001/tekelili -p install-cli.sh -O -) && printf '%s\n' "$installer" | bash -s -- --release v0.0.1)
+(installer=$(gh release download v0.0.2 -R billstark001/tekelili -p install-cli.sh -O -) && printf '%s\n' "$installer" | bash -s -- --release v0.0.2)
 ```
 
 The [installer](scripts/install-cli.sh) selects the platform archive, checks its SHA-256 against the same release and replaces `~/.local/bin/tkll`. Pass `--bin-dir DIR` to change the destination. If needed, run `export PATH="$HOME/.local/bin:$PATH"`. The installer leaves shell startup files alone. To uninstall, run `bash scripts/install-cli.sh --uninstall` with the same bin directory or remove the installed binary. Project graphs and preferences remain.
 
-The installed program needs no Python, Rust or Node runtime. To explore the optional example, verify `tekelili-v0.0.1-example.tar.gz` against that release's `SHA256SUMS`, extract it into a fresh directory and run `tkll serve --root tekelili-example` there. The archive contains the graph, its cited files and the five skill exercises. Use a full checkout for development and experiment links. Share those sources only with people authorized to access them.
+The installed program needs no Python, Rust or Node runtime. To explore the optional example, verify `tekelili-v0.0.2-example.tar.gz` against that release's `SHA256SUMS`, extract it into a fresh directory and run `tkll serve --root tekelili-example` there. The archive contains the graph, its cited files and the five skill exercises. Use a full checkout for development and experiment links. Share those sources only with people authorized to access them.
 
 ## Start a project
 
@@ -110,10 +140,12 @@ The [Tekelili skill](.agents/skills/tekelili/SKILL.md) ships under the same tag 
 # From a local checkout
 npx skills add /path/to/tekelili --skill tekelili -a codex
 # From the published tag
-npx skills add billstark001/tekelili@v0.0.1 --skill tekelili -a codex
+npx skills add billstark001/tekelili@v0.0.2 --skill tekelili -a codex
+# Install globally without prompts
+npx --yes skills@1.11.0 add billstark001/tekelili@v0.0.2 --skill tekelili -a codex -g --yes --copy
 ```
 
-Ask an agent to trace a proposed change and verify its evidence. Five [standalone exercises](.agents/skills/tekelili/references/) cover a column migration, a superseded decision, partial anchor repair, job state and a translation defect. Each runs from the installed skill directory with a shell and the matching `tkll`. The [repair walkthrough](.agents/skills/tekelili/references/repair.md) shows how to preserve a conflicting reference.
+Ask an agent to trace a proposed change and verify its evidence. Five [standalone exercises](.agents/skills/tekelili/references/) cover a column migration, a superseded decision, partial anchor repair, job state and a translation defect. Each runs from the installed skill directory with a POSIX shell (Git Bash on Windows) and the matching `tkll`. The [repair walkthrough](.agents/skills/tekelili/references/repair.md) shows how to preserve a conflicting reference.
 
 ## Query and maintain the graph
 
@@ -144,9 +176,11 @@ Deleted IDs remain reserved. Resolve dangling references in the same batch. A co
 
 - [Bootstrap investigation](experiments/bootstrap/README.md), [multi-round handoffs](experiments/longitudinal/RESULTS.md), [anchor recovery](experiments/longitudinal/ANCHORS.md) and the [replay protocol](experiments/longitudinal/PROTOCOL.md) document the experimental setup and limitations. The [TenSnap batch](experiments/tensnap-update.json) is an example of a real graph update.
 - For the [M3 regression](experiments/m3.py), keep the five historical repositories alongside this checkout. Run `cargo build --locked` and `python3 experiments/m3.py`. The replay checks the original 12 matches, 37 unique candidates and 24 references requiring investigation, plus archived decision lookups. It uses a temporary directory.
-- Run `cargo test --locked`, `cargo clippy --all-targets --locked -- -D warnings` and the [map checks](map/README.md#verification). [CI](.github/workflows/ci.yml) covers the minimum Rust version, both targets, map concurrency and the example. The [four-round replay](.github/workflows/experiments.yml) also runs on demand.
+- Run `cargo test --locked`, `cargo clippy --all-targets --locked -- -D warnings` and the [map checks](map/README.md#verification). [CI](.github/workflows/ci.yml) covers the minimum Rust version, all three platforms, global skill installation, map concurrency and the example. The [four-round replay](.github/workflows/experiments.yml) also runs on demand.
 
 After the embedded release build, use Python 3.12+ to rehearse packaging for this machine under `target/dist/`.
+
+On Windows use `python` and `tkll.exe`, and first run `cargo build --locked` to supply the test installer with a local binary.
 
 ```sh
 python3 scripts/release.py check --graph target/release/tkll
@@ -155,6 +189,6 @@ python3 scripts/release.py package
 python3 scripts/release.py smoke
 ```
 
-Maintain the version in `Cargo.toml`. After changing it, run `cargo check` and `python3 scripts/release.py sync` and review affected sample references. Record changes in [Unreleased](CHANGELOG.md#unreleased). At release time move them under a dated version and verify with `python3 scripts/release.py notes v0.0.1`. Manually running the [release workflow](.github/workflows/release.yml) rehearses the build. A fresh matching tag triggers publication after checks and an installation test from the published artifacts. Never overwrite a published release.
+Maintain the version in `Cargo.toml`. After changing it, run `cargo check` and `python3 scripts/release.py sync` and review affected sample references. Record changes in [Unreleased](CHANGELOG.md#unreleased). At release time move them under a dated version and verify with `python3 scripts/release.py notes v0.0.2`. Manually running the [release workflow](.github/workflows/release.yml) rehearses the build. A fresh matching tag triggers publication after checks and an installation test from the published artifacts. Never overwrite a published release.
 
 When reporting a problem include the version, build ID, graph revision, OS, architecture, steps and expected and actual results. Remove private code, absolute paths and sensitive data first.

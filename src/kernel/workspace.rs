@@ -72,6 +72,9 @@ impl Workspace {
         end: Option<usize>,
         columns: Option<[usize; 2]>,
     ) -> Result<Source> {
+        // Keep references portable when a user pastes a native Windows path.
+        #[cfg(windows)]
+        let path = path.replace('\\', "/").trim_start_matches("./").to_owned();
         Source {
             path,
             start,

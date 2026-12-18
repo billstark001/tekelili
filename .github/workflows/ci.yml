@@ -30,9 +30,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15]
+        os: [ubuntu-24.04, macos-15, windows-2025]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,13 +45,15 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
-      - name: Verify version and installation
+      - name: Verify version and identify the target
         run: |
           build="${GITHUB_SHA:0:12}"
           if [[ $GITHUB_REF_TYPE != tag ]]; then build="$build-dev"; fi
           echo "TKLL_BUILD_COMMIT=$build" >> "$GITHUB_ENV"
-          python3 scripts/release.py check
-          python3 -m unittest discover -s scripts
+          python scripts/release.py check
+          bin=tkll
+          if [[ $RUNNER_OS == Windows ]]; then bin=tkll.exe; fi
+          echo "BIN=$bin" >> "$GITHUB_ENV"
       - name: Build and test the kernel and CLI
         run: |
           rustup default stable
@@ -54,7 +61,8 @@ jobs:
           cargo test --locked
           cargo clippy --locked --all-targets -- -D warnings
           cargo build --locked
-          python3 scripts/release.py check --graph target/debug/tkll
+          python scripts/release.py check --graph "target/debug/$BIN"
+          python -m unittest discover -s scripts
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
@@ -62,19 +70,18 @@ jobs:
       - run: bash scripts/ci-map.sh
       - name: Test the server and map
         run: |
-          python3 -m unittest map.test_server
+          python -m unittest map.test_server
           pnpm --dir map check
           pnpm --dir map test
-      - name: Verify skill discovery and concurrent browser sessions
-        if: runner.os == 'Linux'
+      - name: Verify global skill installation and concurrent browser sessions
         env:
           DISABLE_TELEMETRY: '1'
         run: |
           mkdir "$RUNNER_TEMP/skill-test"
           (
             cd "$RUNNER_TEMP/skill-test"
-            npx --yes skills@1.11.0 add "$GITHUB_WORKSPACE" --skill tekelili -a codex --yes --copy
-            diff -r "$GITHUB_WORKSPACE/.agents/skills/tekelili" .agents/skills/tekelili
+            npx --yes skills@1.11.0 add "$GITHUB_WORKSPACE" --skill tekelili -a codex -g --yes --copy
+            diff -r "$GITHUB_WORKSPACE/.agents/skills/tekelili" "$HOME/.agents/skills/tekelili"
           )
           pnpm --dir map test:browser
       - name: Run the installed binary without development assets
@@ -82,9 +89,9 @@ jobs:
         run: |
           cargo build --release --locked --features embed-ui
           mv target/map target/map-build
-          TKLL_TEST_ASSETS="$PWD/target/map-build" TKLL_BIN="$PWD/target/release/tkll" python3 -m unittest map.test_server
-          python3 scripts/release.py package
-          python3 scripts/release.py smoke
+          TKLL_TEST_ASSETS="target/map-build" TKLL_BIN="target/release/$BIN" python -m unittest map.test_server
+          python scripts/release.py package
+          python scripts/release.py smoke
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: inputs.package
         with:

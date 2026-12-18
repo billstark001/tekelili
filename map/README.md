@@ -13,7 +13,7 @@ Open **Language and appearance** to switch the interface immediately. Browser la
 | `ui.language` | `auto`, `en`, `zh-CN`, `ja` | `auto` |
 | `ui.theme` | `system`, `light`, `dark` | `system` |
 
-Preferences follow the OS user across workspaces, browsers and ports. The service stores them in `~/Library/Application Support/Tekelili/config.json5` on macOS or `$XDG_CONFIG_HOME/tekelili/config.json5` on Linux (default `~/.config/tekelili/config.json5`). An absent key uses the default. **Reset** removes just that key. For example, a file can contain the following settings.
+Preferences follow the OS user across workspaces, browsers and ports. The service stores them in `~/Library/Application Support/Tekelili/config.json5` on macOS, `%APPDATA%\Tekelili\config.json5` on Windows (an absolute `XDG_CONFIG_HOME` overrides this), or `$XDG_CONFIG_HOME/tekelili/config.json5` on Linux (default `~/.config/tekelili/config.json5`). An absent key uses the default. **Reset** removes just that key. For example, a file can contain the following settings.
 
 ```json5
 {

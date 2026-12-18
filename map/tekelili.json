@@ -1,6 +1,6 @@
 {
   "current": {
-    "revision": 17,
+    "revision": 18,
     "items": {
       "abstraction": {
         "sources": [
@@ -25,7 +25,7 @@
             "start": 100,
             "end": 104,
             "sha256": "3850913c60c017287ad67cc95ad912db0d6106a92cd689d5ae4bf1e88d973af0",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d",
             "context_sha256": "3f6dcc73edafc4d6058639d151f09e8c20437b4ca3f0bb8f0cf3221fac962f14"
           }
         ],
@@ -67,10 +67,10 @@
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 141,
-            "end": 161,
+            "start": 140,
+            "end": 160,
             "sha256": "9e24ef8813a48197f361c76e060126aa2ac2a8a1e7fc579f010ff1c9a7bd406e",
-            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
             "context_sha256": "2f97cde0e195bc9cbde3abe63f2c6634e022096940d74eb5207d6b3b44dada5e"
           },
           {
@@ -109,7 +109,7 @@
             "start": 140,
             "end": 142,
             "sha256": "e66ba3ffdc5a9c02f3e47d71001768ff8fcefcd4cd6896dbed4bad08b4a9e034",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d",
             "context_sha256": "e8bcebb6dde1fe3c8d0186ddadb62010cf6fd28b31c36705df60c06b26df3f4a"
           }
         ],
@@ -187,18 +187,18 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 141,
-            "end": 172,
+            "start": 140,
+            "end": 171,
             "sha256": "a07591b35ad04bfc4d5289b2bc30b39a5b43bba780cb65df22176f33d6f26f4a",
-            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
             "context_sha256": "67cd38882fbde6359ae901b3c45b5c4180dbf1063938c03a06875e4551508b8a"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 408,
-            "end": 423,
+            "start": 428,
+            "end": 443,
             "sha256": "284dc88b6e77a3065108b074323545d6c44ca25bb2f8d9d06d6db778fd2c10f3",
-            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
             "context_sha256": "fd62f7baf0fa5fc13271009a7ed81b325f2f4c256d2e36ad232b236d35621d74"
           }
         ],
@@ -210,18 +210,18 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 291,
-            "end": 312,
+            "start": 311,
+            "end": 332,
             "sha256": "73f1f60e8571c422b4eacef5a33c83fc0b81094eb5d9cb972c9af1548cf5e45f",
-            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
             "context_sha256": "6d948ada1ed6d4f5acfd945fb4057e67f42e38f9e4e9e455ef6aa46fea07382c"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 129,
-            "end": 135,
+            "start": 128,
+            "end": 134,
             "sha256": "d47a941ffe9853cb0e92b0664aa80f68e9c85b0a22710c1882c4fbd287f0cd17",
-            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
             "context_sha256": "bd98bdbde052b28fc3565ca98f402196913bf100552ac53a239fd19a470e946c"
           }
         ],
@@ -243,7 +243,7 @@
             "start": 28,
             "end": 43,
             "sha256": "deac64784dacd8a421b0c219652d389ae1797f8cb43b38651b8e83beb45d41eb",
-            "file_sha256": "6e5d43b9342252228884e7d969f8ef6689f3e027d9b073a03680b94f21d1a9b4",
+            "file_sha256": "432beb23305d524e4b084803c550a1017b8ddb3366029214912bc42e46cdb0b7",
             "context_sha256": "8c8a998295d8cadf4add7be08eca4af9ae3ed923a0f1208dcf375073fd42b1ad"
           }
         ],
@@ -332,13 +332,13 @@
             "start": 144,
             "end": 146,
             "sha256": "fdefff5b608c82d5a69e614d243d31426dc3e0df5e23a1578538c4447f4d9a82",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae"
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d"
           },
           {
             "path": "artifacts/tekelili_spec.md",
             "start": 204,
             "sha256": "431067be9ba2409e66bb07b17ad53c221baef3cde0b4c1a2e4f33ed00992b7b0",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d",
             "context_sha256": "fba93a1dc4b32040bc644ab5da9d4dd8d406f0690d558e7ab7a12a1ba0de4718"
           },
           {
@@ -359,27 +359,33 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 238,
-            "end": 252,
-            "sha256": "f65f2af392e03e7cb50922f89e9f5fe0c4d3ad67e7e75f0925aefda965a07578",
-            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
-            "context_sha256": "d11208958ffff7973248a982695d9cb9f4a60ac700752cf99a6f96beaae242a3"
+            "start": 244,
+            "end": 272,
+            "sha256": "5f87e2250704fddfcc076720e67408b727273e63d0aea192d02bb55818c27de2",
+            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 255,
-            "end": 288,
+            "start": 275,
+            "end": 308,
             "sha256": "8c5c2f77233756a969a0232621ca48b214dba9a1a9f31ac490fe7f7cb14cdf4b",
-            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
             "context_sha256": "4ca5a7e27d52771eea5a80a5f508886d02c2ea47f03ad098bd54a6d6e97e7dac"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 65,
-            "end": 91,
+            "start": 64,
+            "end": 90,
             "sha256": "cbcd8bdfd0e579cd2c08894252261bf0711ffc45dd28399deb586fef3202aa02",
-            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
             "context_sha256": "d49e378dc52661af17a88cf10b419cadb92d3fbe6336d3d08d215a8d31e02efc"
+          },
+          {
+            "path": "src/kernel/windows.rs",
+            "start": 22,
+            "end": 85,
+            "sha256": "455b1214243eff8c723db0475bd5420215b7da8f0eab0942f3665cba65569690",
+            "file_sha256": "ddc97b395f71322d2bade382b5ebb5edadd4229b5d1401a5c2cad6c85e3c83cc"
           }
         ],
         "type": "abstraction",
@@ -456,7 +462,7 @@
             "start": 92,
             "end": 94,
             "sha256": "9d73ebb4be6b6900949224d95be71a46997972bbcba101eede2e8597b3ec4676",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d",
             "context_sha256": "32b7635580e28245e14a1176ee33f774375c78aca1610b5367beac780bc25fed"
           },
           {
@@ -464,7 +470,7 @@
             "start": 363,
             "end": 376,
             "sha256": "82214ed41fc90ba2fefe5846487ed194d2cccb656fec803435d2e16311d8b35b",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae"
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d"
           },
           {
             "path": "map/sync.ts",
@@ -658,10 +664,10 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 337,
-            "end": 375,
+            "start": 357,
+            "end": 395,
             "sha256": "83a55c719ce092a4557d28c6a489861ff7a1edf9f47a0612965085116c267c19",
-            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
             "context_sha256": "8126f0344390be0c7d09d6a39f1f4cb41f96d89e60817d76019d1cb597785db1"
           }
         ],
@@ -697,9 +703,9 @@
           {
             "path": "src/kernel/mod.rs",
             "start": 12,
-            "end": 23,
-            "sha256": "922a6e68c89a0466c144cd669be42d62b300b31cd4fde87ea2014f97c7acfba2",
-            "file_sha256": "da4627efb2697901092422c15e9e410fc9dcfec5a21b5cea45626b2eeb272332",
+            "end": 25,
+            "sha256": "ecf4c2abbf05a1869d4754d919d7bf75fcd0b16d56eeb766814ccf1b2f0739ef",
+            "file_sha256": "71040088c0e6fa543c9c5038ab9d69cd296ed347eb3f5cea1192773fb81abde4",
             "context_sha256": "4806202d4f82113bc0b240cb04b2514ae2e67f6a02af815c804f77f6fc7be3bc"
           },
           {
@@ -715,7 +721,7 @@
             "start": 13,
             "end": 24,
             "sha256": "ea1429e2a405dc1eb43407fb9dcedda47c1cf2a9dd11efb8f5341b5ecdd3e711",
-            "file_sha256": "6e5d43b9342252228884e7d969f8ef6689f3e027d9b073a03680b94f21d1a9b4",
+            "file_sha256": "432beb23305d524e4b084803c550a1017b8ddb3366029214912bc42e46cdb0b7",
             "context_sha256": "86ae900546f3f45966a8e49878775126b39b47b2fb56dcce863a06b234d246d8"
           },
           {
@@ -723,15 +729,15 @@
             "start": 58,
             "end": 65,
             "sha256": "28ea5ba310183692592902f8d90e634cedd66905cc008512b464cd53e40a7119",
-            "file_sha256": "6e5d43b9342252228884e7d969f8ef6689f3e027d9b073a03680b94f21d1a9b4",
+            "file_sha256": "432beb23305d524e4b084803c550a1017b8ddb3366029214912bc42e46cdb0b7",
             "context_sha256": "da661427961e1994c0fb1b0887b7241d53ab5a93c3204d5b98cf098ff0b57340"
           },
           {
             "path": "src/kernel/workspace.rs",
-            "start": 121,
-            "end": 134,
+            "start": 124,
+            "end": 137,
             "sha256": "2182ead1650a9a7206b82f1218d289578eddec29f2c1616d73dc0b7e7f069b78",
-            "file_sha256": "6e5d43b9342252228884e7d969f8ef6689f3e027d9b073a03680b94f21d1a9b4",
+            "file_sha256": "432beb23305d524e4b084803c550a1017b8ddb3366029214912bc42e46cdb0b7",
             "context_sha256": "5083d80987bb64e22131a11f8d935398269006e5a9e2abebc930f71e38fa1b65"
           }
         ],
@@ -787,7 +793,7 @@
             "start": 20,
             "end": 21,
             "sha256": "214ea6730a875b58672fcb215528a8eccba2a67e0bcd7cc8b28259c9510eb0e1",
-            "file_sha256": "26d38e30f3f097c33c59429351229d065974123ad4982d89fe2c241815e6a141",
+            "file_sha256": "f267b2757f139c5650c7882b1701cce976af3e5a5d1d5ef3abe65953c09712e2",
             "context_sha256": "aaf2db38cc68aae1980d6e0a53c4ae1d9b57478f2e25108e14e5176e818afe20"
           }
         ],
@@ -849,7 +855,7 @@
             "start": 221,
             "end": 230,
             "sha256": "4a468e4cb51d816efba155c10a43e59ac05a9d5af3f694300530ff053397e990",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d",
             "context_sha256": "4390fd67021c65c61a72375d8b47864c0f57ad3279bcb68a4195812b6e70737a"
           },
           {
@@ -865,7 +871,7 @@
             "start": 231,
             "end": 240,
             "sha256": "b53d2aaab4107b394824fd1fcbd5c1490117dd06ce68e040e3b6254a81be26d1",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d",
             "context_sha256": "c78db3d58650e53225b971b2c63fd299071442106b1d6c0b18ea956d24269e0d"
           },
           {
@@ -911,7 +917,7 @@
             "start": 378,
             "end": 382,
             "sha256": "2f1f5d1bb380ccd2b3c391bd15214926df54dfc1f8578172c8f61db913622968",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae"
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d"
           },
           {
             "path": "map/i18n.ts",
@@ -1077,10 +1083,10 @@
         "sources": [
           {
             "path": "src/server/events.rs",
-            "start": 120,
-            "end": 165,
+            "start": 135,
+            "end": 180,
             "sha256": "fc5de2f975b6f8cc9703ee767171d02a9eefac95dcddaf8c9d6e6d0a026e6e26",
-            "file_sha256": "b05888a9d425a9dd73f169ac81315679eae2ff43751cf4eb3966c92b82ba60bf"
+            "file_sha256": "6474915809f64348aa48d08b93bfed7279e5146f10d8c721ed2670aa0798f086"
           },
           {
             "path": "src/kernel/store.rs",
@@ -1114,10 +1120,10 @@
           },
           {
             "path": "map/test_server.py",
-            "start": 201,
-            "end": 230,
+            "start": 208,
+            "end": 237,
             "sha256": "3b89e84e76d2a3fa51c85bd0fc2034fa5bbd68871b5ce41a2eb2dca90ca15869",
-            "file_sha256": "3d2cc04f43bd0e9d57b6d0439fb1a2d804664262d4c4c82b28b3053ec162ef7b"
+            "file_sha256": "ae4ae6b0160447e25932d8ff2f7d54f351a9333e7b7fda71081881dc18046b55"
           },
           {
             "path": "map/tests/preferences.ts",
@@ -1154,7 +1160,7 @@
             "start": 80,
             "end": 97,
             "sha256": "0cbc3d2c833735386b8fd4cdc64a09675563dd6e708ef5c12314a2cbe336be3f",
-            "file_sha256": "4c545dc65391a44517c3ba3fc45507b9116d48cc09afada3656154330502ba76"
+            "file_sha256": "a0be1afb7ec9b2c1b79186aeeca0e3c9fddaec227609651fd60920ebea0e6563"
           }
         ],
         "type": "relation",
@@ -1194,7 +1200,7 @@
             "path": "map/README.md",
             "start": 54,
             "sha256": "6098f6a517b094069a8d24c484cd648f19b91519309863fc292d4631628550da",
-            "file_sha256": "fd2cc3c2c624e66e1fc392691f364260f4c30762ddded0fa1d3afd515619c3b5"
+            "file_sha256": "9d2d1159dcca658d383e47f04571513c2ff9485f8d0bb1d95fd2b70f0c6fc0a7"
           },
           {
             "path": "map/layout.ts",
@@ -1256,8 +1262,8 @@
             "path": "artifacts/tekelili_spec.md",
             "start": 384,
             "end": 397,
-            "sha256": "89ee4375bba4548e06dc8e353e444cede2a3ffd3d1c8da66c19133c894b3aa0f",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae"
+            "sha256": "b7fa72b666dd36b9d094376b8cd777ee22d2e3a6d534ca5239e82ebbdde57ec9",
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d"
           },
           {
             "path": "map/settings.tsx",
@@ -1277,10 +1283,10 @@
           },
           {
             "path": "map/test_server.py",
-            "start": 270,
-            "end": 300,
+            "start": 277,
+            "end": 307,
             "sha256": "4eb1a826870dfa7bccc389e76e37980f15f2b7c1c705f3bfd0d6985b727568cf",
-            "file_sha256": "3d2cc04f43bd0e9d57b6d0439fb1a2d804664262d4c4c82b28b3053ec162ef7b"
+            "file_sha256": "ae4ae6b0160447e25932d8ff2f7d54f351a9333e7b7fda71081881dc18046b55"
           },
           {
             "path": "map/tests/preferences.ts",
@@ -1384,24 +1390,24 @@
           },
           {
             "path": "src/server/events.rs",
-            "start": 65,
-            "end": 101,
+            "start": 80,
+            "end": 116,
             "sha256": "05f694dd06585e5c99ce9731c49930195ede67d53bc04456e1ebc2b677320f54",
-            "file_sha256": "b05888a9d425a9dd73f169ac81315679eae2ff43751cf4eb3966c92b82ba60bf"
+            "file_sha256": "6474915809f64348aa48d08b93bfed7279e5146f10d8c721ed2670aa0798f086"
           },
           {
             "path": "src/server/events.rs",
-            "start": 103,
-            "end": 118,
+            "start": 118,
+            "end": 133,
             "sha256": "2a43a4cf61a90c627283e88f51ff830b49db4090dffa640e1ee9b2a9543c86f9",
-            "file_sha256": "b05888a9d425a9dd73f169ac81315679eae2ff43751cf4eb3966c92b82ba60bf"
+            "file_sha256": "6474915809f64348aa48d08b93bfed7279e5146f10d8c721ed2670aa0798f086"
           },
           {
             "path": "src/server/events.rs",
-            "start": 168,
-            "end": 192,
+            "start": 183,
+            "end": 207,
             "sha256": "0db353a56e4708370b5a86c658c944d4e5314bab3b7e3ee27d0479413980c4ba",
-            "file_sha256": "b05888a9d425a9dd73f169ac81315679eae2ff43751cf4eb3966c92b82ba60bf"
+            "file_sha256": "6474915809f64348aa48d08b93bfed7279e5146f10d8c721ed2670aa0798f086"
           },
           {
             "path": "map/api.ts",
@@ -1412,10 +1418,10 @@
           },
           {
             "path": "src/server/events.rs",
-            "start": 126,
-            "end": 146,
+            "start": 141,
+            "end": 161,
             "sha256": "65ae86c249e5d035cc4fda81c0a9d2d6ee7cd7cf94a564a6c8713d8800c60d74",
-            "file_sha256": "b05888a9d425a9dd73f169ac81315679eae2ff43751cf4eb3966c92b82ba60bf",
+            "file_sha256": "6474915809f64348aa48d08b93bfed7279e5146f10d8c721ed2670aa0798f086",
             "context_sha256": "5fc4b6d67fa19aca8301ee78cce36ed0b6b65bdf66355e3990d21b37375a9914"
           }
         ],
@@ -1547,7 +1553,7 @@
             "path": "map/README.md",
             "start": 52,
             "sha256": "ba5ca0589f9480e095f263208a0802113ca0abbdbed7af2d77aec64204742a29",
-            "file_sha256": "fd2cc3c2c624e66e1fc392691f364260f4c30762ddded0fa1d3afd515619c3b5",
+            "file_sha256": "9d2d1159dcca658d383e47f04571513c2ff9485f8d0bb1d95fd2b70f0c6fc0a7",
             "context_sha256": "4d26115eed64eed231cf5bad2f795e1aac7628bfe06b65222ba3a4e2b6a6efe9"
           },
           {
@@ -1767,10 +1773,10 @@
           },
           {
             "path": "src/kernel/workspace.rs",
-            "start": 121,
-            "end": 135,
+            "start": 124,
+            "end": 138,
             "sha256": "1ff91852fbcde5e08c59b7521e706317e44b0c68ddaa69d564aeea4c6fcef291",
-            "file_sha256": "6e5d43b9342252228884e7d969f8ef6689f3e027d9b073a03680b94f21d1a9b4",
+            "file_sha256": "432beb23305d524e4b084803c550a1017b8ddb3366029214912bc42e46cdb0b7",
             "context_sha256": "fb18a757fd642cff8343df2955a382d2f037aaed80ffa37427deb3fc0be5dca8"
           }
         ],
@@ -1943,7 +1949,7 @@
             "path": "artifacts/tekelili_spec.md",
             "start": 180,
             "sha256": "22275a182a76478eec446ea9bc032a566d8dd355427a2e6599d9eb6d1f2da523",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae"
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d"
           },
           {
             "path": "src/kernel/store.rs",
@@ -2004,7 +2010,7 @@
             "start": 118,
             "end": 134,
             "sha256": "2a25a383db7baf92adddce005515f95a48847ca2be5ef9e7ace9b1c18b459d8f",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d",
             "context_sha256": "39afa0c3af9bee1131b6089d1131c7f6dc88ab77efc6820db6331cde020fb815"
           }
         ],
@@ -2627,10 +2633,10 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 423,
-            "end": 429,
+            "start": 443,
+            "end": 449,
             "sha256": "01d5bbf798fe80950c531bc3f6d0d360f97d658bdbd6988bd12a79feecc4408d",
-            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6"
+            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71"
           }
         ],
         "type": "relation",
@@ -2673,9 +2679,9 @@
         "sources": [
           {
             "path": "README.md",
-            "start": 139,
+            "start": 171,
             "sha256": "d55c2c5e92debb2e9027acd8a882e79e152d2eea59397becbb7dd8baaeb5c334",
-            "file_sha256": "05d970f96ed111f397fb1d225e8da2f5b9c122796fcdfa0de8fa39dfca31e76b"
+            "file_sha256": "abd847ae97f4dd4a11d0f54052064daf775634c3184913c07d938ff5a579a19b"
           }
         ],
         "type": "annotation",
@@ -2744,7 +2750,7 @@
             "start": 110,
             "end": 114,
             "sha256": "7a04dd10b164488058d3216cfcf09b06252067f61028570fde793b6ba36b869e",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d",
             "context_sha256": "71c46c0065d3fbe7896e4f01bb41ef02e06fde5b5850cde737a211e87a41138c"
           },
           {
@@ -2776,7 +2782,7 @@
             "start": 303,
             "end": 323,
             "sha256": "8549b59f00d4f9b99312cda958398b09bb5d61c47655f5e6466f0fc95111acfa",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae"
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d"
           },
           {
             "path": "map/tests/projection.test.ts",
@@ -2813,21 +2819,21 @@
             "path": "artifacts/tekelili_spec.md",
             "start": 148,
             "sha256": "5fff65d92790e823997b30f4aec416cd15c010ae156e0519ccdc7b25af0fc110",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae"
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d"
           },
           {
             "path": "artifacts/tekelili_spec.md",
             "start": 190,
             "end": 194,
             "sha256": "fbc1599447539c9fd30bdde746ba7bc484c89259abfbb8b39342fd6f4e525287",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae"
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d"
           },
           {
             "path": ".agents/skills/tekelili/SKILL.md",
             "start": 57,
             "end": 59,
             "sha256": "563f50da3face1e31525a547ab90724c3b7548cacf4bb9001a71c94ebdfde152",
-            "file_sha256": "26d38e30f3f097c33c59429351229d065974123ad4982d89fe2c241815e6a141",
+            "file_sha256": "f267b2757f139c5650c7882b1701cce976af3e5a5d1d5ef3abe65953c09712e2",
             "context_sha256": "53fccdb81d1d81ab7bfa0b1eb4c323dba5f3537e14d591b722e51bbe869f594d"
           }
         ],
@@ -2887,18 +2893,18 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 337,
-            "end": 345,
+            "start": 357,
+            "end": 365,
             "sha256": "7981e4e0830d75f8a5ce1a94f27950638ce2ab9a89ddc00dfa515a8f35c3a541",
-            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
             "context_sha256": "ec538e07ab1ac706d37a0c020120a7b151e38286f2755c233a563d0ceb38052a"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 93,
-            "end": 135,
+            "start": 92,
+            "end": 134,
             "sha256": "925819ae458a9853511c990a1def96bfc9a3f23581317f7ec1431a989ac1e3a6",
-            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
             "context_sha256": "ebfeb2e480423775a144e31bc78deb59960733fed3279c604246b3317dcbd468"
           }
         ],
@@ -2920,35 +2926,42 @@
           {
             "path": "README.md",
             "start": 26,
-            "sha256": "e3f8730afcdce53f3e611f902a5b596ed6ebf1f1c68e4d5ad369fe3ba024f31a",
-            "file_sha256": "05d970f96ed111f397fb1d225e8da2f5b9c122796fcdfa0de8fa39dfca31e76b",
-            "context_sha256": "ab65152f0dc46eb0100af67df9ea531210dfc3b8f6316ad1a3efdea240030488"
+            "sha256": "056956eeca61b68c86e872ce972402e2605a8583c3f1b219eeff1f89af6a9ff1",
+            "file_sha256": "abd847ae97f4dd4a11d0f54052064daf775634c3184913c07d938ff5a579a19b",
+            "context_sha256": "20c4e28cbd52f13fa5b7fa45a422547a96c2eb6f676dfb142b2bb3f94dafa30a"
           },
           {
             "path": "artifacts/tekelili_spec.md",
             "start": 469,
             "end": 481,
             "sha256": "3e1963c740ed5d79395c1fb489eaff5ed1fa7e3019ba73a14a2e908cdb1fbffb",
-            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d",
             "context_sha256": "b4d406ac424a2f26f3893306266ca4abf948af188a216bd4cd1a61dd8991f8bd"
           },
           {
             "path": "README.md",
-            "start": 116,
-            "sha256": "697300b415eb77e621e73c246faaad0a4b574e1997a8b3f8206ed2c89ce76b10",
-            "file_sha256": "05d970f96ed111f397fb1d225e8da2f5b9c122796fcdfa0de8fa39dfca31e76b"
+            "start": 148,
+            "sha256": "62aade1e6337d3ffc268ec3a5d4fc87c797791987b5f6fba0b590e8a6ea1d7d2",
+            "file_sha256": "abd847ae97f4dd4a11d0f54052064daf775634c3184913c07d938ff5a579a19b"
           },
           {
             "path": ".agents/skills/tekelili/SKILL.md",
             "start": 23,
             "end": 45,
             "sha256": "42877c0cf5055da26ba7fe4ff78bf0044569a03f4b40b4e3d15730391a0e2fce",
-            "file_sha256": "26d38e30f3f097c33c59429351229d065974123ad4982d89fe2c241815e6a141"
+            "file_sha256": "f267b2757f139c5650c7882b1701cce976af3e5a5d1d5ef3abe65953c09712e2"
+          },
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 355,
+            "sha256": "f50e18734c19c78af4a5c9aa8487139611747afe53fd942457a88a0547c710d1",
+            "file_sha256": "52759d01151a5f8e684e51f235605769fe04264ec902624d750354055fea3e2d",
+            "context_sha256": "8f21130b1b668b15a5338f68fa1018b2bce01e22e2d63c4299ac8881b571164e"
           }
         ],
         "type": "annotation",
         "target": "cli",
-        "content": "0.0.1 的独立 CLI 和本机浏览器地图共用内核。地图服务仅在 tkll serve 运行期间常驻。配套 Skill 提供五个独立练习，覆盖字段迁移、决策更新、引用修复、任务状态和译文依赖。M5 再做真人交接。",
+        "content": "0.0.2 支持 Windows x86-64、macOS ARM64 和 Linux x86-64。独立 CLI 和本机浏览器地图共用内核。地图服务仅在 tkll serve 运行期间常驻。配套 Skill 提供五个独立练习，覆盖字段迁移、决策更新、引用修复、任务状态和译文依赖。M5 再做真人交接。",
         "origin": "README 与项目要求 §9"
       },
       "serve": {
@@ -2979,16 +2992,16 @@
           {
             "path": "src/preferences/mod.rs",
             "start": 66,
-            "end": 90,
-            "sha256": "0d075ab06a89956a193f5ad842915f270fb54e87d16aae727a8fcbd5e167fc0e",
-            "file_sha256": "914610d21238e42f4306532fe618a10087b3401de87abef38e02b59e345b56a5"
+            "end": 97,
+            "sha256": "d39cec5e451bedd715694ff35a1f91f8ffc0ec197154d6b98ba91bfe806b44ea",
+            "file_sha256": "3c60639a7a1bc307a329272c33945c72ed215597990a1d06bc378638e3a1b049"
           },
           {
             "path": "src/preferences/mod.rs",
-            "start": 107,
-            "end": 145,
+            "start": 114,
+            "end": 152,
             "sha256": "60dbedc865fd8f40144053266afcc6309a77a6b1a16953bbcc61c13b3fc8d3d9",
-            "file_sha256": "914610d21238e42f4306532fe618a10087b3401de87abef38e02b59e345b56a5"
+            "file_sha256": "3c60639a7a1bc307a329272c33945c72ed215597990a1d06bc378638e3a1b049"
           },
           {
             "path": "src/preferences/document.rs",
@@ -3085,33 +3098,33 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 15,
-            "end": 29,
+            "start": 14,
+            "end": 28,
             "sha256": "1a5a83572152ab118bafda133940c356e8bb3ce05dbef92c02b81d2529d82451",
-            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
             "context_sha256": "e30266d6193870eace695958f787a48ef4a82f53a1ebf532996870510ddacbb9"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 215,
-            "end": 235,
+            "start": 222,
+            "end": 242,
             "sha256": "062fdbd90a09ca1f8bc6c6c0dcc211be335078c1bd6fb09e86889b9d8daa8608",
-            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
             "context_sha256": "8fdc9fc5062fa415af4a936bc420a070410713235b0d563d8e769d1d52468cf1"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 431,
-            "end": 451,
+            "start": 451,
+            "end": 471,
             "sha256": "a8008e8922bfc814eabe7617b92fef6a1dbf49b5dcb7d0fd759df9fcb70818ae",
-            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6"
+            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71"
           },
           {
             "path": "map/test_server.py",
-            "start": 487,
-            "end": 500,
+            "start": 500,
+            "end": 513,
             "sha256": "fb4b0becab6e448eaed8d1c15d805d9748e8a44560c5bbbc5b6303d8dc607ea7",
-            "file_sha256": "3d2cc04f43bd0e9d57b6d0439fb1a2d804664262d4c4c82b28b3053ec162ef7b"
+            "file_sha256": "ae4ae6b0160447e25932d8ff2f7d54f351a9333e7b7fda71081881dc18046b55"
           }
         ],
         "type": "abstraction",
@@ -3152,10 +3165,10 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 376,
-            "end": 391,
+            "start": 396,
+            "end": 411,
             "sha256": "294823a8afbb47c6902ae36dfc9857b4f404b0c916326632f5e5565e51e32553",
-            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6"
+            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71"
           }
         ],
         "type": "relation",

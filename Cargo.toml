@@ -1,6 +1,6 @@
 [package]
 name = "tekelili"
-version = "0.0.1"
+version = "0.0.2"
 edition = "2024"
 rust-version = "1.89"
 description = "Local concept graph for software investigations"
@@ -29,6 +29,10 @@ webbrowser = "1"
 
 [target.'cfg(unix)'.dependencies]
 rustix = { version = "1", features = ["fs"] }
+
+[target.'cfg(windows)'.dependencies]
+winapi-util = "0.1"
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem"] }
 
 [features]
 embed-ui = []

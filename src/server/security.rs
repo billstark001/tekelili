@@ -99,20 +99,12 @@ pub(super) fn generation(headers: &HeaderMap) -> Reply<u64> {
 // Pin each directory while descending. Check the file actually opened, then
 // hash and display the very same bounded read, even if the path is replaced.
 #[cfg(unix)]
-pub(super) fn read(workspace: &Workspace, name: &str) -> Reply<Vec<u8>> {
+fn open_source(workspace: &Workspace, name: &str) -> Reply<std::fs::File> {
     use rustix::fs::{Mode, OFlags, open, openat};
-    use std::{fs::File, io::Read, os::unix::fs::MetadataExt};
-    const LIMIT: u64 = 2 * 1024 * 1024;
+    use std::{fs::File, os::unix::fs::MetadataExt};
     const FLAGS: OFlags = OFlags::RDONLY
         .union(OFlags::NOFOLLOW)
         .union(OFlags::CLOEXEC);
-    let denied = || {
-        Failure::new(
-            Code::FORBIDDEN,
-            "source_forbidden",
-            "Expected a regular unlinked workspace file",
-        )
-    };
     let mut parts: Vec<_> = name.split('/').collect();
     if parts
         .iter()
@@ -142,6 +134,25 @@ pub(super) fn read(workspace: &Workspace, name: &str) -> Reply<Vec<u8>> {
             _ => (),
         }
     }
+    Ok(input)
+}
+
+fn denied() -> Failure {
+    Failure::new(
+        Code::FORBIDDEN,
+        "source_forbidden",
+        "Expected a regular unlinked workspace file",
+    )
+}
+
+#[cfg(any(unix, windows))]
+pub(super) fn read(workspace: &Workspace, name: &str) -> Reply<Vec<u8>> {
+    use std::io::Read;
+    const LIMIT: u64 = 2 * 1024 * 1024;
+    #[cfg(unix)]
+    let input = open_source(workspace, name)?;
+    #[cfg(windows)]
+    let input = workspace.open_source(name).map_err(|_| denied())?;
     let mut bytes = Vec::new();
     input
         .take(LIMIT + 1)
@@ -164,7 +175,7 @@ pub(super) fn read(workspace: &Workspace, name: &str) -> Reply<Vec<u8>> {
     Ok(bytes)
 }
 
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 pub(super) fn read(_: &Workspace, _: &str) -> Reply<Vec<u8>> {
     Err(Failure::new(
         Code::FORBIDDEN,

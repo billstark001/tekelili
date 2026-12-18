@@ -35,17 +35,32 @@ struct Stamp {
     length: u64,
     #[cfg(unix)]
     identity: (u64, u64, i64, i64),
+    #[cfg(windows)]
+    identity: (u64, u64),
 }
 
 fn stamp(path: &Path) -> Option<Stamp> {
     #[cfg(unix)]
     use std::os::unix::fs::MetadataExt;
+    #[cfg(not(windows))]
     let info = path.metadata().ok()?;
+    #[cfg(windows)]
+    let (info, identity) = {
+        // A checkout can replace the graph with one of the same time and size.
+        let file = std::fs::File::open(path).ok()?;
+        let id = winapi_util::file::information(&file).ok()?;
+        (
+            file.metadata().ok()?,
+            (id.volume_serial_number(), id.file_index()),
+        )
+    };
     Some(Stamp {
         modified: info.modified().ok()?,
         length: info.len(),
         #[cfg(unix)]
         identity: (info.dev(), info.ino(), info.ctime(), info.ctime_nsec()),
+        #[cfg(windows)]
+        identity,
     })
 }
 

@@ -5,6 +5,21 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.0.2] - 2026-12-19
+
+[Installation and upgrade guide](https://github.com/billstark001/tekelili/blob/v0.0.2/README.md#install-a-release) · [中文安装说明](https://github.com/billstark001/tekelili/blob/v0.0.2/README.zh-CN.md#安装发行版)
+
+### Added
+
+- Install the standalone CLI and offline map on Windows x86-64 from a ZIP or with the PowerShell installer. It verifies the checksum and version before replacing the executable.
+- Open Windows source references in the map. Native paths are saved with portable separators. Source reads exclude reparse points, hard links, alternate streams and graph storage.
+- Save Windows preferences under the user's AppData directory and follow graph replacements even when timestamps and sizes match.
+
+### Changed
+
+- Windows x86-64, macOS ARM64 and Linux x86-64 now share the same build, browser, global skill installation, packaging and published installation checks.
+- Wait for the sorting fixture to load before counting collapsed relationships in browser tests.
+
 ## [0.0.1] - 2026-12-19
 
 This first trial release includes the standalone CLI and offline map for macOS ARM64 and Linux x86-64. See the [installation instructions](https://github.com/billstark001/tekelili/blob/v0.0.1/README.md#install-a-release) and [map guide](https://github.com/billstark001/tekelili/blob/v0.0.1/map/README.md).

@@ -10,12 +10,14 @@ import json
 import os
 import platform
 import re
-import select
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 import tomllib
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,9 +34,12 @@ SKILL_FILES = (
     "references/session.md",
 )
 SEED = ROOT / "map/tekelili.json"
-VERSION = tomllib.loads((ROOT / "Cargo.toml").read_text())["package"]["version"]
+VERSION = tomllib.loads((ROOT / "Cargo.toml").read_text(encoding="utf-8"))["package"]["version"]
 TAG = f"v{VERSION}"
 EXAMPLE = f"tekelili-{TAG}-example.tar.gz"
+WINDOWS = os.name == "nt"
+BIN = "tkll.exe" if WINDOWS else "tkll"
+INSTALLER = "install-cli.ps1" if WINDOWS else "install-cli.sh"
 
 
 def require(condition, message):
@@ -44,16 +49,16 @@ def require(condition, message):
 
 def metadata(sync=False):
     require(re.fullmatch(r"\d+\.\d+\.\d+", VERSION), f"Invalid version: {VERSION}")
-    text = SKILL.read_text()
+    text = SKILL.read_text(encoding="utf-8")
     updated, count = re.subn(
         r'(?m)^  version: "[^"]+"$', f'  version: "{VERSION}"', text
     )
     require(count == 1, "Expected one Skill metadata.version")
     if sync:
-        SKILL.write_text(updated)
+        SKILL.write_text(updated, encoding="utf-8", newline="\n")
     else:
         require(updated == text, "Run python3 scripts/release.py sync")
-    changelog = (ROOT / "CHANGELOG.md").read_text()
+    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     require(changelog.count("## [Unreleased]") == 1, "Keep one Unreleased section")
     return changelog
 
@@ -76,6 +81,8 @@ def notes(tag, changelog):
 
 def platform_archive():
     system = (platform.system(), platform.machine())
+    if system in (("Windows", "AMD64"), ("Windows", "x86_64")):
+        return f"tkll-{TAG}-windows-x64.zip"
     name = {("Darwin", "arm64"): "macos-arm64", ("Linux", "x86_64"): "linux-x64"}.get(
         system
     )
@@ -89,6 +96,11 @@ def digest(path):
 
 def archive_files(destination, files):
     """Package only the selected files, without the build user's name or timestamps."""
+    if destination.suffix == ".zip":
+        with zipfile.ZipFile(destination, "w") as archive:
+            for path, name in files:
+                archive.writestr(zipfile.ZipInfo(name), path.read_bytes(), zipfile.ZIP_DEFLATED)
+        return
     with (
         destination.open("wb") as output,
         gzip.GzipFile(filename="", mode="wb", fileobj=output, mtime=0) as compressed,
@@ -103,7 +115,7 @@ def archive_files(destination, files):
 
 
 def check_graph(binary):
-    items = json.loads(SEED.read_text())["current"]["items"]
+    items = json.loads(SEED.read_bytes())["current"]["items"]
     sources = [source for item in items.values() for source in item.get("sources", [])]
     checked = subprocess.check_output(
         [binary, "--graph", SEED, "--json", "status", "--candidates"], cwd=ROOT
@@ -120,7 +132,7 @@ def check_graph(binary):
     print(f"Checked {len(sources)} references in {len(paths)} files")
     # The graph cites SKILL.md. An extracted project must not expose a
     # discoverable but incomplete skill. Only ship its known support files.
-    paths.update(str(SKILL.parent.relative_to(ROOT) / name) for name in SKILL_FILES)
+    paths.update((SKILL.parent.relative_to(ROOT) / name).as_posix() for name in SKILL_FILES)
     paths.update(
         [
             "README.md",
@@ -129,6 +141,7 @@ def check_graph(binary):
             "map/README.md",
             "CHANGELOG.md",
             "scripts/install-cli.sh",
+            "scripts/install-cli.ps1",
         ]
     )
     for relative in sorted(paths):
@@ -144,7 +157,7 @@ def check_graph(binary):
 
 
 def package():
-    binary = ROOT / "target/release/tkll"
+    binary = ROOT / "target/release" / BIN
     require(
         subprocess.check_output([binary, "--version"], text=True).strip()
         == f"tkll {VERSION}",
@@ -153,14 +166,15 @@ def package():
     paths = check_graph(binary)
     DIST.mkdir(parents=True, exist_ok=True)
     archive = platform_archive()
-    archive_files(DIST / archive, [(binary, "tkll")])
+    archive_files(DIST / archive, [(binary, BIN)])
     example = [(SEED, "tekelili-example/.tekelili/graph.json")]
     example.extend((ROOT / path, f"tekelili-example/{path}") for path in paths)
     archive_files(DIST / EXAMPLE, example)
-    shutil.copyfile(ROOT / "scripts/install-cli.sh", DIST / "install-cli.sh")
-    names = [archive, EXAMPLE, "install-cli.sh"]
+    shutil.copyfile(ROOT / "scripts" / INSTALLER, DIST / INSTALLER)
+    names = [archive, EXAMPLE, INSTALLER]
     (DIST / "SHA256SUMS").write_text(
-        "".join(f"{digest(DIST / name)}  {name}\n" for name in names)
+        "".join(f"{digest(DIST / name)}  {name}\n" for name in names),
+        encoding="ascii", newline="\n",
     )
     print(DIST, *names, sep="\n")
 
@@ -168,7 +182,9 @@ def package():
 @contextlib.contextmanager
 def serve(binary, project):
     # Only the installed binary and its environment are available to the server.
-    with subprocess.Popen(
+    # select() on pipes is unavailable on Windows. Terminate the process
+    # before joining a reader that may still be waiting for its first line.
+    with ThreadPoolExecutor(max_workers=1) as pool, subprocess.Popen(
         [binary, "serve", "--no-open"],
         cwd=project,
         text=True,
@@ -176,11 +192,7 @@ def serve(binary, project):
         stdout=subprocess.PIPE,
     ) as proc:
         try:
-            require(
-                select.select([proc.stdout], [], [], 15)[0],
-                "Timed out waiting for tkll serve",
-            )
-            url = proc.stdout.readline().strip()
+            url = pool.submit(proc.stdout.readline).result(timeout=15).strip()
             require(
                 re.fullmatch(r"http://127\.0\.0\.1:\d+/", url), "Expected loopback URL"
             )
@@ -273,24 +285,26 @@ def smoke(installed):
             with tarfile.open(DIST / name) as tar:
                 tar.extractall(root, filter="data")
 
-        verify("install-cli.sh")
+        verify(INSTALLER)
         extract(EXAMPLE)
         if installed:
             binary = installed.resolve()
         else:
-            extract(platform_archive())
-            subprocess.run(
-                [
-                    "bash",
-                    DIST / "install-cli.sh",
-                    "--bin-dir",
-                    root / "bin",
-                    "--local",
-                    root / "tkll",
-                ],
-                check=True,
-            )
-            binary = root / "bin/tkll"
+            archive = platform_archive()
+            if WINDOWS:
+                verify(archive)
+                with zipfile.ZipFile(DIST / archive) as package:
+                    require(package.namelist() == [BIN], "Unexpected Windows package")
+                    package.extract(BIN, root)
+                install = [
+                    "powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                    "-File", DIST / INSTALLER, "-BinDir", root / "bin", "-Local", root / BIN,
+                ]
+            else:
+                extract(archive)
+                install = ["bash", DIST / INSTALLER, "--bin-dir", root / "bin", "--local", root / BIN]
+            subprocess.run(install, check=True)
+            binary = root / "bin" / BIN
         example = root / "tekelili-example"
         skill = example / SKILL.parent.relative_to(ROOT)
         for relative in SKILL_FILES:
@@ -307,6 +321,8 @@ def smoke(installed):
 
 
 def main():
+    if WINDOWS:
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("sync")

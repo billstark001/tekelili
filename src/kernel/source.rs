@@ -4,7 +4,6 @@ use sha2::{Digest, Sha256};
 use std::{
     cell::OnceCell,
     collections::BTreeMap,
-    fs,
     path::{Component, Path},
     str::Utf8Error,
 };
@@ -188,6 +187,14 @@ impl Source {
     }
 
     fn validate_range(&self) -> Result<()> {
+        #[cfg(windows)]
+        ensure!(
+            !self.path.contains(':')
+                && !self.path.split(['/', '\\']).any(|p| {
+                    p.eq_ignore_ascii_case(".tekelili") || (p != "." && p.ends_with([' ', '.']))
+                }),
+            "require project-relative source outside .tekelili"
+        );
         ensure!(
             !self.path.is_empty()
                 && Path::new(&self.path)
@@ -235,8 +242,21 @@ impl Source {
     }
 
     fn read(&self, workspace: &Workspace) -> Result<Vec<u8>> {
-        let root = workspace.root();
         self.validate_range()?;
+        #[cfg(windows)]
+        {
+            use std::io::Read;
+            let mut bytes = Vec::new();
+            workspace.open_source(&self.path)?.read_to_end(&mut bytes)?;
+            Ok(bytes)
+        }
+        #[cfg(not(windows))]
+        self.read_path(workspace)
+    }
+
+    #[cfg(not(windows))]
+    fn read_path(&self, workspace: &Workspace) -> Result<Vec<u8>> {
+        let root = workspace.root();
         let path = root.join(&self.path).canonicalize()?;
         let rel = path
             .strip_prefix(root)
@@ -248,7 +268,7 @@ impl Source {
                 && path.is_file(),
             "expected a source file outside graph storage"
         );
-        Ok(fs::read(path)?)
+        Ok(std::fs::read(path)?)
     }
 
     fn selection(&self, lines: &[&str]) -> Result<String> {
@@ -494,6 +514,7 @@ impl Source {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::fs;
 
     #[test]
     fn interleaved_references_reuse_one_file_view_only_inside_the_current_operation() {

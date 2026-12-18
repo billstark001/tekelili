@@ -14,6 +14,8 @@ mod predicate;
 mod query;
 mod source;
 mod store;
+#[cfg(windows)]
+mod windows;
 mod workspace;
 
 pub use model::{Body, Item};

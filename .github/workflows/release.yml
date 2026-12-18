@@ -22,7 +22,7 @@ jobs:
     uses: ./.github/workflows/experiments.yml
 
   publish:
-    # A manual run exercises both packages and the investigation, without publishing.
+    # A manual run exercises all packages and the investigation, without publishing.
     if: github.event_name == 'push' && github.event.created && !github.event.deleted && !github.event.forced
     needs: [build, investigation]
     runs-on: ubuntu-24.04
@@ -40,14 +40,18 @@ jobs:
       - name: Verify notes and assemble the release
         run: |
           python3 scripts/release.py notes "$GITHUB_REF_NAME" > notes.md
-          for dir in packages/tkll-{ubuntu-24.04,macos-15}; do
+          for dir in packages/tkll-{ubuntu-24.04,macos-15,windows-2025}; do
             (cd "$dir" && sha256sum -c SHA256SUMS)
-            cmp scripts/install-cli.sh "$dir/install-cli.sh"
+            installer=install-cli.sh
+            if [[ $dir == *windows* ]]; then installer=install-cli.ps1; fi
+            cmp "scripts/$installer" "$dir/$installer"
+            cmp packages/tkll-ubuntu-24.04/*-example.tar.gz "$dir"/*-example.tar.gz
           done
           mkdir dist
           cp packages/tkll-ubuntu-24.04/{*.tar.gz,install-cli.sh} dist/
           cp packages/tkll-macos-15/tkll-*.tar.gz dist/
-          (cd dist && sha256sum *.tar.gz install-cli.sh > SHA256SUMS)
+          cp packages/tkll-windows-2025/{tkll-*.zip,install-cli.ps1} dist/
+          (cd dist && sha256sum *.tar.gz *.zip install-cli.* > SHA256SUMS)
       - name: Create one release for the checked commit
         env:
           GH_TOKEN: ${{ github.token }}
@@ -60,7 +64,7 @@ jobs:
     needs: publish
     strategy:
       matrix:
-        os: [ubuntu-24.04, macos-15]
+        os: [ubuntu-24.04, macos-15, windows-2025]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
@@ -71,6 +75,7 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install from GitHub and exercise the published example
+        if: runner.os != 'Windows'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -78,3 +83,14 @@ jobs:
           cmp scripts/install-cli.sh target/dist/install-cli.sh
           bash target/dist/install-cli.sh --release "$GITHUB_REF_NAME" --bin-dir "$RUNNER_TEMP/bin"
           TKLL_BUILD_COMMIT="${GITHUB_SHA:0:12}" python3 scripts/release.py smoke --installed "$RUNNER_TEMP/bin/tkll"
+      - name: Install from GitHub and exercise the published example on Windows
+        if: runner.os == 'Windows'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: '1'
+        run: |
+          gh release download $env:GITHUB_REF_NAME -D target/dist -p install-cli.ps1 -p '*-example.tar.gz' -p SHA256SUMS
+          if ((Get-FileHash scripts/install-cli.ps1).Hash -ne (Get-FileHash target/dist/install-cli.ps1).Hash) { throw 'Installer mismatch' }
+          ./target/dist/install-cli.ps1 -Release $env:GITHUB_REF_NAME -BinDir "$env:RUNNER_TEMP/bin"
+          $env:TKLL_BUILD_COMMIT = $env:GITHUB_SHA.Substring(0, 12)
+          python scripts/release.py smoke --installed "$env:RUNNER_TEMP/bin/tkll.exe"

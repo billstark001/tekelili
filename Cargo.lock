@@ -1047,7 +1047,7 @@ dependencies = [
 
 [[package]]
 name = "tekelili"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "anyhow",
  "axum",
@@ -1065,6 +1065,8 @@ dependencies = [
  "tokio-stream",
  "unicode-id-start",
  "webbrowser",
+ "winapi-util",
+ "windows-sys",
 ]
 
 [[package]]

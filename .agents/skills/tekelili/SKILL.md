@@ -3,7 +3,7 @@ name: tekelili
 description: Use the local tkll CLI to trace a software change through an existing Tekelili concept graph, check its source anchors, or record reusable decisions and findings. Use for Tekelili investigations and authorized graph edits.
 compatibility: Requires a local tkll binary from the same Tekelili release.
 metadata:
-  version: "0.0.1"
+  version: "0.0.2"
 ---
 
 # Tekelili investigations
@@ -78,3 +78,7 @@ A batch on revision 4 might look like this. Adapt IDs, evidence and origin to th
 - Use `update` for a complete replacement of the same type, retaining unrelated fields and sources. For `delete`, omit `item` and resolve all dependents in the batch. A placement needs `target`, `level`, `center`, positive `size` and exactly one primary per placed concept. Avoid changing manual layout incidentally.
 - Run `tkll apply --preview < batch.json`. Verify the diff, especially redirected edges, removed evidence or changed decisions. Omit no-op edits and do not create and delete an ID in the same batch. Submit the same batch with `tkll apply < batch.json` within the user's requested scope. A revision or input conflict requires rereading and reconsidering the patch, never just incrementing the number.
 - Verify with `tkll history` and a targeted query. Only the most recent revision can be undone with `tkll undo --base-revision N`. Undo affects the graph alone. Check the author, revision and diff before undoing. Another editor may have committed since your last operation. If a write result is unknown, inspect the graph and history before deciding whether a new edit is needed.
+
+## Windows
+
+Use project-relative paths. The CLI stores native backslashes as forward slashes for sharing across platforms. In PowerShell 7 use `Get-Content -Raw -Encoding utf8 batch.json | tkll apply --preview`, then repeat without `--preview` for an authorized edit. In Windows PowerShell 5.1 set `$OutputEncoding = [Text.UTF8Encoding]::new($false)` first for non-ASCII text. The disposable shell exercises run under Git Bash.
