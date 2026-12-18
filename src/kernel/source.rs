@@ -1,4 +1,4 @@
-use anyhow::{Context, Result, bail, ensure};
+use super::{Error, Workspace, error::Result};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
@@ -18,12 +18,39 @@ pub struct Source {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub columns: Option<[usize; 2]>,
     pub sha256: String,
-    // Old anchors contain only the selected text's hash. Never infer their
-    // original context from whatever happens to be at that location today.
+    // A selected range can be checked independently of its file baseline.
+    // Never infer a missing baseline from the current working tree.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub file_sha256: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub context_sha256: Option<String>,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Evidence<'a> {
+    pub at: String,
+    pub matches: bool,
+    pub problem: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub file_matches: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub context_matches: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub warning: Option<&'static str>,
+    #[serde(flatten)]
+    pub relocation: Option<Relocation<'a>>,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Relocation<'a> {
+    pub source: &'a Source,
+    pub candidate: Option<Source>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub candidate_at: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
 }
 
 fn digest(bytes: &[u8]) -> String {
@@ -121,16 +148,17 @@ impl Source {
         Ok(())
     }
 
-    fn read(&self, root: &Path, store: &Path) -> Result<Vec<u8>> {
+    fn read(&self, workspace: &Workspace) -> Result<Vec<u8>> {
+        let root = workspace.root();
         self.validate()?;
         let path = root.join(&self.path).canonicalize()?;
         let rel = path
             .strip_prefix(root)
-            .context("source resolves outside project")?;
+            .map_err(|_| Error::Invalid("source resolves outside project".into()))?;
         ensure!(
             !rel.iter().any(|p| p == ".tekelili")
-                && path != store
-                && path != crate::store::lock_path(store)
+                && path != workspace.graph_path()
+                && path != workspace.lock_path()
                 && path.is_file(),
             "expected a source file outside graph storage"
         );
@@ -146,11 +174,17 @@ impl Source {
         Ok(digest(value.as_bytes()))
     }
 
-    fn snapshot(&self, file: &[u8]) -> Result<Self> {
+    /// Recalculate exactly the same digests as anchor capture, without opening
+    /// a path. The caller can pin a file handle and display the verified bytes.
+    pub fn capture_bytes(&self, file: &[u8]) -> Result<Self> {
+        self.validate()?;
         let mut now = self.clone();
         if let Some(start) = self.start {
             let end = self.end.unwrap_or(start);
-            let lines: Vec<_> = std::str::from_utf8(file)?.lines().collect();
+            let lines: Vec<_> = std::str::from_utf8(file)
+                .map_err(|e| Error::Invalid(e.to_string()))?
+                .lines()
+                .collect();
             ensure!(start <= lines.len(), "line outside file");
             ensure!(end <= lines.len(), "end outside file");
             now.sha256 = self.selection(&lines[start - 1..end])?;
@@ -162,101 +196,109 @@ impl Source {
         Ok(now)
     }
 
-    pub fn capture(&self, root: &Path, store: &Path) -> Result<Self> {
-        self.snapshot(&self.read(root, store)?)
+    pub(super) fn capture(&self, workspace: &Workspace) -> Result<Self> {
+        self.capture_bytes(&self.read(workspace)?)
     }
 
-    // A write depends on the snapshot used to prepare the new reference,
-    // including context and uniqueness elsewhere in the same file.
-    pub fn check(&self, root: &Path, store: &Path) -> Result<()> {
-        ensure!(
-            self.start.is_none() || self.file_sha256.is_some(),
-            "{}: missing file version, recapture with tkll anchor",
-            self.location()
-        );
-        let now = self.capture(root, store).with_context(|| self.location())?;
-        if now.sha256 != self.sha256 {
-            bail!("{}: content changed", self.location());
+    pub(super) fn check(&self, workspace: &Workspace) -> Result<()> {
+        let changed = |reason: String| Error::InputChanged {
+            at: self.location(),
+            reason,
+        };
+        if self.start.is_some() && self.file_sha256.is_none() {
+            return Err(changed("missing file version".into()));
         }
-        ensure!(
-            self.file_sha256 == now.file_sha256,
-            "{}: file version changed",
-            self.location()
-        );
-        ensure!(
-            self.context_sha256.is_none() || self.context_sha256 == now.context_sha256,
-            "{}: context changed",
-            self.location()
-        );
+        let now = self
+            .capture(workspace)
+            .map_err(|e| changed(e.to_string()))?;
+        if now.sha256 != self.sha256 {
+            return Err(changed("content changed".into()));
+        }
+        if self.file_sha256 != now.file_sha256 {
+            return Err(changed("file version changed".into()));
+        }
+        if self.context_sha256.is_some() && self.context_sha256 != now.context_sha256 {
+            return Err(changed("context changed".into()));
+        }
         Ok(())
     }
 
-    // Reading an old reference answers a narrower question than publishing
-    // a new one: does the selected range still match at the recorded place?
-    pub fn inspect(&self, root: &Path, store: &Path, candidates: bool) -> serde_json::Value {
-        use serde_json::json;
-        let mut result = json!({"at":self.location(),"matches":false,"problem":null});
-        if candidates {
-            result["source"] = json!(self);
-            result["candidate"] = json!(null);
-        }
-        let file = match self.read(root, store) {
+    // A read can verify a selected range without certifying the entire file.
+    pub(super) fn inspect(&self, workspace: &Workspace, candidates: bool) -> Evidence<'_> {
+        let mut result = Evidence {
+            at: self.location(),
+            matches: false,
+            problem: None,
+            file_matches: None,
+            context_matches: None,
+            warning: None,
+            relocation: candidates.then_some(Relocation {
+                source: self,
+                candidate: None,
+                candidate_at: None,
+                reason: None,
+            }),
+        };
+        let file = match self.read(workspace) {
             Ok(file) => file,
             Err(e) => {
-                result["problem"] = json!(format!("{}: {e:#}", self.location()));
+                result.problem = Some(format!("{}: {e}", result.at));
                 return result;
             }
         };
-        let now = self.snapshot(&file);
+        let now = self.capture_bytes(&file);
         if let Some(version) = &self.file_sha256 {
-            // The excerpt can still match after unrelated edits or a change
-            // to an adjacent heading. Never silently certify its meaning.
-            result["fileMatches"] = json!(
+            result.file_matches = Some(
                 now.as_ref()
-                    .is_ok_and(|s| s.file_sha256.as_ref() == Some(version))
+                    .is_ok_and(|s| s.file_sha256.as_ref() == Some(version)),
             );
             if self.context_sha256.is_some() {
-                result["contextMatches"] = json!(
+                result.context_matches = Some(
                     now.as_ref()
-                        .is_ok_and(|s| s.context_sha256 == self.context_sha256)
+                        .is_ok_and(|s| s.context_sha256 == self.context_sha256),
                 );
             }
-        } else if candidates && self.start.is_some() {
-            result["warning"] = json!("no saved file version, only the range can be checked");
+        } else if self.start.is_some() {
+            result.warning = Some("no saved file version, only the range can be checked");
         }
         match now {
             Ok(s) if s.sha256 == self.sha256 => {
-                result["matches"] = json!(true);
-                if result["contextMatches"] == false {
-                    result["warning"] = json!("surrounding lines changed, verify attribution");
-                } else if result["fileMatches"] == false {
-                    result["warning"] = json!("file version changed outside the selected range");
+                result.matches = true;
+                if result.context_matches == Some(false) {
+                    result.warning = Some("surrounding lines changed, verify attribution");
+                } else if result.file_matches == Some(false) {
+                    result.warning = Some("file version changed outside the selected range");
                 }
                 return result;
             }
-            Ok(_) => result["problem"] = json!(format!("{}: content changed", self.location())),
-            Err(e) => result["problem"] = json!(format!("{}: {e:#}", self.location())),
+            Ok(_) => result.problem = Some(format!("{}: content changed", result.at)),
+            Err(e) => result.problem = Some(format!("{}: {e}", result.at)),
         }
-        if candidates {
+        if let Some(relocation) = &mut result.relocation {
             match self.candidate(&file) {
                 Ok(candidate) => {
-                    result["reason"] = json!("unique exact range with matching context");
-                    result["candidateAt"] = json!(candidate.location());
-                    result["candidate"] = json!(candidate);
+                    relocation.reason = Some("unique exact range with matching context".into());
+                    relocation.candidate_at = Some(candidate.location());
+                    relocation.candidate = Some(candidate);
                 }
-                Err(e) => result["reason"] = json!(e.to_string()),
+                Err(e) => relocation.reason = Some(e.to_string()),
             }
         }
         result
     }
 
     fn candidate(&self, file: &[u8]) -> Result<Self> {
-        let start = self.start.context("whole file changed")?;
+        let start = self
+            .start
+            .ok_or_else(|| Error::Invalid("whole file changed".into()))?;
         let expected = self
             .context_sha256
             .as_ref()
-            .context("no saved usable context")?;
-        let lines: Vec<_> = std::str::from_utf8(file)?.lines().collect();
+            .ok_or_else(|| Error::Invalid("no saved usable context".into()))?;
+        let lines: Vec<_> = std::str::from_utf8(file)
+            .map_err(|e| Error::Invalid(e.to_string()))?
+            .lines()
+            .collect();
         let length = self.end.unwrap_or(start) - start + 1;
         ensure!(length <= lines.len(), "no matching context");
         let mut hit = None;
@@ -268,7 +310,7 @@ impl Source {
                 hit = Some(i + 1);
             }
         }
-        let new_start = hit.context("no matching context")?;
+        let new_start = hit.ok_or_else(|| Error::Invalid("no matching context".into()))?;
         let mut candidate = self.clone();
         candidate.start = Some(new_start);
         candidate.end = self.end.map(|_| new_start + length - 1);
@@ -276,7 +318,7 @@ impl Source {
         Ok(candidate)
     }
 
-    pub fn matches(&self, query: &str) -> bool {
+    pub(super) fn matches(&self, query: &str) -> bool {
         // Accept both a point and the inclusive ranges printed by location().
         fn bounds(s: &str) -> Option<(usize, usize)> {
             let (left, right) = s.split_once('-').unwrap_or((s, s));

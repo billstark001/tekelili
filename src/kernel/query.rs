@@ -1,57 +1,75 @@
-use crate::model::{Body::*, Graph, Item};
-use anyhow::{Result, ensure};
-use serde_json::{Value, json};
+use super::{Body::*, Evidence, Item, Snapshot, error::Result};
+use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 
-impl Graph {
-    fn title(&self, id: &str) -> String {
-        if let Abstraction { name, .. } = &self.items[id].body {
-            format!("{id} {name}")
-        } else {
-            id.to_owned()
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Direction {
+    Both,
+    Incoming,
+    Outgoing,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Check<'a> {
+    pub id: &'a str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_index: Option<usize>,
+    #[serde(flatten)]
+    pub evidence: Evidence<'a>,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Selection<'a> {
+    pub revision: u64,
+    pub items: BTreeMap<&'a str, &'a Item>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub matches: Option<BTreeSet<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub note_checks: Option<BTreeMap<&'a str, Vec<Evidence<'a>>>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub distance: Option<BTreeMap<&'a str, usize>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub truncated: Option<bool>,
+}
+
+impl Snapshot {
+    pub fn checks(&self) -> Vec<Check<'_>> {
+        self.inspect(None, true)
+    }
+
+    pub fn status(&self, id: Option<&str>, candidates: bool) -> Result<Vec<Check<'_>>> {
+        if let Some(id) = id {
+            ensure!(self.items().contains_key(id), "unknown id {id}");
         }
+        Ok(self.inspect(id, candidates))
     }
-    pub fn summary(&self, id: &str, item: &Item) -> String {
-        let body = match &item.body {
-            Abstraction { name, description } => format!("{name} {description}"),
-            Annotation {
-                target,
-                content,
-                origin,
-                ..
-            } => format!("@{target} {content} ({origin})"),
-            Relation {
-                from,
-                predicate,
-                to,
-                description,
-            } => format!(
-                "{} -{predicate}-> {} {description}",
-                self.title(from),
-                self.title(to)
-            ),
-            Placement {
-                target,
-                level,
-                center,
-                size,
-                primary,
-            } => format!("@{target} L{level} {center:?} {size:?} primary={primary}"),
-        };
-        let refs = item
-            .sources
-            .iter()
-            .map(|s| format!(" {}", s.location()))
-            .collect::<String>();
-        format!("[{id}] {}{refs}", body.trim_end())
+
+    fn inspect(&self, id: Option<&str>, candidates: bool) -> Vec<Check<'_>> {
+        let mut checks = Vec::new();
+        for (key, item) in self.items() {
+            if id.is_some_and(|i| i != key) {
+                continue;
+            }
+            for (index, source) in item.sources.iter().enumerate() {
+                checks.push(Check {
+                    id: key,
+                    source_index: candidates.then_some(index),
+                    evidence: source.inspect(&self.workspace, candidates),
+                });
+            }
+        }
+        checks
     }
-    pub fn result(&self, mut ids: BTreeSet<String>, context: bool) -> Value {
+
+    fn result(&self, mut ids: BTreeSet<String>, context: bool) -> Selection<'_> {
         // Return an edge's endpoints and the notes on all selected objects in one read.
         if context {
             // A note can point at an edge. Resolve it before collecting endpoints.
             let targets: Vec<_> = ids
                 .iter()
-                .filter_map(|id| match &self.items[id].body {
+                .filter_map(|id| match &self.items()[id].body {
                     Placement { target, .. } | Annotation { target, .. } => Some(target.clone()),
                     _ => None,
                 })
@@ -59,12 +77,12 @@ impl Graph {
             ids.extend(targets);
             let mut endpoints = Vec::new();
             for id in &ids {
-                if let Relation { from, to, .. } = &self.items[id].body {
+                if let Relation { from, to, .. } = &self.items()[id].body {
                     endpoints.extend([from.clone(), to.clone()]);
                 }
             }
             ids.extend(endpoints);
-            for (id, item) in &self.items {
+            for (id, item) in self.items() {
                 if let Annotation { target, .. } = &item.body
                     && ids.contains(target)
                 {
@@ -72,8 +90,21 @@ impl Graph {
                 }
             }
         }
-        let items: BTreeMap<_, _> = ids.iter().map(|id| (id, &self.items[id])).collect();
-        json!({"revision":self.revision,"items":items})
+        let items = ids
+            .iter()
+            .map(|id| {
+                let (key, item) = self.items().get_key_value(id).unwrap();
+                (key.as_str(), item)
+            })
+            .collect();
+        Selection {
+            revision: self.revision(),
+            items,
+            matches: None,
+            note_checks: None,
+            distance: None,
+            truncated: None,
+        }
     }
 
     pub fn find(
@@ -82,10 +113,11 @@ impl Graph {
         source: Option<&str>,
         notes: bool,
         target: Option<&str>,
-    ) -> Value {
+    ) -> Selection<'_> {
+        let notes = notes || target.is_some();
         let text = term.to_lowercase();
         let hits: BTreeSet<_> = self
-            .items
+            .items()
             .iter()
             .filter(|(id, item)| {
                 if notes && !matches!(&item.body, Annotation { target: t, .. } if target.is_none_or(|id| id == t)) {
@@ -113,14 +145,29 @@ impl Graph {
             .map(|(id, _)| id.clone())
             .collect();
         let mut out = self.result(hits.clone(), source.is_some() && !notes);
-        out["matches"] = json!(hits);
+        out.matches = Some(hits);
+        if notes {
+            out.note_checks = Some(
+                out.items
+                    .iter()
+                    .map(|(&id, item)| {
+                        let checks = item
+                            .sources
+                            .iter()
+                            .map(|source| source.inspect(&self.workspace, false))
+                            .collect();
+                        (id, checks)
+                    })
+                    .collect(),
+            );
+        }
         out
     }
 
-    pub fn show(&self, id: &str) -> Result<Value> {
-        ensure!(self.items.contains_key(id), "unknown id {id}");
+    pub fn show(&self, id: &str) -> Result<Selection<'_>> {
+        ensure!(self.items().contains_key(id), "unknown id {id}");
         let mut ids = BTreeSet::from([id.to_owned()]);
-        for (other, item) in &self.items {
+        for (other, item) in self.items() {
             if matches!(&item.body,Relation{from,to,..} if from==id || to==id)
                 || matches!(&item.body,Placement{target,..} if target==id)
             {
@@ -130,23 +177,22 @@ impl Graph {
         Ok(self.result(ids, true))
     }
 
-    pub fn expand(
-        &self,
-        start: &str,
+    pub fn expand<'a>(
+        &'a self,
+        start: &'a str,
         depth: usize,
-        incoming: bool,
-        outgoing: bool,
+        direction: Direction,
         relations: &[String],
-    ) -> Result<Value> {
+    ) -> Result<Selection<'a>> {
         ensure!(
             matches!(
-                self.items.get(start).map(|i| &i.body),
+                self.items().get(start).map(|i| &i.body),
                 Some(Abstraction { .. })
             ),
             "expected abstraction id {start}"
         );
         let mut adj: HashMap<&str, Vec<(&str, &str)>> = HashMap::new();
-        for (id, item) in &self.items {
+        for (id, item) in self.items() {
             if let Relation {
                 from,
                 to,
@@ -157,10 +203,10 @@ impl Graph {
                 if !relations.is_empty() && !relations.contains(predicate) {
                     continue;
                 }
-                if !incoming {
+                if direction != Direction::Incoming {
                     adj.entry(from).or_default().push((id, to));
                 }
-                if !outgoing {
+                if direction != Direction::Outgoing {
                     adj.entry(to).or_default().push((id, from));
                 }
             }
@@ -185,8 +231,8 @@ impl Graph {
             }
         }
         let mut out = self.result(ids, true);
-        out["distance"] = json!(distances);
-        out["truncated"] = json!(truncated);
+        out.distance = Some(distances);
+        out.truncated = Some(truncated);
         Ok(out)
     }
 }

@@ -560,7 +560,7 @@ fn markdown_decision_lookup_survives_supersession_and_warns_on_stale_evidence() 
 }
 
 #[test]
-fn legacy_references_require_a_real_baseline_for_new_writes() {
+fn ranges_require_their_own_baseline_for_new_writes() {
     let ws = Workspace::init();
     let path = ws.0.path().join("input");
     fs::write(&path, "before\nkey\nafter\n").unwrap();
@@ -581,11 +581,11 @@ fn legacy_references_require_a_real_baseline_for_new_writes() {
     with_input["inputs"] = json!([invalid]);
     ws.rejected(&["apply"], Some(with_input.clone()), "whole-file source");
     with_input["inputs"] = json!([file]);
-    let preview = ws.ok(&["apply", "--preview"], Some(with_input));
-    assert_eq!(
-        preview["preview"]["changes"][0]["after"]["sources"][0]["file_sha256"],
-        file["sha256"]
-    );
+    // Additional inputs are independent preconditions. They cannot supply
+    // missing metadata for an incomplete reference.
+    for args in [&["apply", "--preview"][..], &["apply"][..]] {
+        ws.rejected(args, Some(with_input.clone()), "missing file version");
+    }
 
     let graph = json!({"current":{"revision":1,"items":{"legacy":op["item"]}}});
     fs::write(ws.0.path().join(".tekelili/graph.json"), graph.to_string()).unwrap();
@@ -666,4 +666,31 @@ fn anchor_warns_about_missing_relocation_context_without_changing_the_reference(
     }
     let whole = ws.run(&["anchor", "a.md"], None);
     assert!(whole.status.success() && whole.stderr.is_empty());
+}
+
+#[test]
+fn serve_uses_global_workspace_and_version() {
+    let version = Command::new(env!("CARGO_BIN_EXE_tkll"))
+        .arg("--version")
+        .output()
+        .unwrap();
+    assert!(version.status.success());
+    assert_eq!(
+        String::from_utf8(version.stdout).unwrap().trim(),
+        concat!("tkll ", env!("CARGO_PKG_VERSION"))
+    );
+
+    let ws = Workspace(tempdir().unwrap());
+    let explicit_graph = ws.0.path().join("outside.json");
+    let graph_path = explicit_graph.to_str().unwrap();
+    ws.ok(&["init", "--graph", graph_path], None);
+    let find = ws.ok(&["find", "--graph", graph_path], None);
+    assert_eq!(find["revision"], 0);
+    assert!(!ws.0.path().join(".tekelili").exists());
+    let usage = ws.run(&["serve", "--help"], None);
+    assert!(usage.status.success());
+    let help = String::from_utf8(usage.stdout).unwrap();
+    for flag in ["--root", "--graph", "--port", "--no-open"] {
+        assert!(help.contains(flag));
+    }
 }

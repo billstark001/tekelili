@@ -1,5 +1,4 @@
-use crate::source::Source;
-use anyhow::{Result, ensure};
+use super::{Source, error::Result};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 
@@ -43,9 +42,9 @@ pub enum Body {
     },
 }
 
-#[derive(Clone, Default, Debug, Serialize, Deserialize)]
+#[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Graph {
+pub(super) struct Graph {
     pub revision: u64,
     #[serde(deserialize_with = "unique_items")]
     pub items: BTreeMap<String, Item>,
@@ -56,7 +55,7 @@ pub struct Graph {
 // A manual JSON merge may produce duplicate keys. Never silently keep the last one.
 fn unique_items<'de, D: serde::Deserializer<'de>>(
     d: D,
-) -> Result<BTreeMap<String, Item>, D::Error> {
+) -> std::result::Result<BTreeMap<String, Item>, D::Error> {
     struct Items;
     impl<'de> serde::de::Visitor<'de> for Items {
         type Value = BTreeMap<String, Item>;
@@ -66,7 +65,7 @@ fn unique_items<'de, D: serde::Deserializer<'de>>(
         fn visit_map<M: serde::de::MapAccess<'de>>(
             self,
             mut map: M,
-        ) -> Result<Self::Value, M::Error> {
+        ) -> std::result::Result<Self::Value, M::Error> {
             let mut items = BTreeMap::new();
             while let Some(id) = map.next_key::<String>()? {
                 if items.contains_key(&id) {
@@ -149,12 +148,15 @@ impl Graph {
                 }
                 Placement {
                     target,
+                    center,
                     size,
                     primary: is_primary,
                     ..
                 } => {
                     ensure!(
-                        node(target) && size.iter().all(|s| *s > 0.),
+                        node(target)
+                            && center.iter().all(|c| c.is_finite())
+                            && size.iter().all(|s| s.is_finite() && *s > 0.),
                         "{id}: invalid placement"
                     );
                     *primary.entry(target).or_default() += usize::from(*is_primary);

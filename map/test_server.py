@@ -1,39 +1,54 @@
-"""Local HTTP integration tests. Run after cargo build --locked."""
+"""Black-box tests for the compiled CLI, mounted API and SSE stream."""
 
 import hashlib
 import json
+import os
+import signal
+import subprocess
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPConnection
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from threading import Thread
-from unittest.mock import patch
 
-if __package__:
-    from . import server
-else:
-    import server
+REPO = Path(__file__).resolve().parents[1]
+ASSETS = Path(os.environ.get("TKLL_TEST_ASSETS", REPO / "target/map"))
+TKLL = Path(os.environ.get("TKLL_BIN", REPO / "target/debug/tkll")).resolve()
 
 
-@patch.object(server.Handler, "log_message", lambda *_: None)
 class MapTest(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         self.graph = self.root / "my graph.json"
-        self.http = server.MapServer(self.root, self.graph)
-        self.addCleanup(self.http.server_close)
-        self.http.run("init")
-        thread = Thread(target=self.http.serve_forever, args=(0.01,))
-        thread.start()
-        self.addCleanup(thread.join)
-        self.addCleanup(self.http.shutdown)
-        self.headers = {"Origin": self.http.origin, "Content-Type": "application/json"}
+        self.cli("init")
+        self.server = subprocess.Popen(
+            [
+                TKLL,
+                "serve",
+                "--root",
+                self.root,
+                "--graph",
+                self.graph,
+                "--port",
+                "0",
+                "--no-open",
+            ],
+            cwd=self.root,
+            stdout=subprocess.PIPE,
+            text=True,
+        )
+        self.addCleanup(self.stop)
+        origin = self.server.stdout.readline().strip().removesuffix("/")
+        self.assertRegex(origin, r"^http://127\.0\.0\.1:\d+$")
+        self.host = origin.removeprefix("http://")
+        self.headers = {"Origin": origin, "Content-Type": "application/json"}
+        self.accept_graph()
         self.file = self.root / "source.md"
         self.lines = ["标题", "", "a", "b", "列😀甲乙", "c", "d", "e", "f"]
         self.file.write_bytes(("\r\n".join(self.lines) + "\r\n").encode())
-        anchor = self.http.run("anchor", "source.md", "5", "--columns", "2", "3")
+        anchor = self.cli("anchor", "source.md", "5", "--columns", "2", "3")
         item = {"type": "abstraction", "name": "概念", "sources": [anchor]}
         self.batch = {
             "baseRevision": 0,
@@ -42,10 +57,37 @@ class MapTest(unittest.TestCase):
         }
         self.ref = {"id": "--root", "index": 0, "revision": 1}
 
+    def accept_graph(self):
+        state = self.request("/api/state")
+        self.assertEqual(state["version"], self.cli_version())
+        self.headers["X-Tkll-Generation"] = str(state["generation"])
+
+    def cli_version(self):
+        return (
+            subprocess.check_output([TKLL, "--version"], text=True)
+            .strip()
+            .removeprefix("tkll ")
+        )
+
+    def cli(self, *args, data=None):
+        return json.loads(
+            subprocess.check_output(
+                [TKLL, "--root", self.root, "--graph", self.graph, "--json", *args],
+                input=data,
+                cwd=self.root,
+            )
+        )
+
+    def stop(self):
+        if self.server.poll() is None:
+            self.server.send_signal(signal.SIGINT)
+            self.assertEqual(self.server.wait(timeout=5), 0)
+        self.server.stdout.close()
+
     def request(self, path, data=None, status=200, headers=None, method="POST"):
         if method == "POST" and not isinstance(data, bytes):
             data = json.dumps({} if data is None else data).encode()
-        conn = HTTPConnection(self.http.host, timeout=5)
+        conn = HTTPConnection(self.host, timeout=5)
         try:
             conn.request(
                 method, path, data, self.headers if headers is None else headers
@@ -59,9 +101,13 @@ class MapTest(unittest.TestCase):
                     "script-src 'self';", response.getheader("Content-Security-Policy")
                 )
                 return raw
+            if not raw:
+                # hyper can reject malformed framing before the router runs.
+                self.assertIn(status, (400, 405))
+                return
             result = json.loads(raw)
             if status != 200:
-                self.assertEqual(set(result), {"error"})
+                self.assertEqual(set(result), {"error", "code"})
                 self.assertIsInstance(result["error"], str)
             return result
         finally:
@@ -76,31 +122,90 @@ class MapTest(unittest.TestCase):
         saved = self.graph.read_bytes()
         state = self.request("/api/state")
         self.assertEqual(state["workspace"], self.root.name)
-        self.assertEqual(state["items"], self.http.run("find")["items"])
-        self.assertEqual(
-            state["checks"], self.http.run("status", "--candidates")["checks"]
-        )
-        self.assertEqual(state["history"], self.http.run("history"))
+        self.assertEqual(state["items"], self.cli("find")["items"])
+        self.assertEqual(state["checks"], self.cli("status", "--candidates")["checks"])
+        self.assertEqual(state["history"], self.cli("history"))
         self.assertEqual(state["history"], preview["preview"])
         self.request("/api/apply", self.batch, 409)
         self.request("/api/undo", {"baseRevision": 0}, 409)
         self.assertEqual(self.graph.read_bytes(), saved)
         self.assertEqual(self.request("/api/undo", {"baseRevision": 1})["revision"], 2)
-        self.assertEqual(self.http.run("find")["items"], {})
+        self.assertEqual(self.cli("find")["items"], {})
         self.assertFalse((self.root / ".tekelili").exists())
 
-    def test_read_during_edit(self):
-        run = self.http.run
+    def subscribe(self):
+        conn = HTTPConnection(self.host, timeout=6)
+        self.addCleanup(conn.close)
+        conn.request("GET", "/api/events", headers=self.headers)
+        stream = conn.getresponse()
+        self.addCleanup(stream.close)
+        self.assertEqual(stream.getheader("Content-Type"), "text/event-stream")
 
-        def edit_after_find(*args):
-            result = run(*args)
-            if args == ("find",):
-                run("apply", data=json.dumps(self.batch).encode())
-            return result
+        def receive():
+            while line := stream.readline():
+                if line.startswith(b"data:"):
+                    return json.loads(line.removeprefix(b"data:"))
+            self.fail("premature event stream close")
 
-        with patch.object(self.http, "run", edit_after_find):
-            self.request("/api/state", status=409)
-        self.assertEqual(self.request("/api/state")["revision"], 1)
+        return receive
+
+    def test_subscription_reconnect_and_shutdown(self):
+        event = self.subscribe()
+        self.assertEqual(event()["revision"], 0)
+        self.cli("apply", data=json.dumps(self.batch).encode())
+        self.assertEqual(event()["revision"], 1)
+        self.request("/api/undo", {"baseRevision": 1})
+        self.assertEqual(event()["revision"], 2)
+        self.assertEqual(self.subscribe()()["revision"], 2)
+        self.stop()
+        self.assertEqual(self.cli("undo", "--base-revision", "2")["revision"], 3)
+
+    def test_replaced_missing_and_rolled_back_graph(self):
+        event = self.subscribe()
+        gen = event()["generation"]
+        previous = self.graph.read_bytes()
+        self.request("/api/apply", self.batch)
+        self.assertEqual(event()["generation"], gen)
+        data = json.loads(self.graph.read_bytes())
+        data["current"]["items"]["--root"]["name"] = "替换"
+        self.graph.write_text(json.dumps(data))
+        self.assertGreater(event()["generation"], gen)
+        self.request("/api/undo", {"baseRevision": 1}, 409)
+        self.accept_graph()
+        self.graph.write_bytes(previous)
+        reverted = event()
+        self.assertEqual(reverted["revision"], 0)
+        self.assertGreater(
+            reverted["generation"], int(self.headers["X-Tkll-Generation"])
+        )
+        self.request("/api/apply", self.batch, 409)
+        self.graph.unlink()
+        self.assertFalse(event()["available"])
+        self.request("/api/state", status=409)
+        self.graph.write_bytes(b"{")
+        self.request("/api/state", status=409)
+        self.graph.write_bytes(previous)
+        self.assertTrue(event()["available"])
+        self.accept_graph()
+        self.request("/api/apply", self.batch)
+
+    def test_consistent_reads_across_external_commits(self):
+        self.cli("apply", data=json.dumps(self.batch).encode())
+
+        def write():
+            for revision in range(1, 13):
+                self.cli("undo", "--base-revision", str(revision))
+
+        with ThreadPoolExecutor() as executor:
+            writer = executor.submit(write)
+            for _ in range(20):
+                state = self.request("/api/state")
+                rev = state["revision"]
+                self.assertEqual(rev, state["history"]["revision"])
+                self.assertEqual(len(state["items"]), rev % 2)
+                self.assertEqual(len(state["checks"]), rev % 2)
+            writer.result()
+        self.assertEqual(self.request("/api/state")["revision"], 13)
 
     def test_preview_does_not_freeze_source_validation(self):
         original = self.graph.read_bytes()
@@ -127,7 +232,7 @@ class MapTest(unittest.TestCase):
         )
         for extra, status in [
             ({"path": "source.md"}, 400),
-            ({"id": "missing"}, 409),
+            ({"id": "missing"}, 404),
             ({"index": 1}, 404),
             ({"index": -1}, 400),
             ({"index": False}, 400),
@@ -164,11 +269,11 @@ class MapTest(unittest.TestCase):
         long_file = self.root / "long"
         long_file.write_text("x\n" * 500)
         sources = self.batch["operations"][0]["item"]["sources"]
-        sources.append(self.http.run("anchor", "long"))
+        sources.append(self.cli("anchor", "long"))
         self.request("/api/apply", self.batch)
         excerpt = self.request("/api/source", self.ref | {"index": 1})
         self.assertTrue(excerpt["truncated"])
-        self.assertEqual(excerpt["lines"], ["x"] * server.MAX_LINES)
+        self.assertEqual(excerpt["lines"], ["x"] * 120)
         self.assertEqual(
             (excerpt["first"], excerpt["start"], excerpt["end"]), (1, 1, 500)
         )
@@ -185,22 +290,22 @@ class MapTest(unittest.TestCase):
         source["sha256"] = hashlib.sha256("😀甲".encode()).hexdigest()
         del source["file_sha256"], source["context_sha256"]
         self.graph.write_text(json.dumps(data))
+        self.accept_graph()
         self.assertTrue(self.request("/api/state")["checks"][0]["matches"])
         self.assertEqual(self.request("/api/source", self.ref), self.selected_columns())
-        # The CLI still sees the original. Never serve different bytes from our read.
-        changed = self.file.read_bytes().replace("甲".encode(), b"x")
-        with patch.object(server, "read_source", return_value=changed):
-            self.request("/api/source", self.ref, 409)
+        self.file.write_bytes(self.file.read_bytes().replace("甲".encode(), b"x"))
+        self.request("/api/source", self.ref, 409)
 
-    def test_legacy_multiline_excerpt_keeps_only_registered_crlf_lines(self):
+    def test_unversioned_multiline_excerpt_keeps_only_registered_crlf_lines(self):
         self.batch["operations"][0]["item"]["sources"] = [
-            self.http.run("anchor", "source.md", "4", "6")
+            self.cli("anchor", "source.md", "4", "6")
         ]
         self.request("/api/apply", self.batch)
         data = json.loads(self.graph.read_bytes())
         source = data["current"]["items"]["--root"]["sources"][0]
         del source["file_sha256"], source["context_sha256"]
         self.graph.write_text(json.dumps(data))
+        self.accept_graph()
         self.assertEqual(
             self.request("/api/source", self.ref),
             {
@@ -224,15 +329,15 @@ class MapTest(unittest.TestCase):
         (self.root / "dir").symlink_to(self.root)
         (self.root / "hard").hardlink_to(self.file)
         (self.root / "raw").write_bytes(b"\xff")
-        (self.root / "large").write_bytes(b"x" * (server.MAX_FILE + 1))
+        (self.root / "large").write_bytes(b"x" * (2 * 1024 * 1024 + 1))
         (self.root / ".tekelili").mkdir()
         (self.root / ".tekelili/secret").write_text("private")
         for path, status in [
             ("../outside", 409),
             (str(self.file), 409),
             (".tekelili/secret", 409),
-            ("link", 400),
-            ("dir/raw", 400),
+            ("link", 403),
+            ("dir/raw", 403),
             ("hard", 403),
             ("my graph.json", 403),
             (".my graph.json.lock", 403),
@@ -247,22 +352,32 @@ class MapTest(unittest.TestCase):
                     {"path": path, "sha256": hashlib.sha256(content).hexdigest()}
                 ]
                 self.graph.write_text(json.dumps(data))
+                if status == 409:
+                    self.request("/api/state", status=409)
+                else:
+                    self.accept_graph()
                 self.request("/api/source", self.ref, status)
 
     def test_static_assets(self):
-        for route in ("/", "/map.css", "/icon.svg"):
-            file, _ = server.STATIC[route]
-            self.assertEqual(self.request(route, method="GET"), file.read_bytes())
-        for name in ("map.js", "layout.js", "icons.js", "dialogs.js"):
-            route = f"/{name}"
-            file, mime = server.STATIC[route]
-            self.assertEqual(file, server.HERE.parent / "target/map" / name)
-            self.assertEqual(mime, "text/javascript")
-            stub = self.root / name
-            stub.write_text("export {}")
-            with patch.dict(server.STATIC, {route: (stub, mime)}):
-                self.assertEqual(self.request(route, method="GET"), b"export {}")
-        for route in ("/api/state", "/../README.md", "/server.py", "/source.md"):
+        for name in (
+            "index.html",
+            "map.css",
+            "icon.svg",
+            "map.js",
+            "layout.js",
+            "sync.js",
+            "icons.js",
+            "dialogs.js",
+            "labels.js",
+            "routing.js",
+        ):
+            (self.root / name).write_text("untrusted")
+            route = "/" if name == "index.html" else "/" + name
+            self.assertEqual(
+                self.request(route, method="GET"),
+                (ASSETS / name).read_bytes(),
+            )
+        for route in ("/../README.md", "/server.py", "/source.md", "/map.ts"):
             self.request(route, method="GET", status=404)
 
     def test_http_boundary(self):
@@ -280,9 +395,21 @@ class MapTest(unittest.TestCase):
         self.request(
             "/api/apply", self.batch, 403, {"Content-Type": "application/json"}
         )
+        self.request(
+            "/api/events", method="GET", headers={"Origin": "null"}, status=403
+        )
+        self.request(
+            "/api/apply",
+            self.batch,
+            400,
+            {k: v for k, v in self.headers.items() if k != "X-Tkll-Generation"},
+        )
         self.request("/api/apply", b"{", 400)
+        self.request("/api/state", b"[]", 400)
+        self.request("/api/state", {"path": "source.md"}, 400)
+        self.request("/api/undo", b'{"baseRevision":0,"baseRevision":1}', 400)
         self.request("/api/undo", {"baseRevision": False}, 400)
-        self.request("/api/apply", method="OPTIONS", status=501)
+        self.request("/api/apply", method="OPTIONS", status=405)
         self.assertEqual(self.graph.read_bytes(), initial)
 
 
