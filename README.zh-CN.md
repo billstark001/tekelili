@@ -25,7 +25,7 @@ SELECT old_name AS old_name FROM users
 
 ## 从源码试用地图
 
-**0.0.1 是首个试用版。** 同一个程序提供独立 CLI 和本机地图服务，服务只在 `tkll serve` 运行期间常驻。对应的 [Release](https://github.com/billstark001/tekelili/releases) 发布前请从源码试用。[开发顺序](artifacts/tekelili_spec.md#9-开发顺序与后续能力的引入条件)中的 M5 将检验真人交接和对照效果。已有的 [Agent 实验](experiments/RESULTS.md)还不能说明地图能否帮助人更快接手。
+**0.0.1 是首个试用版。** 同一个程序提供独立 CLI 和本机地图服务，服务只在 `tkll serve` 运行期间常驻。可以直接[安装发行版](#安装发行版)，也可以从仓库源码构建。如果已经解压示例包，请使用安装好的 CLI 在 `tekelili-example` 内运行 `tkll serve`。[开发顺序](artifacts/tekelili_spec.md#9-开发顺序与后续能力的引入条件)中的 M5 将检验真人交接和对照效果。已有的 [Agent 实验](experiments/RESULTS.md)还不能说明地图能否帮助人更快接手。
 
 需要 Rust 1.89+、Node.js 24+ 和 [map/package.json](map/package.json) 指定的 pnpm。从仓库根目录运行以下命令构建内嵌地图的版本，打开一份可编辑的[自举图](map/tekelili.json)副本。源码引用仍指向当前检出的文件。
 
@@ -46,15 +46,15 @@ tkll --graph "$example/graph.json" serve
 
 ## 安装发行版
 
-目标平台为 macOS ARM64 和 Linux x86-64。发布后，使用有权读取仓库的 [GitHub CLI](https://cli.github.com/manual/gh_release_download) 运行以下命令。
+在 macOS ARM64 和 Linux x86-64 上，使用有权读取仓库的 [GitHub CLI](https://cli.github.com/manual/gh_release_download) 安装 [v0.0.1](https://github.com/billstark001/tekelili/releases/tag/v0.0.1)。
 
 ```sh
-gh release download v0.0.1 -R billstark001/tekelili -p install-cli.sh -O - | bash -s -- --release v0.0.1
+(installer=$(gh release download v0.0.1 -R billstark001/tekelili -p install-cli.sh -O -) && printf '%s\n' "$installer" | bash -s -- --release v0.0.1)
 ```
 
 [安装脚本](scripts/install-cli.sh)按平台选择包，核对同一版的 SHA-256 后替换 `~/.local/bin/tkll`。可用 `--bin-dir DIR` 指定目录。脚本不修改 shell 启动配置。如果找不到命令，运行 `export PATH="$HOME/.local/bin:$PATH"`。卸载时对同一目录运行 `bash scripts/install-cli.sh --uninstall` 或删除已安装的二进制。项目中的工作图和用户偏好会保留。
 
-运行发行版无需 Python、Rust 或 Node。可选示例 `tekelili-v0.0.1-example.tar.gz` 包含工作图及其引用的本仓库文件。核对同版 `SHA256SUMS` 后解压到新目录，在该目录运行 `tkll serve --root tekelili-example`。请勿向仓库授权范围以外转发示例原文。
+运行发行版无需 Python、Rust 或 Node。可选示例 `tekelili-v0.0.1-example.tar.gz` 包含工作图、引用原文和五个 Skill 练习。核对同版 `SHA256SUMS` 后解压到新目录，在该目录运行 `tkll serve --root tekelili-example`。开发和实验相关链接需要完整仓库。请勿向仓库授权范围以外转发示例原文。
 
 ## 在自己的项目中使用
 
@@ -111,7 +111,7 @@ JSON
 ```sh
 # 从本地源码安装
 npx skills add /path/to/tekelili --skill tekelili -a codex
-# 发布后按标签安装
+# 按发布标签安装
 npx skills add billstark001/tekelili@v0.0.1 --skill tekelili -a codex
 ```
 

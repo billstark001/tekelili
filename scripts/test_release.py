@@ -10,6 +10,30 @@ from pathlib import Path
 import release
 
 
+class Archives(unittest.TestCase):
+    def test_package_uses_portable_metadata(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "test"
+            source.write_bytes(b"example")
+            files = [(source, "tkll"), (source, "tekelili-example/README.md")]
+            release.archive_files(root / "first.tar.gz", files)
+            os.utime(source, (100, 100))
+            source.chmod(0o700)
+            release.archive_files(root / "again.tar.gz", files)
+            self.assertEqual(
+                release.digest(root / "first.tar.gz"),
+                release.digest(root / "again.tar.gz"),
+            )
+            with tarfile.open(root / "first.tar.gz") as archive:
+                self.assertEqual(archive.getnames(), [name for _, name in files])
+                for entry, mode in zip(archive, (0o755, 0o644), strict=True):
+                    self.assertEqual((entry.uid, entry.gid, entry.mtime), (0, 0, 0))
+                    self.assertEqual((entry.uname, entry.gname), ("", ""))
+                    self.assertEqual(entry.mode, mode)
+                    self.assertEqual(archive.extractfile(entry).read(), b"example")
+
+
 class Installer(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix="tkll 安装 ")

@@ -412,6 +412,7 @@ export function project(graph: Graph, view: View, preferred?: string | null) {
       !view.all &&
       !view.path &&
       p.level < view.level &&
+      visible.has(p.target) &&
       view.expanded.has(p.target) &&
       graph.children.has(p.id) &&
       (p.target !== anchor?.target || p.id === anchor.id),
@@ -421,7 +422,10 @@ export function project(graph: Graph, view: View, preferred?: string | null) {
     const center = convert(p.center, p.level, view.level)
     const group = graph.children.has(p.id)
     if (p.level < view.level && group) {
-      regions.push({ ...p, center, size: convert(p.size, p.level, view.level) })
+      // Local cards can stand in for their ancestors. Only frame areas
+      // actually opened here, never every region from the full map.
+      if (view.all || localRegions.some((r) => r === p || (p.level > r.level && covers(r, p))))
+        regions.push({ ...p, center, size: convert(p.size, p.level, view.level) })
       continue
     }
     if (!view.all) {
@@ -502,7 +506,7 @@ export function project(graph: Graph, view: View, preferred?: string | null) {
     shown,
     lines,
     groups,
-    regions,
+    regions: opened ? regions : [],
     internal: new Map<string, Edge[]>(),
     unresolved: [] as Edge[],
     multiple: new Map<string, Position[]>(),

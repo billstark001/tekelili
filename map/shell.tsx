@@ -262,14 +262,7 @@ export function Tools() {
           }}
         />
         <div class="group" id="modes">
-          <Button
-            action="focus"
-            symbol="focus"
-            active={!v.all}
-            click={() => {
-              if (selected.value) map.visit(selected.value)
-            }}
-          >
+          <Button action="focus" symbol="focus" active={!v.all} click={map.local}>
             {t('local')}
           </Button>
           <Button action="map" symbol="map" active={v.all} click={map.full}>

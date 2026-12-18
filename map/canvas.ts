@@ -64,14 +64,25 @@ const frame = () => ({
 })
 let items: Items
 let resume: () => void
-function render(refit = true, projected = project(graph.value, view.value, placement.value)) {
+function render(
+  refit = true,
+  projected = project(graph.value, view.value, placement.value),
+  details: Panel | null = null,
+) {
   view.value = { ...view.value }
   scene.value = projected
-  panel.value = null
+  panel.value = details
   backAvailable.value = past.length > 0
   placement.value = activePosition.value?.id ?? null
   if (refit) fit()
   else transform()
+}
+
+// These panels describe a fixed set of original edges. Crossing a scale
+// boundary changes their strokes, not the user's choice of relations.
+function edgeGroup() {
+  const current = panel.value
+  return current?.kind === 'summary' || current?.kind === 'trunk' ? current : null
 }
 
 function showDetails(data: Panel | null = null) {
@@ -134,7 +145,7 @@ function zoom(k: number, x = canvas.clientWidth / 2, y = canvas.clientHeight / 2
     }
     camera = next.camera
     view.value = candidate
-    render(false, projected)
+    render(false, projected, edgeGroup())
     return
   }
   camera = next.camera
@@ -178,7 +189,7 @@ function navigate(n: number, pos?: Placement, spatial = false, locate?: string) 
     ;[cx, cy] = closest.center
   }
   camera = { x: x - cx * k, y: y - cy * k, k }
-  render(false, projected)
+  render(false, projected, spatial ? null : edgeGroup())
 }
 function remember() {
   past.push(
@@ -411,8 +422,17 @@ export const map = {
     navigate(p.level, p, true, id)
     if (narrow()) detailsOpen.value = false
   },
+  local() {
+    // Changing mode is not a click on a path endpoint. A group may have
+    // been opened over an unrelated selection, so use its own origin.
+    const group = edgeGroup()
+    const id = group?.ends?.[0] ?? group?.edges[0]?.from ?? selected.value
+    pathStart.value = ''
+    if (id) visit(id)
+  },
   full() {
     remember()
+    pathStart.value = ''
     view.value.all = true
     view.value.level = graph.value.levels[0] ?? 0
     render()
@@ -465,11 +485,18 @@ export function mountCanvas(element: HTMLElement, onIdle: () => void) {
       !snapshot ||
       e.button !== 0 ||
       !e.isPrimary ||
-      hit.closest('.tools,#trail,#empty,#slice,#outside,.expand,.drill,.edge,.region button')
+      canvas.onpointermove ||
+      hit.closest('.tools,#trail,#empty,#slice')
     )
       return
-    if (innerWidth <= 1100) libraryOpen.value = false
-    if (narrow()) detailsOpen.value = false
+    // A wheel event between down and up can replace the pressed SVG/HTML
+    // element and suppress its native click. Hold the projection for every
+    // canvas action until release, including controls that cannot be dragged.
+    const control = hit.closest('#outside,.expand,.drill,.edge,.region button')
+    if (!control) {
+      if (innerWidth <= 1100) libraryOpen.value = false
+      if (narrow()) detailsOpen.value = false
+    }
     const node = hit.closest<HTMLElement>('.node')
     const row: Row | undefined = node ? scene.value.shown[Number(node.dataset.row)] : undefined
     const start = row?.center
@@ -477,6 +504,8 @@ export function mountCanvas(element: HTMLElement, onIdle: () => void) {
     let moved = false
     canvas.onpointermove = (event) => {
       if (event.pointerId !== e.pointerId) return
+      if (!(event.buttons & 1)) return finish(event)
+      if (control) return
       const dx = event.clientX - e.clientX,
         dy = event.clientY - e.clientY
       if (!moved && Math.hypot(dx, dy) < 4) return
@@ -494,31 +523,41 @@ export function mountCanvas(element: HTMLElement, onIdle: () => void) {
         transform()
       }
     }
-    function finish(ev: PointerEvent) {
+    function finish(ev: PointerEvent | FocusEvent) {
+      if (ev instanceof PointerEvent && ev.pointerId !== e.pointerId) return
       canvas.onpointermove = null
       window.removeEventListener('pointerup', finish)
       window.removeEventListener('pointercancel', finish)
+      window.removeEventListener('blur', finish)
+      canvas.removeEventListener('pointerleave', finish)
+      canvas.removeEventListener('lostpointercapture', finish)
       canvas.classList.remove('drag')
       if (!moved || !row) return resume()
-      if (ev.type !== 'pointercancel') {
-        selected.value = row.target
-        placement.value = row.id ?? uid('pos')
-        const original = row.id ? (items[row.id] as Placement) : null
-        items[placement.value] = original
-          ? { ...original, center: convert(row.center, view.value.level, original.level) }
-          : {
-              type: 'placement',
-              target: selected.value,
-              size: row.size,
-              center: row.center,
-              level: view.value.level,
-              primary: !graph.value.primary(selected.value),
-            }
+      if (ev.type !== 'pointerup') {
+        row.center = start!
+        renderer.draw(frame(), camera, true)
+        return resume()
       }
+      selected.value = row.target
+      placement.value = row.id ?? uid('pos')
+      const original = row.id ? (items[row.id] as Placement) : null
+      items[placement.value] = original
+        ? { ...original, center: convert(row.center, view.value.level, original.level) }
+        : {
+            type: 'placement',
+            target: selected.value,
+            size: row.size,
+            center: row.center,
+            level: view.value.level,
+            primary: !graph.value.primary(selected.value),
+          }
       draft(false)
     }
     window.addEventListener('pointerup', finish)
     window.addEventListener('pointercancel', finish)
+    window.addEventListener('blur', finish)
+    canvas.addEventListener('pointerleave', finish)
+    canvas.addEventListener('lostpointercapture', finish)
   })
   // Opening an inspector should not reset a semantic zoom.
   let viewport: Point = [canvas.clientWidth, canvas.clientHeight]

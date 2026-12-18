@@ -49,6 +49,10 @@ The **Relations** list counts each original relation ID once. It includes intern
 
 ## Investigate without changing the graph
 
+**Keep the selection while zooming.** Select a summary or a shared segment, then zoom across a level boundary. The details panel keeps the original relations you selected even when the strokes split or merge. Select another relation or card to inspect it. The map ignores wheel events while you hold the mouse button down on a card or line.
+
+**Switch between views.** Local shows the neighborhood of the selected concept. For a summary it starts at the source region. Only regions opened in that neighborhood appear. Switching modes while choosing a path endpoint cancels the pending choice. It never selects an endpoint for you.
+
 - Press **⌘/Ctrl+K** and type `原子发布`. At the outer level, the matching detail lies in the graph kernel. Follow the hit counts through serialized writes to the matching card. Clearing the search keeps the viewport and layout.
 - Select `展示与行为分离` (`display-policy`) above `概念地图` on the opening screen. The note explains how a translation once changed behavior. Select `约束 ×3` to inspect the constraints on refresh, submission and undo. To trace the rule from code, run `tkll --graph map/tekelili.json find --source map/sync.ts:50` in the checkout. Check other consumers separately, including the verification icons.
 - Search for `撤销` (undo). Follow the `启动` relation from the command entry to the map. Inspect how each calls the kernel. Open `前端撤销与恢复` for the browser's checks before undo and its refresh afterward. Search for `keepundo` to find the note and run `tkll history` against the same graph to verify the latest change.

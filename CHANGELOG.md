@@ -5,6 +5,10 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.0.1] - 2026-12-19
+
+This first trial release includes the standalone CLI and offline map for macOS ARM64 and Linux x86-64. See the [installation instructions](https://github.com/billstark001/tekelili/blob/v0.0.1/README.md#install-a-release) and [map guide](https://github.com/billstark001/tekelili/blob/v0.0.1/map/README.md).
+
 ### Added
 
 - Save concepts, relationships, placements and decisions in a local project graph. Query it with `tkll`, preview edits and undo the last commit.
@@ -20,3 +24,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - Use `tkll:contains` for built-in containment. Plain `包含` is now free text. Escape literal predicates that begin with an identifier and a colon by adding `text:`, including in exact relation filters.
 - Use `--full-digests` for full SHA-256 values in JSON searches, expansions, previews and history. Anchors, JSON object details and CLI repair candidates retain complete references.
 - Map checks use the object ID and source index to reference evidence in the same snapshot. A restarted service rejects writes based on earlier sessions, including on the same port.
+
+### Fixed
+
+- Keep the selected relation group visible while zooming. The legend no longer intercepts clicks on the map.
+- Hide unrelated region frames in local views and cancel unfinished endpoint selection when switching views.

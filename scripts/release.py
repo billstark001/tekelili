@@ -3,6 +3,7 @@
 import argparse
 import contextlib
 import datetime
+import gzip
 import hashlib
 import http.client
 import json
@@ -20,6 +21,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "target/dist"
 SKILL = ROOT / ".agents/skills/tekelili/SKILL.md"
+SKILL_FILES = (
+    "SKILL.md",
+    "agents/openai.yaml",
+    "scripts/setup.sh",
+    "references/column.md",
+    "references/decision.md",
+    "references/display.md",
+    "references/repair.md",
+    "references/session.md",
+)
 SEED = ROOT / "map/tekelili.json"
 VERSION = tomllib.loads((ROOT / "Cargo.toml").read_text())["package"]["version"]
 TAG = f"v{VERSION}"
@@ -76,6 +87,21 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def archive_files(destination, files):
+    """Package only the selected files, without the build user's name or timestamps."""
+    with (
+        destination.open("wb") as output,
+        gzip.GzipFile(filename="", mode="wb", fileobj=output, mtime=0) as compressed,
+        tarfile.open(fileobj=compressed, mode="w") as tar,
+    ):
+        for path, name in files:
+            info = tarfile.TarInfo(name)
+            info.size = path.stat().st_size
+            info.mode = 0o755 if name == "tkll" else 0o644
+            with path.open("rb") as source:
+                tar.addfile(info, source)
+
+
 def check_graph(binary):
     items = json.loads(SEED.read_text())["current"]["items"]
     sources = [source for item in items.values() for source in item.get("sources", [])]
@@ -90,8 +116,22 @@ def check_graph(binary):
             check.get("fileMatches") is not False and not check.get("warning"),
             f"Review file version or context: {check['at']}",
         )
-    paths = sorted({source["path"] for source in sources})
-    for relative in paths:
+    paths = {source["path"] for source in sources}
+    print(f"Checked {len(sources)} references in {len(paths)} files")
+    # The graph cites SKILL.md. An extracted project must not expose a
+    # discoverable but incomplete skill. Only ship its known support files.
+    paths.update(str(SKILL.parent.relative_to(ROOT) / name) for name in SKILL_FILES)
+    paths.update(
+        [
+            "README.md",
+            "README.zh-CN.md",
+            "assets/logo.svg",
+            "map/README.md",
+            "CHANGELOG.md",
+            "scripts/install-cli.sh",
+        ]
+    )
+    for relative in sorted(paths):
         path = ROOT / relative
         require(
             not Path(relative).is_absolute()
@@ -100,8 +140,7 @@ def check_graph(binary):
             and path.is_file(),
             f"Unsafe example source: {relative}",
         )
-    print(f"Checked {len(sources)} references in {len(paths)} files")
-    return paths
+    return sorted(paths)
 
 
 def package():
@@ -114,12 +153,10 @@ def package():
     paths = check_graph(binary)
     DIST.mkdir(parents=True, exist_ok=True)
     archive = platform_archive()
-    with tarfile.open(DIST / archive, "w:gz") as tar:
-        tar.add(binary, arcname="tkll")
-    with tarfile.open(DIST / EXAMPLE, "w:gz") as tar:
-        tar.add(SEED, arcname="tekelili-example/.tekelili/graph.json")
-        for path in paths:
-            tar.add(ROOT / path, arcname=f"tekelili-example/{path}")
+    archive_files(DIST / archive, [(binary, "tkll")])
+    example = [(SEED, "tekelili-example/.tekelili/graph.json")]
+    example.extend((ROOT / path, f"tekelili-example/{path}") for path in paths)
+    archive_files(DIST / EXAMPLE, example)
     shutil.copyfile(ROOT / "scripts/install-cli.sh", DIST / "install-cli.sh")
     names = [archive, EXAMPLE, "install-cli.sh"]
     (DIST / "SHA256SUMS").write_text(
@@ -254,7 +291,11 @@ def smoke(installed):
                 check=True,
             )
             binary = root / "bin/tkll"
-        exercise(binary, root / "tekelili-example")
+        example = root / "tekelili-example"
+        skill = example / SKILL.parent.relative_to(ROOT)
+        for relative in SKILL_FILES:
+            require((skill / relative).is_file(), f"Missing skill file: {relative}")
+        exercise(binary, example)
         empty = root / "new"
         empty.mkdir()
         subprocess.run([binary, "init"], cwd=empty, check=True)

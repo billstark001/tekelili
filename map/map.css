@@ -501,7 +501,8 @@ kbd {
   pointer-events: none;
   cursor: default;
 }
-.tools > * {
+/* The legend is informational. Allow clicks through it to the graph. */
+.tools > :is(button, select, .group) {
   pointer-events: auto;
 }
 .top {

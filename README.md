@@ -23,7 +23,7 @@ The first `old_name` reads a database column. The second names the output field.
 
 ## Try the map from source
 
-**0.0.1 is the first trial build.** One executable provides the standalone CLI and the map server, which runs only while `tkll serve` is active. Use the source instructions until the corresponding [release](https://github.com/billstark001/tekelili/releases) is available. The [development plan](artifacts/tekelili_spec.md#9-开发顺序与后续能力的引入条件) reserves human handoff and controlled comparisons for M5. The existing [agent experiments](experiments/RESULTS.md) do not establish a benefit for human readers.
+**0.0.1 is the first trial release.** One executable provides the standalone CLI and the map server, which runs only while `tkll serve` is active. You can [install the release](#install-a-release) or build it from a checkout. If you extracted the example archive, run `tkll serve` inside `tekelili-example` with the installed CLI. The [development plan](artifacts/tekelili_spec.md#9-开发顺序与后续能力的引入条件) reserves human handoff and controlled comparisons for M5. The existing [agent experiments](experiments/RESULTS.md) do not establish a benefit for human readers.
 
 From the repository root, use Rust 1.89+, Node.js 24+ and the pnpm version in [map/package.json](map/package.json). The following commands build the embedded map and open an editable copy of [Tekelili's own graph](map/tekelili.json). Source references still resolve against the checkout.
 
@@ -44,15 +44,15 @@ Press Ctrl+C to stop the server. To reopen this copy in the same shell, repeat t
 
 ## Install a release
 
-Targets are macOS ARM64 and Linux x86-64. After publication, use the [GitHub CLI](https://cli.github.com/manual/gh_release_download) with access to the repository.
+Install [v0.0.1](https://github.com/billstark001/tekelili/releases/tag/v0.0.1) on macOS ARM64 or Linux x86-64 using the [GitHub CLI](https://cli.github.com/manual/gh_release_download) with access to the repository.
 
 ```sh
-gh release download v0.0.1 -R billstark001/tekelili -p install-cli.sh -O - | bash -s -- --release v0.0.1
+(installer=$(gh release download v0.0.1 -R billstark001/tekelili -p install-cli.sh -O -) && printf '%s\n' "$installer" | bash -s -- --release v0.0.1)
 ```
 
 The [installer](scripts/install-cli.sh) selects the platform archive, checks its SHA-256 against the same release and replaces `~/.local/bin/tkll`. Pass `--bin-dir DIR` to change the destination. If needed, run `export PATH="$HOME/.local/bin:$PATH"`. The installer leaves shell startup files alone. To uninstall, run `bash scripts/install-cli.sh --uninstall` with the same bin directory or remove the installed binary. Project graphs and preferences remain.
 
-The installed program needs no Python, Rust or Node runtime. To explore the optional example, verify `tekelili-v0.0.1-example.tar.gz` against that release's `SHA256SUMS`, extract it into a fresh directory and run `tkll serve --root tekelili-example` there. It contains the graph and the repository files it cites. Share those sources only with people authorized to access them.
+The installed program needs no Python, Rust or Node runtime. To explore the optional example, verify `tekelili-v0.0.1-example.tar.gz` against that release's `SHA256SUMS`, extract it into a fresh directory and run `tkll serve --root tekelili-example` there. The archive contains the graph, its cited files and the five skill exercises. Use a full checkout for development and experiment links. Share those sources only with people authorized to access them.
 
 ## Start a project
 
