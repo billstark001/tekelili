@@ -28,8 +28,16 @@ function crosses({ x, y, w, h }: Box, path: Point[]) {
 
 // Try the original label spot first, then candidates from the center out.
 // Give short, boxed-in routes first choice. Never move a card or reroute a line.
-export function labelPositions(labels: Label[], cards: Box[], trunks: Point[][] = []) {
-  const order = labels.map(({ box, paths }, i) => {
+export function labelPositions(labels: Label[], cards: Box[], trunks: Point[][] = [], previous: Box[] = []) {
+  const result: Box[] = []
+  const order = labels.flatMap(({ box, paths }, i) => {
+    // The same routes and cards let us pin unchanged labels while a translated
+    // predicate or a different count is fitted into the remaining space.
+    const old = previous[i]
+    if (old && old.w === box.w && old.h === box.h) {
+      result[i] = old
+      return []
+    }
     const choices = [box]
     for (const path of paths) {
       for (const n of [8, 6, 10, 4, 12, 3, 13, 7, 9, 5, 11, 2, 14]) {
@@ -38,9 +46,8 @@ export function labelPositions(labels: Label[], cards: Box[], trunks: Point[][] 
       }
     }
     const free = choices.filter((p) => !cards.some((card) => overlaps(p, card)))
-    return { i, choices: free.length ? free : choices, room: free.length }
+    return [{ i, choices: free.length ? free : choices, room: free.length }]
   })
-  const result: Box[] = []
   for (const { i, choices } of order.sort((a, b) => a.room - b.room)) {
     const clear = choices.filter((p) => !result.some((r) => overlaps(p, r)))
     const unobstructed = (p: Box) =>
@@ -59,17 +66,18 @@ export function labelPositions(labels: Label[], cards: Box[], trunks: Point[][] 
 
 // A redraw after searching or selecting often has identical paths. Reuse
 // samples by path data, retaining only the last projection per canvas.
-const traces = new WeakMap<HTMLElement, Map<string, Point[]>>()
+type Layout = { routes: object; samples: Map<string, Point[]>; positions: Box[] }
+const layouts = new WeakMap<HTMLElement, Layout>()
 
-export function arrangeLabels(canvas: HTMLElement) {
-  const previous = traces.get(canvas)
+export function arrangeLabels(canvas: HTMLElement, routes: object) {
+  const previous = layouts.get(canvas)
   const next = new Map<string, Point[]>()
   function sample(path: SVGPathElement) {
     const d = path.getAttribute('d')?.trim()
     if (!d) return []
     // Do not connect the gap between two branches of a shared route.
     return d.split(/(?=M)/).map((key) => {
-      let points = next.get(key) ?? previous?.get(key)
+      let points = next.get(key) ?? previous?.samples.get(key)
       if (!points) {
         const part = key === d ? path : (path.cloneNode(false) as SVGPathElement)
         if (part !== path) part.setAttribute('d', key)
@@ -107,8 +115,9 @@ export function arrangeLabels(canvas: HTMLElement) {
     }),
     cards,
     trunks,
+    previous?.routes === routes ? previous.positions : [],
   )
-  traces.set(canvas, next)
+  layouts.set(canvas, { routes, samples: next, positions })
   labels.forEach((label, i) => {
     const { x, y } = positions[i]
     label.setAttribute('transform', `translate(${x},${y})`)

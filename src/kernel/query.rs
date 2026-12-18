@@ -1,4 +1,4 @@
-use super::{Body::*, Evidence, Item, Snapshot, error::Result};
+use super::{Body::*, Evidence, Item, Predicate, Snapshot, error::Result, source::inspect_sources};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 
@@ -47,20 +47,21 @@ impl Snapshot {
     }
 
     fn inspect(&self, id: Option<&str>, candidates: bool) -> Vec<Check<'_>> {
-        let mut checks = Vec::new();
-        for (key, item) in self.items() {
-            if id.is_some_and(|i| i != key) {
-                continue;
-            }
-            for (index, source) in item.sources.iter().enumerate() {
-                checks.push(Check {
-                    id: key,
-                    source_index: candidates.then_some(index),
-                    evidence: source.inspect(&self.workspace, candidates),
-                });
-            }
-        }
-        checks
+        let items = self
+            .items()
+            .iter()
+            .filter(|(key, _)| id.is_none_or(|i| i == *key));
+        let sources = items.clone().flat_map(|(_, item)| &item.sources);
+        let evidence = inspect_sources(&self.workspace, sources, candidates);
+        items
+            .flat_map(|(id, item)| (0..item.sources.len()).map(move |index| (id, index)))
+            .zip(evidence)
+            .map(|((id, index), evidence)| Check {
+                id,
+                source_index: candidates.then_some(index),
+                evidence,
+            })
+            .collect()
     }
 
     fn result(&self, mut ids: BTreeSet<String>, context: bool) -> Selection<'_> {
@@ -136,7 +137,7 @@ impl Snapshot {
                                 predicate,
                                 description,
                                 ..
-                            } => [predicate, description]
+                            } => [predicate.value(), description]
                                 .iter()
                                 .any(|s| s.to_lowercase().contains(&text)),
                             Placement { .. } => false,
@@ -147,15 +148,13 @@ impl Snapshot {
         let mut out = self.result(hits.clone(), source.is_some() && !notes);
         out.matches = Some(hits);
         if notes {
+            let sources = out.items.values().flat_map(|item| &item.sources);
+            let mut evidence = inspect_sources(&self.workspace, sources, false).into_iter();
             out.note_checks = Some(
                 out.items
                     .iter()
                     .map(|(&id, item)| {
-                        let checks = item
-                            .sources
-                            .iter()
-                            .map(|source| source.inspect(&self.workspace, false))
-                            .collect();
+                        let checks = evidence.by_ref().take(item.sources.len()).collect();
                         (id, checks)
                     })
                     .collect(),
@@ -182,7 +181,7 @@ impl Snapshot {
         start: &'a str,
         depth: usize,
         direction: Direction,
-        relations: &[String],
+        relations: &[Predicate],
     ) -> Result<Selection<'a>> {
         ensure!(
             matches!(
@@ -191,6 +190,9 @@ impl Snapshot {
             ),
             "expected abstraction id {start}"
         );
+        for predicate in relations {
+            predicate.validate()?;
+        }
         let mut adj: HashMap<&str, Vec<(&str, &str)>> = HashMap::new();
         for (id, item) in self.items() {
             if let Relation {

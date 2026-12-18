@@ -35,13 +35,20 @@ pub(super) fn run() -> Result<()> {
             let batch: Batch =
                 serde_json::from_reader(std::io::stdin().lock()).context("invalid batch")?;
             if preview {
-                output::json(&workspace.preview(batch)?)
+                let result = workspace.preview(batch)?;
+                output::json(&serde_json::json!({
+                    "revision": result.revision,
+                    "preview": output::history(&result.preview, cli.full_digests)?,
+                }))
             } else {
                 output::json(&workspace.apply(batch)?)
             }
         }
         Undo { base_revision } => output::json(&workspace.undo(base_revision)?),
-        History => output::json(&workspace.snapshot()?.history()),
+        History => output::json(&output::history(
+            &workspace.snapshot()?.history(),
+            cli.full_digests,
+        )?),
         Status { id, candidates } => {
             let snapshot = workspace.snapshot()?;
             let checks = snapshot.status(id.as_deref(), candidates)?;
@@ -60,11 +67,11 @@ pub(super) fn run() -> Result<()> {
                 notes,
                 target.as_deref(),
             );
-            output::selection(&snapshot, found, cli.json)
+            output::selection(&snapshot, found, cli.json, cli.full_digests)
         }
         Show { id } => {
             let snapshot = workspace.snapshot()?;
-            output::selection(&snapshot, snapshot.show(&id)?, cli.json)
+            output::selection(&snapshot, snapshot.show(&id)?, cli.json, true)
         }
         Expand {
             id,
@@ -82,7 +89,7 @@ pub(super) fn run() -> Result<()> {
                 Direction::Both
             };
             let found = snapshot.expand(&id, depth, direction, &relations)?;
-            output::selection(&snapshot, found, cli.json)
+            output::selection(&snapshot, found, cli.json, cli.full_digests)
         }
     }
 }

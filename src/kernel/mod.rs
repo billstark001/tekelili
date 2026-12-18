@@ -10,12 +10,14 @@ macro_rules! ensure {
 }
 
 mod model;
+mod predicate;
 mod query;
 mod source;
 mod store;
 mod workspace;
 
 pub use model::{Body, Item};
+pub use predicate::{BuiltinPredicate, Predicate};
 pub use query::{Check, Direction, Selection};
 pub use source::{Evidence, Relocation, Source};
 pub use store::{Batch, Change, Commit, History, Operation, Preview};

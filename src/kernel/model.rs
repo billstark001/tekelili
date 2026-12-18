@@ -1,4 +1,4 @@
-use super::{Source, error::Result};
+use super::{BuiltinPredicate, Predicate, Source, error::Result};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 
@@ -20,7 +20,7 @@ pub enum Body {
     },
     Relation {
         from: String,
-        predicate: String,
+        predicate: Predicate,
         to: String,
         #[serde(default)]
         description: String,
@@ -98,11 +98,6 @@ impl Graph {
             );
             for source in &item.sources {
                 source.validate()?;
-                ensure!(
-                    source.sha256.len() == 64
-                        && source.sha256.bytes().all(|b| b.is_ascii_hexdigit()),
-                    "{id}: invalid sha256"
-                );
             }
             match &item.body {
                 Abstraction { name, .. } => ensure!(!name.trim().is_empty(), "{id}: missing name"),
@@ -116,11 +111,8 @@ impl Graph {
                         node(from) && node(to),
                         "{id}: unknown endpoint {from} or {to}"
                     );
-                    ensure!(
-                        !predicate.is_empty() && predicate.trim() == predicate,
-                        "{id}: invalid predicate"
-                    );
-                    if predicate == "包含" {
+                    predicate.validate()?;
+                    if matches!(predicate, Predicate::Builtin(BuiltinPredicate::Contains)) {
                         children.entry(from).or_default().push(to);
                         incoming.entry(from).or_default();
                         *incoming.entry(to).or_default() += 1;
@@ -183,7 +175,7 @@ impl Graph {
                 }
             }
         }
-        ensure!(left == 0, "cycle in 包含");
+        ensure!(left == 0, "cycle in {}", BuiltinPredicate::Contains.key());
         Ok(())
     }
 }

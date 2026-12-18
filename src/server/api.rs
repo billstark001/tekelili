@@ -1,4 +1,5 @@
 use super::{App, Failure, Reply, events::Graphs, security};
+use crate::preferences;
 use axum::{
     Json,
     body::Bytes,
@@ -16,14 +17,62 @@ fn parse<T: DeserializeOwned>(body: &Bytes) -> Reply<T> {
     // serde also accepts positional arrays for structs. The wire format is
     // deliberately an object, with unknown or duplicate fields rejected.
     if body.trim_ascii_start().first() != Some(&b'{') {
-        return Err(Failure::new(Code::BAD_REQUEST, "需要 JSON 对象"));
+        return Err(Failure::invalid("Expected a JSON object"));
     }
-    serde_json::from_slice(body).map_err(|_| Failure::new(Code::BAD_REQUEST, "无效 JSON 或参数"))
+    serde_json::from_slice(body).map_err(Failure::invalid)
 }
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Empty {}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum PreferencesRequest {
+    Read(Empty),
+    Write(preferences::Change),
+}
+
+pub(super) async fn preferences(State(app): State<App>, headers: HeaderMap, body: Bytes) -> Answer {
+    let change = match parse(&body)? {
+        PreferencesRequest::Read(_) => None,
+        PreferencesRequest::Write(change) => {
+            security::instance(&headers, &app.graphs.instance)?;
+            Some(change)
+        }
+    };
+    // Neither hold the graph lock nor require the graph to be available.
+    let result = tokio::task::spawn_blocking(move || preferences::access(change))
+        .await
+        .map_err(Failure::internal)?;
+    result.map(|prefs| Json(json!(prefs))).map_err(|error| {
+        let (status, code) = match error {
+            preferences::Error::Conflict => (Code::CONFLICT, "preferences_conflict"),
+            preferences::Error::Invalid(_) => (Code::UNPROCESSABLE_ENTITY, "preferences_invalid"),
+            preferences::Error::Unavailable(_) => {
+                (Code::INTERNAL_SERVER_ERROR, "preferences_unavailable")
+            }
+        };
+        Failure::new(status, code, error)
+    })
+}
+
+// A CLI repair can stand on its own. Here the source is already in the same
+// snapshot under items[id].sources[sourceIndex]. Keep the full candidate.
+fn map_check(check: tekelili::Check<'_>) -> Value {
+    let mut row = json!(check);
+    row.as_object_mut()
+        .expect("check is an object")
+        .remove("source");
+    row["status"] = json!(if !check.evidence.matches {
+        "mismatch"
+    } else if check.evidence.warning_code.is_some() {
+        "excerpt"
+    } else {
+        "matched"
+    });
+    row
+}
 
 pub(super) async fn state(State(app): State<App>, body: Bytes) -> Answer {
     parse::<Empty>(&body)?;
@@ -33,11 +82,12 @@ pub(super) async fn state(State(app): State<App>, body: Bytes) -> Answer {
         Ok(Json(json!({
             "workspace": graphs.workspace.root().file_name().unwrap_or_default().to_string_lossy(),
             "revision": snapshot.revision(),
+            "instance": graphs.instance,
             "generation": generation,
             "version": env!("CARGO_PKG_VERSION"),
             "commit": option_env!("TKLL_BUILD_COMMIT").unwrap_or("dev"),
             "items": snapshot.items(),
-            "checks": snapshot.checks(),
+            "checks": snapshot.checks().into_iter().map(map_check).collect::<Vec<_>>(),
             "history": snapshot.history(),
         })))
     })
@@ -50,6 +100,7 @@ async fn execute(
     headers: HeaderMap,
     action: impl FnOnce(&Graphs, &Snapshot) -> Reply<Value> + Send + 'static,
 ) -> Answer {
+    security::instance(&headers, &graphs.instance)?;
     let generation = security::generation(&headers)?;
     tokio::task::spawn_blocking(move || {
         let (snapshot, _) = graphs.current(Some(generation))?;
@@ -107,24 +158,47 @@ pub(super) async fn source(State(app): State<App>, headers: HeaderMap, body: Byt
     let reference: Reference = parse(&body)?;
     execute(app.graphs, headers, move |graphs, snapshot| {
         if reference.revision != snapshot.revision() {
-            return Err(Failure::new(Code::CONFLICT, "图已更新，请刷新"));
+            return Err(Failure::new(
+                Code::CONFLICT,
+                "revision_conflict",
+                "Graph revision changed",
+            )
+            .with_params(json!({"expected": reference.revision, "current": snapshot.revision()})));
         }
         let source = snapshot
             .source(&reference.id, reference.index)
-            .ok_or_else(|| Failure::new(Code::NOT_FOUND, "找不到登记的引用"))?;
+            .ok_or_else(|| {
+                Failure::new(
+                    Code::NOT_FOUND,
+                    "source_not_found",
+                    "Unknown source reference",
+                )
+            })?;
         let bytes = security::read(&graphs.workspace, &source.path)?;
-        let text = std::str::from_utf8(&bytes)
-            .map_err(|_| Failure::new(Code::UNSUPPORTED_MEDIA_TYPE, "仅支持 UTF-8 文本"))?;
-        let captured = source
-            .capture_bytes(&bytes)
-            .map_err(|_| Failure::new(Code::CONFLICT, "引用超出范围"))?;
-        if captured.sha256 != source.sha256 {
-            return Err(Failure::new(Code::CONFLICT, "引用内容已变化，请核对"));
+        let text = std::str::from_utf8(&bytes).map_err(|_| {
+            Failure::new(
+                Code::UNSUPPORTED_MEDIA_TYPE,
+                "invalid_utf8",
+                "Expected UTF-8 text",
+            )
+        })?;
+        let captured = source.capture_bytes(&bytes).map_err(|_| {
+            Failure::new(
+                Code::CONFLICT,
+                "source_out_of_range",
+                "Source range no longer exists",
+            )
+            .with_params(json!({"at": source.location()}))
+        })?;
+        if !captured.sha256.eq_ignore_ascii_case(&source.sha256) {
+            return Err(
+                Failure::new(Code::CONFLICT, "source_changed", "Source content changed")
+                    .with_params(json!({"at": source.location()})),
+            );
         }
 
-        let restricted = captured.file_sha256 != source.file_sha256
-            || (source.context_sha256.is_some()
-                && captured.context_sha256 != source.context_sha256);
+        let restricted =
+            !source.file_version_matches(&captured) || !source.context_matches(&captured);
         let start = source.start.unwrap_or(1);
         let end = source
             .end
@@ -151,7 +225,11 @@ pub(super) async fn source(State(app): State<App>, headers: HeaderMap, body: Byt
             lines[0] = &selected;
         }
         if lines.join("\n").len() > 64 * 1024 {
-            return Err(Failure::new(Code::PAYLOAD_TOO_LARGE, "引用片段超过 64 KiB"));
+            return Err(Failure::new(
+                Code::PAYLOAD_TOO_LARGE,
+                "source_too_large",
+                "Source excerpt exceeds 64 KiB",
+            ));
         }
         let mut excerpt = json!({
             "at": source.location(), "first": first, "start": start, "end": end,

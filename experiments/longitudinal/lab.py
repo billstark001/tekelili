@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 REPO = ROOT.parent / "latexmk"
-OUT = Path(os.getenv("TKLL_LAB", ROOT / "target/longitudinal"))
+OUT = Path(os.getenv("TKLL_LAB", ROOT / "target/longitudinal")).resolve()
 TK = ROOT / "target/debug/tkll"
 ROUNDS = json.loads((HERE / "rounds.json").read_text())
 

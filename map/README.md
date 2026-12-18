@@ -1,87 +1,95 @@
-# 用 Tekelili 阅读自己的实现
+# Explore Tekelili through its own map
 
-[从源码打开自举地图](../README.md#从源码打开自举地图)。已安装时运行 `tkll serve`。服务只监听 `127.0.0.1`，默认随机端口，按 Ctrl+C 停止。地图通过 HTTP 使用常驻的 Rust 内核。CLI 无需连接服务，两端共享图文件、写锁和修订检查。
+Follow the [source quickstart](../README.md#try-the-map-from-source) to open a copy of the [bootstrap graph](tekelili.json). For an initialized project with the installed binary, run `tkll serve`. The service listens on `127.0.0.1`, selects an available port and opens a browser. Press Ctrl+C to stop it. The CLI can use the same graph before, during and after the session.
 
-## 在自举图上走一遍
+To choose another workspace, run `tkll serve --root /path/to/project --no-open`. A relative `--graph FILE` resolves against the shell's current directory. Omitting it uses the project's `.tekelili/graph.json`. That graph evolves separately from the repository sample.
 
-首次打开多层图时显示最外层全图。把指针放在「图内核」上，向上滚动放大，或点击卡片下方的「3 个细节」。进入区域后，原卡片变成带标题的边框。继续在「串行写入」上放大，能看到「原子发布」。缩小或点击区域标题可以回到外层。「全图」返回架构总览，F 适配当前投影，左箭头返回之前的视野。
+## Language and appearance
 
-| 第 0 层的架构入口 | 第 1 层的职责与交互 | 第 2 层的具体机制 |
+Open **Language and appearance** to switch the interface immediately. Browser language follows the first supported browser preference. English is the fallback for an unsupported language or a missing translation. The system theme follows the OS. Your view, selection, query, path, drafts and undo eligibility stay in place.
+
+| Preference | Values | Default |
 | --- | --- | --- |
-| 概念地图 | 语义缩放、查询高亮、地图刷新、前端撤销与恢复 | 可直接从卡片核对实现 |
-| 命令入口 | 对象上下文、关系遍历、关键词与原文反查、已登记依据检查 | 可直接从卡片核对实现 |
-| 图内核 | 组装结果、原文引用、串行写入 | 原文取样、核对与定位，批次编辑、校验和发布 |
-| 图文件 | 最近差异、单步恢复、稳定身份与修订 | 四个基本概念及其关联 |
+| `ui.language` | `auto`, `en`, `zh-CN`, `ja` | `auto` |
+| `ui.theme` | `system`, `light`, `dark` | `system` |
 
-### 用查询做临时切片
+Preferences follow the OS user across workspaces, browsers and ports. The service stores them in `~/Library/Application Support/Tekelili/config.json5` on macOS or `$XDG_CONFIG_HOME/tekelili/config.json5` on Linux (default `~/.config/tekelili/config.json5`). An absent key uses the default. **Reset** removes just that key. For example, a file can contain the following settings.
 
-1. 按 ⌘/Ctrl+K 输入「原子发布」，先留在架构层。只有图内核标出内部命中。沿着「1 处相关」进入串行写入，再进入原子发布。清除搜索后，视口和布局不动。
-2. 回「全图」搜索「撤销」。沿着命令入口的「启动」关系找到地图，还可以查看地图和命令入口各自调用图内核的依据。放大地图区域，选中「前端撤销与恢复」，在详情中查看撤销前读取什么、成功后如何刷新。搜索 `keepundo` 跳到单步恢复的备注。另查 `tkll history` 核对上一批修改。
-3. 在索引搜索「快照取样」，选中后点「追踪路径」，再搜索并选择「原子发布」。沿 `digest ← check ← publish` 查看发布前的复核。路径按双向最短路查找，箭头保留原始方向。切换层级后仍保留路径，执行顺序和触发条件要回查实现。
-4. 搜索「四个基本概念」进入 `body`，沿「分为」查看四种对象。「局部」按关系展示邻居，跨层邻居可以临时出现。单击边查看谓词、说明和依据，点卡片角标展开或折叠。
-
-搜索命中关系时会标出两端，命中备注时会标出它所附的对象。外层的「相关」计数表示下一层有多少处位置通向命中项。区域覆盖用于导航和展示汇总，不说明语义归属。清空搜索和取消路径分别移除各自的高亮。
-
-### 从架构层追查一次写入
-
-在「全图」中，实线连接原始端点，虚线按当前可见的起点、终点和谓词汇总隐藏的关系。点击虚线可逐条核对说明、备注和依据。选中卡片后可从详情查看区域内部关系。右下角「关系」按原边 ID 去重，也列出无法确定归属的关系。
-
-1. **架构层**　命令入口到图内核既有「调用」实线，也有「调用 ×7」虚线。前者是登记的架构关系，后者的七条原边中有一条是命令入口调用串行写入。
-2. **模块层**　进入图内核，搜索 `precheck`。串行写入到原文引用的虚线显示「调用 1/2」。点击后可分别查看预览时的复核和正式发布前的复核。
-3. **细节层**　进入串行写入，搜索 `dispatch`。点击「来自 命令入口」可查到指向串行写入边框的原边，点位置名称可跳过去。返回后，边框到原子发布的 `commit` 是另一条关系。两条边没有合成一次调用。
-
-| 自举图尺度 | 直接关系 | 虚线组数 | 组内原边 | 区域内部原边 | 不同原边总数 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 第 0 层 | 5 | 11 | 18 | 25 | 48 |
-| 第 1 层 | 25 | 5 | 6 | 17 | 48 |
-| 第 2 层 | 48 | 0 | 0 | 0 | 48 |
-
-[排序示例](tests/cross.ts)中的「交换元素使用临时存储」在快排和冒泡两处各画一次。折叠后两处都能查到它，全图只计一次。「快排中的交换修改计数器」可以汇总到快排。只有「交换元素修改计数器」时，折叠后归属未定，不向任一算法分摊。主副位置互换不影响结论。位置重叠、缺少上层区域或缺少位置时，也可以从关系列表查看原边。
-
-### 追踪共享线段
-
-搜索 `dispatch`，沿着「调用 1/7」在命令入口和图内核之间放大。两区域之间保留原曲线，展开后的分支通向具体端点。点击共享部分可核对所有经过这里的原边，点击分支或标签只查该分支。两端均在屏外的线通常变淡，命中搜索或路径时恢复。清除查询、平移和同层缩放保留线形。
-
-有多处表达时，关系面板会标出其他候选区域。选中区域后，可只看本区带「多处表达」提示的内部关系。打开原边可定位其他位置。一个候选位置不证明发生了跨区域调用，提示计数也不能与原边总数相加。参见[四轮图和自举图的浏览器实测](../experiments/longitudinal/spatial/ROUTING.md)。
-
-### 缩放和位置
-
-相邻两层的坐标按 4 倍换算，位置的世界中心为 `center / 4 ** level`。宽高为内部细节预留空间，卡片单独计算显示尺寸。下一层矩形完整落在区域里时，可从外层进入。没有细节的卡片在全图中继续可见。滚轮放大到本层 240% 时尝试进入下一层，缩到 44% 以下时尝试返回。工具栏的百分比按当前层计算。手动选层可以跨过中间层，空白处会尽量靠近可见卡片。
-
-## 编辑和边界
-
-- 虚线卡片是局部查询的临时结果。拖动或点「放置」加入布局草稿。「位置」里可调整层级、宽高、主位置，或为同一概念再放一处。两处共享名称和备注。局部优先使用选中的位置。全图在两端都有位置的区域分别连线，点击不同副本可改变布线。移除最后一处后仍能在索引找到该概念。
-- 「保存布局」先预览，确认后写入。概念和备注单独预览，开始前需保存布局或刷新放弃草稿。图修订冲突时重新读取、复查。新增关系、登记和修复引用继续使用 [CLI](../README.md#查询与维护)。
-- 只展示已登记的源码和 Markdown。完整版本吻合才展示相邻行。只有选区吻合时，仅展示按摘要再次核对的选区。失配时保留坐标、原因和可能的候选。缺少定位上下文仍可原位核对。当前查看器限本地普通 UTF-8 文件，拒绝符号链接、多重硬链接、图及锁文件和超过 2 MiB 的文件。单次最多 120 行、64 KiB。需要系统支持逐层打开目录并拒绝跟随链接。
-- 首次检出的 [tekelili.json](tekelili.json) 是自举图 r13，包含 31 个概念、48 条关系、15 条备注和 31 个位置，省略上一版和作者。已有工作图使用 `.tekelili/graph.json`，独立计修订号，不会自动同步仓库快照。[历史实验](../experiments/bootstrap/README.md)固定在 M3 结束时，勿用其旧行号重建当前引用。
-
-### 两个页面和 CLI 同时操作
-
-- 页面只接收修订通知，初连、重连和外部更新时按需取快照。普通浏览保持镜头、查询、选择和仍可用的路径。仅改源码不会触发图通知，点「重新读取工作区」可复查来源。
-- 文字编辑、拖动和布局草稿保留开始时的基准。若另一方写入，旧预览无法保存。先复制还需要的草稿内容，再关闭编辑或确认放弃布局，核对新图后重做。没有跨修订的自动合并。
-- 「撤销布局草稿」只丢弃本地调整。「撤销我的提交」只认本页成功收到的最新写入回执。其后无人写入时可以恢复。若想撤销他人提交，要打开「最近一次修改」查看作者、修订和差异，再点「撤销此修订」。
-- 写入结果未知时不会重发。重新读取并核对最近修改，必要时用 `tkll history`。图损坏、被替换或倒退时也须重新核对。
-
-指定其他工作区时，省略 `--graph` 使用工作区的默认图，相对图路径以命令执行目录为准。空工作区先用 `tkll --root 项目目录 init`。
-
-```sh
-tkll serve --root 项目目录 --graph 图文件 --no-open
+```json5
+{
+  ui: {
+    language: 'ja',
+    theme: 'dark',
+  },
+}
 ```
 
-## M4 验证记录
+Changing one value preserves unrelated settings, comments and formatting. If two editors change the same key, reload preferences and review the new value. On a save failure the current page retains the selection and warns you. Fix any reported file permissions, invalid syntax, duplicate keys or invalid values before retrying. Preference changes leave graph history untouched.
 
-- **本地服务**　[黑盒测试](test_server.py)用真实进程检查来源边界、并发读取、文件替换、订阅重连和关闭后使用 CLI。[双页面回归](tests/sync.ts)覆盖文字编辑、拖动、撤销与恢复、回执晚到或丢失、断线期间连续写入及回退。种子图 r12 将原地图到 CLI 的调用替换为 `serve` 启动关系与 `map-kernel` 调用关系，独立保留手工布局。
-- **实际使用**　沿用自举实验 r2 的所有 ID。在 r3 放置 20 个概念，r4 复核受影响的来源并补上地图及其调用 CLI 的关系。最后在浏览器拖动地图自身的卡片，预览仅新增一个位置，保存并重开得到 r5。共 21 个概念、28 条关系、9 条备注、21 个位置。59 处登记依据均匹配，6 处老引用缺少可用于重定位的上下文。
-- **语义缩放与切片**　[三级自举图测试](tests/semantic.ts)在副本中查「撤销」和「原子发布」，从图内核进入串行写入和原子发布。滚轮往返验证位置与选中对象，另查跨层路径。最后逐字节比较图文件，确认浏览未写图。
-- **空间与身份**　[排序用例](tests/browser.ts)在临时项目里将「交换元素」放置两次并改名。两处名称同步，只有两条原始关系。折叠不写图，移除主位置会提升另一处。即便原文已经失配，无关的位置修改仍能单独保存。确认前并发更新图会使保存失败。
-- **离线交接**　[四轮图回归](tests/handoff.ts)对归档副本操作。84 个概念、132 条关系、25 条备注，起初没有位置。从 `state` 展开 10 条入边，回查 `finish` 和 `admit` 两个写入者。两处旧引用都失配，需另查当前源码。沿 `dispatch4 → report → publish4 → contexts` 查到成功任务 A 的命名记录，沿 `dispatch4 → failed → check4` 核对最新任务 B 的诊断条件。回到 `naming4` 和 `diagnose4` 看测试覆盖。M-28 与 M-44 是模拟约定，均无签收凭证。
-- **图外复核**　第四轮源码中，`live.go` 第 345 行分别读取末次成功和最新提交。任务 A 成功导出后才能继续处理 B。图里有直达、回退和轮询，未单列 `targets.go` 第 139–152 行匹配不到目标 PDF 或多个同名 PDF 的失败分支。此时 `live.go` 第 396–398 行会提前返回。将这点写入副本备注后，重开读到与 CLI 相同的内容和修订。再改动副本源码，两端都报失配。
+The sample's project terms appear in Chinese in every locale. Search for `调用` exactly as written. The built-in predicate `tkll:contains` can be found by key or by the current translation (`contains`, `包含`, `含む`). Check relation details to distinguish a built-in from identically named free text. Switching languages keeps your search text and updates the translated matches. See the [predicate encoding rules](../README.md#query-and-maintain-the-graph).
 
-以上是离线功能回归。真人能否借地图更快接手，以及维护成本是否值得，留给 M5 对照验证。
+## Walk through a write
 
-## 复查命令
+Start in **Full map**. Point at `图内核` (graph kernel) and zoom in, or select its detail count. The card becomes a frame. Zoom into `串行写入` (serialized writes) to find `原子发布` (atomic publication). Zoom out or click a frame title to return. Press **F** to fit the current projection. The **Previous view** button returns to the last view.
 
-从根目录运行。浏览器测试使用本机 Chrome 和临时工作区，不写当前图。
+| Level 0 | Level 1 | Level 2 |
+| --- | --- | --- |
+| 展示与行为分离 · Design rule | Follow the three constraints into the map | Inspect the evidence on each relation |
+| 概念地图 · Map | Semantic zoom, search, sync, submission and undo | Inspect the sources on the cards |
+| 命令入口 · Command entry | Object context, traversal, search and source checks | Inspect the sources on the cards |
+| 图内核 · Graph kernel | Results, source references and serialized writes | Capture, checks, relocation, batches, validation and publication |
+| 图文件 · Graph file | Last change, undo, identity and revision | The four object types and their links |
+
+1. At the architecture level, find the solid `调用` between the command entry and kernel. It records a direct call. The dashed `调用 ×7` groups underlying relations between the two regions. Select it to find the call to serialized writes. The two lines have different meanings even where their endpoints coincide.
+2. Zoom into the kernel and search for `precheck`. The dashed line from serialized writes to source references shows `调用 1/2`. Open it and compare the preview check with the recheck immediately before publication.
+3. Enter serialized writes and search for `dispatch`. Use **From 命令入口** to inspect an edge from outside the viewport. Locate the source, return and inspect `commit` from the frame to atomic publication. The two steps remain separate.
+4. Zoom around the shared segment between the command and kernel regions. Clicking the shared section lists every relation that uses it. A branch or a label selects that branch. Lines crossing the view with both endpoints outside usually fade until a search or a traced path highlights them.
+
+The **Relations** list counts each original relation ID once. It includes internal relations and those whose region remains unresolved. The [projection test](tests/projection.test.ts) checks that all 52 original relations in the sample remain accounted for at each level.
+
+## Investigate without changing the graph
+
+- Press **⌘/Ctrl+K** and type `原子发布`. At the outer level, the matching detail lies in the graph kernel. Follow the hit counts through serialized writes to the matching card. Clearing the search keeps the viewport and layout.
+- Select `展示与行为分离` (`display-policy`) above `概念地图` on the opening screen. The note explains how a translation once changed behavior. Select `约束 ×3` to inspect the constraints on refresh, submission and undo. To trace the rule from code, run `tkll --graph map/tekelili.json find --source map/sync.ts:50` in the checkout. Check other consumers separately, including the verification icons.
+- Search for `撤销` (undo). Follow the `启动` relation from the command entry to the map. Inspect how each calls the kernel. Open `前端撤销与恢复` for the browser's checks before undo and its refresh afterward. Search for `keepundo` to find the note and run `tkll history` against the same graph to verify the latest change.
+- Find `快照取样`, choose **Trace path**, then select `原子发布`. Read `digest ← check ← publish` to inspect the pre-publication checks. Paths use the shortest connection in either direction. Arrows retain each original direction. Verify execution order and conditions in code.
+- Find `四个基本概念`, open `body` and follow `分为` to inspect the four object types. **Local** expands immediate neighbors across levels. Select an edge to see its predicate, explanation and sources. Use the badge on a card to expand or collapse it.
+
+Search hits on relations highlight both endpoints. Notes highlight their target. A region's hit count describes placements on the next level that lead to results. Search and path highlighting can be cleared independently.
+
+### Read placements and summaries
+
+A concept can appear in multiple places. In the [sorting example](tests/cross.ts), quicksort and bubble sort both show a swap using temporary storage. The shared relation still counts once. A counter update explicitly tied to the quicksort operation can be grouped under quicksort. A relation attached only to the generic swap leaves that choice unresolved. Changing the primary placement cannot settle it.
+
+**Other placements** identifies alternative regions. Inspect the original edge and its evidence to decide which context applies. A visible overlap does not establish an additional call or a semantic parent. See the [routing experiments](../experiments/longitudinal/spatial/ROUTING.md).
+
+Adjacent levels use a factor of four. The world center is `center / 4 ** level`. The stored rectangle reserves room for finer detail. A card has its own display size. A fully enclosed rectangle on the next level is accessible from the containing region. A card without detail stays visible in the full map. The displayed percentage is relative to the current level. The wheel tries to enter at 240% and return below 44%. Choosing a level manually can skip intermediate levels.
+
+## Edit and recover
+
+- Dashed cards are temporary query results. Drag one or choose **Place** to add it to a layout draft. Use **Placement** to change the level, size or primary placement, add another copy or remove one. All placements share the name and notes. Removing the last placement leaves the concept in the index.
+- **Save layout** previews the changes. Confirm to write them. Save or discard a layout draft before editing a concept or note. Use the [CLI](../README.md#query-and-maintain-the-graph) to create relations and capture or repair references.
+- With another tab or the CLI writing, a browsing page refreshes while keeping the view and any still-valid traced path. Editing and dragging pin the starting revision. If the draft goes stale, copy what you need before closing it, review the latest state, then start the edit again. No automatic merge occurs.
+- **Discard layout draft** affects unsaved edits on this page. **Undo my change** requires a successful receipt for the latest revision on this page. Redo is available only until another write intervenes. For someone else's change, open **Latest change**, inspect the author, revision and diff, then choose **Undo this revision**.
+- If a write result is unknown, reload and inspect the latest change or run `tkll history` before attempting a new edit. The page never resends an uncertain write automatically. A failed graph lock returns an explicit rejection and leaves the preview open for review. Review the graph again after a server restart, replacement, rollback or unreadable file.
+
+### Verify the evidence
+
+The viewer shows recorded source or Markdown references only. A verified file version allows neighboring lines. An excerpt match with an unverified file baseline shows the verified selection alone. A mismatch retains the location, cause and any candidate. Expand the digest below the evidence to inspect or copy the full recorded hashes. A reference with no useful relocation context can still match at its original position. Use **Reload workspace** after a source-only edit, which does not generate a graph event.
+
+The local viewer accepts regular UTF-8 files up to 2 MiB, excludes graph storage, symbolic links and files with multiple hard links, and returns up to 120 lines and 64 KiB per request. It requires support for opening each path component without following links.
+
+## Implementation notes
+
+The Rust server and CLI share a synchronous kernel, graph lock and revision checks. Server-sent events signal changes. The browser fetches a snapshot on initial connection, reconnection or an external change as needed. Each check indexes the original reference in that snapshot via `items[id].sources[sourceIndex]`. The candidate, if any, travels with the check. The CLI's `--json status ID --candidates` includes both references for independent repair.
+
+Requests that rely on a graph snapshot carry the server instance and graph generation. A restarted server rejects writes based on an old instance even if it reuses the port and revision. The preferences endpoint accepts only the two settings above. It compares the expected value for the individual key under a separate lock. A missing key and a stored default are distinct.
+
+Preact components and Signals manage the controls and view state. The renderer owns the HTML and SVG inside `#world` and `#outside`, including camera updates during gestures. It measures translated labels and controls without changing card positions or routes. i18next formats local messages from structured state and error codes. esbuild packages the interface and dictionaries for offline use.
+
+## Verification
+
+Run from the repository root. Browser tests use local Chrome and temporary workspaces.
 
 ```sh
 cargo build --locked
@@ -91,13 +99,23 @@ pnpm --dir map check
 pnpm --dir map test
 python3 -m unittest map.test_server
 pnpm --dir map test:browser
-target/debug/tkll --graph map/tekelili.json status --candidates
+python3 scripts/release.py check --graph target/debug/tkll
 ```
 
-四轮图测试默认读 `target/longitudinal`。从头重建时需要同级目录中的 latexmk 仓库保留[四个历史提交](../experiments/longitudinal/rounds.json)。使用尚不存在的回放目录。
+The [server tests](test_server.py) cover access boundaries, concurrent reads, replacement, reconnection and independent CLI use. [Preference tests](tests/preferences.ts) check storage across workspaces, conflicting edits and draft retention. [Three-language checks](tests/languages.ts) compare search, theme changes, source checks and concurrent edits. [Two-page checks](tests/sync.ts) exercise drafts, undo, late or lost receipts and rollback. [Rejection checks](tests/rejected.ts) cover a changed source and a failed graph lock between preview and confirmation. [Semantic zoom](tests/semantic.ts) compares the graph bytes before and after browsing. The [placement test](tests/browser.ts) covers shared names, promotion of a second placement and layout edits while unrelated evidence is stale.
+
+The [handoff regression](tests/handoff.ts) reads `target/longitudinal` by default. To rebuild the material, keep a sibling latexmk checkout with the [four historical commits](../experiments/longitudinal/rounds.json) and choose a replay directory that does not exist.
 
 ```sh
 export TKLL_LAB="$PWD/target/m4-handoff"
 python3 experiments/longitudinal/measure.py replay
 pnpm --dir map test:handoff
 ```
+
+### Historical results
+
+The [bootstrap archive](../experiments/bootstrap/README.md) preserves the M3 sources. Revision 5 retained the IDs from revision 2 and had 21 concepts, 28 relations, nine notes and 21 placements. All 59 references matched. Six older references lacked relocation context. Revision 12 replaced the map-to-CLI call with `serve` and `map-kernel` relations while retaining the hand-edited layout.
+
+The four-round copy began with 84 concepts, 132 relations, 25 notes and no placements. Expanding the ten incoming edges of `state` revealed the writers `finish` and `admit` with stale references. Follow `dispatch4 → report → publish4 → contexts` for job A's naming record and `dispatch4 → failed → check4` for job B's diagnosis. Check `naming4` and `diagnose4` for test coverage. M-28 and M-44 are simulated decisions with no attached sign-off.
+
+In that revision of latexmk, `live.go:345` reads both pointers. A successful export of A must finish before processing B. The graph omitted failures in `targets.go:139-152` when there is no matching PDF or several have the same name. Then `live.go:396-398` returns early. Adding a note on the copy survived reopening and produced the same revision in the CLI and map. Both detected a later source mismatch. M5 will separately evaluate human handoff and maintenance cost.

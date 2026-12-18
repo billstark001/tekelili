@@ -1,5 +1,9 @@
 // Stroke icons share the same 24 px grid in the controls and on the canvas.
-const shapes = {
+export const shapes = {
+  settings:
+    'M3 6h8m4 0h6M3 12h3m4 0h11M3 18h11m4 0h3 M15 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M10 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M18 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  copy: 'M8 8h12v13H8ZM4 16H3V3h12v1',
+
   folder: 'M3 19V5h7l2 3h9v11Z',
   plus: 'M5 12h14M12 5v14',
   minus: 'M5 12h14',

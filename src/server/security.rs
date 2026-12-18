@@ -18,13 +18,21 @@ fn unique<'a>(headers: &'a HeaderMap, key: &str) -> Option<&'a str> {
 fn validate(host: &str, request: &Request) -> Reply<()> {
     let headers = request.headers();
     if unique(headers, "host") != Some(host) {
-        return Err(Failure::new(Code::FORBIDDEN, "Host 无效"));
+        return Err(Failure::new(
+            Code::FORBIDDEN,
+            "forbidden",
+            "Unexpected Host",
+        ));
     }
     let post = request.method() == Method::POST;
     if (post || headers.contains_key(header::ORIGIN))
         && unique(headers, "origin") != Some(&format!("http://{host}"))
     {
-        return Err(Failure::new(Code::FORBIDDEN, "只接受来自本地地图的请求"));
+        return Err(Failure::new(
+            Code::FORBIDDEN,
+            "forbidden",
+            "Unexpected Origin",
+        ));
     }
     if post {
         if !unique(headers, "content-type").is_some_and(|s| {
@@ -34,15 +42,20 @@ fn validate(host: &str, request: &Request) -> Reply<()> {
         }) {
             return Err(Failure::new(
                 Code::UNSUPPORTED_MEDIA_TYPE,
-                "请求需要 application/json",
+                "invalid_request",
+                "Expected application/json",
             ));
         }
         let size = unique(headers, "content-length")
             .and_then(|s| s.parse::<usize>().ok())
             .filter(|_| !headers.contains_key(header::TRANSFER_ENCODING))
-            .ok_or_else(|| Failure::new(Code::BAD_REQUEST, "需要有效的 Content-Length"))?;
+            .ok_or_else(|| Failure::invalid("Expected a valid Content-Length"))?;
         if size > 1024 * 1024 {
-            return Err(Failure::new(Code::PAYLOAD_TOO_LARGE, "请求超过 1 MiB"));
+            return Err(Failure::new(
+                Code::PAYLOAD_TOO_LARGE,
+                "request_too_large",
+                "Request exceeds 1 MiB",
+            ));
         }
     }
     Ok(())
@@ -64,10 +77,23 @@ pub(super) async fn guard(State(host): State<String>, request: Request, next: Ne
     response
 }
 
+pub(super) fn instance(headers: &HeaderMap, current: &str) -> Reply<()> {
+    let id = unique(headers, "x-tkll-instance")
+        .ok_or_else(|| Failure::invalid("Missing service instance"))?;
+    if id != current {
+        return Err(Failure::new(
+            Code::CONFLICT,
+            "instance_changed",
+            "The local service restarted",
+        ));
+    }
+    Ok(())
+}
+
 pub(super) fn generation(headers: &HeaderMap) -> Reply<u64> {
     unique(headers, "x-tkll-generation")
         .and_then(|s| s.parse().ok())
-        .ok_or_else(|| Failure::new(Code::BAD_REQUEST, "缺少有效的工作图标识"))
+        .ok_or_else(|| Failure::invalid("Expected graph generation"))
 }
 
 // Pin each directory while descending. Check the file actually opened, then
@@ -80,7 +106,13 @@ pub(super) fn read(workspace: &Workspace, name: &str) -> Reply<Vec<u8>> {
     const FLAGS: OFlags = OFlags::RDONLY
         .union(OFlags::NOFOLLOW)
         .union(OFlags::CLOEXEC);
-    let denied = || Failure::new(Code::FORBIDDEN, "仅可打开工作区内未链接的普通文件");
+    let denied = || {
+        Failure::new(
+            Code::FORBIDDEN,
+            "source_forbidden",
+            "Expected a regular unlinked workspace file",
+        )
+    };
     let mut parts: Vec<_> = name.split('/').collect();
     if parts
         .iter()
@@ -116,12 +148,17 @@ pub(super) fn read(workspace: &Workspace, name: &str) -> Reply<Vec<u8>> {
         .read_to_end(&mut bytes)
         .map_err(|_| denied())?;
     if bytes.len() as u64 > LIMIT {
-        return Err(Failure::new(Code::PAYLOAD_TOO_LARGE, "引用文件超过 2 MiB"));
+        return Err(Failure::new(
+            Code::PAYLOAD_TOO_LARGE,
+            "source_too_large",
+            "Source file exceeds 2 MiB",
+        ));
     }
     if bytes.contains(&0) {
         return Err(Failure::new(
             Code::UNSUPPORTED_MEDIA_TYPE,
-            "无法展示二进制文件",
+            "binary_source",
+            "Cannot display a binary file",
         ));
     }
     Ok(bytes)
@@ -129,5 +166,9 @@ pub(super) fn read(workspace: &Workspace, name: &str) -> Reply<Vec<u8>> {
 
 #[cfg(not(unix))]
 pub(super) fn read(_: &Workspace, _: &str) -> Reply<Vec<u8>> {
-    Err(Failure::new(Code::FORBIDDEN, "当前系统无法安全打开引用"))
+    Err(Failure::new(
+        Code::FORBIDDEN,
+        "source_forbidden",
+        "Source viewer unavailable on this platform",
+    ))
 }

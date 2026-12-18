@@ -140,7 +140,7 @@ def save(root):
 
 def shift(root):
     """Insert one blank line per file. Here the correct coordinates are known."""
-    items = tk(root, "find")["items"]
+    items = tk(root, "find", "--full-digests")["items"]
     paths = {s["path"] for item in items.values() for s in item.get("sources", [])}
     for path in paths:
         file = root / path

@@ -10,7 +10,7 @@ function create(baseRevision: number, items: Items) {
   const operations = Object.entries(items).map(([id, item]) => ({ op: 'create', id, item }))
   cli(['apply'], { baseRevision, author: 'browser test', operations })
 }
-const find = (): { revision: number; items: Items } => cli(['find'])
+const find = (): { revision: number; items: Items } => cli(['find', '--full-digests'])
 const place = (target: string, x: number, y: number): Placement => ({
   type: 'placement',
   target,

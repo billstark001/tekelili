@@ -1,11 +1,35 @@
 use anyhow::Result;
 use serde::Serialize;
+use serde_json::Value;
 use std::collections::BTreeMap;
-use tekelili::{Body::*, Check, Item, Selection, Snapshot};
+use tekelili::{Body::*, Check, History, Item, Selection, Snapshot};
 
 pub(super) fn json(value: &impl Serialize) -> Result<()> {
     println!("{}", serde_json::to_string_pretty(value)?);
     Ok(())
+}
+
+// Compact just the source records. Item IDs and annotation text may themselves
+// be named "sha256" or "sources". Keep the kernel's edit representation intact.
+fn positions_only(item: &mut Value) {
+    if let Some(sources) = item.get_mut("sources").and_then(Value::as_array_mut) {
+        for source in sources.iter_mut().filter_map(Value::as_object_mut) {
+            for field in ["sha256", "file_sha256", "context_sha256"] {
+                source.remove(field);
+            }
+        }
+    }
+}
+
+pub(super) fn history(history: &History, full_digests: bool) -> Result<Value> {
+    let mut value = serde_json::to_value(history)?;
+    if !full_digests && let Some(changes) = value["changes"].as_array_mut() {
+        for change in changes {
+            positions_only(&mut change["before"]);
+            positions_only(&mut change["after"]);
+        }
+    }
+    Ok(value)
 }
 
 fn summary(items: &BTreeMap<String, Item>, id: &str, item: &Item) -> String {
@@ -46,9 +70,21 @@ fn summary(items: &BTreeMap<String, Item>, id: &str, item: &Item) -> String {
     format!("[{id}] {}{refs}", body.trim_end())
 }
 
-pub(super) fn selection(snapshot: &Snapshot, result: Selection, structured: bool) -> Result<()> {
+pub(super) fn selection(
+    snapshot: &Snapshot,
+    result: Selection,
+    structured: bool,
+    full_digests: bool,
+) -> Result<()> {
     if structured {
-        return json(&result);
+        if full_digests {
+            return json(&result);
+        }
+        let mut value = serde_json::to_value(&result)?;
+        if let Some(items) = value["items"].as_object_mut() {
+            items.values_mut().for_each(positions_only);
+        }
+        return json(&value);
     }
     println!(
         "revision {} | {} items{}",

@@ -38,8 +38,15 @@ def paired(n):
         for eid, edge in items.items():
             if edge["type"] == "relation" and edge["from"] == key:
                 dest = edge["to"]
+                # The paired notes are Chinese. Only built-in names are translated.
+                encoded = edge["predicate"]
+                predicate = (
+                    "包含"
+                    if encoded == "tkll:contains"
+                    else encoded.removeprefix("text:")
+                )
                 lines.append(
-                    f"- [{eid}] {edge['predicate']} {items[dest]['name']} [{dest}] {edge.get('description','')}".rstrip()
+                    f"- [{eid}] {predicate} {items[dest]['name']} [{dest}] {edge.get('description', '')}".rstrip()
                 )
         for aid, a in items.items():
             if a["type"] == "annotation" and (

@@ -48,7 +48,7 @@ function compare(coarse: Snapshot, fine: Snapshot, expected: number, noGap: stri
   for (const [id, parts] of before) {
     for (const part of parts) {
       // Require all control points in their original order, including the
-      // five frame-to-interior edges with no gap for a transverse section.
+      // frame-to-interior edges with no gap for a transverse section.
       const expanded = part.replace(/-?[\d.]+(?:e[+-]?\d+)?/gi, (x) => String(Number(x) * 4))
       assert.ok(after.get(id)?.has(expanded), `${id} 缺失原方向的公共段 ${expanded}`)
       n++
@@ -156,7 +156,7 @@ await run(async (page, url) => {
   const level = (n: number) =>
     page.locator(`#level option[value="${n}"]:checked`).waitFor({ state: 'attached' })
   const search = page.getByRole('searchbox')
-  const noGap = ['map-load', 'map-open-undo', 'show-map-search', 'show-map-zoom', 'snapshots']
+  const noGap = ['map-load', 'map-open-undo', 'map-submit', 'show-map-search', 'show-map-zoom', 'snapshots']
   for (const c4 of process.argv[2] ? [false, true] : [false]) {
     const input = c4 ? join(process.argv[2], 'shared.json') : join(repo, 'map/tekelili.json')
     const focus = c4 ? ['area-live', 'area-recover', 'failed'] : ['kernel', 'write', 'publish']
@@ -174,6 +174,7 @@ await run(async (page, url) => {
     for (const [n, id] of focus.entries()) {
       await level(n)
       const card = page.locator(`#nodes .node[data-id="${id}"]`)
+      await card.waitFor()
       const initial = await snapshot(page)
       scenes.push(initial)
       await card.click()
@@ -188,7 +189,8 @@ await run(async (page, url) => {
       if (n < 2) {
         const box = await card.boundingBox()
         assert.ok(box)
-        cursor.push({ x: box.x + box.width / 2, y: box.y + box.height / 2 })
+        // Aim into the lower part of the kernel, where the write card opens above the legend.
+        cursor.push({ x: box.x + box.width / 2, y: box.y + box.height * (id === 'kernel' ? 0.8 : 0.5) })
         await wheel(n, -1)
       }
     }
@@ -199,8 +201,8 @@ await run(async (page, url) => {
     }
     assert.deepEqual(readFileSync(graph), before)
     console.log(input, {
-      '0→1': compare(scenes[0], scenes[1], c4 ? 30 : 23, []),
-      '1→2': compare(scenes[1], scenes[2], c4 ? 57 : 31, c4 ? [] : noGap),
+      '0→1': compare(scenes[0], scenes[1], c4 ? 30 : 26, []),
+      '1→2': compare(scenes[1], scenes[2], c4 ? 57 : 35, c4 ? [] : noGap),
     })
   }
 })

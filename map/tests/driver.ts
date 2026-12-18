@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { createInterface } from 'node:readline'
 import { chromium, type Browser, type Page } from 'playwright'
-import type { Snapshot } from '../dialogs.ts'
+import type { Source } from '../layout.ts'
 
 export const repo = resolve(import.meta.dirname, '../..')
 export const root = mkdtempSync(join(tmpdir(), 'tkll-map-'))
@@ -23,7 +23,10 @@ export function cli(args: string[], batch?: object) {
 
 export async function run(check: (page: Page, url: string) => Promise<void>) {
   mkdirSync(join(root, '.tekelili'))
-  const server = spawn(binary, ['serve', '--no-open', '--root', root], { cwd: repo })
+  const server = spawn(binary, ['serve', '--no-open', '--root', root], {
+    cwd: repo,
+    env: { ...process.env, HOME: root, XDG_CONFIG_HOME: join(root, '.config') },
+  })
   let browser: Browser | undefined
   try {
     await once(server, 'spawn')
@@ -32,7 +35,7 @@ export async function run(check: (page: Page, url: string) => Promise<void>) {
     assert.ok(url, server.stderr.read()?.toString() || '地图服务未启动')
     server.stderr.resume()
     browser = await chromium.launch({ channel: 'chrome' })
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+    const page = await browser.newPage({ locale: 'zh-CN', viewport: { width: 1440, height: 900 } })
     page.setDefaultTimeout(5000)
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(e.message))
@@ -47,6 +50,6 @@ export async function run(check: (page: Page, url: string) => Promise<void>) {
     rmSync(root, { recursive: true, force: true })
   }
 }
-export function checks(): Snapshot['checks'] {
+export function checks(): { id: string; source: Source; matches: boolean; at: string }[] {
   return cli(['status', '--candidates']).checks
 }

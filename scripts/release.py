@@ -170,6 +170,7 @@ def serve(binary, project):
                 if commit := os.environ.get("TKLL_BUILD_COMMIT"):
                     require(state["commit"] == commit, "Unexpected build identifier")
                 headers["X-Tkll-Generation"] = str(state["generation"])
+                headers["X-Tkll-Instance"] = state["instance"]
                 yield state, post
         finally:
             proc.terminate()

@@ -59,6 +59,28 @@ test('公共段和相同终点的分支各画一次，保留原始方向及单�
   }
 })
 
+test('a short branch from a shared boundary enters the target without turning back', () => {
+  const items: Items = {}
+  for (const name of ['rule', 'map', 'submit', 'refresh'])
+    items[name] = { type: 'abstraction', name, description: '' }
+  items.top = { ...place('rule', 0, -332), size: [238, 86] }
+  items.area = { ...place('map', 0, -150), size: [242, 164] }
+  items.right = { ...place('submit', 155, -840, 1), size: [198, 86] }
+  items.left = { ...place('refresh', -155, -840, 1), size: [198, 86] }
+  for (const to of ['submit', 'refresh'])
+    items['rule-' + to] = { type: 'relation', from: 'rule', to, predicate: '约束', description: '' }
+  const { logical } = route(items, 1)
+  assert.equal(logical.length, 2)
+  for (const { stroke, line } of logical) {
+    assert.ok(stroke.arrow)
+    // SVG orients the marker along the tangent from the final control point.
+    const [, , cx, cy, x, y] = stroke.d.split('C').at(-1)!.split(/[, ]/).map(Number)
+    assert.equal(y, line.b.center[1] - line.b.size[1] / 2)
+    assert.equal(cx, x)
+    assert.ok(cy < y)
+  }
+})
+
 test('无关位置、存储顺序不改变路线；入口处出现新障碍时局部重画', () => {
   const items = fixture()
   const before = route(items, 1).logical.map((r) => r.full)

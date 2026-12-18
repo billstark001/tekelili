@@ -1,175 +1,160 @@
+<p align="center">
+  <img src="assets/logo.svg" width="220" alt="The six-eyed Tekelili mascot reaching for a star">
+</p>
+
 # Tekelili
 
-在本地用图保存调查中的概念、关系和项目判断，连接源码和已有 Markdown。以后接手同一问题的人或 Agent 可以从这些记录出发，核对实现和约定是否变化，补查上次没覆盖的路径。
+[简体中文](README.zh-CN.md) · [Map guide](map/README.md) · [Agent skill](.agents/skills/tekelili/SKILL.md)
 
-`tkll` 同时提供独立 CLI 和浏览器地图。两者读写同一工作图。[跨任务实验报告](experiments/RESULTS.md)记录了五个仓库的配对调查。[开发顺序](artifacts/tekelili_spec.md#9-开发顺序与后续能力的引入条件)中的 M5 将检验人类交接及对照效果。
+> Give words to the unnameable.
 
-## 安装与启动
+Tekelili is a local concept map for software investigations. Link a concept or a decision to the code and documents that explain it. Someone picking up the next change can check the evidence, follow the relationships and see what still needs investigation.
 
-首个试用版为 0.0.1，目标为 macOS ARM64 和 Linux x86-64。**发布前请按下方源码构建步骤试用**。以下命令在对应版本的 [Release](https://github.com/billstark001/tekelili/releases) 发布后可用。私有仓库需要读取权限和已登录的 [GitHub CLI](https://cli.github.com/manual/gh_release_download)。
-
-```sh
-gh release download v0.0.1 -R billstark001/tekelili -p install-cli.sh -O - | bash -s -- --release v0.0.1
+```sql
+SELECT old_name AS old_name FROM users
 ```
 
-[安装脚本](scripts/install-cli.sh)按系统选择包，核对同一 Release 的 SHA-256 后替换 `~/.local/bin/tkll`。可用 `--bin-dir DIR` 指定目录。脚本不修改 shell 配置。若找不到命令，在 shell 中运行 `export PATH="$HOME/.local/bin:$PATH"`。卸载时对同一目录运行 `bash scripts/install-cli.sh --uninstall`，或手动删除已安装的 `tkll`。工作图保留在项目中。
+The first `old_name` reads a database column. The second names the output field. If the API serializes the result directly and older clients still need that key, the safe rename is `SELECT new_name AS old_name FROM users`. Give the column and the field separate identities. Attach the compatibility decision and its exit condition to the API, where the next engineer can find it even if the alias disappears.
 
-进入自己的项目。仅在还没有工作图时初始化。
+- **Start with one question.** Follow links from a requirement to code or from a source location back to its purpose. Stop when you have enough evidence to answer.
+- **Keep the reasoning.** Record who made a trade-off, why and when to revisit it. Keep one authoritative version of a decision and link to it from the graph.
+- **Name the gaps.** Check what could change the answer. A report that reads from `${table}` needs a deployment mapping before it counts as a consumer of `users`.
+- **Work offline.** A small Rust kernel manages concepts, relations, placements and notes. The `tkll` CLI and browser map share one graph. Both work without a model, an account or a language server.
 
-```sh
-tkll --version
-tkll init
-tkll serve
-```
+## Try the map from source
 
-服务在本机随机端口打开浏览器。按 Ctrl+C 停止。可运行 `tkll serve --root /path/to/project --no-open --port 8765` 自行打开网址。运行发行版无需 Python、Rust 或 Node。CLI 可单独运行，也可在地图打开时编辑。正常浏览时页面自动跟进，编辑中的草稿保留原基准，遇到其他提交须重新核对。[地图使用与验证](map/README.md)介绍语义缩放、来源、草稿和撤销。
+**0.0.1 is the first trial build.** One executable provides the standalone CLI and the map server, which runs only while `tkll serve` is active. Use the source instructions until the corresponding [release](https://github.com/billstark001/tekelili/releases) is available. The [development plan](artifacts/tekelili_spec.md#9-开发顺序与后续能力的引入条件) reserves human handoff and controlled comparisons for M5. The existing [agent experiments](experiments/RESULTS.md) do not establish a benefit for human readers.
 
-### 可选的 Agent Skill
-
-[tekelili Skill](.agents/skills/tekelili/SKILL.md) 与 CLI 共用一个发布标签。安装 Skill 需要 Node 和可读取仓库的 Git 凭据，参见 [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)。在目标项目中任选一种方式，追加 `-g` 可全局安装。
-
-```sh
-# 发布后按版本安装到 Codex
-npx skills add billstark001/tekelili@v0.0.1 --skill tekelili -a codex
-# 从本地源码安装
-npx skills add /path/to/tekelili --skill tekelili -a codex
-```
-
-## 从源码打开自举地图
-
-需要 Rust 1.89+、Node.js 24+ 和 `map/package.json` 指定的 pnpm。单独开发 CLI 只需 `cargo build --locked`。从仓库根目录运行以下命令构建内嵌地图的版本，首次使用会复制[地图快照](map/tekelili.json)，已有工作图不变。
+From the repository root, use Rust 1.89+, Node.js 24+ and the pnpm version in [map/package.json](map/package.json). The following commands build the embedded map and open an editable copy of [Tekelili's own graph](map/tekelili.json). Source references still resolve against the checkout.
 
 ```sh
 pnpm --dir map install --frozen-lockfile
 pnpm --dir map build
 TKLL_BUILD_COMMIT="$(git rev-parse --short HEAD)-dev" cargo build --release --locked --features embed-ui
-mkdir -p .tekelili
-test -e .tekelili/graph.json || cp -n map/tekelili.json .tekelili/graph.json
-target/release/tkll serve
+export PATH="$PWD/target/release:$PATH"
+tkll --version
+example=$(mktemp -d "${TMPDIR:-/tmp}/tkll-map.XXXXXXXX") &&
+cp map/tekelili.json "$example/graph.json" &&
+tkll --graph "$example/graph.json" serve
 ```
 
-如需安装这份本地构建，运行 `bash scripts/install-cli.sh --local target/release/tkll`。开发迭代时可改用 `cargo run --locked -- serve` 从仓库的 `target/map/` 读取资源，修改前端后重新运行 `pnpm --dir map build` 、重启服务并打开新地址。自举图中可查 `dispatch`，沿调用关系找到预览和正式写入各自的检查依据。
+Search for `dispatch` to trace a write from the command entry point into the kernel. Check `precheck` and `recheck` to see what the preview and the final write each verify. The sample uses Chinese names. The interface supports English, Simplified Chinese and Japanese, with light, dark and system themes. See the [map guide](map/README.md) for navigation, preferences and recovery.
 
-发行包的可选样例单独命名为 `tekelili-v0.0.1-example.tar.gz`，包含工作图及其引用的本仓库文件。核对同版 `SHA256SUMS` 后解压到新目录，用 `tkll serve --root tekelili-example` 浏览。请勿向仓库授权范围以外转发示例原文。
+Press Ctrl+C to stop the server. To reopen this copy in the same shell, repeat the last command. To install your build, run `bash scripts/install-cli.sh --local target/release/tkll`. For CLI development alone, `cargo build --locked` needs no frontend tools. During map development rebuild with `pnpm --dir map build`, then restart `cargo run --locked -- --graph "$example/graph.json" serve` to load files from `target/map/`.
 
-反馈时请附软件版本、构建标识、图修订、系统与架构、操作步骤及预期和实际结果。请先移除私有代码、绝对路径和敏感业务信息。
+## Install a release
 
-## 实验
-
-- [自举实验与保存探针](experiments/bootstrap/README.md)记录从 M2 到 M3 的接手、纠错及保存策略验证。实验归档保留当时的图，当前开发使用上面的地图快照。
-- [多轮调查与维护成本](experiments/longitudinal/RESULTS.md)跟踪同一项目的四个版本，比较按主题写的笔记、图和从图导出的 Markdown。
-- [源码锚点的复核](experiments/longitudinal/ANCHORS.md)在五对版本上比较原位置、邻近上下文和 Git 差异映射。
-- [实验协议与复现](experiments/longitudinal/PROTOCOL.md)说明怎样从日志重建各轮材料、核查评审时实际读到的内容。
-- [M3 回归](experiments/m3.py)需要同级目录下五个仓库的历史提交。运行 `cargo build --locked` 和 `python3 experiments/m3.py`，在临时目录按旧版原文重新生成锚点，逐条对照新版的 12 处原位匹配、37 处唯一候选和 24 处需调查的引用。另从归档重建四轮备注及目标，检查旧编号与并行约定的检索。不会改动归档或切换业务仓库。
-
-## 从空图开始
-
-已安装 `tkll` 后可在任意目录执行下面的示例，数据只写入新建的临时项目。
+Targets are macOS ARM64 and Linux x86-64. After publication, use the [GitHub CLI](https://cli.github.com/manual/gh_release_download) with access to the repository.
 
 ```sh
-project=$(mktemp -d)
-echo 'SELECT old_name AS old_name FROM users' > "$project/query.sql"
-tkll --root "$project" init
-source_ref=$(tkll --root "$project" anchor query.sql 1 --columns 8 15)
-cat > "$project/change.json" <<JSON
-{
-  "baseRevision": 0,
-  "author": "demo",
-  "operations": [
-    {"op":"create","id":"query","item":{"type":"abstraction","name":"用户查询"}},
-    {"op":"create","id":"column","item":{"type":"abstraction","name":"users.old_name"}},
-    {"op":"create","id":"read","item":{"type":"relation","from":"query","predicate":"读取","to":"column","sources":[$source_ref]}},
-    {"op":"create","id":"decision","item":{"type":"annotation","target":"query","content":"旧客户端依赖输出名 old_name，迁移确认前保留别名。","origin":"演示用约定"}}
-  ]
-}
-JSON
-tkll --root "$project" apply --preview < "$project/change.json"
-tkll --root "$project" apply < "$project/change.json"
-tkll --root "$project" find --source query.sql:1:9
-tkll --root "$project" --json expand column --incoming --relation 读取
-echo 'SELECT new_name AS old_name FROM users' > "$project/query.sql"
-tkll --root "$project" status read
-tkll --root "$project" history
-tkll --root "$project" undo --base-revision 1
+gh release download v0.0.1 -R billstark001/tekelili -p install-cli.sh -O - | bash -s -- --release v0.0.1
 ```
 
-示例先从列名反查到读取关系及两端，再沿入边找到查询与兼容说明。改名后原锚点失配。最后撤销最近一批图编辑，修订号增至 2，SQL 文件仍保留新列名。
+The [installer](scripts/install-cli.sh) selects the platform archive, checks its SHA-256 against the same release and replaces `~/.local/bin/tkll`. Pass `--bin-dir DIR` to change the destination. If needed, run `export PATH="$HOME/.local/bin:$PATH"`. The installer leaves shell startup files alone. To uninstall, run `bash scripts/install-cli.sh --uninstall` with the same bin directory or remove the installed binary. Project graphs and preferences remain.
 
-## 从一条旧约定找到原文并修复位置
+The installed program needs no Python, Rust or Node runtime. To explore the optional example, verify `tekelili-v0.0.1-example.tar.gz` against that release's `SHA256SUMS`, extract it into a fresh directory and run `tkll serve --root tekelili-example` there. It contains the graph and the repository files it cites. Share those sources only with people authorized to access them.
 
-已有的决定由 Markdown 维护，图中用备注连接到受约束的对象。摘要里写明适用范围、替代的旧编号、解除条件及已知凭证。没有正式文档时可只维护人工备注。下面的编号和要求均为演示数据。
+## Start a project
+
+In your own project, run `tkll init` once to create an empty `.tekelili/graph.json`. For an existing workspace, go straight to `tkll serve`. It listens on `127.0.0.1`, chooses an available port and opens your browser. To choose a fixed port, run `tkll serve --root /path/to/project --no-open --port 8765`. An occupied fixed port produces an error.
+
+Use the CLI with or without the server. Other commits refresh a browsing page. An open draft keeps its original revision and must be reviewed if that revision becomes stale.
+
+### Trace the two names
+
+This exercise uses only a temporary directory. The relation `读取` means “reads” in this example. The one-line query has no neighboring lines for automatic relocation, so `anchor` warns that you can still check the original positions.
 
 ```sh
-project=$(mktemp -d)
-cd "$project"
-tkll init
-printf '# 发布\n\nY-67 取代 Y-55。删除旧字段前需要平台组签收。\n' > policy.md
-ref=$(tkll anchor policy.md 3)
-tkll apply <<JSON
+(
+  set -eu
+  project=$(mktemp -d "${TMPDIR:-/tmp}/tkll-sql.XXXXXXXX")
+  cd "$project"
+  pwd
+  printf '%s\n' 'SELECT old_name AS old_name FROM users' > query.sql
+  tkll init
+  column=$(tkll anchor query.sql 1 --columns 8 15)
+  alias_ref=$(tkll anchor query.sql 1 --columns 20 27)
+  cat > change.json <<JSON
 {"baseRevision":0,"author":"demo","operations":[
-  {"op":"create","id":"api","item":{"type":"abstraction","name":"用户接口"}},
-  {"op":"create","id":"gate","item":{"type":"annotation","target":"api","origin":"平台组发布约定","content":"Y-67 取代 Y-55，移除前需平台组签收。这里未附回执。","sources":[$ref]}}
+  {"op":"create","id":"api","item":{"type":"abstraction","name":"Users API"}},
+  {"op":"create","id":"query","item":{"type":"abstraction","name":"User query"}},
+  {"op":"create","id":"column","item":{"type":"abstraction","name":"users.old_name"}},
+  {"op":"create","id":"field","item":{"type":"abstraction","name":"old_name"}},
+  {"op":"create","id":"uses","item":{"type":"relation","from":"api","predicate":"uses","to":"query"}},
+  {"op":"create","id":"reads","item":{"type":"relation","from":"query","predicate":"读取","to":"column","sources":[$column]}},
+  {"op":"create","id":"outputs","item":{"type":"relation","from":"query","predicate":"outputs","to":"field","sources":[$alias_ref]}},
+  {"op":"create","id":"contract","item":{"type":"annotation","target":"api","content":"Keep old_name until old clients retire.","origin":"Demo contract"}}
 ]}
 JSON
-tkll find --notes Y-55
-tkll find --target api
-tkll find --source policy.md:3
-printf '修订记录\n\n' > new.md
-cat policy.md >> new.md
-mv new.md policy.md
-tkll status gate --candidates
-tkll --json status gate --candidates > review.json
-tkll --json show gate > view.json
-cat -n policy.md
+  tkll apply --preview < change.json
+  tkll apply < change.json
+  tkll find --target api
+  tkll find --source query.sql:1:8
+  tkll find --source query.sql:1:20
+  tkll expand column --incoming --relation 读取
+  printf '%s\n' 'SELECT new_name AS old_name FROM users' > query.sql
+  tkll status reads
+  tkll status outputs
+  tkll history
+  tkll undo --base-revision 1
+)
 ```
 
-确认第 5 行仍是同一条约定后，用 Python 3 将选中的 `candidate` 放回原对象的 `sources`。下例仅修复第一处来源。`sourceIndex` 从 0 开始，行列从 1 开始。
+The column reference fails after the rename. The alias still matches, with a warning that the file changed elsewhere. Undo restores the empty graph at revision 2. The SQL file still contains the new column name.
+
+## Optional agent skill
+
+The [Tekelili skill](.agents/skills/tekelili/SKILL.md) ships under the same tag as the CLI. Installation uses Node and the [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md). Run one of these commands in the target project, adding `-g` for a global installation. The remote option requires Git access.
 
 ```sh
-python3 - <<'PY' > repair.json
-import json
-review = json.load(open("review.json"))
-view = json.load(open("view.json"))
-check = review["checks"][0]
-item = view["items"]["gate"]
-i = check["sourceIndex"]
-assert review["revision"] == view["revision"] and check["id"] == "gate"
-assert item["sources"][i] == check["source"] and check["candidate"]
-item["sources"][i] = check["candidate"]
-print(json.dumps({"baseRevision": view["revision"], "author": "demo",
-                  "operations": [{"op": "update", "id": "gate", "item": item}]}))
-PY
-tkll apply --preview < repair.json
-tkll apply < repair.json
-tkll status gate
-cd - >/dev/null
+# From a local checkout
+npx skills add /path/to/tekelili --skill tekelili -a codex
+# From the published tag
+npx skills add billstark001/tekelili@v0.0.1 --skill tekelili -a codex
 ```
 
-本例只改图中的引用。原文改写、文件移动或候选有歧义时，先查原文和历史，确认后用 `anchor` 手工重绑。若能从 Git 取到经文件摘要核对的旧版，可用 `git diff -U0` 辅助查找。当前 CLI 不主动读取 Git 历史。
+Ask an agent to trace a proposed change and verify its evidence. Five [standalone exercises](.agents/skills/tekelili/references/) cover a column migration, a superseded decision, partial anchor repair, job state and a translation defect. Each runs from the installed skill directory with a shell and the matching `tkll`. The [repair walkthrough](.agents/skills/tekelili/references/repair.md) shows how to preserve a conflicting reference.
 
-## 查询与维护
+## Query and maintain the graph
 
-- 默认读写当前项目的 `.tekelili/graph.json`。用 `--root DIR` 指定源码根目录，`--graph FILE` 指向独立的图文件，相对图路径以命令执行目录为准。用 `--json` 取得包含对象、引用和图修订的结果。
-- `find [词]` 按 ID、名称、谓词或内容做子串搜索，无参数列出全图。可附加 `--source path[:line[:column]]`，也可粘贴输出中的行范围或列范围。`show ID` 读上下文，`expand ID` 从抽象沿双向边展开一层，接受 `--incoming`、`--outgoing`、`--depth N` 和可重复的 `--relation 谓词`。
-- `find --notes [词]` 只查备注的 ID、内容和来源说明，`--target ID` 限定直接附在这个抽象或关系上的备注，隐含 `--notes`。可以叠加 `--source`。结果同时检查备注的已登记依据，JSON 中的 `noteChecks` 按备注 ID 列出。正文提到某个编号可能是在说明测试或例外，须读原文确认替代关系和签收状态。
-- `anchor path [start [end]]` 引用整个文件或 UTF-8 行范围。单行可用 `--columns first last`，含两端，列按 Unicode 标量计算。`sha256` 核对选中的片段或整份文件。片段另用 `file_sha256` 记录当时的完整文件版本，有可用上下文时还记录 `context_sha256`。片段缺少可用于重定位的上下文时，命令在标准错误流提示，标准输出仍是相同格式的 JSON。原位仍可核对。若长期维护，可选择两侧有正文的范围，或在移动后手工重绑。摘要无法恢复历史原文。
-- `status [ID]` 的 `matches` 只说明原位置的片段是否相符。注意整文件或上下文变化提示。解释是否成立、有没有新增消费者仍需另查。`--candidates` 在失配时只读查找同文件内片段和相邻行均一致的唯一位置。列引用还检查整行。邻行仅有空白或标点时通常不给候选。对 `.md` 中紧跟井号标题和一个空行的独立段落，也可用标题作定位线索。
-- `apply` 接收 JSON 批次，`create` 新建、`update` 完整替换同类对象、`delete` 移除。将其他核对过的输入放进批次的 `inputs`。只改来源时可以原样保留同一对象的其他失配引用。改动正文时复核全部来源。预览和写入都检查修订、新增或替换的引用以及显式输入。即使片段仍然匹配，候选文件版本变化也会拒绝提交。写入锁只协调图的写入者，源码没有加锁。
-- 缺少基准时保留原引用，无法从当前文件倒推出历史上下文。新增片段或改动正文时，须用 `anchor` 登记含完整文件摘要的引用。
-- 已删除 ID 保留，悬空引用和“包含”环会被拒绝。普通关系允许环。位置独立于概念，已有位置的抽象须有且仅有一个主位置。删除主位置时应同批指定新的主位置或删除全部位置。
-- `history` 查看上次变更，`undo --base-revision N` 恢复其前的图并生成新修订。单文件保留当前和上一版，不包含历史源码。恢复后请重新检查依据。
+By default `tkll` uses the current directory. `--root DIR` sets the root for source paths. A relative `--graph FILE` resolves from the shell's current directory. Use `tkll COMMAND --help` for the complete options.
 
-外部 Agent 可直接读取 [SKILL.md](.agents/skills/tekelili/SKILL.md)。查看[真实更新批次](experiments/tensnap-update.json)与[实验复现方法](experiments/RESULTS.md)。本地验证使用 `cargo test --locked` 和 `cargo clippy --all-targets --locked -- -D warnings`。
+| Question | Command |
+| --- | --- |
+| What mentions this term or source location? | `tkll find TERM`, `tkll find --source file:line:column` |
+| What decision replaced this one? | `tkll find --notes OLD-ID`, then `tkll find --target ID` for parallel conditions |
+| What surrounds this object? | `tkll show ID` |
+| Who depends on it? | `tkll expand ID --incoming --relation reads --depth 2` |
+| Which references need review? | `tkll status ID --candidates` |
+| What changed in the last commit? | `tkll history` |
 
-## 构建和发布检查
+`find` without a term lists the graph. It accepts the ranges printed by the CLI. Note searches check each note's own references and return `noteChecks` in JSON. Check the authoritative wording and the actual receipt separately. A test may mention a superseded ID. A missing receipt leaves approval unknown. `expand` defaults to one hop in both directions. Use `--outgoing` to follow outgoing edges and repeat `--relation` to include multiple exact predicates.
 
-[常规 CI](.github/workflows/ci.yml)覆盖最低 Rust 版本、两个目标平台的命令行和服务、浏览器并发与示例。需完整重建四轮材料时可手动运行[四轮调查](.github/workflows/experiments.yml)。维护者可在上述发行构建后用 Python 3.12+ 本地演练。下列命令只生成和验证 `target/dist/` 中的本机产物。
+**Predicate identity.** The only built-in is `tkll:contains`, directed from whole to part. Multiple parents are allowed. Cycles in this subgraph are rejected. Free text such as `contains`, `包含` or `reads` may form cycles. An initial identifier followed immediately by an ASCII colon is reserved. Escape a literal once with `text:` in JSON and exact filters. For example, `text:tkll:contains` denotes the literal text and `text:text:reads` denotes the literal `text:reads`. Unknown prefixes and built-in keys are rejected. See [the encoding rules](artifacts/tekelili_spec.md#71-内核与客户端).
+
+**Source references.** `tkll anchor path [start [end]]` captures a file or UTF-8 line range. On one line, `--columns first last` counts Unicode scalar values. Both ends are inclusive and numbering starts at 1. The full `sha256` covers the selection or the entire file. Ranges also record `file_sha256` and, when useful, `context_sha256`. For complete references use `tkll --json show ID` or `tkll --json status ID --candidates`. Add `--full-digests` to JSON searches, expansions, previews and history when you need the hashes.
+
+**Review.** A match verifies only the recorded text. Check callers, configuration and any new consumers separately. Candidates require a unique match in the same file with identical context. A Markdown heading can provide context for an isolated paragraph. Check the candidate's meaning before rebinding. A missing baseline, a moved file or ambiguous context requires manual investigation. A hash cannot recover historical text.
+
+**Edits and conflicts.** `apply` accepts a JSON batch. Use `create`, `update` with a complete replacement of the same type, or `delete` without an item. Include additional evidence in `inputs`. Preview and submission both verify the graph revision, explicit inputs and new or replaced references. Editing the claim rechecks all its sources. A source-only repair can retain other stale references. The graph lock coordinates graph writers. Source files can still change, so inspect conflicts before preparing a new batch.
+
+Deleted IDs remain reserved. Resolve dangling references in the same batch. A concept with placements must have exactly one primary placement. `tkll undo --base-revision N` restores the previous graph as a new revision. Only one previous snapshot is retained. Verify the last author and diff first.
+
+## Evidence and verification
+
+- [Bootstrap investigation](experiments/bootstrap/README.md), [multi-round handoffs](experiments/longitudinal/RESULTS.md), [anchor recovery](experiments/longitudinal/ANCHORS.md) and the [replay protocol](experiments/longitudinal/PROTOCOL.md) document the experimental setup and limitations. The [TenSnap batch](experiments/tensnap-update.json) is an example of a real graph update.
+- For the [M3 regression](experiments/m3.py), keep the five historical repositories alongside this checkout. Run `cargo build --locked` and `python3 experiments/m3.py`. The replay checks the original 12 matches, 37 unique candidates and 24 references requiring investigation, plus archived decision lookups. It uses a temporary directory.
+- Run `cargo test --locked`, `cargo clippy --all-targets --locked -- -D warnings` and the [map checks](map/README.md#verification). [CI](.github/workflows/ci.yml) covers the minimum Rust version, both targets, map concurrency and the example. The [four-round replay](.github/workflows/experiments.yml) also runs on demand.
+
+After the embedded release build, use Python 3.12+ to rehearse packaging for this machine under `target/dist/`.
 
 ```sh
-python3 scripts/release.py check
+python3 scripts/release.py check --graph target/release/tkll
 python3 -m unittest discover -s scripts
 python3 scripts/release.py package
 python3 scripts/release.py smoke
 ```
 
-版本以 `Cargo.toml` 为准。改动版本后运行 `cargo check` 和 `python3 scripts/release.py sync` 更新锁文件与 Skill 元数据。同步复核受影响的自举图引用。日常变更归入 [Changelog](CHANGELOG.md) 的 Unreleased，发布时移入带日期的版本章节，用 `python3 scripts/release.py notes v0.0.1` 核对发布说明。手动运行[发行工作流](.github/workflows/release.yml)只演练构建。推送对应的新 `vX.Y.Z` 标签后，工作流通过检查再创建 Release，随后从下载的安装包重跑工作区验证。已发布版本禁止覆盖。
+Maintain the version in `Cargo.toml`. After changing it, run `cargo check` and `python3 scripts/release.py sync` and review affected sample references. Record changes in [Unreleased](CHANGELOG.md#unreleased). At release time move them under a dated version and verify with `python3 scripts/release.py notes v0.0.1`. Manually running the [release workflow](.github/workflows/release.yml) rehearses the build. A fresh matching tag triggers publication after checks and an installation test from the published artifacts. Never overwrite a published release.
+
+When reporting a problem include the version, build ID, graph revision, OS, architecture, steps and expected and actual results. Remove private code, absolute paths and sensitive data first.

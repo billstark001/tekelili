@@ -21,7 +21,7 @@ const place = (target: string, x: number, level = 0): Placement => ({
   center: [x, 0],
   size: cardSize,
 })
-const read = (): { revision: number; items: Items } => cli(['find'])
+const read = (): { revision: number; items: Items } => cli(['find', '--full-digests'])
 const graph = join(root, '.tekelili', 'graph.json')
 
 function write(baseRevision: number, description: string) {
@@ -58,7 +58,7 @@ await run(async (page, url) => {
     author: 'setup',
     operations: Object.entries(items).map(([id, item]) => ({ op: 'create', id, item })),
   })
-  const peer = await page.context().browser()!.newPage({ viewport: page.viewportSize() })
+  const peer = await page.context().browser()!.newPage({ locale: 'zh-CN', viewport: page.viewportSize() })
   const errors: string[] = []
   peer.on('pageerror', (error) => errors.push(error.message))
   peer.setDefaultTimeout(5000)

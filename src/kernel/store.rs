@@ -1,4 +1,6 @@
-use super::{Body, Error, Item, Source, Workspace, error::Result, model::Graph};
+use super::{
+    Body, Error, Item, Source, Workspace, error::Result, model::Graph, source::check_inputs,
+};
 use serde::{Deserialize, Serialize};
 use std::{
     collections::BTreeSet,
@@ -186,9 +188,7 @@ fn publish(workspace: &Workspace, data: &Store, inputs: &[Source]) -> Result<()>
         writer.flush()?;
     }
     tmp.as_file().sync_all()?;
-    for source in inputs {
-        source.check(workspace)?;
-    }
+    check_inputs(workspace, inputs)?;
     if data.current.revision == 0 {
         // Initial creation must not replace a dangling symlink or a racing file.
         tmp.persist_noclobber(path).map_err(|e| e.error)?;
@@ -304,9 +304,7 @@ impl<'a> Transaction<'a> {
     }
 
     pub fn preview(self) -> Result<Preview> {
-        for source in &self.inputs {
-            source.check(self.workspace)?;
-        }
+        check_inputs(self.workspace, &self.inputs)?;
         Ok(Preview {
             revision: self.next.current.revision - 1,
             preview: self.next.history(),

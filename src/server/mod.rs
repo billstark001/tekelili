@@ -12,7 +12,7 @@ use axum::{
     response::{IntoResponse, Response},
     routing::{get, post},
 };
-use serde_json::json;
+use serde_json::{Value, json};
 use std::{io::Write, sync::Arc};
 use tekelili::Workspace;
 
@@ -23,30 +23,53 @@ struct App {
 }
 
 #[derive(Debug)]
-struct Failure(StatusCode, &'static str, String);
+struct Failure {
+    status: StatusCode,
+    code: &'static str,
+    detail: String,
+    params: Option<Value>,
+}
 type Reply<T> = Result<T, Failure>;
 
 impl Failure {
-    fn new(status: StatusCode, message: &str) -> Self {
-        Self(
+    fn new(status: StatusCode, code: &'static str, detail: impl ToString) -> Self {
+        Self {
             status,
-            status.canonical_reason().unwrap_or("error"),
-            message.to_owned(),
-        )
+            code,
+            detail: detail.to_string(),
+            params: None,
+        }
+    }
+
+    fn invalid(message: impl ToString) -> Self {
+        Self::new(StatusCode::BAD_REQUEST, "invalid_request", message)
+    }
+
+    fn with_params(mut self, params: Value) -> Self {
+        self.params = Some(params);
+        self
     }
 
     fn internal(error: impl std::fmt::Display) -> Self {
         eprintln!("tkll serve: {error}");
         Self::new(
             StatusCode::INTERNAL_SERVER_ERROR,
-            "服务出错，请核对当前修订",
+            "internal",
+            "Server error. Check the current revision.",
         )
     }
 }
 
 impl IntoResponse for Failure {
     fn into_response(self) -> Response {
-        (self.0, Json(json!({"code": self.1, "error": self.2}))).into_response()
+        // A kernel storage error occurs before publication or when the atomic
+        // replacement failed. A failed worker may already have published.
+        let rejected = self.status.is_client_error() || self.code == "storage";
+        let mut body = json!({"code": self.code, "error": self.detail, "rejected": rejected});
+        if let Some(params) = self.params {
+            body["params"] = params;
+        }
+        (self.status, Json(body)).into_response()
     }
 }
 
@@ -57,7 +80,14 @@ impl From<tekelili::Error> for Failure {
             "storage" => StatusCode::INTERNAL_SERVER_ERROR,
             _ => StatusCode::UNPROCESSABLE_ENTITY,
         };
-        Self(status, error.code(), error.to_string())
+        let failure = Self::new(status, error.code(), &error);
+        match error {
+            tekelili::Error::RevisionConflict { expected, current } => {
+                failure.with_params(json!({ "expected": expected, "current": current }))
+            }
+            tekelili::Error::InputChanged { at, .. } => failure.with_params(json!({ "at": at })),
+            _ => failure,
+        }
     }
 }
 
@@ -76,6 +106,7 @@ pub fn serve(workspace: Workspace, port: u16, no_open: bool) -> Result<()> {
             .route("/api/preview", post(api::preview))
             .route("/api/apply", post(api::apply))
             .route("/api/undo", post(api::undo))
+            .route("/api/preferences", post(api::preferences))
             .fallback(get(assets::get))
             .layer(middleware::from_fn_with_state(
                 host.clone(),
@@ -89,7 +120,7 @@ pub fn serve(workspace: Workspace, port: u16, no_open: bool) -> Result<()> {
         if !no_open {
             tokio::task::spawn_blocking(move || {
                 if let Err(error) = webbrowser::open(&url) {
-                    eprintln!("浏览器打开失败，请手动访问 {url} ({error})");
+                    eprintln!("Could not launch browser. Open {url} manually ({error})");
                 }
             });
         }

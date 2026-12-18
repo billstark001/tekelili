@@ -2,8 +2,11 @@ use super::{Error, Workspace, error::Result};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
+    cell::OnceCell,
+    collections::BTreeMap,
     fs,
     path::{Component, Path},
+    str::Utf8Error,
 };
 
 /// A file or UTF-8 excerpt. Lines and columns are one-based and inclusive.
@@ -33,11 +36,15 @@ pub struct Evidence<'a> {
     pub matches: bool,
     pub problem: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub problem_code: Option<&'static str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub file_matches: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub context_matches: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub warning: Option<&'static str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub warning_code: Option<&'static str>,
     #[serde(flatten)]
     pub relocation: Option<Relocation<'a>>,
 }
@@ -51,10 +58,80 @@ pub struct Relocation<'a> {
     pub candidate_at: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reason: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reason_code: Option<&'static str>,
 }
 
 fn digest(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
+}
+
+// Only one file is kept in memory, even for a whole-graph inspection.
+struct FileView<'a> {
+    bytes: &'a [u8],
+    sha256: String,
+    lines: OnceCell<std::result::Result<Vec<&'a str>, Utf8Error>>,
+}
+
+impl<'a> FileView<'a> {
+    fn new(bytes: &'a [u8]) -> Self {
+        Self {
+            bytes,
+            sha256: digest(bytes),
+            lines: OnceCell::new(),
+        }
+    }
+
+    fn lines(&self) -> std::result::Result<&[&'a str], &Utf8Error> {
+        self.lines
+            .get_or_init(|| std::str::from_utf8(self.bytes).map(|text| text.lines().collect()))
+            .as_deref()
+    }
+}
+
+// Group a single operation's sources by path and restore the original order.
+// No file data survives into a subsequent call, especially preview -> commit.
+fn by_file<'a, T>(
+    workspace: &Workspace,
+    sources: impl IntoIterator<Item = &'a Source>,
+    visit: impl Fn(&'a Source, std::result::Result<&FileView<'_>, &Error>) -> T,
+) -> Vec<T> {
+    let mut groups = BTreeMap::<_, Vec<_>>::new();
+    let mut results = Vec::new();
+    for source in sources {
+        groups
+            .entry(&source.path)
+            .or_default()
+            .push((results.len(), source));
+        results.push(None);
+    }
+    for group in groups.into_values() {
+        let bytes = group[0].1.read(workspace);
+        let file = bytes.as_ref().map(|data| FileView::new(data));
+        for (i, source) in group {
+            results[i] = Some(visit(source, file.as_ref().map_err(|&error| error)));
+        }
+    }
+    results.into_iter().map(Option::unwrap).collect()
+}
+
+pub(super) fn inspect_sources<'a>(
+    workspace: &Workspace,
+    sources: impl IntoIterator<Item = &'a Source>,
+    candidates: bool,
+) -> Vec<Evidence<'a>> {
+    by_file(workspace, sources, |source, file| {
+        source.inspect(file, candidates)
+    })
+}
+
+pub(super) fn check_inputs(workspace: &Workspace, inputs: &[Source]) -> Result<()> {
+    for source in inputs {
+        source.validate()?;
+    }
+    by_file(workspace, inputs, |source, file| source.check(file))
+        .into_iter()
+        .collect()
 }
 
 impl Source {
@@ -110,7 +187,7 @@ impl Source {
         s
     }
 
-    pub fn validate(&self) -> Result<()> {
+    fn validate_range(&self) -> Result<()> {
         ensure!(
             !self.path.is_empty()
                 && Path::new(&self.path)
@@ -131,6 +208,11 @@ impl Source {
                 "columns require a single line, 1 <= start <= end"
             );
         }
+        Ok(())
+    }
+
+    pub fn validate(&self) -> Result<()> {
+        self.validate_range()?;
         ensure!(
             self.file_sha256.is_none() || self.start.is_some(),
             "whole-file source already has a version in sha256"
@@ -139,10 +221,14 @@ impl Source {
             self.context_sha256.is_none() || (self.start.is_some() && self.file_sha256.is_some()),
             "context requires a versioned range"
         );
-        for hash in self.file_sha256.iter().chain(&self.context_sha256) {
+        for hash in std::iter::once(&self.sha256)
+            .chain(&self.file_sha256)
+            .chain(&self.context_sha256)
+        {
             ensure!(
                 hash.len() == 64 && hash.bytes().all(|b| b.is_ascii_hexdigit()),
-                "invalid source digest"
+                "invalid source digest at {} (expected 64 hexadecimal characters)",
+                self.location()
             );
         }
         Ok(())
@@ -150,7 +236,7 @@ impl Source {
 
     fn read(&self, workspace: &Workspace) -> Result<Vec<u8>> {
         let root = workspace.root();
-        self.validate()?;
+        self.validate_range()?;
         let path = root.join(&self.path).canonicalize()?;
         let rel = path
             .strip_prefix(root)
@@ -178,29 +264,30 @@ impl Source {
     /// a path. The caller can pin a file handle and display the verified bytes.
     pub fn capture_bytes(&self, file: &[u8]) -> Result<Self> {
         self.validate()?;
+        self.capture_view(&FileView::new(file))
+    }
+
+    fn capture_view(&self, file: &FileView<'_>) -> Result<Self> {
         let mut now = self.clone();
         if let Some(start) = self.start {
             let end = self.end.unwrap_or(start);
-            let lines: Vec<_> = std::str::from_utf8(file)
-                .map_err(|e| Error::Invalid(e.to_string()))?
-                .lines()
-                .collect();
+            let lines = file.lines().map_err(|e| Error::Invalid(e.to_string()))?;
             ensure!(start <= lines.len(), "line outside file");
             ensure!(end <= lines.len(), "end outside file");
             now.sha256 = self.selection(&lines[start - 1..end])?;
-            now.file_sha256 = Some(digest(file));
-            now.context_sha256 = self.context(&lines, start - 1, end - start + 1);
+            now.file_sha256 = Some(file.sha256.clone());
+            now.context_sha256 = self.context(lines, start - 1, end - start + 1);
         } else {
-            now.sha256 = digest(file);
+            now.sha256.clone_from(&file.sha256);
         }
         Ok(now)
     }
 
     pub(super) fn capture(&self, workspace: &Workspace) -> Result<Self> {
-        self.capture_bytes(&self.read(workspace)?)
+        self.capture_view(&FileView::new(&self.read(workspace)?))
     }
 
-    pub(super) fn check(&self, workspace: &Workspace) -> Result<()> {
+    fn check(&self, file: std::result::Result<&FileView<'_>, &Error>) -> Result<()> {
         let changed = |reason: String| Error::InputChanged {
             at: self.location(),
             reason,
@@ -208,114 +295,159 @@ impl Source {
         if self.start.is_some() && self.file_sha256.is_none() {
             return Err(changed("missing file version".into()));
         }
+        let file = file.map_err(|e| changed(e.to_string()))?;
         let now = self
-            .capture(workspace)
+            .capture_view(file)
             .map_err(|e| changed(e.to_string()))?;
-        if now.sha256 != self.sha256 {
+        if !now.sha256.eq_ignore_ascii_case(&self.sha256) {
             return Err(changed("content changed".into()));
         }
-        if self.file_sha256 != now.file_sha256 {
+        if !self.file_version_matches(&now) {
             return Err(changed("file version changed".into()));
         }
-        if self.context_sha256.is_some() && self.context_sha256 != now.context_sha256 {
+        if !self.context_matches(&now) {
             return Err(changed("context changed".into()));
         }
         Ok(())
     }
 
     // A read can verify a selected range without certifying the entire file.
-    pub(super) fn inspect(&self, workspace: &Workspace, candidates: bool) -> Evidence<'_> {
+    fn inspect(
+        &self,
+        file: std::result::Result<&FileView<'_>, &Error>,
+        candidates: bool,
+    ) -> Evidence<'_> {
         let mut result = Evidence {
             at: self.location(),
             matches: false,
             problem: None,
+            problem_code: None,
             file_matches: None,
             context_matches: None,
             warning: None,
+            warning_code: None,
             relocation: candidates.then_some(Relocation {
                 source: self,
                 candidate: None,
                 candidate_at: None,
                 reason: None,
+                reason_code: None,
             }),
         };
-        let file = match self.read(workspace) {
+        let file = match file {
             Ok(file) => file,
             Err(e) => {
                 result.problem = Some(format!("{}: {e}", result.at));
+                result.problem_code = Some("source_unavailable");
                 return result;
             }
         };
-        let now = self.capture_bytes(&file);
+        let now = self.capture_view(file);
         if let Some(version) = &self.file_sha256 {
-            result.file_matches = Some(
-                now.as_ref()
-                    .is_ok_and(|s| s.file_sha256.as_ref() == Some(version)),
-            );
+            result.file_matches = Some(version.eq_ignore_ascii_case(&file.sha256));
             if self.context_sha256.is_some() {
-                result.context_matches = Some(
-                    now.as_ref()
-                        .is_ok_and(|s| s.context_sha256 == self.context_sha256),
-                );
+                result.context_matches = Some(now.as_ref().is_ok_and(|s| self.context_matches(s)));
             }
         } else if self.start.is_some() {
             result.warning = Some("no saved file version, only the range can be checked");
+            result.warning_code = Some("missing_version");
         }
         match now {
-            Ok(s) if s.sha256 == self.sha256 => {
+            Ok(s) if s.sha256.eq_ignore_ascii_case(&self.sha256) => {
                 result.matches = true;
                 if result.context_matches == Some(false) {
                     result.warning = Some("surrounding lines changed, verify attribution");
+                    result.warning_code = Some("context_changed");
                 } else if result.file_matches == Some(false) {
                     result.warning = Some("file version changed outside the selected range");
+                    result.warning_code = Some("file_changed");
                 }
                 return result;
             }
-            Ok(_) => result.problem = Some(format!("{}: content changed", result.at)),
-            Err(e) => result.problem = Some(format!("{}: {e}", result.at)),
+            Ok(_) => {
+                result.problem = Some(format!("{}: content changed", result.at));
+                result.problem_code = Some("source_changed");
+            }
+            Err(e) => {
+                result.problem = Some(format!("{}: {e}", result.at));
+                result.problem_code = Some("source_out_of_range");
+            }
         }
         if let Some(relocation) = &mut result.relocation {
-            match self.candidate(&file) {
+            match self.candidate(file) {
                 Ok(candidate) => {
                     relocation.reason = Some("unique exact range with matching context".into());
+                    relocation.reason_code = Some("unique_candidate");
                     relocation.candidate_at = Some(candidate.location());
                     relocation.candidate = Some(candidate);
                 }
-                Err(e) => relocation.reason = Some(e.to_string()),
+                Err((code, message)) => {
+                    relocation.reason_code = Some(code);
+                    relocation.reason = Some(message.into());
+                }
             }
         }
         result
     }
 
-    fn candidate(&self, file: &[u8]) -> Result<Self> {
+    fn candidate(
+        &self,
+        file: &FileView<'_>,
+    ) -> std::result::Result<Self, (&'static str, &'static str)> {
         let start = self
             .start
-            .ok_or_else(|| Error::Invalid("whole file changed".into()))?;
+            .ok_or(("whole_file_changed", "whole file changed"))?;
         let expected = self
             .context_sha256
             .as_ref()
-            .ok_or_else(|| Error::Invalid("no saved usable context".into()))?;
-        let lines: Vec<_> = std::str::from_utf8(file)
-            .map_err(|e| Error::Invalid(e.to_string()))?
+            .ok_or(("missing_context", "no saved usable context"))?;
+        let lines = file
             .lines()
-            .collect();
+            .map_err(|_| ("invalid_utf8", "invalid UTF-8 in source"))?;
         let length = self.end.unwrap_or(start) - start + 1;
-        ensure!(length <= lines.len(), "no matching context");
         let mut hit = None;
         for (i, window) in lines.windows(length).enumerate() {
-            if self.context(&lines, i, length).as_ref() == Some(expected)
-                && self.selection(window).is_ok_and(|hash| hash == self.sha256)
+            if self
+                .context(lines, i, length)
+                .is_some_and(|hash| hash.eq_ignore_ascii_case(expected))
+                && self
+                    .selection(window)
+                    .is_ok_and(|hash| hash.eq_ignore_ascii_case(&self.sha256))
             {
-                ensure!(hit.is_none(), "ambiguous context");
+                if hit.is_some() {
+                    return Err(("ambiguous_context", "ambiguous context"));
+                }
                 hit = Some(i + 1);
             }
         }
-        let new_start = hit.ok_or_else(|| Error::Invalid("no matching context".into()))?;
+        let new_start = hit.ok_or(("no_match", "no matching context"))?;
         let mut candidate = self.clone();
         candidate.start = Some(new_start);
         candidate.end = self.end.map(|_| new_start + length - 1);
-        candidate.file_sha256 = Some(digest(file));
+        candidate.file_sha256 = Some(file.sha256.clone());
         Ok(candidate)
+    }
+
+    /// A whole-file capture already covers the file in its selection digest.
+    /// A range must have its own saved baseline to verify adjacent lines.
+    pub fn file_version_matches(&self, captured: &Self) -> bool {
+        if self.start.is_none() {
+            return self.sha256.eq_ignore_ascii_case(&captured.sha256);
+        }
+        self.file_sha256
+            .as_ref()
+            .zip(captured.file_sha256.as_ref())
+            .is_some_and(|(expected, actual)| expected.eq_ignore_ascii_case(actual))
+    }
+
+    /// Check the additional context constraint only when one was recorded.
+    pub fn context_matches(&self, captured: &Self) -> bool {
+        self.context_sha256.as_ref().is_none_or(|expected| {
+            captured
+                .context_sha256
+                .as_ref()
+                .is_some_and(|actual| expected.eq_ignore_ascii_case(actual))
+        })
     }
 
     pub(super) fn matches(&self, query: &str) -> bool {
@@ -356,5 +488,38 @@ impl Source {
                     self.columns.is_none_or(|[a, b]| right >= a && left <= b)
                 })
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn interleaved_references_reuse_one_file_view_only_inside_the_current_operation() {
+        let root = tempfile::tempdir().unwrap();
+        let workspace = Workspace::open(root.path(), None).unwrap();
+        let file = root.path().join("first");
+        fs::write(&file, "before\nline\nsecond\nafter\n").unwrap();
+        fs::write(root.path().join("other"), "other").unwrap();
+        let line = workspace
+            .anchor("first".into(), Some(2), None, None)
+            .unwrap();
+        let whole = workspace.anchor("other".into(), None, None, None).unwrap();
+        let next = workspace
+            .anchor("first".into(), Some(3), None, None)
+            .unwrap();
+        let refs = [&line, &whole, &next];
+        let observed = by_file(&workspace, refs, |source, data| {
+            if source == &line {
+                fs::write(&file, "before\nline\nchanged\nafter\n").unwrap();
+            }
+            source.capture_view(data.unwrap()).unwrap()
+        });
+        assert_eq!(observed.iter().collect::<Vec<_>>(), refs);
+        let checks = inspect_sources(&workspace, refs, false);
+        assert_eq!(checks[0].warning_code, Some("context_changed"));
+        assert!(checks[1].matches);
+        assert_eq!(checks[2].problem_code, Some("source_changed"));
     }
 }

@@ -30,6 +30,19 @@ test('不连续的分支不跨间隔挡住标签，长共享段可避开', () =>
   assert.equal(chosen.y, 0)
 })
 
+test('a translation only repositions labels whose measured bounds changed', () => {
+  const fixed = box(-40, 0)
+  const changed = box(0, 0, 110)
+  const routes = [
+    { box: box(), paths: [horizontal] },
+    { box: changed, paths: [horizontal] },
+  ]
+  const [first, second] = labelPositions(routes, [], [], [fixed, box(20, 0)])
+  assert.equal(first, fixed)
+  assert.equal(second.w, changed.w)
+  assert.ok(Math.abs(second.x - fixed.x) > (fixed.w + changed.w) / 2)
+})
+
 test('标签宽于整段可用路线时，仍让中心避开其它边的透明点击区', () => {
   const short = horizontal.map(({ x, y }) => ({ x: x / 6, y }))
   const [chosen] = labelPositions([{ box: box(), paths: [short] }], [], [vertical])

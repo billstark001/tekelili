@@ -1,5 +1,7 @@
 use std::{fs, sync::Barrier, thread};
-use tekelili::{Batch, Body, Error, Item, Operation, Source, Workspace};
+use tekelili::{
+    Batch, Body, BuiltinPredicate, Error, Item, Operation, Predicate, Source, Workspace,
+};
 use tempfile::tempdir;
 
 fn create(id: &str, revision: u64) -> Batch {
@@ -150,4 +152,88 @@ fn typed_edits_cannot_publish_nonfinite_placement_coordinates() {
     });
     assert!(matches!(ws.apply(batch), Err(Error::Invalid(_))));
     assert_eq!(ws.snapshot().unwrap().revision(), 0);
+}
+
+#[test]
+fn predicate_identity_is_lossless_under_the_pinned_identifier_rules() {
+    use Predicate::{Builtin, Text};
+    let builtin = Builtin(BuiltinPredicate::Contains);
+    for (input, decoded, canonical) in [
+        ("tkll:contains", builtin.clone(), "tkll:contains"),
+        ("包含", Text("包含".into()), "包含"),
+        ("contains", Text("contains".into()), "contains"),
+        ("调用", Text("调用".into()), "调用"),
+        ("text:调用", Text("调用".into()), "调用"),
+        (
+            "text:tkll:contains",
+            Text("tkll:contains".into()),
+            "text:tkll:contains",
+        ),
+        (
+            "text:text:tkll:contains",
+            Text("text:tkll:contains".into()),
+            "text:text:tkll:contains",
+        ),
+        (
+            "text:vendor:reads",
+            Text("vendor:reads".into()),
+            "text:vendor:reads",
+        ),
+        ("text:text:", Text("text:".into()), "text:text:"),
+        ("1a:b", Text("1a:b".into()), "1a:b"),
+        ("a-b:c", Text("a-b:c".into()), "a-b:c"),
+        ("读取：值", Text("读取：值".into()), "读取：值"),
+        (r"\u0061:b", Text(r"\u0061:b".into()), r"\u0061:b"),
+    ] {
+        let parsed = input.parse::<Predicate>().unwrap();
+        assert_eq!(parsed, decoded);
+        assert_eq!(parsed.to_string(), canonical);
+        let wire = serde_json::to_value(&parsed).unwrap();
+        assert_eq!(wire, canonical);
+        assert_eq!(serde_json::from_value::<Predicate>(wire).unwrap(), decoded);
+    }
+    assert_ne!(builtin, Text("tkll:contains".into()));
+    for namespace in [
+        "vendor",
+        "$a1",
+        "_x",
+        "class",
+        "领域",
+        "TKLL",
+        "$",
+        "_",
+        "a$b",
+        "a\u{200C}b",
+        "a\u{200D}b",
+        "a・",
+        "a･",
+        "e\u{301}",
+        "é",
+        "\u{309B}",  // ID_Start but not XID_Start
+        "\u{11DB0}", // Tolong Siki, added in Unicode 17
+    ] {
+        let literal = format!("{namespace}:reads");
+        assert!(literal.parse::<Predicate>().is_err(), "{literal}");
+        let encoded = format!("text:{literal}");
+        let free = encoded.parse::<Predicate>().unwrap();
+        assert_eq!(free, Text(literal));
+        assert_eq!(free.to_string(), encoded);
+    }
+    for invalid in [
+        "",
+        " ",
+        " calls",
+        "calls\t",
+        "tkll:",
+        "tkll:contain",
+        "text:",
+        "text:\u{3000}调用",
+        "text:读取 ",
+        "text:\n",
+    ] {
+        assert!(invalid.parse::<Predicate>().is_err(), "{invalid:?}");
+    }
+    assert!(serde_json::from_str::<Predicate>(r#""text:\u0020reads""#).is_err());
+    assert!(serde_json::from_str::<Predicate>(r#""\u0061:b""#).is_err());
+    assert!(serde_json::to_string(&Text(" invalid".into())).is_err());
 }

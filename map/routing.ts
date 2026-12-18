@@ -132,8 +132,14 @@ function connect(a: Row, b: Row, lane: number, cards: Row[], used: Trail[]) {
   const p = free(a, b),
     q = free(b, a)
   const mid = (p[i] + q[i]) / 2
-  const bend = ((lane * (i ? 82 : 29) + (a.center[j] + b.center[j] - p[j] - q[j]) / 2) * 4) / 3
-  const direct = [p, pt(mid, p[j] + bend), pt(mid, q[j] + bend), q]
+  // Only parallel lanes need an offset. On a lone branch the last control
+  // point must line up with the port, since SVG uses that tangent for the arrow.
+  const bend = lane
+    ? ((lane * (i ? 82 : 29) + (a.center[j] + b.center[j] - p[j] - q[j]) / 2) * 4) / 3
+    : 0
+  // Give the arrow a longer straight approach when most of the travel is sideways.
+  const approach = !lane && Math.abs(q[j] - p[j]) > Math.abs(q[i] - p[i]) ? p[i] : mid
+  const direct = [p, pt(mid, p[j] + bend), pt(approach, q[j] + bend), q]
   const obstacles = cards.filter((r) => r !== a && r !== b)
   let best = direct,
     points = sample(direct)

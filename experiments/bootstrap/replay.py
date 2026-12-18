@@ -69,7 +69,7 @@ def commit(root, batch):
 
 def apply_notes(root, filename, checks=()):
     """Only follow explicit, reviewed coordinates in the input, never auto-accept."""
-    current = tk(root, "find")
+    current = tk(root, "find", "--full-digests")
     items = current["items"]
     candidates = {}
     for check in checks:
@@ -160,7 +160,7 @@ def build(folder):
 
 def install(after):
     """Start an independent local graph at the reviewed state. Never overwrite."""
-    items = tk(after, "find")["items"]
+    items = tk(after, "find", "--full-digests")["items"]
     batch = {
         "author": "bootstrap@" + AFTER[:7],
         "baseRevision": 0,
@@ -173,7 +173,7 @@ def install(after):
             raise ValueError(f"{path} differs from the reviewed revision")
     tk(ROOT, "init")
     commit(ROOT, batch)
-    assert tk(ROOT, "find")["items"] == items
+    assert tk(ROOT, "find", "--full-digests")["items"] == items
     apply_notes(ROOT, "feedback.json")
     assert all(c["matches"] and not c.get("warning") for c in inspect(ROOT))
     print("Local graph initialized", ROOT / ".tekelili/graph.json")

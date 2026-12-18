@@ -1,5 +1,6 @@
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
+use tekelili::Predicate;
 
 #[derive(Parser)]
 #[command(
@@ -16,6 +17,9 @@ pub(super) struct Cli {
     pub(super) graph: Option<PathBuf>,
     #[arg(long, global = true)]
     pub(super) json: bool,
+    /// Keep full SHA-256 digests in JSON find, expand, preview, and history output.
+    #[arg(long, global = true)]
+    pub(super) full_digests: bool,
     #[command(subcommand)]
     pub(super) command: Command,
 }
@@ -56,8 +60,9 @@ pub(super) enum Command {
         incoming: bool,
         #[arg(long)]
         outgoing: bool,
+        /// Exact predicate, e.g. tkll:contains or text:tkll:contains for literal text.
         #[arg(long = "relation")]
-        relations: Vec<String>,
+        relations: Vec<Predicate>,
     },
     /// Compare stored source ranges with working files.
     Status {

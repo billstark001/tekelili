@@ -1,6 +1,6 @@
 {
   "current": {
-    "revision": 13,
+    "revision": 16,
     "items": {
       "abstraction": {
         "sources": [
@@ -9,7 +9,7 @@
             "start": 16,
             "end": 20,
             "sha256": "5e6cb6a026af0e525c6e8bdcf86c54d00390c460aea962d6a0b3f856d68d86f0",
-            "file_sha256": "12ab48dce7b5835ef14e75d42828a9a3cf248673b1c39f4b164ad64cd579b3e7",
+            "file_sha256": "de18bf956d200343956c232fe67cb5ae54bc23b600c7115663447ced1187899f",
             "context_sha256": "a00afcb6a275d34b152e7a398731e496522374ae9f1008ca60ae847352a19f44"
           },
           {
@@ -38,10 +38,9 @@
           {
             "path": "src/cli/mod.rs",
             "start": 24,
-            "end": 30,
-            "sha256": "4e70a106ab93fa8368a0597ccf69ac78782b0e85b819e6000ccc05ca5c5a5f3f",
-            "file_sha256": "d4b30a4f00785198bfe28249b66924bfc762f469ef8c3f06ff389fb337dd1d41",
-            "context_sha256": "6fb718ac5a368e6c0068172e856a324b8921d1b4baa930db7ee824a358916cb5"
+            "end": 31,
+            "sha256": "95c4383d979a5f4bdcad5f6b4af18ba529368b9b05bd2a78db4d3429a9d7d3a2",
+            "file_sha256": "b6c36d873249280eacf3552976772b88ba44797eacffc03047b7f753369d39e8"
           }
         ],
         "type": "relation",
@@ -54,26 +53,24 @@
         "sources": [
           {
             "path": "experiments/bootstrap/README.md",
-            "start": 55,
-            "end": 57,
-            "sha256": "62721426cf567fc88f97cb745e37b1c9b989a4002611a147c0dc7de05aaec3d6",
-            "file_sha256": "a1a3f31990b1763983c213b14c7afcbad3e22cc8510311c2871cad81ca77cd56",
-            "context_sha256": "b3288032956d80668d5ea39fc1516cd65dfe42a39c3d28c23ed1f9158b574605"
+            "start": 57,
+            "sha256": "3b674f6ae8b7ba93a226e1eed678d52e7613c3c23563241d7afe12aa9fe4577c",
+            "file_sha256": "a1a3f31990b1763983c213b14c7afcbad3e22cc8510311c2871cad81ca77cd56"
           },
           {
             "path": "experiments/bootstrap/probe.py",
             "start": 141,
             "end": 169,
-            "sha256": "37881a69f421eed992e1ad9dd12ad6e1938a33e7e3f7e77a00aff43de900bd2c",
-            "file_sha256": "1440f8b9fe8ba14e740628a4bb0f5aec3559853d4b8604122e407f1b7e5edf5f",
+            "sha256": "1df5125f008b246c5ba6629fd92b174141fa541491a36d03f9f423803bdaa557",
+            "file_sha256": "a4fb90f0e02d2fb3ba451e07c3e7b98e0aa6498a4122499313a80e4961a573e1",
             "context_sha256": "f0a02b187af7d581914f4206e6d178c28229ef6ce7ba388be77c4e581590976e"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 64,
-            "end": 84,
+            "start": 141,
+            "end": 161,
             "sha256": "9e24ef8813a48197f361c76e060126aa2ac2a8a1e7fc579f010ff1c9a7bd406e",
-            "file_sha256": "f77083004f7e556c09da1059676533d7cc8868c936f0ff224bcf368117e9a498",
+            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
             "context_sha256": "2f97cde0e195bc9cbde3abe63f2c6634e022096940d74eb5207d6b3b44dada5e"
           },
           {
@@ -81,7 +78,7 @@
             "start": 645,
             "end": 665,
             "sha256": "e775a047fc4529e1172cf78cb2ada19f2110d193de807ae2e035b27c11fe4e25",
-            "file_sha256": "5f0a1e9466befcc16721417820568ffd02dc6256107988b84f9b0a222b85a494",
+            "file_sha256": "3fc344c987e2d38c5e047234160fb5dd0653fe2d62dfc091ffbba812652bf58e",
             "context_sha256": "e5f1eaadb164981d39c87657576964d7f283273a9907023e7977a12d5005cbb6"
           }
         ],
@@ -97,16 +94,15 @@
             "start": 28,
             "end": 34,
             "sha256": "3d68220cedbd6aad768dd278b90bd91ef3d8e5111feed31c6d35967edca7dda6",
-            "file_sha256": "12ab48dce7b5835ef14e75d42828a9a3cf248673b1c39f4b164ad64cd579b3e7",
+            "file_sha256": "de18bf956d200343956c232fe67cb5ae54bc23b600c7115663447ced1187899f",
             "context_sha256": "43fae7841dd7a63c88695e41f4ec6bce17a5877e1d762ddc6a3d9039834d8b3a"
           },
           {
-            "path": "map/map.ts",
-            "start": 289,
-            "end": 298,
-            "sha256": "0a236a9e016a8d17b6a5b0fddbe22a8e3d4d934b3bfbfe61fce9d8efcf1d693f",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "547d0a4958c187f2129d5b33344a0a446f1bfbd4ae993262d0018f0e5b7312f7"
+            "path": "map/inspector.tsx",
+            "start": 58,
+            "end": 100,
+            "sha256": "54dc66d388cba1140a91ad056b8d222fc5084182fd29eb641dc5860446813dba",
+            "file_sha256": "c6c65f6e528ef2f92dcf4a0926d241e43fe8ae3e1d02148de991978725958a7e"
           },
           {
             "path": "artifacts/tekelili_spec.md",
@@ -135,7 +131,7 @@
             "start": 7,
             "end": 15,
             "sha256": "a5ab346834440565b2a886ed8bffe9124a5904754440183cb5d16bf9951a4630",
-            "file_sha256": "12ab48dce7b5835ef14e75d42828a9a3cf248673b1c39f4b164ad64cd579b3e7",
+            "file_sha256": "de18bf956d200343956c232fe67cb5ae54bc23b600c7115663447ced1187899f",
             "context_sha256": "fc6c2943a466e393b003deb2989fe49c85da02ac8dbb67790148bcabdd142f30"
           },
           {
@@ -143,7 +139,7 @@
             "start": 47,
             "end": 52,
             "sha256": "a4a4a46ba5d5f041a83029372b0d782546d5b15028e880b8fae7f4ce0e1c3994",
-            "file_sha256": "12ab48dce7b5835ef14e75d42828a9a3cf248673b1c39f4b164ad64cd579b3e7",
+            "file_sha256": "de18bf956d200343956c232fe67cb5ae54bc23b600c7115663447ced1187899f",
             "context_sha256": "1475290225942699b50400b783f392c38afedfa11d9196017416f34e5760e40c"
           },
           {
@@ -191,19 +187,19 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 64,
-            "end": 95,
+            "start": 141,
+            "end": 172,
             "sha256": "a07591b35ad04bfc4d5289b2bc30b39a5b43bba780cb65df22176f33d6f26f4a",
-            "file_sha256": "f77083004f7e556c09da1059676533d7cc8868c936f0ff224bcf368117e9a498",
+            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
             "context_sha256": "67cd38882fbde6359ae901b3c45b5c4180dbf1063938c03a06875e4551508b8a"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 302,
-            "end": 313,
-            "sha256": "04684779a2dd888b5d9842fad70c410fe61334040359bf624ceb874480a8c817",
-            "file_sha256": "f77083004f7e556c09da1059676533d7cc8868c936f0ff224bcf368117e9a498",
-            "context_sha256": "383f1e489a0cd9778cb6ad0d4ad154178d489271639d9303f4b33483a355b208"
+            "start": 408,
+            "end": 423,
+            "sha256": "284dc88b6e77a3065108b074323545d6c44ca25bb2f8d9d06d6db778fd2c10f3",
+            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "context_sha256": "fd62f7baf0fa5fc13271009a7ed81b325f2f4c256d2e36ad232b236d35621d74"
           }
         ],
         "type": "abstraction",
@@ -214,11 +210,19 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 204,
-            "end": 223,
-            "sha256": "8f9c16ee6eafa3ca6a76aed91e278a2322ccc5fcf374c949a075056e5db307a8",
-            "file_sha256": "f77083004f7e556c09da1059676533d7cc8868c936f0ff224bcf368117e9a498",
-            "context_sha256": "dc9cb8d073a26c971df7fdf0dac9c89449163283c65e94c30e2a6d0953d6f402"
+            "start": 291,
+            "end": 312,
+            "sha256": "73f1f60e8571c422b4eacef5a33c83fc0b81094eb5d9cb972c9af1548cf5e45f",
+            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "context_sha256": "6d948ada1ed6d4f5acfd945fb4057e67f42e38f9e4e9e455ef6aa46fea07382c"
+          },
+          {
+            "path": "src/kernel/source.rs",
+            "start": 129,
+            "end": 135,
+            "sha256": "d47a941ffe9853cb0e92b0664aa80f68e9c85b0a22710c1882c4fbd287f0cd17",
+            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "context_sha256": "bd98bdbde052b28fc3565ca98f402196913bf100552ac53a239fd19a470e946c"
           }
         ],
         "type": "abstraction",
@@ -226,6 +230,23 @@
         "description": "按原坐标核对内容、整文件版本和已保存的上下文。片段缺版本、文件不可读、越界或任一不符都拒绝写入。即使选区未变，文件别处的改动也会使候选失效。"
       },
       "cli": {
+        "sources": [
+          {
+            "path": "src/cli/args.rs",
+            "start": 11,
+            "end": 24,
+            "sha256": "9e414638156448401dab082b53aa32349620c5ffac62ea91ea393322b050f95f",
+            "file_sha256": "03c6b3f8330c6f7f7394de9d27cc3c277381be327df97ac7aa1243fc1e267365"
+          },
+          {
+            "path": "src/kernel/workspace.rs",
+            "start": 28,
+            "end": 43,
+            "sha256": "deac64784dacd8a421b0c219652d389ae1797f8cb43b38651b8e83beb45d41eb",
+            "file_sha256": "6e5d43b9342252228884e7d969f8ef6689f3e027d9b073a03680b94f21d1a9b4",
+            "context_sha256": "8c8a998295d8cadf4add7be08eca4af9ae3ed923a0f1208dcf375073fd42b1ad"
+          }
+        ],
         "type": "abstraction",
         "name": "tkll 命令入口",
         "description": "--root 是源码根目录，图默认在其 .tekelili/graph.json。相对 --graph 跟随命令执行目录。用 --json 保留命中 ID、对象与修订等结构化信息。"
@@ -237,24 +258,24 @@
             "start": 10,
             "end": 17,
             "sha256": "318b327d824a244c2a0360c03dbd013069130965d470ec4c275a348235cc18c8",
-            "file_sha256": "d4b30a4f00785198bfe28249b66924bfc762f469ef8c3f06ff389fb337dd1d41",
+            "file_sha256": "b6c36d873249280eacf3552976772b88ba44797eacffc03047b7f753369d39e8",
             "context_sha256": "0995362f6df646ed910bb88ffaab4b1210f65572d21bf5833cf84bac969d9997"
           },
           {
             "path": "src/cli/mod.rs",
             "start": 33,
-            "end": 44,
-            "sha256": "2e20d9510ae3c239256f5843546352c00d0f983afd25d576469f03de3f7f677e",
-            "file_sha256": "d4b30a4f00785198bfe28249b66924bfc762f469ef8c3f06ff389fb337dd1d41",
+            "end": 51,
+            "sha256": "e89e6d7840db26c11cbe0af355379e4da1b5e90b0ef0b08102f798b4357ea58d",
+            "file_sha256": "b6c36d873249280eacf3552976772b88ba44797eacffc03047b7f753369d39e8",
             "context_sha256": "27cbfb220e408540745d88e5c574f6920de2abfd0dae931834620b724c3f06ff"
           },
           {
             "path": "src/cli/mod.rs",
-            "start": 45,
-            "end": 62,
-            "sha256": "2582f9e48086fb098927275170c26184d59f28625b60e79c88cb7f3d2cfdf7d3",
-            "file_sha256": "d4b30a4f00785198bfe28249b66924bfc762f469ef8c3f06ff389fb337dd1d41",
-            "context_sha256": "0b69db9361a07e48e111767d1aba0f218f17c1bf4bb425641fd9c6d6cc59bf18"
+            "start": 52,
+            "end": 75,
+            "sha256": "b794306afed0b2c9a7600dd49e5e02a92b696a8990dac70b453c339b645a975f",
+            "file_sha256": "b6c36d873249280eacf3552976772b88ba44797eacffc03047b7f753369d39e8",
+            "context_sha256": "bd076daabfa55c80471f19366d4c34dedfd3b60ec1e260b1ceff40387fe0a2cc"
           }
         ],
         "type": "relation",
@@ -274,11 +295,11 @@
         "sources": [
           {
             "path": "src/kernel/store.rs",
-            "start": 317,
+            "start": 315,
             "end": 320,
-            "sha256": "935e85f7ba2742fb0bee2dc8f4999ec28123c36d3832d94765de8eb11395494a",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
-            "context_sha256": "3e1a88abda9f8a2d1c49df74b2dc966ca61e7be7be6f3e9604a23b30a1dc94e3"
+            "sha256": "147906c61a479e0fb329001af6f8bd9ffbc4fc5a82c31aaf6d2c8728469bc951",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "context_sha256": "7963a945cfca9f9c4c2ebe95a6cf4b763a4e2399dc3a9590ed945043f6f98b24"
           }
         ],
         "type": "relation",
@@ -294,7 +315,7 @@
             "start": 68,
             "end": 90,
             "sha256": "bd1d268e1025dd3b6928f8cc5989befd8928222f7fb9230a8fb4dadcd1a32fa1",
-            "file_sha256": "5f0a1e9466befcc16721417820568ffd02dc6256107988b84f9b0a222b85a494",
+            "file_sha256": "3fc344c987e2d38c5e047234160fb5dd0653fe2d62dfc091ffbba812652bf58e",
             "context_sha256": "689c1b15297e1f38e2c3ea8d9d744df3ef854facac010d9ea911a897e1e6d76b"
           }
         ],
@@ -324,8 +345,8 @@
             "path": "tests/cli.rs",
             "start": 514,
             "end": 525,
-            "sha256": "d8cbb083451beb8b288ce8df6af9d406b61b8930b07b9746eb326ce307098986",
-            "file_sha256": "5f0a1e9466befcc16721417820568ffd02dc6256107988b84f9b0a222b85a494",
+            "sha256": "ad264e2337a2ed9aa30b91faf8f83b6310a838dc1525611cc78a47a75acf163c",
+            "file_sha256": "3fc344c987e2d38c5e047234160fb5dd0653fe2d62dfc091ffbba812652bf58e",
             "context_sha256": "cad352987e252868407452feb6da7f66281995513a582a5833e7d6d5039c549f"
           }
         ],
@@ -338,34 +359,42 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 152,
-            "end": 165,
-            "sha256": "44aa4839e6d5b3389b6c7107bb67100eb5b6ce00dea2e53e744978cfab4aabab",
-            "file_sha256": "f77083004f7e556c09da1059676533d7cc8868c936f0ff224bcf368117e9a498",
-            "context_sha256": "9b4e87eeea4f6d9acbd45c567bcf6b10c970100ba9462b2d48ae730ba2c4881d"
+            "start": 238,
+            "end": 252,
+            "sha256": "f65f2af392e03e7cb50922f89e9f5fe0c4d3ad67e7e75f0925aefda965a07578",
+            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "context_sha256": "d11208958ffff7973248a982695d9cb9f4a60ac700752cf99a6f96beaae242a3"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 179,
-            "end": 196,
-            "sha256": "1dec0d44e7aa0c2b3bc4692311e21dd66ccbe85ae221d155ba912187cf754e14",
-            "file_sha256": "f77083004f7e556c09da1059676533d7cc8868c936f0ff224bcf368117e9a498",
-            "context_sha256": "a8fe60ba65c976f8dc9982d2a671d6e5aab73fdea4e77da300f5566a44b36ff7"
+            "start": 255,
+            "end": 288,
+            "sha256": "8c5c2f77233756a969a0232621ca48b214dba9a1a9f31ac490fe7f7cb14cdf4b",
+            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "context_sha256": "4ca5a7e27d52771eea5a80a5f508886d02c2ea47f03ad098bd54a6d6e97e7dac"
+          },
+          {
+            "path": "src/kernel/source.rs",
+            "start": 65,
+            "end": 91,
+            "sha256": "cbcd8bdfd0e579cd2c08894252261bf0711ffc45dd28399deb586fef3202aa02",
+            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "context_sha256": "d49e378dc52661af17a88cf10b419cadb92d3fbe6336d3d08d215a8d31e02efc"
           }
         ],
         "type": "abstraction",
         "name": "Source::capture 快照取样",
-        "description": "capture 排除项目外、.tekelili 内、图及其锁文件。capture_bytes 按原字节算整文件 SHA-256。片段以 UTF-8 解码、LF 拼接，单行可按 Unicode 标量截列，另记文件版本和可用上下文。"
+        "description": "读取时排除项目外、.tekelili、图及其锁文件。FileView 按原字节计算整文件 SHA-256。片段按 UTF-8 解码，以 LF 拼接，可按 Unicode 标量截取单行中的列。另记文件版本和可用上下文。"
       },
       "dispatch": {
         "sources": [
           {
             "path": "src/cli/mod.rs",
             "start": 33,
-            "end": 43,
-            "sha256": "704fda39ee3806b059275647f7697cb7f93f0e8f6c2761a6c56cb1a06a5044bf",
-            "file_sha256": "d4b30a4f00785198bfe28249b66924bfc762f469ef8c3f06ff389fb337dd1d41",
-            "context_sha256": "b22dd1686484831a512112c17f9796c656ea58076398e059c304582dfbec9a00"
+            "end": 47,
+            "sha256": "4a62f642451d8e01a5024768883460ccd51c273e2ef669959727fe1ce82b83f6",
+            "file_sha256": "b6c36d873249280eacf3552976772b88ba44797eacffc03047b7f753369d39e8",
+            "context_sha256": "c5a6e19bd11976380a92353860d36e9642f3eb4a7996bcf7513105ff65479a74"
           }
         ],
         "type": "relation",
@@ -374,7 +403,98 @@
         "to": "write",
         "description": "命令入口先解析批次，再调用 Workspace::preview、apply 或 undo。三者与 init 共用同一个锁文件。"
       },
+      "display-checks": {
+        "sources": [
+          {
+            "path": "map/evidence.tsx",
+            "start": 34,
+            "end": 44,
+            "sha256": "bbad573fa72dbc5e08bc9722a483f32573ba6895d83ddbec02558d1e028a977c",
+            "file_sha256": "4483e7cfbaa8052eeb18b0ade93a9ac8d12df7f1e682b52e5cfa025fab1d6bd3",
+            "context_sha256": "998019061f39696dbfb03242bb4e5f00fbe31b4fbbb7e5516808f498d92ecf16"
+          },
+          {
+            "path": "map/dialogs.tsx",
+            "start": 65,
+            "end": 71,
+            "sha256": "685d44dcd82e496b221d07a0ac3ee76dae77a369c694372d5bc9453c26964a6b",
+            "file_sha256": "a6b8a5d75bbd39d8e402f0e8d63a935f0692d9e4c0046efa0ce5689ec2ca2649"
+          },
+          {
+            "path": "map/shell.tsx",
+            "start": 115,
+            "end": 124,
+            "sha256": "3edb3823fc5f0ef3e036379c052c786bb24ad7bec0cd6ef6c1a6102b3a502096",
+            "file_sha256": "1a28bc0ba90d724c972c38aff800296d138e057f603f0becef150368a6f73a93",
+            "context_sha256": "56cb14145e1d93fb79d529aa3c9baa8a61e413b6cca7094fe1d63337880b06ee"
+          },
+          {
+            "path": "map/tests/languages.ts",
+            "start": 97,
+            "end": 115,
+            "sha256": "f89d195b6fad859e1f6868e65c776ae0682a28e952b5d1882b464537cbea4d6b",
+            "file_sha256": "e66852bb8a583aee13f02cb88c9741c8ef80cc583cb2508632ab31ec5dc2c4c0",
+            "context_sha256": "7c5f4df8095388f06004821ededb35249b0caf914897fcc0ba662d8f3065672d"
+          },
+          {
+            "path": ".agents/skills/tekelili/references/display.md",
+            "start": 27,
+            "end": 31,
+            "sha256": "eb3527baf40062e0a1f56f406ad7a9f863d3cc56a05e57324bd8a3a0a7175ad4",
+            "file_sha256": "21c71c2504f7c2912ae6897ef13279c8fddbd5df12e2cefd95a29db2cd42de3c"
+          }
+        ],
+        "type": "annotation",
+        "target": "display-policy",
+        "content": "旧实现用警告是否为空决定能否写入，用 startsWith(\"工作区已更新\") 追加复制提醒，还用 state === \"匹配\" 选择图标。改译文可能解除拦截、漏掉提醒或误报。现在按 issue.code 与 check.status 判断，译文仅用于显示。复查时也要搜索图外的调用者，来源匹配只能核对已登记片段。 Skill 的 display 练习演示如何查出一处漏记的图标判断。",
+        "origin": "M4.9 · 对照 7524040 的 map/dialogs.ts 和 map/sync.ts，项目要求 §2.6、§7.5"
+      },
+      "display-policy": {
+        "sources": [
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 92,
+            "end": 94,
+            "sha256": "9d73ebb4be6b6900949224d95be71a46997972bbcba101eede2e8597b3ec4676",
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
+            "context_sha256": "32b7635580e28245e14a1176ee33f774375c78aca1610b5367beac780bc25fed"
+          },
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 363,
+            "end": 376,
+            "sha256": "82214ed41fc90ba2fefe5846487ed194d2cccb656fec803435d2e16311d8b35b",
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae"
+          },
+          {
+            "path": "map/sync.ts",
+            "start": 36,
+            "end": 57,
+            "sha256": "f87f551768ed2bada87d96726b096b0ab6d2e23ba735e3ce486252514534b9c0",
+            "file_sha256": "4d99816a1a38b01feb28b3818dc5c92d6232be7c1aceea0074493b0a579dfdbe"
+          },
+          {
+            "path": "map/editor.ts",
+            "start": 59,
+            "end": 76,
+            "sha256": "4e4920f0a03de637e5ad0c46954b5b8fc791dba791192b7a1476a4f47b9fbeba",
+            "file_sha256": "97ca86f065fbf883601bce1dcce82a7fe2d336258235bcc87976e183f2cdea5a"
+          }
+        ],
+        "type": "abstraction",
+        "name": "展示与行为分离",
+        "description": "设计原则（§7.5）。同步、提交、撤销和核验只读结构化状态。界面根据状态生成译文。即使切换语言，过期草稿仍须提示复制并禁止提交。沿「约束」复查三个操作，再搜索图中尚未登记的判断分支。"
+      },
       "edit": {
+        "sources": [
+          {
+            "path": "src/kernel/store.rs",
+            "start": 126,
+            "end": 178,
+            "sha256": "b954effed2e13a1d490f982a2a89b0852e1d5f68b64b1bc1e1d639fa0a2d0be6",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467"
+          }
+        ],
         "type": "abstraction",
         "name": "edit 批次编辑",
         "description": "在 current 副本上顺序执行 operations。create 禁用已有或退役 ID，update 完整替换同类对象，delete 退役原有 ID。不能同批创建再删除同一 ID。"
@@ -390,16 +510,16 @@
         "sources": [
           {
             "path": "src/kernel/query.rs",
-            "start": 203,
-            "end": 235,
-            "sha256": "f1e1d66b1d11005187decfc2b637cb9433a0e7c8d52981c18cbd13b57a4a71e5",
-            "file_sha256": "64d9d9fe0b1a872be5b4dd496e04ee215a1fbb581f330807e6364c939a256233",
-            "context_sha256": "6f9ef69165a6467e6a001db6f9712b309e69667cece8511e1a9d98791ccccc1b"
+            "start": 193,
+            "end": 237,
+            "sha256": "7f4c36bc1485c63cd5aea1dacb6516a01cd5a4f77ccd108fc0b41e2ea6bbdf28",
+            "file_sha256": "c3ddc5a3e82487f1633f1725ba8f32f73b1a5bc734484d5d8139c7d1c62ff2c3",
+            "context_sha256": "237fa303b4ac682530d57459b0d820312142b022a63e1ad82b34d19620c66c43"
           }
         ],
         "type": "abstraction",
         "name": "expand 关系遍历",
-        "description": "从抽象出发，按精确谓词和方向建邻接表，默认双向一层。广度优先记录最短距离，保留回边。深度边界挡住未访问节点时才标 truncated。"
+        "description": "从抽象出发，按方向与解码后的谓词身份建邻接表。--relation tkll:contains 和 --relation text:tkll:contains 命中不同的边。默认双向一层，广度优先记录最短距离和回边。深度边界挡住未访问节点时才标 truncated。"
       },
       "finalcheck": {
         "type": "relation",
@@ -412,24 +532,32 @@
         "sources": [
           {
             "path": "src/kernel/query.rs",
-            "start": 117,
-            "end": 126,
+            "start": 118,
+            "end": 127,
             "sha256": "e69d60947835787013d6196fc5ed32e170ca5d6b38a386c7735a85b6de2557f7",
-            "file_sha256": "64d9d9fe0b1a872be5b4dd496e04ee215a1fbb581f330807e6364c939a256233",
+            "file_sha256": "c3ddc5a3e82487f1633f1725ba8f32f73b1a5bc734484d5d8139c7d1c62ff2c3",
             "context_sha256": "d9dd93ae645081f9bd2820b22bdd9a83fa893db84c0bac54a108dee92086066f"
           },
           {
             "path": "src/kernel/query.rs",
-            "start": 127,
-            "end": 145,
-            "sha256": "a0670c372b4de66eec23762af11851b91ee4d706583bd03b197b70aaab71f154",
-            "file_sha256": "64d9d9fe0b1a872be5b4dd496e04ee215a1fbb581f330807e6364c939a256233",
+            "start": 128,
+            "end": 146,
+            "sha256": "25786bb2cf1d5cb6eb81602524d7e6b438ec4bf8233fb5f442c8e6d7a5ad4ff1",
+            "file_sha256": "c3ddc5a3e82487f1633f1725ba8f32f73b1a5bc734484d5d8139c7d1c62ff2c3",
             "context_sha256": "9371725e6e0b6bad6b4136fdaf1465cd527048ff165d8060572e5d3c1566b98d"
+          },
+          {
+            "path": "src/cli/output.rs",
+            "start": 73,
+            "end": 88,
+            "sha256": "a27c1893359f1f55703de6e9fa975991e08742cdf024ff608e59309c72fc83e4",
+            "file_sha256": "d561c1ed933a95d20d5e5e4417a924b8abdc85b62e5d472a6f978fc2a0df61ff",
+            "context_sha256": "d02ed1e20781af4da8ff1975ce69dc480079aaa6cbda1e5b62fb392817cb8490"
           }
         ],
         "type": "abstraction",
         "name": "find 关键词与原文反查",
-        "description": "按 ID、名称、说明、谓词或备注内容做不分大小写的子串检索，可叠加 --source。--notes 只查备注的 ID、内容和 origin。--target 按抽象或关系 ID 精确限定直接备注，隐含 --notes。无条件列全图。"
+        "description": "按 ID、名称、说明、解码后的谓词或备注内容做不分大小写的子串检索，可叠加 --source。--notes 只查备注的 ID、内容和 origin。--target 按目标 ID 限定直接备注，隐含 --notes。无条件列全图。结构化 find 和 expand 默认省略来源摘要，--full-digests 可返回完整引用。"
       },
       "graph": {
         "sources": [
@@ -438,7 +566,7 @@
             "start": 47,
             "end": 52,
             "sha256": "a4a4a46ba5d5f041a83029372b0d782546d5b15028e880b8fae7f4ce0e1c3994",
-            "file_sha256": "12ab48dce7b5835ef14e75d42828a9a3cf248673b1c39f4b164ad64cd579b3e7",
+            "file_sha256": "de18bf956d200343956c232fe67cb5ae54bc23b600c7115663447ced1187899f",
             "context_sha256": "1475290225942699b50400b783f392c38afedfa11d9196017416f34e5760e40c"
           }
         ],
@@ -453,7 +581,7 @@
             "start": 7,
             "end": 16,
             "sha256": "4a78bc9c6e2c62393b647d5fdc119dfce97f97e0630dd1ccdda380fc80006e1b",
-            "file_sha256": "12ab48dce7b5835ef14e75d42828a9a3cf248673b1c39f4b164ad64cd579b3e7",
+            "file_sha256": "de18bf956d200343956c232fe67cb5ae54bc23b600c7115663447ced1187899f",
             "context_sha256": "e2a7166445cf1a161fd2459f17f40fad3b17ec7b3bb637db462883f1b3ca4bb9"
           }
         ],
@@ -467,26 +595,34 @@
         "sources": [
           {
             "path": "src/kernel/store.rs",
-            "start": 94,
-            "end": 119,
+            "start": 96,
+            "end": 121,
             "sha256": "df77a33ec4aef797e9ca61cafd444bd7972db7703ed41c30d6c7eb1437f9c6d5",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
             "context_sha256": "7487d080a4d27498fadaf89d14ecb233fcf0f090c4ada95b566086f3935b4c56"
+          },
+          {
+            "path": "src/cli/output.rs",
+            "start": 13,
+            "end": 33,
+            "sha256": "c15387bf14beca8072412312d4c17bc46723f539c11fe82722c69e2c78116098",
+            "file_sha256": "d561c1ed933a95d20d5e5e4417a924b8abdc85b62e5d472a6f978fc2a0df61ff",
+            "context_sha256": "048fbc4db28db48313c645e7b4da69c106d7e3b129a07ca8ab18136658fd662e"
           }
         ],
         "type": "abstraction",
         "name": "Store::history 最近差异",
-        "description": "比较两版 items，列出变更 ID 的 before 和 after。unchangedReferences 列出自身未改、直接引用变更对象的关系、位置或备注，便于复查改指后的含义。"
+        "description": "比较两版 items，列出变更 ID 的 before 和 after。unchangedReferences 列出自身未改、直接引用变更对象的关系、位置或备注，便于复查改指后的含义。CLI 的 history 和 apply --preview 默认省略来源摘要，用 --full-digests 可核对完整值。"
       },
       "hits": {
         "sources": [
           {
             "path": "src/kernel/query.rs",
-            "start": 145,
-            "end": 149,
+            "start": 146,
+            "end": 150,
             "sha256": "88bb7bbb39a00d3982ef33b2c12e3a3a8d9746b9b54476e7006db288cfe2a711",
-            "file_sha256": "64d9d9fe0b1a872be5b4dd496e04ee215a1fbb581f330807e6364c939a256233",
-            "context_sha256": "68afb0211eb6c58a51634bd8e1f77c45bb2ee338c894db20551d15e4a034e73f"
+            "file_sha256": "c3ddc5a3e82487f1633f1725ba8f32f73b1a5bc734484d5d8139c7d1c62ff2c3",
+            "context_sha256": "40ae4546775011e4ac6211779a606faa3cb03fa5366ae4918a615c359fcef721"
           }
         ],
         "type": "relation",
@@ -499,10 +635,10 @@
         "sources": [
           {
             "path": "src/kernel/store.rs",
-            "start": 125,
-            "end": 171,
+            "start": 127,
+            "end": 173,
             "sha256": "da71b23d4fdf96fcca2c3eb32e4f052067a3306c2ab815dbe0b197174ef6f075",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
             "context_sha256": "dc05c8a5292b15c6247e5c54e4a7a29860e8a1ced7664f3b3803040ef8bf1a59"
           },
           {
@@ -510,7 +646,7 @@
             "start": 579,
             "end": 587,
             "sha256": "952055fe28170f2347050e4a0a73facca2ef6f21f377986afd8ff3b89e4006b4",
-            "file_sha256": "5f0a1e9466befcc16721417820568ffd02dc6256107988b84f9b0a222b85a494",
+            "file_sha256": "3fc344c987e2d38c5e047234160fb5dd0653fe2d62dfc091ffbba812652bf58e",
             "context_sha256": "03884c222c770c6b8a88c15e84034768a8b8712542645eedde02d191cc8c79e6"
           }
         ],
@@ -522,16 +658,16 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 250,
-            "end": 275,
-            "sha256": "f63ba5535c4c4237ca3ae05236afc6a0836840fc2c2a1f0379286f6bfa48244a",
-            "file_sha256": "f77083004f7e556c09da1059676533d7cc8868c936f0ff224bcf368117e9a498",
-            "context_sha256": "3a56bbe7d27a2be0c63ac8dea452da4ca08207c266a6a7c2621bb9899eb10120"
+            "start": 337,
+            "end": 375,
+            "sha256": "83a55c719ce092a4557d28c6a489861ff7a1edf9f47a0612965085116c267c19",
+            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "context_sha256": "8126f0344390be0c7d09d6a39f1f4cb41f96d89e60817d76019d1cb597785db1"
           }
         ],
         "type": "abstraction",
         "name": "Source::inspect 只读核对",
-        "description": "matches 只看原位置的内容摘要。按已有基准另报 fileMatches 和 contextMatches。读取失败、越界或内容变化记入 problem。原文仍匹配也可能警告文件或周边变化。片段缺文件版本时提示只能核对选区。"
+        "description": "matches 只看原位置的内容摘要。按已有基准另报 fileMatches 和 contextMatches。读取失败、越界或内容变化记入 problem。原文仍匹配也可能警告文件或周边变化。片段缺文件版本时提示只能核对选区。problemCode 和 warningCode 供界面区分原因。"
       },
       "items": {
         "type": "relation",
@@ -544,10 +680,10 @@
         "sources": [
           {
             "path": "src/kernel/store.rs",
-            "start": 174,
-            "end": 175,
+            "start": 176,
+            "end": 177,
             "sha256": "e4c661dc6f9bc0b94231f9a68d9e81baded22632db46448f538bda4fe4779e9a",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
             "context_sha256": "8213f5f4a875c67535c04d5d4460e022e8ceef0ee2e8252862fbb4fb0f71afeb"
           }
         ],
@@ -561,9 +697,9 @@
           {
             "path": "src/kernel/mod.rs",
             "start": 12,
-            "end": 21,
-            "sha256": "b539c2d30d9d7d693603b3875cf2ffbd4c10e3a255a2812b1808f9925022bec8",
-            "file_sha256": "d0e085fd2ad24f95a6f9a0ccba9f8dfed6d872ad8b4d7dd3bc56dc8a1c0ec3e1",
+            "end": 23,
+            "sha256": "922a6e68c89a0466c144cd669be42d62b300b31cd4fde87ea2014f97c7acfba2",
+            "file_sha256": "da4627efb2697901092422c15e9e410fc9dcfec5a21b5cea45626b2eeb272332",
             "context_sha256": "4806202d4f82113bc0b240cb04b2514ae2e67f6a02af815c804f77f6fc7be3bc"
           },
           {
@@ -571,7 +707,7 @@
             "start": 47,
             "end": 52,
             "sha256": "a4a4a46ba5d5f041a83029372b0d782546d5b15028e880b8fae7f4ce0e1c3994",
-            "file_sha256": "12ab48dce7b5835ef14e75d42828a9a3cf248673b1c39f4b164ad64cd579b3e7",
+            "file_sha256": "de18bf956d200343956c232fe67cb5ae54bc23b600c7115663447ced1187899f",
             "context_sha256": "1475290225942699b50400b783f392c38afedfa11d9196017416f34e5760e40c"
           },
           {
@@ -607,10 +743,10 @@
         "sources": [
           {
             "path": "src/kernel/store.rs",
-            "start": 69,
-            "end": 78,
+            "start": 71,
+            "end": 80,
             "sha256": "4c8e903abd7f3a2323a7628add7b6fc1af0414626925d51d19fae1f7ddcd9bbc",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
             "context_sha256": "71939068e1f1079dda3a65020988c59eec1f02808037e409a13b734cbcafa4c6"
           },
           {
@@ -618,24 +754,24 @@
             "start": 278,
             "end": 293,
             "sha256": "67c47abf9ef77cad7842763da0662946ac8e249be53ba63e9d902e63ea58bca2",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
             "context_sha256": "4c9ac930031fca6e590f16349982c7af52cd70d25570b9b3e9115c36f6109037"
           },
           {
             "path": "src/kernel/store.rs",
             "start": 306,
-            "end": 317,
-            "sha256": "b4d271615dc0de01d47708aa3de4374ea9b6cbec9f354bceacc2cd628a038132",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
+            "end": 315,
+            "sha256": "7b2e28e387ed7a53c50762e0adf53c47151ebad3fbb6ee77f0ee9db457af64f6",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
             "context_sha256": "89d13fb41f58625b3ea161f08771b32b18ce6a467e3bf479b5e33133f818da01"
           },
           {
             "path": "src/kernel/store.rs",
-            "start": 179,
-            "end": 197,
-            "sha256": "e814a0383edb7384dcfa8d031784b5dc661e791cc669002be037e6d4faa7fc07",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
-            "context_sha256": "bf2172d7ec82f2ec49759ceb6ff61baf5a2fd54f702fc98b26578d8f3d7d2ba4"
+            "start": 182,
+            "end": 198,
+            "sha256": "2072b2c6edf057f994fedc33e55e3821f2a9d89cba88468978580858868b7da6",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "context_sha256": "5769cc6d8266fed996df124368990b6b4c464f0ecc75a4c676a26c4571b92b04"
           }
         ],
         "type": "relation",
@@ -651,8 +787,8 @@
             "start": 20,
             "end": 21,
             "sha256": "214ea6730a875b58672fcb215528a8eccba2a67e0bcd7cc8b28259c9510eb0e1",
-            "file_sha256": "e568b3b8442c1aec93f1716faed3daafe00cf6c77f29ed223f7970fd74d7915b",
-            "context_sha256": "ec7aa9abb409c5972abc5747528214480244f7366bb7030402f5bcbfe2b02cc3"
+            "file_sha256": "26d38e30f3f097c33c59429351229d065974123ad4982d89fe2c241815e6a141",
+            "context_sha256": "aaf2db38cc68aae1980d6e0a53c4ae1d9b57478f2e25108e14e5176e818afe20"
           }
         ],
         "type": "annotation",
@@ -702,12 +838,11 @@
             "context_sha256": "2ebd6a85b9cc7c39a3f2cbd0f251ea6f373dc8a52ddf26e65646acd0a12de5e5"
           },
           {
-            "path": "map/map.ts",
-            "start": 348,
-            "end": 382,
-            "sha256": "e005103e9457b9e9a3e9237e5e3e906ca198d397a4fc6a87c85c24c196853b2d",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "9047f409f0343c0957fba3595135a834a34211992a701b031702df40fcd580cf"
+            "path": "map/relations.tsx",
+            "start": 104,
+            "end": 148,
+            "sha256": "5bcec1c4e65c9c1a8b1f210ade60fe15087fc174c6cdfe478555275eddbbfc7a",
+            "file_sha256": "14558f9b6865d377fe7afa9390a929bd78b04bc91da63185cce9cd3939f45655"
           },
           {
             "path": "artifacts/tekelili_spec.md",
@@ -732,37 +867,122 @@
             "sha256": "b53d2aaab4107b394824fd1fcbd5c1490117dd06ce68e040e3b6254a81be26d1",
             "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
             "context_sha256": "c78db3d58650e53225b971b2c63fd299071442106b1d6c0b18ea956d24269e0d"
+          },
+          {
+            "path": "map/main.tsx",
+            "start": 13,
+            "end": 32,
+            "sha256": "541a9be4240633ac22dfa0a137e0064a6f4dab3f2cb01d07ce91963d918aeb8d",
+            "file_sha256": "2dc46006621b8c25d7696ce50e870cfd6910a799767eeb13f8c9c3a609564365"
+          },
+          {
+            "path": "map/main.tsx",
+            "start": 53,
+            "end": 67,
+            "sha256": "2f483c71be369533dda45a33bddb6c4aa7cb21e21b318cf74176ac33be4bcade",
+            "file_sha256": "2dc46006621b8c25d7696ce50e870cfd6910a799767eeb13f8c9c3a609564365",
+            "context_sha256": "d14759ef1b1782b33e9b51f26a986ae799eca84f32a700354059921435ba6256"
+          },
+          {
+            "path": "map/preferences.ts",
+            "start": 12,
+            "end": 30,
+            "sha256": "a8267e92b0e43124cc6a485b54ce66cef5bda896bc5ee778f6b18ea1a54048d4",
+            "file_sha256": "5f87cb2121186643b4103556515f8146012c23b8180e73c047c0dfee6ede309e",
+            "context_sha256": "ab7ad0d9ada204aa03eddc625c7a90269573ce1c863d7d4e3aed8d95704375e5"
+          },
+          {
+            "path": "map/tests/semantic.ts",
+            "start": 36,
+            "end": 54,
+            "sha256": "457ad71dd70593dc7aa7809a1bb7ea7f9b7052a93422db9489836fed1461c4dc",
+            "file_sha256": "bafdc5eb38c81054d6a77e79a32d80be2a6b614e5807e75751fcaa79a220dd15",
+            "context_sha256": "95f3d0d8f4310da3c64cd4c4e63d78506c13e9936e95133664017eb38b77632e"
           }
         ],
         "type": "abstraction",
         "name": "Tekelili 概念地图",
-        "description": "浏览器通过同源 HTTP 与本机 Rust 服务读写工作图，SSE 通知修订。全图中实线表示原始关系，虚线表示区域汇总。共享关系可在多处就地显示，按原边 ID 计数。「多处表达」提示其他区域的候选位置，不推断跨区依赖。归属未定时仍能查原边。局部模式按概念展开邻居或追踪路径。临时卡片和汇总不写图。"
+        "description": "「展示与行为分离」约束地图刷新、提交和撤销。点「约束 ×3」查看三条关系及各自的依据。\n\n浏览器通过同源 HTTP 与本机 Rust 服务读写工作图，SSE 通知修订。全图中实线表示原始关系，虚线表示区域汇总。共享关系可在多处就地显示，按原边 ID 计数。「多处表达」提示其他区域的候选位置，不推断跨区依赖。归属未定时仍能查原边。局部模式按概念展开邻居或追踪路径。临时卡片和汇总不写图。Preact 与 Signals 管理索引、工具条、详情和对话框。画布独占 world 和 outside 两棵子树。界面偏好独立于图。"
+      },
+      "map-appearance": {
+        "sources": [
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 378,
+            "end": 382,
+            "sha256": "2f1f5d1bb380ccd2b3c391bd15214926df54dfc1f8578172c8f61db913622968",
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae"
+          },
+          {
+            "path": "map/i18n.ts",
+            "start": 7,
+            "end": 28,
+            "sha256": "c8d092b92dbaea6f4c18655a77537e3447aae2cd0ad209adee923b3d54af4eb8",
+            "file_sha256": "4cc383e8b0c00df8b840c1a9999181590891c12069335c64c3b8b069a65cff5c",
+            "context_sha256": "23118eb7b8535c971ed01a3128c1fd8597a8d1648bd547dff98c4dcf4735ee01"
+          },
+          {
+            "path": "map/messages.ts",
+            "start": 1,
+            "end": 12,
+            "sha256": "613d0beb23b3a0a0e75c50922c787edf2710657b8a966a3e75e209620dbd7fd8",
+            "file_sha256": "0de2281f8d280478c9864c5ad96d1a321e222c5a6c2a1549cc38fd7d6ae739f2"
+          },
+          {
+            "path": "map/map.css",
+            "start": 4,
+            "end": 42,
+            "sha256": "5c08d9e291f18cc4971441a27b65cfcacb5d26354a034adbd5659cc3cc094e90",
+            "file_sha256": "3f8beace1c7d2c189b0310e6c06e42432492e03d97fa604661f68105739d1f8b",
+            "context_sha256": "6b36911c72fa2ab83e2e304208f91d599540249a61d6ea19d8c62635dfafa450"
+          },
+          {
+            "path": "map/map.css",
+            "start": 60,
+            "end": 97,
+            "sha256": "57d127f6d79f98c2877ca4740b5c7b1e71a0a823aba71ebd1b359036c74b5023",
+            "file_sha256": "3f8beace1c7d2c189b0310e6c06e42432492e03d97fa604661f68105739d1f8b",
+            "context_sha256": "2658878190385128831f736818a8275a4f3497721d0cb91c6d7167afe7c4527b"
+          },
+          {
+            "path": "map/tests/languages.ts",
+            "start": 202,
+            "end": 243,
+            "sha256": "ff087445b170e7f6735ec310325b4c941fd38ccd5b8f7ade3ad00cd66fe0072f",
+            "file_sha256": "e66852bb8a583aee13f02cb88c9741c8ef80cc583cb2508632ab31ec5dc2c4c0",
+            "context_sha256": "a2ae310d3266e4b64a85a59fecd35c9e4cc9b033dc460d8cac1ed3935d23cade"
+          }
+        ],
+        "type": "annotation",
+        "target": "map",
+        "content": "语言跟随浏览器或指定简体中文、英文、日文。i18next 使用本地词典，缺少译文时显示英文。主题可选浅色、深色或跟随系统。切换时保留查询和路径，按新译名更新内置谓词的匹配结果。自由谓词和用户原文不翻译，卡片与连线路径保持不动。",
+        "origin": "M4.11 · 项目要求 §7.5 与浏览器切换测试"
       },
       "map-back": {
         "sources": [
           {
-            "path": "map/map.ts",
-            "start": 669,
-            "end": 672,
-            "sha256": "d6c1be4e07e7eb3297a62931bb2acf511e2cd04d56a25b1728cbce2b7c77f5b7",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "f3ecaa2d2c350a996019079acda0667a5fbefb20388195e327b2d492e6430586"
+            "path": "map/canvas.ts",
+            "start": 183,
+            "end": 188,
+            "sha256": "b602d3ffc2e54823d5d77f2b52bdc5799b672679e1f462bb41c06aed0f9527b8",
+            "file_sha256": "7ff3aa9adcfa7d497e679bcdbca371a2adf0f0ad854284b655c7eeefb9e2283a",
+            "context_sha256": "f7607fa558e7b4c06598c2666b82e31af37eafc9deb6b77ca0d31ab2041e08db"
           },
           {
-            "path": "map/map.ts",
-            "start": 1009,
-            "end": 1018,
-            "sha256": "8bdab2fab3959c958a0b238b22794e6f32f8847c1bfa0eb514a41051d2edb6b0",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "14c0527297ce1200b1bacb1e7e326d5cdd5ed5d5d60341e4fb13473cca017e51"
+            "path": "map/canvas.ts",
+            "start": 343,
+            "end": 353,
+            "sha256": "70d63ac2fc642a08a88a7197f91bb78b15c9ec4d498efecc083c7c06da0f7b28",
+            "file_sha256": "7ff3aa9adcfa7d497e679bcdbca371a2adf0f0ad854284b655c7eeefb9e2283a",
+            "context_sha256": "74004a466fd503d8053842a4e14eab9b28b8fd482e1c63d88bb162c8968aee7e"
           },
           {
-            "path": "map/map.ts",
-            "start": 737,
-            "end": 764,
-            "sha256": "d572e8a4befd0f4abd22365d0a4378a1bf20e2736b81a3a842685fa223a005d0",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "cb72eaf4dd32667cfdca4c188ab49e596e07b78f0ca6690ad44a5d2d85517fd9"
+            "path": "map/canvas.ts",
+            "start": 252,
+            "end": 278,
+            "sha256": "2057e47c59e568b42a1cc4e6645381bae96da1cb56e8a53d8ad473ef1543eb1c",
+            "file_sha256": "7ff3aa9adcfa7d497e679bcdbca371a2adf0f0ad854284b655c7eeefb9e2283a",
+            "context_sha256": "f0850374f0497998b2e0d1d951f7c8fc7939029f1b9384878b39f18cc35e1f5c"
           }
         ],
         "type": "annotation",
@@ -770,39 +990,82 @@
         "content": "「回到上一个视野」恢复导航时的镜头、选择和位置，最多保留 32 次。正常修订更新会移除根对象已消失的旧视野。换图后清空导航记录。返回不会改变布局或图修订。",
         "origin": "M4 · 地图导航"
       },
+      "map-commit": {
+        "sources": [
+          {
+            "path": "map/editor.ts",
+            "start": 134,
+            "end": 161,
+            "sha256": "b18d4a0fd5ffe6d858072c29438a902c57b91095314b434a01f8ce44b4d5c797",
+            "file_sha256": "97ca86f065fbf883601bce1dcce82a7fe2d336258235bcc87976e183f2cdea5a",
+            "context_sha256": "7f87b2cb3b4f593889c7dac3c63dfe112452347a92df50360f90b6e8d1263a8a"
+          },
+          {
+            "path": "map/editor.ts",
+            "start": 190,
+            "end": 199,
+            "sha256": "74ccb79ee82989f6d73d6dd4f8ed2cb38ad6d15983f2e76b70719b78a17e56eb",
+            "file_sha256": "97ca86f065fbf883601bce1dcce82a7fe2d336258235bcc87976e183f2cdea5a"
+          },
+          {
+            "path": "map/sync.ts",
+            "start": 140,
+            "end": 168,
+            "sha256": "24090c891b1dd63329df741e1093850e5a4b0612352df14656799d4c4b1b5f70",
+            "file_sha256": "4d99816a1a38b01feb28b3818dc5c92d6232be7c1aceea0074493b0a579dfdbe"
+          },
+          {
+            "path": "map/api.ts",
+            "start": 51,
+            "end": 71,
+            "sha256": "94c90c9c8c1d8f9c3b49999ebe0d4eff79e97033061e879157d262b673014ab4",
+            "file_sha256": "277da6b5ddae96069e436324e4821381fd2d0c45eb856c9e069923fc2543598a"
+          },
+          {
+            "path": "map/tests/rejected.ts",
+            "start": 25,
+            "end": 65,
+            "sha256": "7ce89cc976156ee7475c0ccca796d81f3a2d3064dcc6a2b303761597c58cf14c",
+            "file_sha256": "ce1b09c04b63bd8d88356929ad26acf63a10c7e3287853097adbfc0b53df9f72"
+          }
+        ],
+        "type": "abstraction",
+        "name": "submit 地图提交",
+        "description": "从草稿生成批次，在预览前后和确认时核对基准。原文变动或写锁失败时服务明确拒绝写入，页面保留预览以便复核。失去回执时结果未知，禁止自动重发。"
+      },
       "map-draft": {
         "sources": [
           {
-            "path": "map/map.ts",
-            "start": 85,
-            "end": 95,
-            "sha256": "5f5f27b09b97e8909932c67925e0a6847a21f1f77300d92fb9aefb8c506b4818",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "d646d12d55c9acf231cd3c8711afaada20232e7bfd2e28694a424090d3e4521a"
+            "path": "map/state.ts",
+            "start": 18,
+            "end": 32,
+            "sha256": "5534412e999c22207ca59743fb1655dd0718f3124c76d7fcf0fce7a26bfe8d57",
+            "file_sha256": "d3e97412ef732f27a48d3a1260c956c1e4cfe0a1bfeba9c897a4abaa85f854dd",
+            "context_sha256": "40fd9d648dc2bba5ae77f45a0cd3a71384f1f2e9b62a7245428fd6e4a6f34011"
           },
           {
-            "path": "map/map.ts",
-            "start": 902,
-            "end": 911,
-            "sha256": "3ba6d7fd213bdbc59551a070fcf921b5b8201d2f55d9b0668837447b76c1814b",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "daba91f3df93bce03b5d1ff06e09a79a39b6fadadd29219f294062bb8b70b90c"
+            "path": "map/shell.tsx",
+            "start": 80,
+            "end": 109,
+            "sha256": "936c305abe3051817c826e84df5d3a0e2a87ad068895bffe04b2a5bb6cc1c056",
+            "file_sha256": "1a28bc0ba90d724c972c38aff800296d138e057f603f0becef150368a6f73a93",
+            "context_sha256": "b98e117eaf40383121f962b2e964620753f23c6ba5e189bb4324a35881a77397"
           },
           {
-            "path": "map/map.ts",
-            "start": 1189,
-            "end": 1191,
-            "sha256": "3f8ecd6502d2219a1c0bfb6d231bbd8c0d95f570165cd2f53e7b62ecd109773e",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "a4e0a161250369dc5696a6cb1f306750ab36dbcb717a94b304416dcace4de392"
+            "path": "map/main.tsx",
+            "start": 62,
+            "end": 65,
+            "sha256": "2f7e29969d21073d6685ed20eff8a8f3a0f6c7b8e31309de539bae287feb5925",
+            "file_sha256": "2dc46006621b8c25d7696ce50e870cfd6910a799767eeb13f8c9c3a609564365",
+            "context_sha256": "c915f43ad0600d088eed3460f314cfba3f118dae3284a0b65ccaec776d9064a8"
           },
           {
-            "path": "map/map.ts",
-            "start": 804,
-            "end": 810,
-            "sha256": "f94c76f6c6b474f194ffcb61af9b03c6cbfb68bf179433916b8d60581b16663f",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "bb22707fc4dbe87c81e8874a7d77dae68b819637d34f130fbe21f5825a424c79"
+            "path": "map/canvas.ts",
+            "start": 305,
+            "end": 311,
+            "sha256": "342258d8fb6b0052811b7a6ee9a709e7f37fc26d006fad19f3d89b97bd0a7974",
+            "file_sha256": "7ff3aa9adcfa7d497e679bcdbca371a2adf0f0ad854284b655c7eeefb9e2283a",
+            "context_sha256": "aac12adcdad4143c4cf1e844b7f5b0fbbafec2df17a1f2737d6a8e837ac6f5c6"
           }
         ],
         "type": "annotation",
@@ -814,101 +1077,126 @@
         "sources": [
           {
             "path": "src/server/events.rs",
-            "start": 118,
-            "end": 168,
-            "sha256": "c665a55ecf30212b9a1190056eb2f7bfa8b31371f97d0cfad90446f76cc05fc6",
-            "file_sha256": "db2cfd07324f76a87b8336e1102e47a01d7c13d0298e2d8b853a208cf2e79007",
-            "context_sha256": "ca1651e0b6da7ceb919899a36703e8cea1c133075e9b6dade86c3d0b05cf150a"
+            "start": 120,
+            "end": 165,
+            "sha256": "fc5de2f975b6f8cc9703ee767171d02a9eefac95dcddaf8c9d6e6d0a026e6e26",
+            "file_sha256": "b05888a9d425a9dd73f169ac81315679eae2ff43751cf4eb3966c92b82ba60bf"
           },
           {
             "path": "src/kernel/store.rs",
             "start": 278,
             "end": 288,
             "sha256": "fc8a34419b935aa99b935b636646820a12b7a10d976ca5ffb440654106b66c13",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
             "context_sha256": "1f754bd580e22cf4d20a5b157dc2b5c8be7b190e8ca39586386ffe56121770b9"
           },
           {
-            "path": "map/map.ts",
-            "start": 58,
-            "end": 63,
-            "sha256": "6aee21aae2b2a869c4863029938a1d89690c00e2742ab23d0da5c15ba9260ef7",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "9a64d762468e81a666f4b1f801ad9dbbdfc65e34aab0790574124af34ce829f2"
+            "path": "map/editor.ts",
+            "start": 53,
+            "end": 58,
+            "sha256": "50dcf7d69df93df12a132839d644f09db794db6b3b454c515a5cbfc798ee49be",
+            "file_sha256": "97ca86f065fbf883601bce1dcce82a7fe2d336258235bcc87976e183f2cdea5a",
+            "context_sha256": "12292fafcd962f88a8b48c75cfa7e9312ffd5e130bc607cb0b5431addf4adbe6"
           },
           {
             "path": "map/tests/sync.ts",
-            "start": 96,
+            "start": 95,
             "end": 118,
-            "sha256": "1cbb1542333caf1149bac05d24c5fbaaed5753829953b5ca7758acbbdb566c73",
-            "file_sha256": "ac37b318af941b88e65a07eafb33e164178b3f73feb08d60ad3d0891b59a7f44",
-            "context_sha256": "09ab8da37e8ec6fb9c531ea01d6538d286b1e5caabe6265b2aa7c9815cb9837c"
+            "sha256": "6938b747accf06ad4c803ca0c0644e533b6a2ed16622a92121085c19b1ec5b1a",
+            "file_sha256": "9324ed25633e5abe111afc46495dd16be1c971a535365ef7f3ed980fa06072ae"
           },
           {
             "path": "map/sync.ts",
-            "start": 58,
-            "end": 66,
-            "sha256": "17d8859613f4b3188c5f8a4fce39f42cc0284ca439c0ed50dc3a443182a956e2",
-            "file_sha256": "3cc612feecdc188b5ee05cd51b0416fa5529a0c6ea0f25ba5b888daecad48240",
-            "context_sha256": "b004954265f701a43779945b8bdc91ef62e789dc3526dcc88612c0fdf71bf7bf"
+            "start": 36,
+            "end": 48,
+            "sha256": "b7471658d8fde0e979b573ba2020c8ef35f2dfb9e6b915318935b81d7c501e6e",
+            "file_sha256": "4d99816a1a38b01feb28b3818dc5c92d6232be7c1aceea0074493b0a579dfdbe"
+          },
+          {
+            "path": "map/test_server.py",
+            "start": 201,
+            "end": 230,
+            "sha256": "3b89e84e76d2a3fa51c85bd0fc2034fa5bbd68871b5ce41a2eb2dca90ca15869",
+            "file_sha256": "3d2cc04f43bd0e9d57b6d0439fb1a2d804664262d4c4c82b28b3053ec162ef7b"
+          },
+          {
+            "path": "map/tests/preferences.ts",
+            "start": 137,
+            "end": 156,
+            "sha256": "099308629c58f188f9b403d8082193e3724916d769e62f4450bf4b464ec784f3",
+            "file_sha256": "1cf6105d060da12deb52528bb90c649b632e030f3ab4bcaa2f390888ea0df9b2",
+            "context_sha256": "53cd4a25044ea9b8bf62f7428a714cebec63f2093837ec365cc3a18f547c34fc"
           }
         ],
         "type": "annotation",
         "target": "map-refresh",
-        "content": "CLI 或另一页面写入后，服务重读图，SSE 通知最新修订。拖动、布局草稿和对话框会推迟更新。工作图丢失、同修订换图或倒退时需重新核对。不会自动合并或改写草稿的基准。",
+        "content": "CLI 或另一页面写入后，服务重读图，SSE 通知最新修订。拖动、布局草稿和对话框会推迟自动更新。即使服务重启后端口和修订都没变，旧页面也要核对新实例。保留草稿，禁止用旧基准提交。",
         "origin": "M4 · 工作区读取、写入校验与双客户端复核"
       },
       "map-kernel": {
         "sources": [
           {
             "path": "src/server/api.rs",
-            "start": 29,
-            "end": 46,
-            "sha256": "1244b04dc12ae007e5b4122fd967fd37a2fe8954e91ceab0d28c16eaa9067fe8",
-            "file_sha256": "440b5f6b706feca6498c23fcc76d5f84b93465f02eb38b6bd78343910d0c5d04",
-            "context_sha256": "efdd5d61e39f07584584b895d3466fe7ea144841171bbe49643aab6e16b2702c"
+            "start": 77,
+            "end": 96,
+            "sha256": "732752c933d214e4570fe105173269d1c46383a2523b7c1f478a068674cee547",
+            "file_sha256": "edde49b145aca3291dfc02fc8984088783fd08b6be82581c5bbe29aebfa97644"
           },
           {
             "path": "src/server/api.rs",
-            "start": 63,
-            "end": 79,
-            "sha256": "963f0d2f9166d9d22c9d5207bf48612788f965c217385c8d10b011d71e1b2f08",
-            "file_sha256": "440b5f6b706feca6498c23fcc76d5f84b93465f02eb38b6bd78343910d0c5d04",
-            "context_sha256": "212abbcfcc6d415b9f9bb2aee0e715f4977a993c17cd645fef44b31a616e8f8c"
+            "start": 98,
+            "end": 131,
+            "sha256": "ef3acedeeafc3b14dd5f8dcce7e3ab8f59ad2944016ab132d8d24fdc5136b658",
+            "file_sha256": "edde49b145aca3291dfc02fc8984088783fd08b6be82581c5bbe29aebfa97644"
+          },
+          {
+            "path": "src/server/security.rs",
+            "start": 80,
+            "end": 97,
+            "sha256": "0cbc3d2c833735386b8fd4cdc64a09675563dd6e708ef5c12314a2cbe336be3f",
+            "file_sha256": "4c545dc65391a44517c3ba3fc45507b9116d48cc09afada3656154330502ba76"
           }
         ],
         "type": "relation",
         "from": "map",
         "predicate": "调用",
         "to": "kernel",
-        "description": "地图服务持有 Workspace 和只读快照，直接调用内核。预览和提交分别核验，通知只携带当前修订和工作图状态。"
+        "description": "地图服务持有 Workspace 和只读快照。预览和提交分别核对服务实例及图的代次，再调用内核校验批次。服务重启后，即使图的修订和代次相同，也拒绝旧实例的请求。"
       },
       "map-load": {
         "sources": [
           {
-            "path": "map/map.ts",
-            "start": 737,
-            "end": 764,
-            "sha256": "d572e8a4befd0f4abd22365d0a4378a1bf20e2736b81a3a842685fa223a005d0",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "cb72eaf4dd32667cfdca4c188ab49e596e07b78f0ca6690ad44a5d2d85517fd9"
+            "path": "map/canvas.ts",
+            "start": 252,
+            "end": 278,
+            "sha256": "2057e47c59e568b42a1cc4e6645381bae96da1cb56e8a53d8ad473ef1543eb1c",
+            "file_sha256": "7ff3aa9adcfa7d497e679bcdbca371a2adf0f0ad854284b655c7eeefb9e2283a",
+            "context_sha256": "f0850374f0497998b2e0d1d951f7c8fc7939029f1b9384878b39f18cc35e1f5c"
+          },
+          {
+            "path": "map/canvas.ts",
+            "start": 231,
+            "end": 250,
+            "sha256": "8626c8e81eaa701480effdfa5a806d01f11af5d58ccf6a9ca0c5c15e761d9c65",
+            "file_sha256": "7ff3aa9adcfa7d497e679bcdbca371a2adf0f0ad854284b655c7eeefb9e2283a",
+            "context_sha256": "166984fdedbfd8bc028f5e7d57d8c892dd4329cd9cbc01d0229a3294ee6ef40b"
           }
         ],
         "type": "relation",
         "from": "map",
         "predicate": "加载",
         "to": "map-refresh",
-        "description": "自动刷新替换快照并重新索引。有效的根、层级、镜头、查询和追踪路径继续保留。路径中的关系变化时提示重新选择。"
+        "description": "自动刷新替换快照并重新索引。同一服务和代次内保留仍有效的根、层级、镜头和查询。追踪路径按原边 ID 及相邻节点核对。若根仍有效，仅修改谓词或说明会保留路径。原边消失或不再连接这对节点时会清除路径并提示重选。"
       },
       "map-open-undo": {
         "sources": [
           {
-            "path": "map/map.ts",
-            "start": 912,
-            "end": 921,
-            "sha256": "d663162083abb9cc26f89f64ccfe13656a57fbb615b8761f7188d54e54ca7023",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "44b85b7303d501a372dbc574499e2fc361b236dbacffd0bdc17161980a088759"
+            "path": "map/shell.tsx",
+            "start": 85,
+            "end": 100,
+            "sha256": "dd8d8ba9d1e35be148ed0aed83e91a82860832876dfb13a6696e590029ab6678",
+            "file_sha256": "1a28bc0ba90d724c972c38aff800296d138e057f603f0becef150368a6f73a93",
+            "context_sha256": "5c76848640701c81e40aa2d6cba99dac0c0fd8d46b5e124804f3db9cf7ec34bf"
           }
         ],
         "type": "relation",
@@ -917,109 +1205,178 @@
         "to": "map-undo",
         "description": "布局草稿可本地撤销。已发布的修改按本页回执决定是否允许直接撤销或恢复，其他写入须从最近一次修改查看。"
       },
+      "map-preferences": {
+        "sources": [
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 384,
+            "end": 397,
+            "sha256": "89ee4375bba4548e06dc8e353e444cede2a3ffd3d1c8da66c19133c894b3aa0f",
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae"
+          },
+          {
+            "path": "map/settings.tsx",
+            "start": 55,
+            "end": 115,
+            "sha256": "e407c6d98138df9ab29c78bd4e02253a113120efde9b983cfc6bdfa5568a388b",
+            "file_sha256": "9cb4f5022b4279cee7b1cc4a829721a3eb04a59e2336d5f8b3be61d71a9b5bd2",
+            "context_sha256": "cea8a7a90627ec3a94e5bc0ceb315439adcb92b94447f139379cdf0bedf465c6"
+          },
+          {
+            "path": "map/preferences.ts",
+            "start": 32,
+            "end": 49,
+            "sha256": "0c497cf036e9a00e17b204985a559909c7a21865a69ded60790222627c9ae986",
+            "file_sha256": "5f87cb2121186643b4103556515f8146012c23b8180e73c047c0dfee6ede309e",
+            "context_sha256": "e94dc1d3d8e4e8e6a9d20661078cbfce3f8647f14365158dd0f14033452f9c20"
+          },
+          {
+            "path": "map/test_server.py",
+            "start": 270,
+            "end": 300,
+            "sha256": "4eb1a826870dfa7bccc389e76e37980f15f2b7c1c705f3bfd0d6985b727568cf",
+            "file_sha256": "3d2cc04f43bd0e9d57b6d0439fb1a2d804664262d4c4c82b28b3053ec162ef7b"
+          },
+          {
+            "path": "map/tests/preferences.ts",
+            "start": 106,
+            "end": 135,
+            "sha256": "a61a67568623b8fc4af22774d82daa83b5e3c369b2c622aaba21dec34ef0d8d7",
+            "file_sha256": "1cf6105d060da12deb52528bb90c649b632e030f3ab4bcaa2f390888ea0df9b2",
+            "context_sha256": "2e908402f3323d1563a444c023b24bf6bd2eabaa0033b383fcd7d9bd624b0515"
+          },
+          {
+            "path": "map/tests/preferences.ts",
+            "start": 157,
+            "end": 174,
+            "sha256": "45aa7654df519afb0a8ea4b8047c7e1742eb3f46d289defd9d6a6032e6e52da9",
+            "file_sha256": "1cf6105d060da12deb52528bb90c649b632e030f3ab4bcaa2f390888ea0df9b2",
+            "context_sha256": "c426ae88db7019e94b28e639631bce619ce32a300ae68ca392040d32347541bc"
+          }
+        ],
+        "type": "annotation",
+        "target": "serve",
+        "content": "切换语言或主题后立即在本页生效。服务只改 config.json5 中对应的 ui.language 或 ui.theme，保留其他字段、注释与换行。重置会删键，缺键与显式写入默认值有别。不同端口可以同时更新不同键。同键冲突时保留磁盘原件和本页选择，提示尚未保存，可重新读取偏好。",
+        "origin": "M4.10 · 项目要求 §7.6、JSON5 局部编辑与跨端口测试"
+      },
       "map-preview-window": {
         "sources": [
           {
-            "path": "map/map.ts",
-            "start": 909,
-            "end": 911,
-            "sha256": "d3b0ddcd20107de37f8a9f7c2f843f33f77b520d099527475b9852add21747c2",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "cd9156ce0c2e1743682fd179d934cd22d77868f16541f60986e13b6f3e85975d"
+            "path": "map/editor.ts",
+            "start": 190,
+            "end": 199,
+            "sha256": "74ccb79ee82989f6d73d6dd4f8ed2cb38ad6d15983f2e76b70719b78a17e56eb",
+            "file_sha256": "97ca86f065fbf883601bce1dcce82a7fe2d336258235bcc87976e183f2cdea5a"
           },
           {
-            "path": "map/dialogs.ts",
-            "start": 168,
-            "end": 186,
-            "sha256": "c14b11a353d9cb07fce11fd67b1828613a91a4fad3724e0731868b27db428d10",
-            "file_sha256": "1fcd00bb0415df7a28f4ace8b69d7d119c0150e3f2d0f99675b4cd0d68992f07",
-            "context_sha256": "7874e327ec137035bb60182a14f28e9825b381651d0736a4fd514f1cde0c8fb9"
+            "path": "map/editor.ts",
+            "start": 134,
+            "end": 140,
+            "sha256": "9f90227a93651388ad6ecfa0b0a002d88762e6ffadbadd474229bf42fcbe8983",
+            "file_sha256": "97ca86f065fbf883601bce1dcce82a7fe2d336258235bcc87976e183f2cdea5a",
+            "context_sha256": "b03a35168c69c86bae0cfdc3bf4cfa7bd48f2cbeb6e1878c00453d9a55008216"
           },
           {
-            "path": "map/dialogs.ts",
-            "start": 77,
-            "end": 92,
-            "sha256": "30bddacccf0112167f3ea2bd16a1cf9ef9a0f7062522c43698ce64eb51d05bcc",
-            "file_sha256": "1fcd00bb0415df7a28f4ace8b69d7d119c0150e3f2d0f99675b4cd0d68992f07",
-            "context_sha256": "f87fdb976d7026f09b00c29c3d3f73b7183f0169e30303024f9e3d04caba3221"
+            "path": "map/dialogs.tsx",
+            "start": 271,
+            "end": 288,
+            "sha256": "094ab18c996587989b085d3a443cf8d7f4bb7179a84659ce1d1e3a1faf7973b4",
+            "file_sha256": "a6b8a5d75bbd39d8e402f0e8d63a935f0692d9e4c0046efa0ce5689ec2ca2649",
+            "context_sha256": "904665e8015a00de675bd2c7d666f8554b156e3c4e98581937be4315fae292b6"
           }
         ],
         "type": "annotation",
         "target": "map-undo",
-        "content": "请求预览期间使用模态对话框锁定原批次，回包时检查表单仍在且基准有效。外部修订到达后禁用旧确认。关闭预览不会提交。",
+        "content": "核对时冻结原批次，按 canCommit 核对实例、代次和修订。工作区更新后保留草稿，阻止旧预览提交并提示先复制。关闭预览不写图。",
         "origin": "M4.4 · 布局与编辑预览"
       },
       "map-read-history": {
         "sources": [
           {
             "path": "src/server/api.rs",
-            "start": 29,
-            "end": 46,
-            "sha256": "1244b04dc12ae007e5b4122fd967fd37a2fe8954e91ceab0d28c16eaa9067fe8",
-            "file_sha256": "440b5f6b706feca6498c23fcc76d5f84b93465f02eb38b6bd78343910d0c5d04",
-            "context_sha256": "efdd5d61e39f07584584b895d3466fe7ea144841171bbe49643aab6e16b2702c"
+            "start": 60,
+            "end": 96,
+            "sha256": "e1316406c45e8bb11722ff5b74c358825df19dbbd0c4469151f43e974b0d0476",
+            "file_sha256": "edde49b145aca3291dfc02fc8984088783fd08b6be82581c5bbe29aebfa97644"
+          },
+          {
+            "path": "src/server/api.rs",
+            "start": 157,
+            "end": 202,
+            "sha256": "6da68eda7941bf587e3b83f853d65e413d56bd0ef89e700e1c40d252c619b877",
+            "file_sha256": "edde49b145aca3291dfc02fc8984088783fd08b6be82581c5bbe29aebfa97644",
+            "context_sha256": "7ccdce4a14d2a45df544b745c29ef00cf64e6f1e12dd25bdcfbc9ad6cb36d5a4"
           }
         ],
         "type": "relation",
         "from": "map-refresh",
         "predicate": "查询",
         "to": "history",
-        "description": "服务从同一个只读 Snapshot 取得对象、依据核对及 history。源码在读取时另外核验。"
+        "description": "服务从同一份只读快照取得对象、来源核对结果和历史。checks 用 id 和从 0 起算的 sourceIndex 引用对象里的原始来源，保留候选和状态码。请求源码时另验修订和内容摘要。"
       },
       "map-refresh": {
         "sources": [
           {
             "path": "map/sync.ts",
-            "start": 33,
-            "end": 44,
-            "sha256": "703311b17cb3d1fc0cc3c3d11716f5846f86479e1bd34928deb29df6c8c389d7",
-            "file_sha256": "3cc612feecdc188b5ee05cd51b0416fa5529a0c6ea0f25ba5b888daecad48240",
-            "context_sha256": "bf088359a2062e9be0b5cb593a934728579ff2b74e6bc2bca9ea91fc08d5c41b"
+            "start": 59,
+            "end": 83,
+            "sha256": "61f9a9debaab986f029ac6ff8d4c0e2df9b3e4d86b694f69461091dcf9952519",
+            "file_sha256": "4d99816a1a38b01feb28b3818dc5c92d6232be7c1aceea0074493b0a579dfdbe"
           },
           {
             "path": "map/sync.ts",
-            "start": 79,
-            "end": 97,
-            "sha256": "588f3be3dc182387c6722838156a67d9f4ee84b8db8896af9952b62935d3b983",
-            "file_sha256": "3cc612feecdc188b5ee05cd51b0416fa5529a0c6ea0f25ba5b888daecad48240",
-            "context_sha256": "19d8c6c28f9ad44a88413d3f83dc3507d4b0abf6f8c285e63b48d4edab916ae3"
+            "start": 85,
+            "end": 100,
+            "sha256": "f858cdaf5ca45d4f5dcb25c34fa4f1e6b335544d67cbaf261f078dac79af28dc",
+            "file_sha256": "4d99816a1a38b01feb28b3818dc5c92d6232be7c1aceea0074493b0a579dfdbe"
           },
           {
             "path": "map/sync.ts",
-            "start": 104,
-            "end": 139,
-            "sha256": "617ef33fb7c42521185f0c462b9d0dc84b1c0ead22ec9a7ae7ccbbe9e558dab4",
-            "file_sha256": "3cc612feecdc188b5ee05cd51b0416fa5529a0c6ea0f25ba5b888daecad48240",
-            "context_sha256": "7c54002e6a3eb7a54ee5824ba204d57e657471fcf1af98b04fe272f994cd5db5"
+            "start": 106,
+            "end": 138,
+            "sha256": "58fb04e70ae4cb09213d7f757880a36a89e8ea27d54ae72b4437e34488e2a820",
+            "file_sha256": "4d99816a1a38b01feb28b3818dc5c92d6232be7c1aceea0074493b0a579dfdbe"
           },
           {
             "path": "src/server/events.rs",
             "start": 65,
-            "end": 98,
-            "sha256": "989430b2b765eac898d514c00cda7d7357376e150f68d0093016308666bd5e1e",
-            "file_sha256": "db2cfd07324f76a87b8336e1102e47a01d7c13d0298e2d8b853a208cf2e79007",
-            "context_sha256": "40c6c0d2e15d5fd95bc35b250e9c6f03a9a01361e690e07b3f8318e5f3932cad"
+            "end": 101,
+            "sha256": "05f694dd06585e5c99ce9731c49930195ede67d53bc04456e1ebc2b677320f54",
+            "file_sha256": "b05888a9d425a9dd73f169ac81315679eae2ff43751cf4eb3966c92b82ba60bf"
           },
           {
             "path": "src/server/events.rs",
-            "start": 101,
-            "end": 115,
-            "sha256": "ea1ecdaa88e3c39f0689a72f32d42863983452f7c6b40901f95adfa14e1bf7e6",
-            "file_sha256": "db2cfd07324f76a87b8336e1102e47a01d7c13d0298e2d8b853a208cf2e79007",
-            "context_sha256": "56c5268652b33b0fabfe279d927828124e0a26674886622e23b05938cec62a5d"
+            "start": 103,
+            "end": 118,
+            "sha256": "2a43a4cf61a90c627283e88f51ff830b49db4090dffa640e1ee9b2a9543c86f9",
+            "file_sha256": "b05888a9d425a9dd73f169ac81315679eae2ff43751cf4eb3966c92b82ba60bf"
           },
           {
             "path": "src/server/events.rs",
-            "start": 171,
-            "end": 187,
-            "sha256": "e6e09b057b78f9614572985f31427246a870a3f5b147715e5238b92b16ef7383",
-            "file_sha256": "db2cfd07324f76a87b8336e1102e47a01d7c13d0298e2d8b853a208cf2e79007",
-            "context_sha256": "ad6e1e8bb7dbf28a1cd311e1ef7d107cc247f71c15f298ad0e53812790a299b3"
+            "start": 168,
+            "end": 192,
+            "sha256": "0db353a56e4708370b5a86c658c944d4e5314bab3b7e3ee27d0479413980c4ba",
+            "file_sha256": "b05888a9d425a9dd73f169ac81315679eae2ff43751cf4eb3966c92b82ba60bf"
+          },
+          {
+            "path": "map/api.ts",
+            "start": 73,
+            "end": 78,
+            "sha256": "7217ee1ddef121b77485a07f660a201c20e3fb8bf5e8c14e40752891f998a29e",
+            "file_sha256": "277da6b5ddae96069e436324e4821381fd2d0c45eb856c9e069923fc2543598a"
+          },
+          {
+            "path": "src/server/events.rs",
+            "start": 126,
+            "end": 146,
+            "sha256": "65ae86c249e5d035cc4fda81c0a9d2d6ee7cd7cf94a564a6c8713d8800c60d74",
+            "file_sha256": "b05888a9d425a9dd73f169ac81315679eae2ff43751cf4eb3966c92b82ba60bf",
+            "context_sha256": "5fc4b6d67fa19aca8301ee78cce36ed0b6b65bdf66355e3990d21b37375a9914"
           }
         ],
         "type": "abstraction",
         "name": "LiveMap 地图刷新",
-        "description": "服务监听图所在目录并定时核对文件标识。EventSource 初连、重连和变化时接收修订通知。浏览器按需读取最新完整快照，编辑中的页面保留草稿，手动重读可重新核对。"
+        "description": "服务监听图所在目录并定时核对文件标识，通过 SSE 通知实例、代次、修订和可用状态。同一实例和代次内，修订前进时页面可自动读取新快照。服务重启、同修订换图、修订倒退或图不可读后恢复时须重新核对。编辑中的草稿保留原有基准。"
       },
       "map-save": {
         "sources": [
@@ -1036,32 +1393,32 @@
             "start": 96,
             "end": 106,
             "sha256": "320a6dfa6945fd02c97f194912c4d333ad53fa97f23dccc4278cc5e7372abbc1",
-            "file_sha256": "1440f8b9fe8ba14e740628a4bb0f5aec3559853d4b8604122e407f1b7e5edf5f",
+            "file_sha256": "a4fb90f0e02d2fb3ba451e07c3e7b98e0aa6498a4122499313a80e4961a573e1",
             "context_sha256": "d7d9e85ec8c63cb094377463449e249ff8ea815431e67f175620b9df26243d8f"
           },
           {
             "path": "src/kernel/store.rs",
-            "start": 146,
-            "end": 171,
+            "start": 148,
+            "end": 173,
             "sha256": "29719518e536c1c99b7975a869da19c2f88f10d4d10891fa9eec783dab11fdcc",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
             "context_sha256": "342b2e2ea5021662b5fcf719cfb6e1bef6388f03f8c1234751a2a4f23fbb3a5d"
           },
           {
-            "path": "map/map.ts",
-            "start": 85,
-            "end": 95,
-            "sha256": "5f5f27b09b97e8909932c67925e0a6847a21f1f77300d92fb9aefb8c506b4818",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "d646d12d55c9acf231cd3c8711afaada20232e7bfd2e28694a424090d3e4521a"
+            "path": "map/state.ts",
+            "start": 18,
+            "end": 32,
+            "sha256": "5534412e999c22207ca59743fb1655dd0718f3124c76d7fcf0fce7a26bfe8d57",
+            "file_sha256": "d3e97412ef732f27a48d3a1260c956c1e4cfe0a1bfeba9c897a4abaa85f854dd",
+            "context_sha256": "40fd9d648dc2bba5ae77f45a0cd3a71384f1f2e9b62a7245428fd6e4a6f34011"
           },
           {
-            "path": "map/dialogs.ts",
-            "start": 168,
-            "end": 186,
-            "sha256": "c14b11a353d9cb07fce11fd67b1828613a91a4fad3724e0731868b27db428d10",
-            "file_sha256": "1fcd00bb0415df7a28f4ace8b69d7d119c0150e3f2d0f99675b4cd0d68992f07",
-            "context_sha256": "7874e327ec137035bb60182a14f28e9825b381651d0736a4fd514f1cde0c8fb9"
+            "path": "map/editor.ts",
+            "start": 134,
+            "end": 154,
+            "sha256": "2b1d944bed7acf80a0d4f4015daf6c1a2e1864ee9e05b6a5fcb13d79531760b5",
+            "file_sha256": "97ca86f065fbf883601bce1dcce82a7fe2d336258235bcc87976e183f2cdea5a",
+            "context_sha256": "b7c39ab7cef721ff5d758e3b47e50f64f53a7f696ed45a172b125a81bf8f7bcb"
           }
         ],
         "type": "annotation",
@@ -1072,12 +1429,12 @@
       "map-search": {
         "sources": [
           {
-            "path": "map/map.ts",
-            "start": 149,
-            "end": 197,
-            "sha256": "c304da9350e762db5f004ca8d022cbdd324fd694cb88b219197036cfe88c789e",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "913a438302822a96f944d46efc081f2ae2e8123cd413f9050f415f4e21faec02"
+            "path": "map/search.ts",
+            "start": 7,
+            "end": 37,
+            "sha256": "84d30fe715d0f1eabf93946f1abdfe9df8d22029cfab139f55cc0f63ec47d6ee",
+            "file_sha256": "5a1fdfb3729b672c2a82329a3e91d26dc72c5c9453c181de0004aef3ff549bb1",
+            "context_sha256": "0ef92c607de09eed80528531648ebf33c03b81bd92551bca81a20aeb437d818b"
           },
           {
             "path": "map/layout.ts",
@@ -1088,67 +1445,128 @@
             "context_sha256": "13164cd2267c761b4e6bdbe609b47907cfec2c3b377f16f386999f73a3362342"
           },
           {
-            "path": "map/map.ts",
-            "start": 482,
-            "end": 501,
-            "sha256": "0506b136b3af0db87ce87c83376ebc6ae0ffcaa9f22121fb3f3ebbfb6afdeea5",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "f940e995b538f499d2ac82ff42d7d6012cdef81baeed1cb2a679b55f918417a8"
+            "path": "map/renderer.ts",
+            "start": 181,
+            "end": 200,
+            "sha256": "9a2a43216b7b5c06e21a03947a1c0725456f79445f4506a476ba1b66945ea9bf",
+            "file_sha256": "cc41272b242f8f8508d0e56d91a880b5c7b3a08065d9f15c10f1694d848865d6",
+            "context_sha256": "e2490d50a5c1aa82df0b1d7e1a062de5c02f1445d8ac18edbcfeaeae2814c4ca"
           },
           {
-            "path": "map/map.ts",
-            "start": 436,
-            "end": 459,
-            "sha256": "9504f26e95853e157900d94b7971bdedfb5bd9f9d25da6a466d182effaeaac35",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "1d7b5114ed5125d55395ba16c9818716e549d77576308bc1dd86f42be428e091"
+            "path": "map/renderer.ts",
+            "start": 133,
+            "end": 170,
+            "sha256": "5d9dcacc22523d4fcfa35b2e5dbde2ba9c17c0e2f4786027a26cb6780b9a3cde",
+            "file_sha256": "cc41272b242f8f8508d0e56d91a880b5c7b3a08065d9f15c10f1694d848865d6",
+            "context_sha256": "9c6f277ddf68182fc230d50ad1bc4657821c8b5273d20883062093e5dada2b52"
           },
           {
             "path": "map/labels.ts",
             "start": 30,
-            "end": 56,
-            "sha256": "32879a9787a98dccc25acd3f6e35d12dea6f38cc5046edbe03dea7addae80428",
-            "file_sha256": "42c3bf06c6b3807d526e2def41a11a29c24e61cffc0b1f7fb83e8a31dd8ea831",
-            "context_sha256": "b6f218d1e0ce7a1e5a09a86cbc03c9e1ed0c1485beb27c59d2e9324e7cf710eb"
+            "end": 65,
+            "sha256": "07899fe1a5de6719272068cb509b0240f4ae4dbd5b290b360f1503649424558e",
+            "file_sha256": "4bccadf80c6881b7d36a27737a683a2e9be648a9ebc26532ed92213dd7b553fc",
+            "context_sha256": "a22c3d13de773344fe5901532873e02729f3486f4c71c8df39f6671c310353e6"
           },
           {
-            "path": "map/map.ts",
-            "start": 395,
-            "end": 403,
-            "sha256": "e3e402513c472508a45a94f8eb3c95684aebd59e519af5faeff89f86802f4bde",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "a25cca7787df2d40ca79c709f877f334df0aa7a5485222f2483a6e73e286d706"
+            "path": "map/renderer.ts",
+            "start": 111,
+            "end": 132,
+            "sha256": "4eeeffd277d2b6e611ac3e2b7581903604df75e85fef029f7ebf659749852807",
+            "file_sha256": "cc41272b242f8f8508d0e56d91a880b5c7b3a08065d9f15c10f1694d848865d6",
+            "context_sha256": "efbac6775844ab5608a641916c17fa6c026d5eaf20254ebb54eb34e82462e85e"
+          },
+          {
+            "path": "map/renderer.ts",
+            "start": 39,
+            "end": 69,
+            "sha256": "76fbee9cc1256ab7631f153ecb608d7142db6ee02dadf59439e68104a333c915",
+            "file_sha256": "cc41272b242f8f8508d0e56d91a880b5c7b3a08065d9f15c10f1694d848865d6",
+            "context_sha256": "7aa84e4051040baa1ef6c332cbb35ee7d7a13bb7a32efcdd6352d7081501471d"
+          },
+          {
+            "path": "map/i18n.ts",
+            "start": 51,
+            "end": 59,
+            "sha256": "bced1de36d30cd5011d0355564f2fc9fd0542af45132eadb68305a97781f71ee",
+            "file_sha256": "4cc383e8b0c00df8b840c1a9999181590891c12069335c64c3b8b069a65cff5c"
           }
         ],
         "type": "abstraction",
         "name": "highlights 查询高亮",
-        "description": "搜索概念、关系、备注和依据位置。命中关系时标出两端，备注指向目标。按矩形覆盖把命中提示带到外层，作为临时调查切片。标签沿线避让，汇总预留命中数。两端都在屏外的过路线默认淡化，命中后恢复。清除搜索保留布局和走线。"
+        "description": "搜索概念、关系、备注和依据位置。命中关系时标出两端，备注指向目标。按矩形覆盖把命中提示带到外层，作为临时调查切片。标签沿线避让，汇总预留命中数。两端都在屏外的过路线默认淡化，命中后恢复。清除搜索保留布局和走线。内置谓词可按规范键或当前译名查找。切换语言时保留查询和路线，按本地化后的字宽重新避让。"
+      },
+      "map-submit": {
+        "sources": [
+          {
+            "path": "map/editor.ts",
+            "start": 155,
+            "end": 163,
+            "sha256": "ae00ba2e0ad8729db6a1bbb058219307f763719f80d2108008feeb2abb66a7cf",
+            "file_sha256": "97ca86f065fbf883601bce1dcce82a7fe2d336258235bcc87976e183f2cdea5a",
+            "context_sha256": "eab7f9a305d2bc98545730dd703a2a315519f229e096fa0ffc536f7d73872c76"
+          },
+          {
+            "path": "src/server/api.rs",
+            "start": 98,
+            "end": 131,
+            "sha256": "ef3acedeeafc3b14dd5f8dcce7e3ab8f59ad2944016ab132d8d24fdc5136b658",
+            "file_sha256": "edde49b145aca3291dfc02fc8984088783fd08b6be82581c5bbe29aebfa97644"
+          },
+          {
+            "path": "map/tests/rejected.ts",
+            "start": 25,
+            "end": 64,
+            "sha256": "864ef63d078335281b748c2b35f057c3019cc8aa0f0831178fdf2fe0cd48481d",
+            "file_sha256": "ce1b09c04b63bd8d88356929ad26acf63a10c7e3287853097adbfc0b53df9f72",
+            "context_sha256": "0197fd7885cb4f63d4dc496786038d211077fe11971191d6e9664ef44f518d33"
+          },
+          {
+            "path": "src/server/mod.rs",
+            "start": 63,
+            "end": 74,
+            "sha256": "251069e565eb148fad602e9a10f10eae92682d1e3cbb0d9cdd1a518364b73498",
+            "file_sha256": "85db074613bebdca86ab5846187c072e8eadebca2a7810fc303108b3a533e900"
+          }
+        ],
+        "type": "relation",
+        "from": "map",
+        "predicate": "发起",
+        "to": "map-commit",
+        "description": "用户明确确认后发起写入。服务再次校验批次。预览通过后若源码发生变化，返回 input_changed，原图不变。"
       },
       "map-undo": {
         "sources": [
           {
-            "path": "map/map.ts",
-            "start": 99,
-            "end": 113,
-            "sha256": "23ae30011c93067da20619389228cecd6558b4a54d3380c8de1fea7061675007",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "dedab8b15d8349fb4d8a0f4697f3d380639466f9aefc3fa35e15583a57100ce5"
+            "path": "map/shell.tsx",
+            "start": 43,
+            "end": 51,
+            "sha256": "117ff95675b4c224e7452ac995ae259912a9b8e76a8b71b52c2c242ce1000dce",
+            "file_sha256": "1a28bc0ba90d724c972c38aff800296d138e057f603f0becef150368a6f73a93",
+            "context_sha256": "015be3900e3bd72c0bbe9c3ac9321d0279f86969fe4043e2383f0af6241e9ae7"
           },
           {
-            "path": "map/dialogs.ts",
-            "start": 189,
-            "end": 200,
-            "sha256": "e6c8cfba997805e503692dd6ca4381e01e3268f8d021e78bf8c0a84a78400110",
-            "file_sha256": "1fcd00bb0415df7a28f4ace8b69d7d119c0150e3f2d0f99675b4cd0d68992f07",
-            "context_sha256": "878455bf05651e40f66e95bdfa8949e92c35a735e930e10f6225b3d612fee3f5"
+            "path": "map/dialogs.tsx",
+            "start": 224,
+            "end": 241,
+            "sha256": "058497b9eb9b22c45023b3b945cdb64371f94c90d1c35c800735586db6383a96",
+            "file_sha256": "a6b8a5d75bbd39d8e402f0e8d63a935f0692d9e4c0046efa0ce5689ec2ca2649",
+            "context_sha256": "d338cfa08e09ced6bd0ca180ed7f9f3f21967fcbff6e144449f2815c34449b09"
           },
           {
             "path": "map/sync.ts",
-            "start": 69,
-            "end": 76,
-            "sha256": "959028f990d1dc60133648c28b15e6436cc05eef2ef5127f273f5c95625ac563",
-            "file_sha256": "3cc612feecdc188b5ee05cd51b0416fa5529a0c6ea0f25ba5b888daecad48240",
-            "context_sha256": "f5fcbdb08338e83075152054fb7615d75e647375972e33d833abd2f6bdf031a2"
+            "start": 50,
+            "end": 57,
+            "sha256": "228561464c3a590bb6c4ac7a6f95cd60f02f01629ae4b2bbc40ff01b966997c9",
+            "file_sha256": "4d99816a1a38b01feb28b3818dc5c92d6232be7c1aceea0074493b0a579dfdbe"
+          },
+          {
+            "path": "map/shell.tsx",
+            "start": 91,
+            "end": 100,
+            "sha256": "5d87787205c84aa9654c5bcd121d98360bc233c59c6fd6b5a07988bd641702a1",
+            "file_sha256": "1a28bc0ba90d724c972c38aff800296d138e057f603f0becef150368a6f73a93",
+            "context_sha256": "d40e498a72c0b8746403a6155d8d6dda4e7d50517d1d5e037e345e0d9f4ea330"
           }
         ],
         "type": "abstraction",
@@ -1158,12 +1576,12 @@
       "map-undo-history": {
         "sources": [
           {
-            "path": "map/dialogs.ts",
-            "start": 151,
-            "end": 165,
-            "sha256": "fe6ee82f855d758d46a69f1330c63139290deb08a8463767bca0ba56802c09c9",
-            "file_sha256": "1fcd00bb0415df7a28f4ace8b69d7d119c0150e3f2d0f99675b4cd0d68992f07",
-            "context_sha256": "7414185b4f7ae5008cd5d3d35b9bb848e7052bc0abbbd194f718c466933b50ab"
+            "path": "map/dialogs.tsx",
+            "start": 43,
+            "end": 64,
+            "sha256": "b3658a6c6fa3420f8ad6399c580ab204a2eb405e07584cc309345654c1cfaed6",
+            "file_sha256": "a6b8a5d75bbd39d8e402f0e8d63a935f0692d9e4c0046efa0ce5689ec2ca2649",
+            "context_sha256": "1ef11c65d1152df7113f1a888aee7e29f13ea343c0be37f1c0ab8c017fdf313a"
           }
         ],
         "type": "relation",
@@ -1176,35 +1594,31 @@
         "sources": [
           {
             "path": "map/sync.ts",
-            "start": 69,
-            "end": 76,
-            "sha256": "959028f990d1dc60133648c28b15e6436cc05eef2ef5127f273f5c95625ac563",
-            "file_sha256": "3cc612feecdc188b5ee05cd51b0416fa5529a0c6ea0f25ba5b888daecad48240",
-            "context_sha256": "f5fcbdb08338e83075152054fb7615d75e647375972e33d833abd2f6bdf031a2"
+            "start": 50,
+            "end": 57,
+            "sha256": "228561464c3a590bb6c4ac7a6f95cd60f02f01629ae4b2bbc40ff01b966997c9",
+            "file_sha256": "4d99816a1a38b01feb28b3818dc5c92d6232be7c1aceea0074493b0a579dfdbe"
           },
           {
             "path": "map/sync.ts",
-            "start": 142,
-            "end": 178,
-            "sha256": "f1d02f1c4ff613991e4a0b108f76632f72fa15fa9328e2371107fa3be9597594",
-            "file_sha256": "3cc612feecdc188b5ee05cd51b0416fa5529a0c6ea0f25ba5b888daecad48240",
-            "context_sha256": "f3adc9fba411449ef87237362e16ed9da6be8411584422dd45acc1ac904e2a1d"
-          },
-          {
-            "path": "map/tests/sync.ts",
-            "start": 152,
+            "start": 140,
             "end": 168,
-            "sha256": "1fca590ffa7edcbe8abd125501db6599ad42a9c075c1897f15634e51b61b3370",
-            "file_sha256": "ac37b318af941b88e65a07eafb33e164178b3f73feb08d60ad3d0891b59a7f44",
-            "context_sha256": "906ebe32def8648ec3e5735efaa7540d50109d891f5ba8b0e13c8f2d078b70b3"
+            "sha256": "24090c891b1dd63329df741e1093850e5a4b0612352df14656799d4c4b1b5f70",
+            "file_sha256": "4d99816a1a38b01feb28b3818dc5c92d6232be7c1aceea0074493b0a579dfdbe"
           },
           {
             "path": "map/tests/sync.ts",
-            "start": 171,
+            "start": 151,
+            "end": 168,
+            "sha256": "5811779ed7e1b2ba4ee966fcc86c9abe9b0517d37044046a9a11b931528363b2",
+            "file_sha256": "9324ed25633e5abe111afc46495dd16be1c971a535365ef7f3ed980fa06072ae"
+          },
+          {
+            "path": "map/tests/sync.ts",
+            "start": 170,
             "end": 191,
-            "sha256": "c730e30d2260ceae9ff7d528ffab202be6696aa659e190edd276a822abac82de",
-            "file_sha256": "ac37b318af941b88e65a07eafb33e164178b3f73feb08d60ad3d0891b59a7f44",
-            "context_sha256": "0fc25df5d63d644db38191a75a8cbdd0ad5fd223c1dbb37a28f92a97e85c972e"
+            "sha256": "4e3f4fba686a1a54a30d22a18c3ee532bf19e105a6f1cde9855a1eb94560e40a",
+            "file_sha256": "9324ed25633e5abe111afc46495dd16be1c971a535365ef7f3ed980fa06072ae"
           }
         ],
         "type": "annotation",
@@ -1215,20 +1629,19 @@
       "map-undo-reload": {
         "sources": [
           {
-            "path": "map/dialogs.ts",
-            "start": 189,
-            "end": 200,
-            "sha256": "e6c8cfba997805e503692dd6ca4381e01e3268f8d021e78bf8c0a84a78400110",
-            "file_sha256": "1fcd00bb0415df7a28f4ace8b69d7d119c0150e3f2d0f99675b4cd0d68992f07",
-            "context_sha256": "878455bf05651e40f66e95bdfa8949e92c35a735e930e10f6225b3d612fee3f5"
+            "path": "map/editor.ts",
+            "start": 155,
+            "end": 163,
+            "sha256": "ae00ba2e0ad8729db6a1bbb058219307f763719f80d2108008feeb2abb66a7cf",
+            "file_sha256": "97ca86f065fbf883601bce1dcce82a7fe2d336258235bcc87976e183f2cdea5a",
+            "context_sha256": "eab7f9a305d2bc98545730dd703a2a315519f229e096fa0ffc536f7d73872c76"
           },
           {
             "path": "map/sync.ts",
-            "start": 142,
-            "end": 178,
-            "sha256": "f1d02f1c4ff613991e4a0b108f76632f72fa15fa9328e2371107fa3be9597594",
-            "file_sha256": "3cc612feecdc188b5ee05cd51b0416fa5529a0c6ea0f25ba5b888daecad48240",
-            "context_sha256": "f3adc9fba411449ef87237362e16ed9da6be8411584422dd45acc1ac904e2a1d"
+            "start": 140,
+            "end": 168,
+            "sha256": "24090c891b1dd63329df741e1093850e5a4b0612352df14656799d4c4b1b5f70",
+            "file_sha256": "4d99816a1a38b01feb28b3818dc5c92d6232be7c1aceea0074493b0a579dfdbe"
           }
         ],
         "type": "relation",
@@ -1241,18 +1654,17 @@
         "sources": [
           {
             "path": "src/server/api.rs",
-            "start": 89,
-            "end": 96,
-            "sha256": "dd745394c398771dd8e1e7a2cc6efd6130b3012027cb1fe7c546d681d16f20c6",
-            "file_sha256": "440b5f6b706feca6498c23fcc76d5f84b93465f02eb38b6bd78343910d0c5d04",
-            "context_sha256": "76aa6993ceac390e7d44fafdb63b4dfba08c1205ba939e42dee1ce208a20544e"
+            "start": 139,
+            "end": 147,
+            "sha256": "013d8e3a58e38ce70cad6935f82211798157eaddfb1b6f2d72e7eb6506b5c980",
+            "file_sha256": "edde49b145aca3291dfc02fc8984088783fd08b6be82581c5bbe29aebfa97644"
           },
           {
             "path": "src/kernel/store.rs",
             "start": 254,
             "end": 268,
             "sha256": "7807627135c5f421c1db4535413437a09df2d1884a834d219a4300119ed6ebdc",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
             "context_sha256": "51e6292512491ca3702154b4237b7e227c638431338b86cb4bd9839bcc4ba85b"
           },
           {
@@ -1281,73 +1693,87 @@
             "context_sha256": "f6ff7f4af181601fa1a938c8778db2752a44159891eada3ad47b2b8c87812b54"
           },
           {
-            "path": "map/map.ts",
-            "start": 595,
-            "end": 617,
-            "sha256": "21026d06680fe00fb6ba0945296fe37f32e689cdd9d594e73e6abb3159476cb1",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "4a1cc9ea0e20946a6a6173bff76b3bc71eda898aaafdfe06424d656046d8a056"
+            "path": "map/canvas.ts",
+            "start": 111,
+            "end": 144,
+            "sha256": "bbfc1e94e2e0970f5e30830ce7e8d47ddbe995744cd6593cf845a7bf1721f925",
+            "file_sha256": "7ff3aa9adcfa7d497e679bcdbca371a2adf0f0ad854284b655c7eeefb9e2283a",
+            "context_sha256": "496d98b71a5aae98c3f6c9316e8811ea49abe756eed19d4dc1d25ec280d50099"
           },
           {
-            "path": "map/map.ts",
-            "start": 621,
-            "end": 657,
-            "sha256": "93e264a1a3cb901b7924c9a7ce9a5f72bec40a356dde264b4634706296123e9a",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "c6e604876c0809d080c2925056954903bc26d5820f669f70beda785cc7429518"
+            "path": "map/canvas.ts",
+            "start": 146,
+            "end": 182,
+            "sha256": "8eafc4421c2908ead9346a091dbb77d30729904fae2398389d8717367705c0e6",
+            "file_sha256": "7ff3aa9adcfa7d497e679bcdbca371a2adf0f0ad854284b655c7eeefb9e2283a",
+            "context_sha256": "71f90a99a45ad911443e036aaad5423bf94af093d6a7490a2c4b13d9a389b321"
           },
           {
-            "path": "map/map.ts",
-            "start": 404,
-            "end": 432,
-            "sha256": "8b2be524e94ad1ca67bcaa3b62362b429a2b8422e71c7697efb334482a8305b1",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "84ef7a4fd5cf785007868613ee75bff6a8142f8b21b96f388d11ea3f6254bc95"
+            "path": "map/renderer.ts",
+            "start": 107,
+            "end": 132,
+            "sha256": "3509909498b0529969d20038d32dce6a55fb6a754a84e3307d1ed408be101402",
+            "file_sha256": "cc41272b242f8f8508d0e56d91a880b5c7b3a08065d9f15c10f1694d848865d6",
+            "context_sha256": "938fbcfe9585849a41226c96ba8eed80e965fcf0cea973bf27db4d43d071764a"
           },
           {
             "path": "map/routing.ts",
-            "start": 233,
-            "end": 256,
+            "start": 239,
+            "end": 262,
             "sha256": "73e62e5b858c2e5577894e593c839d1e028ec4a33a74aefb4e7246c6658c15f0",
-            "file_sha256": "6040203881957dd1694275f637dc12b7e43d106b4aafcbe41eb0371fee0d08bf",
+            "file_sha256": "0e0b4717bea6b3d3b66e77b4bc216f91336a959e83aa8812c1038d15c4e5a7cc",
             "context_sha256": "0fde91536807e0b4734a152a749c5294e38eede8120a95c382b1f6edee25a3f5"
           },
           {
             "path": "map/routing.ts",
-            "start": 272,
-            "end": 299,
+            "start": 278,
+            "end": 305,
             "sha256": "6443f6339cf13fbfa0b82c7dd9a06c3237f0b16643878aa8d474c38e45183d72",
-            "file_sha256": "6040203881957dd1694275f637dc12b7e43d106b4aafcbe41eb0371fee0d08bf",
+            "file_sha256": "0e0b4717bea6b3d3b66e77b4bc216f91336a959e83aa8812c1038d15c4e5a7cc",
             "context_sha256": "ece3c62a563e5f39744d31df1d4179fbe830260ec79c08b64e60336506d59c89"
           },
           {
             "path": "map/routing.ts",
-            "start": 304,
-            "end": 350,
+            "start": 310,
+            "end": 356,
             "sha256": "d6d315611c40dfc71294bc12b036cfd3682a67153c29eb570bbfcb205ce56cd1",
-            "file_sha256": "6040203881957dd1694275f637dc12b7e43d106b4aafcbe41eb0371fee0d08bf",
+            "file_sha256": "0e0b4717bea6b3d3b66e77b4bc216f91336a959e83aa8812c1038d15c4e5a7cc",
             "context_sha256": "b45ef156ca071be959d2836ad988c28dce778b291e2d8186aa99a7d9fc9befda"
           },
           {
             "path": "map/labels.ts",
-            "start": 154,
-            "end": 171,
-            "sha256": "874f8a81ba07aff3dcdd9ac41faef2a5674c4bbf1ce5a9de066842dd95e920eb",
-            "file_sha256": "42c3bf06c6b3807d526e2def41a11a29c24e61cffc0b1f7fb83e8a31dd8ea831",
-            "context_sha256": "7d8a62d6152bf78415253d9cadecb5275b161d16daf2042773b4eb7f58bd6b33"
+            "start": 162,
+            "end": 181,
+            "sha256": "0ad75bd12c5180d19339e833d92e07411e333cc42d5ad387d81103a47ec3b387",
+            "file_sha256": "4bccadf80c6881b7d36a27737a683a2e9be648a9ebc26532ed92213dd7b553fc"
           },
           {
-            "path": "map/map.ts",
-            "start": 560,
-            "end": 565,
-            "sha256": "c7552f0b3827b55d6898a7ffdf581fbedd71565f1fe43de6411ff0b3f1fc4974",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "ea3db1e010d54e44a7f30ba02d8b89f8af33ad3ab9d4887286a09f04d9773da8"
+            "path": "map/canvas.ts",
+            "start": 83,
+            "end": 94,
+            "sha256": "5a7208c60229d55d722b561ac423a6a7424271a1e010ace7bd129a9a94811bc3",
+            "file_sha256": "7ff3aa9adcfa7d497e679bcdbca371a2adf0f0ad854284b655c7eeefb9e2283a",
+            "context_sha256": "e10d0f13ceda22d992b7439092e3cf2236bc81b2e725fd09a2ab5abc26676dd8"
+          },
+          {
+            "path": "map/routing.ts",
+            "start": 132,
+            "end": 142,
+            "sha256": "e71606a8f01deebfdcee4defb6ac69f889c09f17de14ff3ab978a48c0585db54",
+            "file_sha256": "0e0b4717bea6b3d3b66e77b4bc216f91336a959e83aa8812c1038d15c4e5a7cc",
+            "context_sha256": "0bb7d672b71d736bce9217e0413cae92d54caa56ab7714e3d26fa5efd6f3f9cb"
+          },
+          {
+            "path": "map/tests/routing.test.ts",
+            "start": 62,
+            "end": 82,
+            "sha256": "d98601e4d50938262e96618796c57da796469ca463324220b6985e3e25aa2659",
+            "file_sha256": "cef9f14e195954744cf2785634db6949081431e9e22d06fa56ddbd9bf48f363a"
           }
         ],
         "type": "abstraction",
         "name": "zoom 语义缩放",
-        "description": "相邻层坐标按 4 倍换算。滚轮保持指针锚点，使用不同的进退阈值。展开后卡片成为区域，边框仍可作为端点。按原边和位置归属保留公共段，从边界向内部扇出。点击共享线段可查原边。遇到新障碍时局部绕行。屏外提示沿边缘避让，可查看原边或定位。常用倍率下线宽和虚线间距按屏幕尺寸保持稳定。"
+        "description": "相邻层坐标按 4 倍换算。滚轮保持指针锚点，使用不同的进退阈值。展开后卡片成为区域，边框仍可作为端点。按原边和位置归属保留公共段，从边界向内部扇出。点击共享线段可查原边。遇到新障碍时局部绕行。屏外提示沿边缘避让，可查看原边或定位。常用倍率下线宽和虚线间距按屏幕尺寸保持稳定。没有并行偏移时，从区域边界直达卡片的曲线垂直于目标边缘，避免箭头在末端回折。"
       },
       "neighbors": {
         "type": "relation",
@@ -1360,11 +1786,11 @@
         "sources": [
           {
             "path": "src/kernel/model.rs",
-            "start": 129,
-            "end": 142,
-            "sha256": "d9e45df11315cfdda54fb6887d90c847c65d7e3c53e5ef6849b1c465bd60ee8a",
-            "file_sha256": "12ab48dce7b5835ef14e75d42828a9a3cf248673b1c39f4b164ad64cd579b3e7",
-            "context_sha256": "ab1449646147e2508a0959e00752d899cb90cc783ffe86b800b5c218816b541c"
+            "start": 121,
+            "end": 140,
+            "sha256": "6e63662907de50d240bf59ae637939a4bdaab31e1d72549171821f4b1aee29a1",
+            "file_sha256": "de18bf956d200343956c232fe67cb5ae54bc23b600c7115663447ced1187899f",
+            "context_sha256": "2048f84500d871c451e42251ff1affd3ccc30ab206809e6cb0bab507b1bbae0b"
           }
         ],
         "type": "relation",
@@ -1376,12 +1802,12 @@
       "note-on-edge": {
         "sources": [
           {
-            "path": "map/map.ts",
-            "start": 222,
-            "end": 229,
-            "sha256": "65903bdba94a21e479e849b3e9129fc8eaeb93066d3d97724aca81f91b85abf7",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "9c03ddf9a889d9ae2f46ca23001bf6167dedd13881db6bec25949823c5a0b9ae"
+            "path": "map/inspector.tsx",
+            "start": 58,
+            "end": 68,
+            "sha256": "35775e9d0641f859c6f2b12fc5af3d945fad44901f9e523f863ec4ff867ef335",
+            "file_sha256": "c6c65f6e528ef2f92dcf4a0926d241e43fe8ae3e1d02148de991978725958a7e",
+            "context_sha256": "d0f5dd1574da3f61d6bfa8c718b9da8e275092c6acd458691e3ead2e6bb79d6b"
           }
         ],
         "type": "relation",
@@ -1394,11 +1820,11 @@
         "sources": [
           {
             "path": "src/kernel/query.rs",
-            "start": 149,
-            "end": 161,
-            "sha256": "ba128637f803512ad617c6800f1f37f21b48ae726b646b3c467dc16c5c1f9895",
-            "file_sha256": "64d9d9fe0b1a872be5b4dd496e04ee215a1fbb581f330807e6364c939a256233",
-            "context_sha256": "2ed79e88253d6c294b8166ba1a90665516965d1314aa02bd6bfbafb7a86866de"
+            "start": 150,
+            "end": 162,
+            "sha256": "fcb766a2ca7c59aa7d29263a37785c5522dbbb4cf5ea967c859d27a06fd097c7",
+            "file_sha256": "c3ddc5a3e82487f1633f1725ba8f32f73b1a5bc734484d5d8139c7d1c62ff2c3",
+            "context_sha256": "19321457b0e2ab19a43a83103faab15cbb9b3d0efe82d21d52dedc3e5acac661"
           }
         ],
         "type": "relation",
@@ -1424,10 +1850,10 @@
           },
           {
             "path": "src/kernel/store.rs",
-            "start": 147,
-            "end": 152,
+            "start": 149,
+            "end": 154,
             "sha256": "b8be0d164fe35f4fe387a0ca2446257a30e0fd4c62495f7204074ec286244fb8",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
             "context_sha256": "541396978f303a9c5fb65bcc61b160a35bd5432014fc43942e304da6de60fffc"
           },
           {
@@ -1435,7 +1861,7 @@
             "start": 479,
             "end": 484,
             "sha256": "862cad148069b1b1d390529b4036e2f88ed4de09fb11f0feefa7faa8eb81f667",
-            "file_sha256": "5f0a1e9466befcc16721417820568ffd02dc6256107988b84f9b0a222b85a494",
+            "file_sha256": "3fc344c987e2d38c5e047234160fb5dd0653fe2d62dfc091ffbba812652bf58e",
             "context_sha256": "9a6b3349ed06bf4a7a6b7858c19a0437565cd77b78bde0366163b3e1d816278d"
           }
         ],
@@ -1458,24 +1884,23 @@
             "start": 36,
             "end": 41,
             "sha256": "0f7a9981efe8c1056e690d68c74f0692fc16769de76eec9da4428cca714c52fc",
-            "file_sha256": "12ab48dce7b5835ef14e75d42828a9a3cf248673b1c39f4b164ad64cd579b3e7",
+            "file_sha256": "de18bf956d200343956c232fe67cb5ae54bc23b600c7115663447ced1187899f",
             "context_sha256": "c4149b6b3a1f68adfa6db2669f23e76582a80c4e01c37772f425193dfbbfd64a"
           },
           {
-            "path": "map/map.ts",
-            "start": 226,
-            "end": 234,
-            "sha256": "b3a56bb6b0d246dee429861b8fae60decbe6d980c4db75ab5b30224247d2aedd",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "80a49bd16d63ce73f0d87c66f5daf45bafd3a67d93e226677766d7ad7ba823f1"
+            "path": "map/state.ts",
+            "start": 60,
+            "end": 72,
+            "sha256": "dd466e2da142bbe4a1325b997c6ce9e04d1f83c44701d869891f05b907aba8a7",
+            "file_sha256": "d3e97412ef732f27a48d3a1260c956c1e4cfe0a1bfeba9c897a4abaa85f854dd"
           },
           {
-            "path": "map/map.ts",
-            "start": 299,
-            "end": 299,
-            "sha256": "2a6f81543f7dfbc7fa8678195e9047de31eddbf3f2324fd346cff9bd0210fd17",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "697ab243f990f51699241f6a9d022c774928e0e8aced9d1b5520fb44333cbae4"
+            "path": "map/inspector.tsx",
+            "start": 260,
+            "end": 272,
+            "sha256": "0ef05fcb407eb6e237ace37022d89c9a1c9f66623a27b714950bd7250d5922ea",
+            "file_sha256": "c6c65f6e528ef2f92dcf4a0926d241e43fe8ae3e1d02148de991978725958a7e",
+            "context_sha256": "891849e964132f154685e56c17d59777be718b0a088707ec2250dfd644097a8d"
           },
           {
             "path": "artifacts/tekelili_spec.md",
@@ -1494,10 +1919,10 @@
         "sources": [
           {
             "path": "src/kernel/model.rs",
-            "start": 150,
-            "end": 167,
+            "start": 142,
+            "end": 159,
             "sha256": "83508daf258153ffc910e24689b43a1344fb09304f5f5ec9de76507df875ceaa",
-            "file_sha256": "12ab48dce7b5835ef14e75d42828a9a3cf248673b1c39f4b164ad64cd579b3e7",
+            "file_sha256": "de18bf956d200343956c232fe67cb5ae54bc23b600c7115663447ced1187899f",
             "context_sha256": "f4caea3281556694034d8a71f44ecac6503e0ae671fa09f0700c98ea34813c50"
           }
         ],
@@ -1506,6 +1931,114 @@
         "predicate": "展示",
         "to": "abstraction",
         "description": "位置的 target 只能指向抽象。删除主位置后若仍有其他位置，须指定新的主位置。"
+      },
+      "policy-refresh": {
+        "sources": [
+          {
+            "path": "map/sync.ts",
+            "start": 36,
+            "end": 57,
+            "sha256": "f87f551768ed2bada87d96726b096b0ab6d2e23ba735e3ce486252514534b9c0",
+            "file_sha256": "4d99816a1a38b01feb28b3818dc5c92d6232be7c1aceea0074493b0a579dfdbe"
+          },
+          {
+            "path": "map/dialogs.tsx",
+            "start": 271,
+            "end": 274,
+            "sha256": "a14c0f5e9c9520bff1ef7276b03088fc179a1976bbb1e5d0aaed28637fa09609",
+            "file_sha256": "a6b8a5d75bbd39d8e402f0e8d63a935f0692d9e4c0046efa0ce5689ec2ca2649",
+            "context_sha256": "cc305c7828d8ad9d58d13a4e1daeb687b4f34af84c065da43d5d523459661386"
+          },
+          {
+            "path": "map/sync.ts",
+            "start": 140,
+            "end": 166,
+            "sha256": "beaa814de7d296cecc48193228173ff120e7aa7d0c256367e910bab36b43536c",
+            "file_sha256": "4d99816a1a38b01feb28b3818dc5c92d6232be7c1aceea0074493b0a579dfdbe"
+          }
+        ],
+        "type": "relation",
+        "from": "display-policy",
+        "predicate": "约束",
+        "to": "map-refresh",
+        "description": "LiveMap 根据连接和读写状态、当前快照与最新通知之间的差异生成 issue。界面用 issue.code 和修订号显示提示，按 stale 决定是否提醒复制草稿。成功写入的回执用于更新已知修订和判断本页操作资格。"
+      },
+      "policy-submit": {
+        "sources": [
+          {
+            "path": "map/editor.ts",
+            "start": 59,
+            "end": 76,
+            "sha256": "4e4920f0a03de637e5ad0c46954b5b8fc791dba791192b7a1476a4f47b9fbeba",
+            "file_sha256": "97ca86f065fbf883601bce1dcce82a7fe2d336258235bcc87976e183f2cdea5a"
+          },
+          {
+            "path": "map/editor.ts",
+            "start": 195,
+            "end": 199,
+            "sha256": "43217267865208aa3ac174f77e9a7cde30258885258396599f248bcaeebdf210",
+            "file_sha256": "97ca86f065fbf883601bce1dcce82a7fe2d336258235bcc87976e183f2cdea5a"
+          },
+          {
+            "path": "map/dialogs.tsx",
+            "start": 255,
+            "end": 261,
+            "sha256": "38a6a8984623460d4367aa7b1edf7312a6fd977ccdbeaf1a300c9231003287a5",
+            "file_sha256": "a6b8a5d75bbd39d8e402f0e8d63a935f0692d9e4c0046efa0ce5689ec2ca2649"
+          },
+          {
+            "path": "map/dialogs.tsx",
+            "start": 278,
+            "end": 286,
+            "sha256": "6a44511ae3651cf2c86c8a34bec0181a01270adc59344600a1578f462c846300",
+            "file_sha256": "a6b8a5d75bbd39d8e402f0e8d63a935f0692d9e4c0046efa0ce5689ec2ca2649",
+            "context_sha256": "b4e02875107af575fe9123b6cb7035eed2f0f1ce8ef8c7d1fdc224e45b5092b8"
+          },
+          {
+            "path": "map/tests/languages.ts",
+            "start": 119,
+            "end": 161,
+            "sha256": "ed6f47434ff92906cf98c23c25cd29d7d6f10e8f4072eb6b2ce08e6867357879",
+            "file_sha256": "e66852bb8a583aee13f02cb88c9741c8ef80cc583cb2508632ab31ec5dc2c4c0"
+          }
+        ],
+        "type": "relation",
+        "from": "display-policy",
+        "predicate": "约束",
+        "to": "map-commit",
+        "description": "表单按钮和提交处理共用 canSubmit。旧预览、回车和直接派发表单事件都需经过同一判断。"
+      },
+      "policy-undo": {
+        "sources": [
+          {
+            "path": "map/sync.ts",
+            "start": 50,
+            "end": 57,
+            "sha256": "228561464c3a590bb6c4ac7a6f95cd60f02f01629ae4b2bbc40ff01b966997c9",
+            "file_sha256": "4d99816a1a38b01feb28b3818dc5c92d6232be7c1aceea0074493b0a579dfdbe"
+          },
+          {
+            "path": "map/editor.ts",
+            "start": 112,
+            "end": 116,
+            "sha256": "4017b9fd9c7c2fe80c7bce9e29ebbded0b34541d57175a5cb3001d9cfe4c33af",
+            "file_sha256": "97ca86f065fbf883601bce1dcce82a7fe2d336258235bcc87976e183f2cdea5a",
+            "context_sha256": "674bc59be5c629a1811583c7935b1351f58569713f4d6a11fde51a4db336530b"
+          },
+          {
+            "path": "map/tests/languages.ts",
+            "start": 164,
+            "end": 178,
+            "sha256": "1f54c4e85fed2d5297cad9768c4375d93f17dd4abc7468a28a5abd62b11e390d",
+            "file_sha256": "e66852bb8a583aee13f02cb88c9741c8ef80cc583cb2508632ab31ec5dc2c4c0",
+            "context_sha256": "7ad1cc9de48eaf650193a123f6d58f240352ced5f93b8eb5832d9f9ed0ea8b47"
+          }
+        ],
+        "type": "relation",
+        "from": "display-policy",
+        "predicate": "约束",
+        "to": "map-undo",
+        "description": "ownEdit 核对本页写入回执与当前实例、代次和修订。外部写入或断线后不能从成功提示推断撤销资格。"
       },
       "pos-abstraction": {
         "type": "placement",
@@ -1619,6 +2152,20 @@
         ],
         "primary": true
       },
+      "pos-display-policy": {
+        "type": "placement",
+        "target": "display-policy",
+        "level": 0,
+        "center": [
+          0.0,
+          -332.0
+        ],
+        "size": [
+          238.0,
+          86.0
+        ],
+        "primary": true
+      },
       "pos-edit": {
         "type": "placement",
         "target": "edit",
@@ -1728,6 +2275,20 @@
         "size": [
           242.0,
           164.0
+        ],
+        "primary": true
+      },
+      "pos-map-commit": {
+        "type": "placement",
+        "target": "map-commit",
+        "level": 1,
+        "center": [
+          155.0,
+          -818.0
+        ],
+        "size": [
+          198.0,
+          86.0
         ],
         "primary": true
       },
@@ -1947,9 +2508,9 @@
             "path": "src/kernel/store.rs",
             "start": 307,
             "end": 312,
-            "sha256": "76eab3f4bd0429868ed99fd26af01dd4a3bdc45505b1e3ef473acfed036b8344",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
-            "context_sha256": "4ce836e48a685f2d7c41cb57f86aa749d48d1173451af1255233a0b7c2dce29f"
+            "sha256": "6cea938952d1d97e4088be46cd519df4f93b6dcb3f855ee7def09cd0f4a84aa2",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "context_sha256": "a4c9a08e29cf7a0a2ed182a2f9d703823c172b00886f08d49ce5c5c039770d01"
           }
         ],
         "type": "relation",
@@ -1969,11 +2530,10 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 313,
-            "end": 317,
-            "sha256": "06be93569d606f0fb6564645bb4e6f56cb8bb89b0a7884dccd3b89ff05f91f07",
-            "file_sha256": "f77083004f7e556c09da1059676533d7cc8868c936f0ff224bcf368117e9a498",
-            "context_sha256": "1513a34e563a6c8c66cee614401b21cd4dfdfd5ef90ac197884e87159ecdb3f7"
+            "start": 423,
+            "end": 429,
+            "sha256": "01d5bbf798fe80950c531bc3f6d0d360f97d658bdbd6988bd12a79feecc4408d",
+            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6"
           }
         ],
         "type": "relation",
@@ -1986,26 +2546,25 @@
         "sources": [
           {
             "path": "src/kernel/store.rs",
-            "start": 189,
-            "end": 190,
-            "sha256": "70ca2309335aa88774a187b5233b60bb68fade1ddbab442220f79cb19b3cddcc",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
-            "context_sha256": "d6a09a8ef448df88091bf0eec4cf6615d16e522610c0dbd76507f4e64b61bda2"
+            "start": 253,
+            "end": 268,
+            "sha256": "4f6f69e267333168d8489690c7fb1648e8371ee25841b0ea4f8fd7003a2a4ff5",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467"
           },
           {
             "path": "src/kernel/store.rs",
-            "start": 179,
-            "end": 197,
-            "sha256": "e814a0383edb7384dcfa8d031784b5dc661e791cc669002be037e6d4faa7fc07",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
-            "context_sha256": "bf2172d7ec82f2ec49759ceb6ff61baf5a2fd54f702fc98b26578d8f3d7d2ba4"
+            "start": 182,
+            "end": 198,
+            "sha256": "2072b2c6edf057f994fedc33e55e3821f2a9d89cba88468978580858868b7da6",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "context_sha256": "5769cc6d8266fed996df124368990b6b4c464f0ecc75a4c676a26c4571b92b04"
           },
           {
             "path": "src/kernel/store.rs",
             "start": 221,
             "end": 225,
             "sha256": "e3a6aefa8254d2eb833c1d57ce564c6b9eb67cefdb3c1dba490e557a3d6c76c3",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
             "context_sha256": "a0e2932cfd777d8dd5ae20bb21785e66815e71a5ca44a5e133213f6e55f3b98a"
           }
         ],
@@ -2017,10 +2576,9 @@
         "sources": [
           {
             "path": "README.md",
-            "start": 157,
-            "sha256": "816ddaa81709650bd5b8f0b05aee17b2f8971bb29529da65779f3fe93dbcdea3",
-            "file_sha256": "ab796e86b89347fc94fc380208064faa5fd32507d255181495cf25639b5ac5f4",
-            "context_sha256": "8020f3f3fa649c4c85bf04b069383e256c3c46343461241b059a6c331eb124ce"
+            "start": 139,
+            "sha256": "d55c2c5e92debb2e9027acd8a882e79e152d2eea59397becbb7dd8baaeb5c334",
+            "file_sha256": "a85fc2ab16b296b4168b361cb009ff5b86f01f51e354e497803bca4298fcdb17"
           }
         ],
         "type": "annotation",
@@ -2042,7 +2600,7 @@
             "start": 229,
             "end": 234,
             "sha256": "bbdacc23d48546aacc8d4c5ba635f3111818c27294f06a74b904ec8b883696f0",
-            "file_sha256": "5f0a1e9466befcc16721417820568ffd02dc6256107988b84f9b0a222b85a494",
+            "file_sha256": "3fc344c987e2d38c5e047234160fb5dd0653fe2d62dfc091ffbba812652bf58e",
             "context_sha256": "1aafa003bf99bd6dcefd2c3602f95172324d0b059cbe1cf95ba36f4a44fae8bc"
           },
           {
@@ -2050,7 +2608,7 @@
             "start": 457,
             "end": 459,
             "sha256": "3140eff4909e7a8552cd73bd53b815a87ce2f141e3a2486bed8d550a8b90d1dd",
-            "file_sha256": "5f0a1e9466befcc16721417820568ffd02dc6256107988b84f9b0a222b85a494",
+            "file_sha256": "3fc344c987e2d38c5e047234160fb5dd0653fe2d62dfc091ffbba812652bf58e",
             "context_sha256": "5af179460037a56e4f59a75822fd82814cd8b8315157dd449502853dc1fe2651"
           }
         ],
@@ -2073,17 +2631,16 @@
             "path": "src/kernel/model.rs",
             "start": 21,
             "end": 27,
-            "sha256": "b8051fa92a484234f040afd77e6d734e11f20d5c4c75b87881f8e27f00c05b77",
-            "file_sha256": "12ab48dce7b5835ef14e75d42828a9a3cf248673b1c39f4b164ad64cd579b3e7",
+            "sha256": "9ecbcfac09e36b26ab23d44c1bd160ce01011eba8747d4b41e4e844b9514fb06",
+            "file_sha256": "de18bf956d200343956c232fe67cb5ae54bc23b600c7115663447ced1187899f",
             "context_sha256": "112f4823761b89532295fab902748ecda411376cd032c607f26032f5e44ac1b8"
           },
           {
-            "path": "map/map.ts",
-            "start": 277,
-            "end": 286,
-            "sha256": "c441ec67ddc7f2cfd08eb3c756e3518b858071d4f73af9261b390c2e7e77c9bf",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "3f6c772c11c3918ccab61ceb9255b45c217f8992dbf6417df599e1c06c4b4f7d"
+            "path": "map/inspector.tsx",
+            "start": 30,
+            "end": 56,
+            "sha256": "31608f3df256199cb34e99cee7cf144d478798db58698dd6a5cf7430d5b11c0b",
+            "file_sha256": "c6c65f6e528ef2f92dcf4a0926d241e43fe8ae3e1d02148de991978725958a7e"
           },
           {
             "path": "artifacts/tekelili_spec.md",
@@ -2092,21 +2649,59 @@
             "sha256": "7a04dd10b164488058d3216cfcf09b06252067f61028570fde793b6ba36b869e",
             "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
             "context_sha256": "71c46c0065d3fbe7896e4f01bb41ef02e06fde5b5850cde737a211e87a41138c"
+          },
+          {
+            "path": "src/kernel/predicate.rs",
+            "start": 7,
+            "end": 38,
+            "sha256": "619267c3840c18676bee3bb03df20a101a8a63737c98202afe9835d143684fd6",
+            "file_sha256": "5d5c7f33595b410b5277a151ba05ddf3f360fd99ec66fc9a36bf520b68fdadee",
+            "context_sha256": "29ada82b20f48ee0d19a6b773a904592c70018552e4e141ccd43cbaeedc3f7b6"
+          },
+          {
+            "path": "src/kernel/predicate.rs",
+            "start": 60,
+            "end": 100,
+            "sha256": "d615959a99d8e10b51ab5bfd646d9fa45887cb6e639a7fb02347001031d79536",
+            "file_sha256": "5d5c7f33595b410b5277a151ba05ddf3f360fd99ec66fc9a36bf520b68fdadee",
+            "context_sha256": "3449f4a16f2cceee7adf9c5abb3429c15e38342c1db94a2aa855edead7ca2a13"
+          },
+          {
+            "path": "map/inspector.tsx",
+            "start": 161,
+            "end": 191,
+            "sha256": "9a3477475436b292a58b9e879896f5cb9dccde0e8d5ae37c5ed467e55eb5108e",
+            "file_sha256": "c6c65f6e528ef2f92dcf4a0926d241e43fe8ae3e1d02148de991978725958a7e",
+            "context_sha256": "5f6b22938e76838456dc00daab02b2a8b1339ea64f3d6fae1d3202ab9f9886bd"
+          },
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 303,
+            "end": 323,
+            "sha256": "8549b59f00d4f9b99312cda958398b09bb5d61c47655f5e6466f0fc95111acfa",
+            "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae"
+          },
+          {
+            "path": "map/tests/projection.test.ts",
+            "start": 10,
+            "end": 29,
+            "sha256": "0c7227ba5064108242adbb71de8ee61bf03137e65c29731ac1f472bfa751e504",
+            "file_sha256": "a064a663ec880ece306f2601ad1f0d8bc83645cacce3e006daf387bd01b5a834"
           }
         ],
         "type": "abstraction",
         "name": "Relation 关系",
-        "description": "从一个抽象指向另一个抽象，带谓词和自己的 ID。位置只用于表达。某次使用有独立条件或副作用时，可另建抽象。例子是 restore，读作 write 执行 undo。点箭头上的「执行」可以查看详情。"
+        "description": "从一个抽象指向另一个抽象，带谓词和自己的 ID。位置只用于表达。某次使用有独立条件或副作用时，可另建抽象。例子是 restore，读作 write 执行 undo。点箭头上的「执行」可以查看详情。JSON 中以标识符紧接半角冒号开头的谓词使用保留语法。tkll:contains 表示内置归属，「包含」是自由文本。text:tkll:contains 只去掉一层 text:，保留字面值。汇总和精确筛选区分三者。"
       },
       "relation-ends": {
         "sources": [
           {
             "path": "src/kernel/model.rs",
-            "start": 109,
-            "end": 123,
-            "sha256": "60fcd59a1c73288e8b1c489a5ff5d548516044fa8eaf6616cd8f9f29a955d32e",
-            "file_sha256": "12ab48dce7b5835ef14e75d42828a9a3cf248673b1c39f4b164ad64cd579b3e7",
-            "context_sha256": "29a1670fdf175f4c03ca137aa3fc668d26f6b04b5d51c79140730737e3e20cb9"
+            "start": 104,
+            "end": 119,
+            "sha256": "ccfb9299739ceed3f84c208f04aabe86222fec84d17951bdc28241c5d01cbefa",
+            "file_sha256": "de18bf956d200343956c232fe67cb5ae54bc23b600c7115663447ced1187899f",
+            "context_sha256": "a875f9e6f4bb9e92bc0a38840e54b2930142af3583f53937dec8e06e4e2ca168"
           }
         ],
         "type": "relation",
@@ -2132,16 +2727,16 @@
           },
           {
             "path": ".agents/skills/tekelili/SKILL.md",
-            "start": 33,
-            "end": 35,
+            "start": 57,
+            "end": 59,
             "sha256": "563f50da3face1e31525a547ab90724c3b7548cacf4bb9001a71c94ebdfde152",
-            "file_sha256": "e568b3b8442c1aec93f1716faed3daafe00cf6c77f29ed223f7970fd74d7915b",
+            "file_sha256": "26d38e30f3f097c33c59429351229d065974123ad4982d89fe2c241815e6a141",
             "context_sha256": "53fccdb81d1d81ab7bfa0b1eb4c323dba5f3537e14d591b722e51bbe869f594d"
           }
         ],
         "type": "annotation",
         "target": "source",
-        "content": "旧引用仍可读，摘要无法复原历史原文。status --candidates 只给同文件唯一精确候选。复查归属与判断后，在同一修订按 sourceIndex 核对并替换原引用，用普通 update 预览、提交。缺上下文、多解、改写或移文件时保留原引用，查证后用 anchor 手工重绑。",
+        "content": "摘要无法复原历史原文。用 tkll --json status ID --candidates 查看同文件中的唯一精确候选。复查归属和判断后，在同一修订按 sourceIndex 核对并替换原引用，用 update 预览、提交。缺上下文、多解、改写或移文件时保留原引用，查证后用 anchor 手工重绑。",
         "origin": "项目要求 §3.4、§4.4"
       },
       "report": {
@@ -2149,17 +2744,25 @@
           {
             "path": "src/kernel/query.rs",
             "start": 50,
-            "end": 61,
-            "sha256": "c1bf1cbe3f26154a93701eddd7d139808240970dfebaf09eedd91388f2b0da88",
-            "file_sha256": "64d9d9fe0b1a872be5b4dd496e04ee215a1fbb581f330807e6364c939a256233",
-            "context_sha256": "6a7bb7942afc65ab18b072dcee9ba98deb245d18802a50a8cef6f847f342fdef"
+            "end": 65,
+            "sha256": "b78bfd3428e5f44db3cad23688964151aed1fec0a1d36ca863e5fc86e2970273",
+            "file_sha256": "c3ddc5a3e82487f1633f1725ba8f32f73b1a5bc734484d5d8139c7d1c62ff2c3",
+            "context_sha256": "2b4f1d5234505af15263f8ce32b70e191d2b81a7e8eaef37e5ab6609bb507c38"
+          },
+          {
+            "path": "src/cli/output.rs",
+            "start": 120,
+            "end": 166,
+            "sha256": "1f7e29f4def3763c011ee1ccadfefb20f8a92539334fbe2e6497d0934fb7c5e8",
+            "file_sha256": "d561c1ed933a95d20d5e5e4417a924b8abdc85b62e5d472a6f978fc2a0df61ff",
+            "context_sha256": "02d779a5754837de3aec56f4679329a98f6008fe30f55bf593a625760de7cdca"
           }
         ],
         "type": "relation",
         "from": "status",
         "predicate": "调用",
         "to": "inspect",
-        "description": "status 逐条调用 inspect，附对象 ID。--candidates 同时给出原引用和从 0 起算的 sourceIndex，单处失败不打断其余检查。"
+        "description": "status 按文件检查登记的来源，再按对象和原顺序报告。用 tkll --json status ID --candidates 取得原引用和从 0 起算的 sourceIndex。单处失配不打断其余检查。"
       },
       "restore": {
         "type": "relation",
@@ -2172,10 +2775,10 @@
         "sources": [
           {
             "path": "src/kernel/query.rs",
-            "start": 69,
-            "end": 91,
+            "start": 70,
+            "end": 92,
             "sha256": "d96e42e6fff36e37703557b40476327a01537822e7769e0f9cd1e3c79a1905af",
-            "file_sha256": "64d9d9fe0b1a872be5b4dd496e04ee215a1fbb581f330807e6364c939a256233",
+            "file_sha256": "c3ddc5a3e82487f1633f1725ba8f32f73b1a5bc734484d5d8139c7d1c62ff2c3",
             "context_sha256": "239d57adae59c97e7d797acca6c8d9039c0993597aa1b30b531da1ac8f7cbc0c"
           }
         ],
@@ -2187,18 +2790,26 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 242,
-            "end": 249,
-            "sha256": "88f523d8bb4dc8709c0037831c24c5726f4ac8b641bc45389da5770d78757924",
-            "file_sha256": "f77083004f7e556c09da1059676533d7cc8868c936f0ff224bcf368117e9a498",
-            "context_sha256": "d3f2bbf23192b8f9db82c73f9ed140f8092a8227340844d725888ae365ded29d"
+            "start": 337,
+            "end": 345,
+            "sha256": "7981e4e0830d75f8a5ce1a94f27950638ce2ab9a89ddc00dfa515a8f35c3a541",
+            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "context_sha256": "ec538e07ab1ac706d37a0c020120a7b151e38286f2755c233a563d0ceb38052a"
+          },
+          {
+            "path": "src/kernel/source.rs",
+            "start": 93,
+            "end": 135,
+            "sha256": "925819ae458a9853511c990a1def96bfc9a3f23581317f7ec1431a989ac1e3a6",
+            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "context_sha256": "ebfeb2e480423775a144e31bc78deb59960733fed3279c604246b3317dcbd468"
           }
         ],
         "type": "relation",
         "from": "inspect",
         "predicate": "调用",
         "to": "digest",
-        "description": "inspect 读取一次文件，调用 capture_bytes 取样，查候选时复用同一份字节。"
+        "description": "一次检查按路径分组。同文件的引用共享字节、整文件摘要和按需拆分的行，逐处用 capture_view 核对。预览和提交各自重读。"
       },
       "scope": {
         "type": "relation",
@@ -2211,11 +2822,10 @@
         "sources": [
           {
             "path": "README.md",
-            "start": 3,
-            "end": 5,
-            "sha256": "c2a9f911e79e7e16b16851344af9659bc52634c0c4159ec54319a8512ad189c4",
-            "file_sha256": "ab796e86b89347fc94fc380208064faa5fd32507d255181495cf25639b5ac5f4",
-            "context_sha256": "df9e88a405d9c461a79d0eb456a64ecc85b19406109bf7bbe9cde4a8dfee9766"
+            "start": 26,
+            "sha256": "682973fe1762d265c76be5440a0c9b9fa90e0986146816c9dc12d5d508d5b0af",
+            "file_sha256": "a85fc2ab16b296b4168b361cb009ff5b86f01f51e354e497803bca4298fcdb17",
+            "context_sha256": "b3fd48bacc78c3b2f4e209d74c811666a2f6f30f0f85fd5926cddcc6cad03af9"
           },
           {
             "path": "artifacts/tekelili_spec.md",
@@ -2224,11 +2834,24 @@
             "sha256": "3e1963c740ed5d79395c1fb489eaff5ed1fa7e3019ba73a14a2e908cdb1fbffb",
             "file_sha256": "4e384fc1d29f1efb3b93fa7fde4078a351e604a858dd156ebdfab46f305584ae",
             "context_sha256": "b4d406ac424a2f26f3893306266ca4abf948af188a216bd4cd1a61dd8991f8bd"
+          },
+          {
+            "path": "README.md",
+            "start": 116,
+            "sha256": "697300b415eb77e621e73c246faaad0a4b574e1997a8b3f8206ed2c89ce76b10",
+            "file_sha256": "a85fc2ab16b296b4168b361cb009ff5b86f01f51e354e497803bca4298fcdb17"
+          },
+          {
+            "path": ".agents/skills/tekelili/SKILL.md",
+            "start": 23,
+            "end": 45,
+            "sha256": "42877c0cf5055da26ba7fe4ff78bf0044569a03f4b40b4e3d15730391a0e2fce",
+            "file_sha256": "26d38e30f3f097c33c59429351229d065974123ad4982d89fe2c241815e6a141"
           }
         ],
         "type": "annotation",
         "target": "cli",
-        "content": "0.0.1 把独立 CLI 和本机浏览器地图放进同一个程序。内核共用，地图服务仅在 tkll serve 运行期间常驻。M5 再做真人交接。",
+        "content": "0.0.1 的独立 CLI 和本机浏览器地图共用内核。地图服务仅在 tkll serve 运行期间常驻。配套 Skill 提供五个独立练习，覆盖字段迁移、决策更新、引用修复、任务状态和译文依赖。M5 再做真人交接。",
         "origin": "README 与项目要求 §9"
       },
       "serve": {
@@ -2238,25 +2861,69 @@
             "start": 17,
             "end": 17,
             "sha256": "2cb922fa568119bc582244ea5089c74956f66d5562feeba15caa7c753583b180",
-            "file_sha256": "d4b30a4f00785198bfe28249b66924bfc762f469ef8c3f06ff389fb337dd1d41",
+            "file_sha256": "b6c36d873249280eacf3552976772b88ba44797eacffc03047b7f753369d39e8",
             "context_sha256": "cd469bb98a5610cc02d8811cd95b8160308417a1074ac9bebcf4611ea39cd2f3"
           },
           {
             "path": "src/server/mod.rs",
-            "start": 65,
-            "end": 94,
-            "sha256": "ed6af3d9658ac6de74995ab777af2198ac4fd4944d90c13f844ad3697635307b",
-            "file_sha256": "a9451571cb710ec83dc2675853799d7912c11a6f439b3af63cfb88e586b6931a",
-            "context_sha256": "14ce92cae51949df7057a6962f64035d545d60afa1141d2d4763e4ebd77847cd"
+            "start": 94,
+            "end": 126,
+            "sha256": "0dcefddcff26d35b0628547ebddade1fe2012ba51e7176a1b7845b42a30ac6e2",
+            "file_sha256": "85db074613bebdca86ab5846187c072e8eadebca2a7810fc303108b3a533e900",
+            "context_sha256": "d1c42e894c731fd43339c602875cfa520cc496dd5743d727640b2d266b82a94a"
+          },
+          {
+            "path": "src/server/api.rs",
+            "start": 36,
+            "end": 58,
+            "sha256": "06e74f349d3b5c58e50520244c893b6f39604380cb32a8eaa8575e9bfdf62be5",
+            "file_sha256": "edde49b145aca3291dfc02fc8984088783fd08b6be82581c5bbe29aebfa97644"
+          },
+          {
+            "path": "src/preferences/mod.rs",
+            "start": 66,
+            "end": 90,
+            "sha256": "0d075ab06a89956a193f5ad842915f270fb54e87d16aae727a8fcbd5e167fc0e",
+            "file_sha256": "914610d21238e42f4306532fe618a10087b3401de87abef38e02b59e345b56a5"
+          },
+          {
+            "path": "src/preferences/mod.rs",
+            "start": 107,
+            "end": 145,
+            "sha256": "60dbedc865fd8f40144053266afcc6309a77a6b1a16953bbcc61c13b3fc8d3d9",
+            "file_sha256": "914610d21238e42f4306532fe618a10087b3401de87abef38e02b59e345b56a5"
+          },
+          {
+            "path": "src/preferences/document.rs",
+            "start": 221,
+            "end": 243,
+            "sha256": "bf710697bf64e8b13ddcb445c07577ee59c04709db1a09370e863cbc02f17dc8",
+            "file_sha256": "05469f549b4a3dada85a3c8c39c6cb3da45c786166a35636616db4d1fcf8b711"
+          },
+          {
+            "path": "map/preferences.ts",
+            "start": 50,
+            "end": 73,
+            "sha256": "d8fd180d503afff73dacd0c87597eeffcd9c7b272230872d329616c29b4cf975",
+            "file_sha256": "5f87cb2121186643b4103556515f8146012c23b8180e73c047c0dfee6ede309e"
           }
         ],
         "type": "relation",
         "from": "cli",
         "predicate": "启动",
         "to": "map",
-        "description": "tkll serve 启动本机 HTTP 服务，提供快照、编辑、撤销及 SSE。独立命令无需连接该服务。"
+        "description": "tkll serve 启动本机 HTTP 服务，提供图快照、编辑、撤销、源码读取和 SSE。用户偏好通过独立接口读写，不占用图修订。其余 CLI 命令可独立使用。配置文件 config.json5 只局部修改 ui.language 或 ui.theme。另行加锁，逐键核对原值。"
       },
       "show": {
+        "sources": [
+          {
+            "path": "src/kernel/query.rs",
+            "start": 166,
+            "end": 177,
+            "sha256": "dd369c648fab6ea9ed6cebc22c8565460c3512e5c4fa6911709d393c6fee9474",
+            "file_sha256": "c3ddc5a3e82487f1633f1725ba8f32f73b1a5bc734484d5d8139c7d1c62ff2c3"
+          }
+        ],
         "type": "abstraction",
         "name": "show 对象上下文",
         "description": "从指定 ID 加入直接相连的关系和指向它的位置，再补齐上下文。可从一条边的备注回到两端。"
@@ -2272,12 +2939,12 @@
             "context_sha256": "13164cd2267c761b4e6bdbe609b47907cfec2c3b377f16f386999f73a3362342"
           },
           {
-            "path": "map/map.ts",
-            "start": 482,
-            "end": 501,
-            "sha256": "0506b136b3af0db87ce87c83376ebc6ae0ffcaa9f22121fb3f3ebbfb6afdeea5",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "f940e995b538f499d2ac82ff42d7d6012cdef81baeed1cb2a679b55f918417a8"
+            "path": "map/renderer.ts",
+            "start": 181,
+            "end": 200,
+            "sha256": "9a2a43216b7b5c06e21a03947a1c0725456f79445f4506a476ba1b66945ea9bf",
+            "file_sha256": "cc41272b242f8f8508d0e56d91a880b5c7b3a08065d9f15c10f1694d848865d6",
+            "context_sha256": "e2490d50a5c1aa82df0b1d7e1a062de5c02f1445d8ac18edbcfeaeae2814c4ca"
           }
         ],
         "type": "relation",
@@ -2289,20 +2956,20 @@
       "show-map-zoom": {
         "sources": [
           {
-            "path": "map/map.ts",
-            "start": 595,
-            "end": 617,
-            "sha256": "21026d06680fe00fb6ba0945296fe37f32e689cdd9d594e73e6abb3159476cb1",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "4a1cc9ea0e20946a6a6173bff76b3bc71eda898aaafdfe06424d656046d8a056"
+            "path": "map/canvas.ts",
+            "start": 119,
+            "end": 144,
+            "sha256": "55a4f96c7149985db045529f85df45a28bed58f525823c4653fa77f102f5e723",
+            "file_sha256": "7ff3aa9adcfa7d497e679bcdbca371a2adf0f0ad854284b655c7eeefb9e2283a",
+            "context_sha256": "fbb452ac0178e223b81f80b14186a6e0b5f426f7809864df51caf74e91e08bc4"
           },
           {
-            "path": "map/map.ts",
-            "start": 621,
-            "end": 657,
-            "sha256": "93e264a1a3cb901b7924c9a7ce9a5f72bec40a356dde264b4634706296123e9a",
-            "file_sha256": "46704cdfe3547429239b56dd58a7c7270a3bd526513088c5df9b33f19cb82ad6",
-            "context_sha256": "c6e604876c0809d080c2925056954903bc26d5820f669f70beda785cc7429518"
+            "path": "map/canvas.ts",
+            "start": 146,
+            "end": 182,
+            "sha256": "8eafc4421c2908ead9346a091dbb77d30729904fae2398389d8717367705c0e6",
+            "file_sha256": "7ff3aa9adcfa7d497e679bcdbca371a2adf0f0ad854284b655c7eeefb9e2283a",
+            "context_sha256": "71f90a99a45ad911443e036aaad5423bf94af093d6a7490a2c4b13d9a389b321"
           }
         ],
         "type": "relation",
@@ -2322,25 +2989,47 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 12,
-            "end": 26,
+            "start": 15,
+            "end": 29,
             "sha256": "1a5a83572152ab118bafda133940c356e8bb3ce05dbef92c02b81d2529d82451",
-            "file_sha256": "f77083004f7e556c09da1059676533d7cc8868c936f0ff224bcf368117e9a498",
+            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
             "context_sha256": "e30266d6193870eace695958f787a48ef4a82f53a1ebf532996870510ddacbb9"
+          },
+          {
+            "path": "src/kernel/source.rs",
+            "start": 215,
+            "end": 235,
+            "sha256": "062fdbd90a09ca1f8bc6c6c0dcc211be335078c1bd6fb09e86889b9d8daa8608",
+            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6",
+            "context_sha256": "8fdc9fc5062fa415af4a936bc420a070410713235b0d563d8e769d1d52468cf1"
+          },
+          {
+            "path": "src/kernel/source.rs",
+            "start": 431,
+            "end": 451,
+            "sha256": "a8008e8922bfc814eabe7617b92fef6a1dbf49b5dcb7d0fd759df9fcb70818ae",
+            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6"
+          },
+          {
+            "path": "map/test_server.py",
+            "start": 487,
+            "end": 500,
+            "sha256": "fb4b0becab6e448eaed8d1c15d805d9748e8a44560c5bbbc5b6303d8dc607ea7",
+            "file_sha256": "3d2cc04f43bd0e9d57b6d0439fb1a2d804664262d4c4c82b28b3053ec162ef7b"
           }
         ],
         "type": "abstraction",
         "name": "Source 原文引用",
-        "description": "相对路径和 sha256，省略范围即整文件。片段行列从 1 开始且含两端，列限单行。新片段另存整文件版本 file_sha256，可选 context_sha256 须有版本。旧片段仅有选区摘要也可读。"
+        "description": "相对路径和 sha256，省略范围即整文件。片段行列从 1 开始且含两端，列限单行。新片段另存整文件版本 file_sha256，可选 context_sha256 须有版本。旧片段仅有选区摘要也可读。三种摘要都须保留完整的 64 个十六进制字符。"
       },
       "status": {
         "sources": [
           {
             "path": "src/cli/output.rs",
-            "start": 84,
-            "end": 100,
+            "start": 120,
+            "end": 136,
             "sha256": "6fad30b7b4b0e3b0712ac1c77a6d6f4a01667bc66571a379db3a660f9ead5b42",
-            "file_sha256": "d0f09b8869dac4c580740dadb4d1ef5f061fde87a447e684253b6993239a86dd",
+            "file_sha256": "d561c1ed933a95d20d5e5e4417a924b8abdc85b62e5d472a6f978fc2a0df61ff",
             "context_sha256": "999ff335140e6b71a870c959d8b7b78f67e8e6907dc71a7f488d281c5c834203"
           }
         ],
@@ -2352,10 +3041,10 @@
         "sources": [
           {
             "path": "src/kernel/store.rs",
-            "start": 13,
-            "end": 18,
+            "start": 15,
+            "end": 20,
             "sha256": "642f115a72064bfe1d18567aeb06c93c98762ad83d664545246096fa492470b8",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
             "context_sha256": "92710198be9d5da112794e54dd8ddb4168487679475f370f5c384438d131a34c"
           }
         ],
@@ -2367,18 +3056,17 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 278,
-            "end": 284,
-            "sha256": "b0aa981dc861d236fad7ad4744507a98d19cfcf6d967c265b3eabcde4018046f",
-            "file_sha256": "f77083004f7e556c09da1059676533d7cc8868c936f0ff224bcf368117e9a498",
-            "context_sha256": "106d1c918bfc061b8b76ad431a78112500605b299e513331dd52ff76d19b8354"
+            "start": 376,
+            "end": 391,
+            "sha256": "294823a8afbb47c6902ae36dfc9857b4f404b0c916326632f5e5565e51e32553",
+            "file_sha256": "0e214049af745dc60975073385cd4c805cbdb21a2af5f6362076d7b206d28ee6"
           }
         ],
         "type": "relation",
         "from": "inspect",
         "predicate": "调用",
         "to": "candidate",
-        "description": "启用候选且原位置失配、文件可读时才搜索。返回 candidate、candidateAt 和 reason，整文件、缺上下文、无匹配或多解均不给候选。"
+        "description": "启用候选且原位置失配、文件可读时才搜索。返回 candidate、candidateAt、reason 和 reasonCode。整文件、缺上下文、无匹配或多解均不给候选。"
       },
       "undo": {
         "sources": [
@@ -2387,7 +3075,7 @@
             "start": 254,
             "end": 267,
             "sha256": "489569a7853212e8976e409e58ce90b1b040c96f5535c12d35258dfe4f019a83",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
             "context_sha256": "d16bf564db3d13a898c7346f3bbde385974008f8892bce327d7133cf277d88cd"
           },
           {
@@ -2395,7 +3083,7 @@
             "start": 120,
             "end": 125,
             "sha256": "a570992ee69ae3b9b54fe45beffa4c42c7a12067d57b02f43d0429ac54581bd9",
-            "file_sha256": "5f0a1e9466befcc16721417820568ffd02dc6256107988b84f9b0a222b85a494",
+            "file_sha256": "3fc344c987e2d38c5e047234160fb5dd0653fe2d62dfc091ffbba812652bf58e",
             "context_sha256": "855aaaec8506bae43a26e5de4bcabf9da7b780e5e3c399301253e5b61b373267"
           }
         ],
@@ -2410,16 +3098,16 @@
             "start": 290,
             "end": 302,
             "sha256": "64d3cf5ddce7821a15b4bc3c86b5e6d8b9fd54d72d06f0530b38d4f509b3f522",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
             "context_sha256": "611348405ef096f8c72232601b6e10d62ac423d6ea8fd3d9836b9ab04e6df7e5"
           },
           {
-            "path": "map/dialogs.ts",
-            "start": 189,
-            "end": 200,
-            "sha256": "e6c8cfba997805e503692dd6ca4381e01e3268f8d021e78bf8c0a84a78400110",
-            "file_sha256": "1fcd00bb0415df7a28f4ace8b69d7d119c0150e3f2d0f99675b4cd0d68992f07",
-            "context_sha256": "878455bf05651e40f66e95bdfa8949e92c35a735e930e10f6225b3d612fee3f5"
+            "path": "map/dialogs.tsx",
+            "start": 224,
+            "end": 241,
+            "sha256": "058497b9eb9b22c45023b3b945cdb64371f94c90d1c35c800735586db6383a96",
+            "file_sha256": "a6b8a5d75bbd39d8e402f0e8d63a935f0692d9e4c0046efa0ce5689ec2ca2649",
+            "context_sha256": "d338cfa08e09ced6bd0ca180ed7f9f3f21967fcbff6e144449f2815c34449b09"
           }
         ],
         "type": "annotation",
@@ -2431,16 +3119,24 @@
         "sources": [
           {
             "path": "src/kernel/model.rs",
-            "start": 156,
-            "end": 170,
-            "sha256": "c60bbd5985fd2624e932c19d07dcd31cfffe1c6eddaea982cdd9cf96d9549ae7",
-            "file_sha256": "12ab48dce7b5835ef14e75d42828a9a3cf248673b1c39f4b164ad64cd579b3e7",
-            "context_sha256": "7858c8c62417d8b1aada499b837996dafdd881fd55c81b751a2fda8d7bea7fd4"
+            "start": 148,
+            "end": 178,
+            "sha256": "31816dec2c6738a8c9f1343d1fb574fc211d05849816de598fc927f6263585aa",
+            "file_sha256": "de18bf956d200343956c232fe67cb5ae54bc23b600c7115663447ced1187899f",
+            "context_sha256": "c2d77dbf1abe13a68026f4b69789325b74b23aaab246efbae21f1425919507ab"
+          },
+          {
+            "path": "src/kernel/model.rs",
+            "start": 99,
+            "end": 140,
+            "sha256": "73147a8235ffe63a97d5489715da3aa19ecaed85dd04d1d728e9ba6856b57f92",
+            "file_sha256": "de18bf956d200343956c232fe67cb5ae54bc23b600c7115663447ced1187899f",
+            "context_sha256": "4be7ca46218fb9161e108ec2c963da748b2e712b7529489f855f15f0235e2b38"
           }
         ],
         "type": "abstraction",
         "name": "Graph::validate 整图约束",
-        "description": "关系两端须为抽象。备注须有内容和出处，可指向抽象或关系。位置引用抽象且尺寸为正，有位置的抽象恰有一个主位置。仅“包含”需无环。"
+        "description": "关系两端须为抽象。备注须有内容和出处，可指向抽象或关系。位置引用抽象且尺寸为正，有位置的抽象恰有一个主位置。仅检查 tkll:contains 组成的子图是否无环。自由谓词「包含」和 text:tkll:contains 不参与判环。"
       },
       "write": {
         "sources": [
@@ -2449,8 +3145,16 @@
             "start": 209,
             "end": 217,
             "sha256": "ded274e5eb05d2c4eaca88de90d1498848c44ed85f6db65827650ff0d031619c",
-            "file_sha256": "bfebc000f3789304c7855f36b2700a23ce24cb4b273a45d2d9cb46e8e991204d",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
             "context_sha256": "e6c5f6013b044ab0b61559362928fd6fdfa97e630798eaf361061434366feb96"
+          },
+          {
+            "path": "src/kernel/store.rs",
+            "start": 278,
+            "end": 302,
+            "sha256": "1a15a3098708ab781db06df8b4549d5ba837b4e640b5b092a4fb735718022d30",
+            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "context_sha256": "91d2d342e72ab8ee2dac984edc173e116d916de0db8ad8125a67984607fe6afc"
           }
         ],
         "type": "abstraction",

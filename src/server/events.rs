@@ -11,7 +11,7 @@ use axum::{
     },
 };
 use notify::{RecursiveMode, Watcher};
-use serde::Serialize;
+use serde_json::json;
 use std::{
     convert::Infallible,
     path::Path,
@@ -22,7 +22,7 @@ use tekelili::{Snapshot, Workspace};
 use tokio::sync::{Notify, watch};
 use tokio_stream::{StreamExt, wrappers::WatchStream};
 
-#[derive(Clone, Copy, PartialEq, Serialize)]
+#[derive(Clone, Copy, PartialEq)]
 struct Notice {
     revision: u64,
     generation: u64,
@@ -57,6 +57,7 @@ struct Cache {
 
 pub(super) struct Graphs {
     pub workspace: Workspace,
+    pub instance: String,
     cache: Mutex<Cache>,
     changes: watch::Sender<Notice>,
 }
@@ -64,9 +65,7 @@ pub(super) struct Graphs {
 impl Graphs {
     pub fn start(workspace: Workspace) -> Result<Arc<Self>> {
         let notice = Notice {
-            generation: SystemTime::now()
-                .duration_since(SystemTime::UNIX_EPOCH)?
-                .as_micros() as u64,
+            generation: 0,
             revision: 0,
             available: false,
         };
@@ -83,8 +82,12 @@ impl Graphs {
         watcher
             .watch(&parent, RecursiveMode::NonRecursive)
             .with_context(|| format!("watch {} (initialize with tkll init)", parent.display()))?;
+        let mut instance = [0u8; 16];
+        getrandom::fill(&mut instance)?;
         let graphs = Arc::new(Self {
             workspace,
+            // Generation numbers are only ordered within a single server process.
+            instance: format!("{:032x}", u128::from_ne_bytes(instance)),
             cache: Mutex::new(Cache {
                 stamp: None,
                 current: None,
@@ -144,20 +147,15 @@ impl Graphs {
             if next != old {
                 self.changes.send_replace(next);
             }
-            let snapshot = result.map_err(|error| {
-                Failure(
-                    StatusCode::CONFLICT,
-                    "graph_unavailable",
-                    format!("图不可用，请核对或先运行 tkll init。{error}"),
-                )
-            })?;
+            let snapshot = result
+                .map_err(|error| Failure::new(StatusCode::CONFLICT, "graph_unavailable", error))?;
             cache.current = Some(Arc::new(snapshot));
         }
         if expected.is_some_and(|value| value != cache.notice.generation) {
-            return Err(Failure(
+            return Err(Failure::new(
                 StatusCode::CONFLICT,
                 "graph_replaced",
-                "工作图已替换，请重新核对".into(),
+                "The graph changed. Review the latest snapshot.",
             ));
         }
         Ok((
@@ -169,18 +167,24 @@ impl Graphs {
 
 pub(super) async fn subscribe(State(app): State<App>) -> Reply<impl IntoResponse> {
     let graphs = app.graphs;
+    let instance = graphs.instance.clone();
     let receiver = tokio::task::spawn_blocking(move || {
         let _ = graphs.current(None);
         graphs.changes.subscribe()
     })
     .await
     .map_err(Failure::internal)?;
-    let stream = WatchStream::new(receiver).map(|notice| {
+    let stream = WatchStream::new(receiver).map(move |notice| {
         Ok::<_, Infallible>(
             Event::default()
                 .event("revision")
                 .id(notice.revision.to_string())
-                .json_data(notice)
+                .json_data(json!({
+                    "instance": instance,
+                    "generation": notice.generation,
+                    "revision": notice.revision,
+                    "available": notice.available,
+                }))
                 .expect("serializable revision"),
         )
     });

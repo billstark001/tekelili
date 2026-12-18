@@ -33,6 +33,28 @@ await run(async (page, url) => {
   await page.goto(url)
   await level(0)
   const search = page.getByRole('searchbox')
+  // The design rule and all three paths to the map are accessible from the overview.
+  const policy = card('display-policy')
+  await policy.click()
+  assert.equal(await details.innerText(), '展示与行为分离')
+  assert.match(await panel.locator('[data-note="display-checks"]').innerText(), /issue\.code/)
+  const constraints = summary('policy-refresh').locator('.edge-label')
+  assert.equal(await constraints.locator('text').textContent(), '约束 ×3')
+  await constraints.click()
+  assert.deepEqual((await summaryIds()).sort(), ['policy-refresh', 'policy-submit', 'policy-undo'])
+  await card('map').locator('.drill').click()
+  await level(1)
+  const submit = await card('map-commit').boundingBox()
+  assert.ok(submit)
+  for (const id of ['policy-submit', 'map-submit']) {
+    const edge = direct(id)
+    const label = await edge.locator('.edge-label rect').boundingBox()
+    assert.ok(label && submit.y - label.y - label.height >= 12, id + ' needs room for its arrowhead')
+    assert.ok(await edge.locator('.curve').getAttribute('marker-end'))
+  }
+  await page.locator('#back').click()
+  await level(0)
+
   // The direct call and the seven projected calls have the same visible endpoints.
   const calls = summary('dispatch')
   assert.equal(await dash(direct('cli-kernel')), 'none')
@@ -52,13 +74,14 @@ await run(async (page, url) => {
     'report',
   ])
 
-  // Drag empty space above the cards until the right column leaves the canvas.
+  // Drag the gap below the rule until the right column leaves the canvas.
   const canvas = await page.locator('#canvas').boundingBox()
   const cliBox = await card('cli').boundingBox()
-  assert.ok(canvas && cliBox)
+  const policyBox = await policy.boundingBox()
+  assert.ok(canvas && cliBox && policyBox)
   const start = canvas.x + canvas.width / 5
   const end = start + Math.ceil(canvas.x + canvas.width - cliBox.x) + 10
-  const yPan = (canvas.y + cliBox.y) / 2
+  const yPan = (policyBox.y + policyBox.height + cliBox.y) / 2
   const pan = async (from: number, to: number) => {
     await page.mouse.move(from, yPan)
     await page.mouse.down()
@@ -75,7 +98,10 @@ await run(async (page, url) => {
   assert.deepEqual(await card('cli').boundingBox(), cliBox)
 
   await search.fill('撤销')
-  assert.equal(await page.locator('#nodes .matched').count(), 4)
+  assert.deepEqual(
+    await page.locator('#nodes .matched').evaluateAll((rows) => rows.map((row) => row.dataset.id).sort()),
+    ['cli', 'display-policy', 'kernel', 'map', 'store'],
+  )
   assert.equal(await page.locator('#edges .matched[data-id="serve"]').count(), 1)
   await card('kernel').locator('.drill').click()
   await level(1)
@@ -93,7 +119,10 @@ await run(async (page, url) => {
   assert.deepEqual(await endpoints(), ['串行写入', '写入复核'])
   assert.match(await panel.innerText(), /预览逐条核对/)
   await panel.locator('.ref[data-id="precheck"]').click()
-  assert.match(await page.locator('#dialog[open] pre').innerText(), /source\.check\(self\.workspace\)/)
+  assert.match(
+    await page.locator('#dialog[open] pre').innerText(),
+    /check_inputs\(self\.workspace, &self\.inputs\)/,
+  )
   await page.keyboard.press('Escape')
   await checks.locator('.edge-label').click()
   await original('recheck').click()

@@ -136,11 +136,12 @@ try {
     const before = readFileSync(file)
     const server = spawn(tkll, ['serve', '--no-open', '--root', workspace, '--graph', file], {
       stdio: ['ignore', 'pipe', 'inherit'],
+      env: { ...process.env, HOME: resolve(workspace), XDG_CONFIG_HOME: resolve(workspace, '.config') },
     })
     try {
       const { value: url } = await createInterface({ input: server.stdout })[Symbol.asyncIterator]().next()
       assert.ok(url && /^http:\/\/127\.0\.0\.1:\d+\/$/.test(url))
-      const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+      const page = await browser.newPage({ locale: 'zh-CN', viewport: { width: 1440, height: 900 } })
       const errors: string[] = []
       page.on('pageerror', (e) => errors.push(e.message))
       page.setDefaultTimeout(5000)

@@ -138,7 +138,7 @@ fn validate_whole_batch_without_partial_changes() {
         vec![
             pin.clone(),
             note,
-            link("ab", "A", "包含", "B"),
+            link("ab", "A", "tkll:contains", "B"),
             node("A"),
             node("B"),
         ],
@@ -156,7 +156,7 @@ fn validate_whole_batch_without_partial_changes() {
     duplicate["id"] = json!("p2");
     for (bad, reason) in [
         (duplicate, "primary"),
-        (link("ba", "B", "包含", "A"), "cycle"),
+        (link("ba", "B", "tkll:contains", "A"), "cycle"),
         (link("wrong", "p", "uses", "A"), "endpoint"),
         (json!({"op":"delete","id":"ab"}), "annotation target"),
         (node("A"), "duplicate"),
@@ -519,7 +519,7 @@ fn markdown_decision_lookup_survives_supersession_and_warns_on_stale_evidence() 
         &["find", "--notes", "Y-67", "--target", "api"],
         &["find", "--notes", "平台组", "--source", "decisions.md:3"],
     ] {
-        let found = ws.ok(args, None);
+        let found = ws.ok(&[args, &["--full-digests"]].concat(), None);
         assert_eq!(found["matches"], json!(["release"]));
         assert_eq!(found["items"]["release"], note["item"]);
         assert_eq!(found["noteChecks"]["release"][0]["matches"], true);
@@ -693,4 +693,198 @@ fn serve_uses_global_workspace_and_version() {
     for flag in ["--root", "--graph", "--port", "--no-open"] {
         assert!(help.contains(flag));
     }
+}
+
+#[test]
+fn predicate_filters_cycles_and_undo_use_typed_identity() {
+    let ws = Workspace::init();
+    let graph = batch(
+        0,
+        vec![
+            node("A"),
+            node("B"),
+            node("C"),
+            link("ab", "A", "tkll:contains", "B"),
+            link("cb", "C", "tkll:contains", "B"),
+            link("literal", "A", "text:tkll:contains", "B"),
+            link("mixed", "B", "text:tkll:contains", "C"),
+            link("ordinary", "B", "包含", "A"),
+            link("self", "A", "contains", "A"),
+            link("vendor", "A", "text:vendor:reads", "C"),
+            link("read", "A", "text:读取", "C"),
+        ],
+    );
+    ws.ok(&["apply"], Some(graph));
+    let stored: Value = serde_json::from_slice(&ws.snapshot()).unwrap();
+    assert_eq!(stored["current"]["items"]["read"]["predicate"], "读取");
+    let expand = |value| ws.ok(&["expand", "A", "--outgoing", "--relation", value], None);
+    for (key, edge) in [
+        ("tkll:contains", "ab"),
+        ("text:tkll:contains", "literal"),
+        ("text:vendor:reads", "vendor"),
+        ("text:读取", "read"),
+        ("读取", "read"),
+    ] {
+        let result = expand(key);
+        let edges: Vec<_> = result["items"]
+            .as_object()
+            .unwrap()
+            .iter()
+            .filter_map(|(id, item)| (item["type"] == "relation").then_some(id.as_str()))
+            .collect();
+        assert_eq!(edges, [edge]);
+    }
+    assert_eq!(
+        ws.ok(&["find", "vendor:reads"], None)["matches"],
+        json!(["vendor"])
+    );
+    assert_eq!(
+        ws.ok(&["find", "tkll:contains"], None)["matches"],
+        json!(["ab", "cb", "literal", "mixed"])
+    );
+    for op in [
+        link("cycle", "B", "tkll:contains", "A"),
+        link("cycle", "A", "tkll:contains", "A"),
+    ] {
+        for args in [&["apply", "--preview"][..], &["apply"][..]] {
+            ws.rejected(
+                args,
+                Some(batch(1, vec![op.clone()])),
+                "cycle in tkll:contains",
+            );
+        }
+    }
+    let mut change = link("ab", "A", "text:tkll:contains", "B");
+    change["op"] = json!("update");
+    ws.ok(&["apply"], Some(batch(1, vec![change])));
+    assert!(expand("tkll:contains")["items"].get("ab").is_none());
+    let changed: Value = serde_json::from_slice(&ws.snapshot()).unwrap();
+    assert_eq!(
+        changed["previous"]["items"]["ab"]["predicate"],
+        "tkll:contains"
+    );
+    assert_eq!(
+        changed["current"]["items"]["ab"]["predicate"],
+        "text:tkll:contains"
+    );
+    ws.ok(&["undo", "--base-revision", "2"], None);
+    assert_eq!(ws.ok(&["find"], None)["items"], stored["current"]["items"]);
+    assert_eq!(expand("tkll:contains")["items"]["ab"]["to"], "B");
+}
+
+#[test]
+fn reject_unknown_and_malformed_predicates_at_every_entry_point() {
+    let ws = Workspace::init();
+    let path = ws.0.path().join(".tekelili/graph.json");
+    ws.ok(&["apply"], Some(batch(0, vec![node("A"), node("B")])));
+    let baseline = ws.snapshot();
+    for (bad, hint) in [
+        ("vendor:reads", "text:vendor:reads"),
+        ("tkll:contain", "text:tkll:contain"),
+        ("tkll:", "text:tkll:"),
+        ("text:", "empty"),
+        ("text:\u{3000}reads", "whitespace"),
+    ] {
+        let op = link("invalid", "A", bad, "B");
+        for args in [&["apply", "--preview"][..], &["apply"][..]] {
+            ws.rejected(args, Some(batch(1, vec![op.clone()])), hint);
+        }
+        ws.rejected(&["expand", "A", "--relation", bad], None, hint);
+        for state in ["current", "previous"] {
+            let mut stored: Value = serde_json::from_slice(&baseline).unwrap();
+            stored[state]["items"] = stored["current"]["items"].clone();
+            stored[state]["items"]["invalid"] = op["item"].clone();
+            fs::write(&path, stored.to_string()).unwrap();
+            ws.rejected(&["find"], None, hint);
+            fs::write(&path, &baseline).unwrap();
+        }
+    }
+}
+
+#[test]
+fn compact_queries_keep_positions_and_checks_but_only_full_sources_can_be_submitted() {
+    let ws = Workspace::init();
+    let file = ws.0.path().join("file");
+    fs::write(&file, "before\nalpha\nbeta\nafter\n").unwrap();
+    let first = ws.ok(&["anchor", "file", "2", "--columns", "1", "3"], None);
+    let second = ws.ok(&["anchor", "file", "3"], None);
+    let sources = json!([first, second]);
+    let positions = json!([{"path":"file","start":2,"columns":[1,3]},{"path":"file","start":3}]);
+    let note = json!({"op":"create","id":"sha256","item":{
+        "type":"annotation","target":"sources","content":"sha256","origin":"test","sources":sources
+    }});
+    let change = batch(0, vec![node("sources"), note.clone()]);
+    let preview = ws.ok(&["apply", "--preview"], Some(change.clone()));
+    let full = ws.ok(
+        &["apply", "--preview", "--full-digests"],
+        Some(change.clone()),
+    );
+    assert_eq!(
+        preview["preview"]["changes"][0]["after"]["sources"],
+        positions
+    );
+    assert_eq!(full["preview"]["changes"][0]["after"]["sources"], sources);
+    ws.ok(&["apply"], Some(change));
+    assert_eq!(ws.ok(&["history"], None), preview["preview"]);
+    assert_eq!(ws.ok(&["history", "--full-digests"], None), full["preview"]);
+    assert_eq!(
+        ws.ok(&["show", "sha256"], None)["items"]["sha256"],
+        note["item"]
+    );
+    for args in [&["find", "--notes"][..], &["expand", "sources"][..]] {
+        let compact = ws.ok(args, None);
+        assert_eq!(compact["items"]["sha256"]["sources"], positions);
+        let extended = ws.ok(&[args, &["--full-digests"]].concat(), None);
+        assert_eq!(extended["items"]["sha256"], note["item"]);
+    }
+    for field in ["sha256", "file_sha256", "context_sha256"] {
+        assert_eq!(first[field].as_str().unwrap().len(), 64);
+        for invalid in [
+            first[field].as_str().unwrap()[..12].to_owned(),
+            "z".repeat(64),
+        ] {
+            let mut source = first.clone();
+            source[field] = json!(invalid);
+            let mut op = node("bad");
+            op["item"]["sources"] = json!([source]);
+            let mut input = batch(1, vec![node("extra")]);
+            input["inputs"] = json!([source]);
+            for args in [&["apply", "--preview"][..], &["apply"][..]] {
+                ws.rejected(
+                    args,
+                    Some(batch(1, vec![op.clone()])),
+                    "invalid source digest",
+                );
+                ws.rejected(args, Some(input.clone()), "invalid source digest");
+            }
+        }
+    }
+    let mut incomplete = batch(1, vec![node("incomplete")]);
+    incomplete["inputs"] = positions;
+    ws.rejected(&["apply"], Some(incomplete), "sha256");
+    fs::write(&file, "other\nalpha\nbeta\nafter\n").unwrap();
+    let normal = ws.ok(&["status", "sha256"], None);
+    let full = ws.ok(&["status", "sha256", "--candidates"], None);
+    let notes = ws.ok(&["find", "--notes"], None);
+    for (index, warning) in ["context_changed", "file_changed"].into_iter().enumerate() {
+        let review = &full["checks"][index];
+        assert_eq!(review["sourceIndex"], index);
+        assert_eq!(review["source"], sources[index]);
+        for check in [
+            &normal["checks"][index],
+            &notes["noteChecks"]["sha256"][index],
+            review,
+        ] {
+            assert_eq!(check["matches"], true);
+            assert_eq!(check["fileMatches"], false);
+            assert_eq!(check["warningCode"], warning);
+            assert_eq!(check["at"], review["at"]);
+            assert_eq!(check["warning"], review["warning"]);
+        }
+    }
+    assert!(
+        !normal
+            .to_string()
+            .contains(first["sha256"].as_str().unwrap())
+    );
 }

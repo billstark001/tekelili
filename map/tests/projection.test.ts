@@ -7,15 +7,36 @@ const seed: Items = JSON.parse(readFileSync(new URL('../tekelili.json', import.m
   .items
 const view: View = { all: true, level: 0, expanded: new Set(), root: 'map', path: null }
 
+test('summaries keep built-ins separate from their translated or escaped names', () => {
+  const items = structuredClone(seed)
+  const edge = items.dispatch
+  assert.equal(edge.type, 'relation')
+  const keys = ['tkll:contains', '包含', 'text:tkll:contains']
+  for (const [i, predicate] of keys.entries()) items['added-' + i] = { ...edge, predicate }
+  const graph = index(items)
+  for (const level of [0, 1, 2]) {
+    const { lines } = project(graph, { ...view, level })
+    for (const [i, key] of keys.entries()) {
+      const matches = lines.filter(({ edge }) => edge.predicate === key)
+      assert.equal(matches.length, 1)
+      const { members, edge } = matches[0]
+      assert.deepEqual(
+        (members ?? [edge]).map((e) => e.id),
+        ['added-' + i],
+      )
+    }
+  }
+})
+
 test('自举图每个尺度都能还原同一组有向原边，模块不被替换成其内部操作', () => {
   const before = structuredClone(seed)
   const graph = index(seed)
   const ids = graph.relations.map((r) => r.id).sort()
-  assert.equal(ids.length, 48)
+  assert.equal(ids.length, 52)
   for (const [level, totals] of [
-    [5, 11, 18, 25],
-    [25, 5, 6, 17],
-    [48, 0, 0, 0],
+    [5, 12, 21, 26],
+    [29, 5, 6, 17],
+    [52, 0, 0, 0],
   ].entries()) {
     const { lines, internal, unresolved } = project(graph, { ...view, level })
     const direct = lines.filter((l) => !l.members)
@@ -32,6 +53,12 @@ test('自举图每个尺度都能还原同一组有向原边，模块不被替�
       assert.equal(new Set(members.map((e) => e.predicate)).size, 1)
     }
     if (level === 0) {
+      const policy = lines.find(({ a, b }) => a.target === 'display-policy' && b.target === 'map')
+      assert.equal(policy?.edge.predicate, '约束')
+      assert.deepEqual(
+        policy.members?.map((e) => e.to).sort(),
+        ['map-commit', 'map-refresh', 'map-undo'],
+      )
       const between = lines.filter(({ a, b }) => a.target === 'kernel' && b.target === 'store')
       assert.deepEqual(between.map((l) => l.edge.predicate).sort(), ['读写', '读取', '调用', '执行'].sort())
       const inverse = lines.find(

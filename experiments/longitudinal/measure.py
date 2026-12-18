@@ -107,12 +107,24 @@ def replay():
                 if e.get("error"):
                     continue
                 if arm == "C":
-                    graph_edit(folder, n, e["body"])
+                    # Only a52 used the original built-in. Convert that row in
+                    # the replay copy and leave the archived inputs untouched.
+                    body = e["body"].replace(
+                        "E|a52|execenv|包含|isolate3",
+                        "E|a52|execenv|tkll:contains|isolate3",
+                    )
+                    graph_edit(folder, n, body)
                 else:
                     write_docs(folder, e["body"])
         paired(n)
         checks = json.loads(tk(folder, n, "--json", "status"))["checks"]
-        items = json.loads((folder / "graph.json").read_text())["current"]["items"]
+        store = json.loads((folder / "graph.json").read_text())
+        items = store["current"]["items"]
+        if n >= 3:
+            assert items["a52"]["predicate"] == "tkll:contains"
+            previous = store["previous"]["items"]
+            if "a52" in previous:
+                assert previous["a52"]["predicate"] == "tkll:contains"
         print(
             n,
             {arm: size(n, arm) for arm in "BCD"},
