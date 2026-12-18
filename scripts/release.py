@@ -1,0 +1,291 @@
+"""Prepare and test a release from the checkout, never the user's working graph."""
+
+import argparse
+import contextlib
+import datetime
+import hashlib
+import http.client
+import json
+import os
+import platform
+import re
+import select
+import shutil
+import subprocess
+import tarfile
+import tempfile
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "target/dist"
+SKILL = ROOT / ".agents/skills/tekelili/SKILL.md"
+SEED = ROOT / "map/tekelili.json"
+VERSION = tomllib.loads((ROOT / "Cargo.toml").read_text())["package"]["version"]
+TAG = f"v{VERSION}"
+EXAMPLE = f"tekelili-{TAG}-example.tar.gz"
+
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+def metadata(sync=False):
+    require(re.fullmatch(r"\d+\.\d+\.\d+", VERSION), f"Invalid version: {VERSION}")
+    text = SKILL.read_text()
+    updated, count = re.subn(
+        r'(?m)^  version: "[^"]+"$', f'  version: "{VERSION}"', text
+    )
+    require(count == 1, "Expected one Skill metadata.version")
+    if sync:
+        SKILL.write_text(updated)
+    else:
+        require(updated == text, "Run python3 scripts/release.py sync")
+    changelog = (ROOT / "CHANGELOG.md").read_text()
+    require(changelog.count("## [Unreleased]") == 1, "Keep one Unreleased section")
+    return changelog
+
+
+def notes(tag, changelog):
+    require(tag == TAG, f"Expected tag {TAG}")
+    sections = re.split(r"(?m)^## ", changelog)
+    require(
+        sections[1].strip() == "[Unreleased]", "Move Unreleased notes into the release"
+    )
+    require(len(sections) > 2, f"Missing release notes for {TAG}")
+    heading, _, body = sections[2].partition("\n")
+    prefix = f"[{VERSION}] - "
+    require(heading.startswith(prefix), f"Expected ## {prefix}YYYY-MM-DD")
+    datetime.date.fromisoformat(heading.removeprefix(prefix))
+    require(changelog.count(f"## [{VERSION}]") == 1, "Duplicate release version")
+    require("### " in body and "\n- " in body, "Empty release notes")
+    return body.strip()
+
+
+def platform_archive():
+    system = (platform.system(), platform.machine())
+    name = {("Darwin", "arm64"): "macos-arm64", ("Linux", "x86_64"): "linux-x64"}.get(
+        system
+    )
+    require(name, f"Unsupported platform: {system}")
+    return f"tkll-{TAG}-{name}.tar.gz"
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_graph(binary):
+    items = json.loads(SEED.read_text())["current"]["items"]
+    sources = [source for item in items.values() for source in item.get("sources", [])]
+    checked = subprocess.check_output(
+        [binary, "--graph", SEED, "--json", "status", "--candidates"], cwd=ROOT
+    )
+    checks = json.loads(checked)["checks"]
+    require(sources and len(sources) == len(checks), "Missing example source checks")
+    for check in checks:
+        require(check["matches"], f"Broken source: {check['at']}")
+        require(
+            check.get("fileMatches") is not False and not check.get("warning"),
+            f"Review file version or context: {check['at']}",
+        )
+    paths = sorted({source["path"] for source in sources})
+    for relative in paths:
+        path = ROOT / relative
+        require(
+            not Path(relative).is_absolute()
+            and ".." not in Path(relative).parts
+            and path.resolve() == path
+            and path.is_file(),
+            f"Unsafe example source: {relative}",
+        )
+    print(f"Checked {len(sources)} references in {len(paths)} files")
+    return paths
+
+
+def package():
+    binary = ROOT / "target/release/tkll"
+    require(
+        subprocess.check_output([binary, "--version"], text=True).strip()
+        == f"tkll {VERSION}",
+        "Rebuild the binary for this version",
+    )
+    paths = check_graph(binary)
+    DIST.mkdir(parents=True, exist_ok=True)
+    archive = platform_archive()
+    with tarfile.open(DIST / archive, "w:gz") as tar:
+        tar.add(binary, arcname="tkll")
+    with tarfile.open(DIST / EXAMPLE, "w:gz") as tar:
+        tar.add(SEED, arcname="tekelili-example/.tekelili/graph.json")
+        for path in paths:
+            tar.add(ROOT / path, arcname=f"tekelili-example/{path}")
+    shutil.copyfile(ROOT / "scripts/install-cli.sh", DIST / "install-cli.sh")
+    names = [archive, EXAMPLE, "install-cli.sh"]
+    (DIST / "SHA256SUMS").write_text(
+        "".join(f"{digest(DIST / name)}  {name}\n" for name in names)
+    )
+    print(DIST, *names, sep="\n")
+
+
+@contextlib.contextmanager
+def serve(binary, project):
+    # Only the installed binary and its environment are available to the server.
+    with subprocess.Popen(
+        [binary, "serve", "--no-open"],
+        cwd=project,
+        text=True,
+        env={**os.environ, "PATH": ""},
+        stdout=subprocess.PIPE,
+    ) as proc:
+        try:
+            require(
+                select.select([proc.stdout], [], [], 15)[0],
+                "Timed out waiting for tkll serve",
+            )
+            url = proc.stdout.readline().strip()
+            require(
+                re.fullmatch(r"http://127\.0\.0\.1:\d+/", url), "Expected loopback URL"
+            )
+            conn = http.client.HTTPConnection(url.split("/")[2], timeout=15)
+            with contextlib.closing(conn):
+                for path in ("/", "/map.js", "/map.css", "/icon.svg"):
+                    conn.request("GET", path)
+                    response = conn.getresponse()
+                    require(
+                        response.status == 200 and response.read(),
+                        f"Missing embedded asset: {path}",
+                    )
+                headers = {"Content-Type": "application/json", "Origin": url[:-1]}
+
+                def post(action, **body):
+                    conn.request("POST", f"/api/{action}", json.dumps(body), headers)
+                    response = conn.getresponse()
+                    data = json.load(response)
+                    require(response.status == 200, f"{action} failed: {data}")
+                    return data
+
+                state = post("state")
+                require(state["version"] == VERSION, "Unexpected server version")
+                if commit := os.environ.get("TKLL_BUILD_COMMIT"):
+                    require(state["commit"] == commit, "Unexpected build identifier")
+                headers["X-Tkll-Generation"] = str(state["generation"])
+                yield state, post
+        finally:
+            proc.terminate()
+
+
+def exercise(binary, project):
+    with serve(binary, project) as (state, post):
+        revision = state["revision"]
+        count = sum(len(item.get("sources", [])) for item in state["items"].values())
+        require(
+            count and count == len(state["checks"]),
+            "Missing sources in example package",
+        )
+        for check in state["checks"]:
+            source = post(
+                "source", id=check["id"], index=check["sourceIndex"], revision=revision
+            )
+            require(
+                source["at"] == check["at"]
+                and source["lines"]
+                and not source.get("excerptOnly"),
+                f"Incomplete source: {check['at']}",
+            )
+        operation = {
+            "op": "create",
+            "id": "smoke",
+            "item": {"type": "abstraction", "name": "试用"},
+        }
+        batch = {
+            "baseRevision": revision,
+            "author": "release-test",
+            "operations": [operation],
+        }
+        post("preview", **batch)
+        require(post("state")["revision"] == revision, "Preview modified the example")
+        require(post("apply", **batch)["revision"] == revision + 1, "Apply failed")
+    with serve(binary, project) as (saved, post):
+        require("smoke" in saved["items"], "Edit did not survive restart")
+        post("undo", baseRevision=revision + 1)
+        undone = post("state")
+        require(
+            undone["revision"] == revision + 2 and undone["items"] == state["items"],
+            "Undo did not restore the example",
+        )
+    print(
+        f"tkll {VERSION}: {count} sources, preview / save / restart / undo r{revision} → r{revision + 2}"
+    )
+
+
+def smoke(installed):
+    with tempfile.TemporaryDirectory(prefix="tkll 试用 ") as directory:
+        root = Path(directory)
+        manifest = (DIST / "SHA256SUMS").read_text().splitlines()
+
+        def verify(name):
+            require(
+                f"{digest(DIST / name)}  {name}" in manifest,
+                f"Checksum mismatch: {name}",
+            )
+
+        def extract(name):
+            verify(name)
+            with tarfile.open(DIST / name) as tar:
+                tar.extractall(root, filter="data")
+
+        verify("install-cli.sh")
+        extract(EXAMPLE)
+        if installed:
+            binary = installed.resolve()
+        else:
+            extract(platform_archive())
+            subprocess.run(
+                [
+                    "bash",
+                    DIST / "install-cli.sh",
+                    "--bin-dir",
+                    root / "bin",
+                    "--local",
+                    root / "tkll",
+                ],
+                check=True,
+            )
+            binary = root / "bin/tkll"
+        exercise(binary, root / "tekelili-example")
+        empty = root / "new"
+        empty.mkdir()
+        subprocess.run([binary, "init"], cwd=empty, check=True)
+        with serve(binary, empty) as (state, _):
+            require(
+                state["revision"] == 0 and state["items"] == {},
+                "Expected a new empty project",
+            )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("sync")
+    commands.add_parser("check").add_argument("--graph", type=Path, metavar="TKLL")
+    commands.add_parser("notes").add_argument("tag")
+    commands.add_parser("package")
+    commands.add_parser("smoke").add_argument("--installed", type=Path)
+    args = parser.parse_args()
+    changelog = metadata(args.command == "sync")
+    match args.command:
+        case "check":
+            if args.graph:
+                check_graph(args.graph.resolve())
+            print(TAG)
+        case "notes":
+            print(notes(args.tag, changelog))
+        case "package":
+            package()
+        case "smoke":
+            smoke(args.installed)
+
+
+if __name__ == "__main__":
+    main()

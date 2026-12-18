@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+    inputs:
+      package:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  msrv:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test without frontend tools on the minimum Rust version
+        run: |
+          rustup toolchain install 1.89.0 --profile minimal --no-self-update
+          cargo +1.89.0 test --locked
+
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Verify version and installation
+        run: |
+          build="${GITHUB_SHA:0:12}"
+          if [[ $GITHUB_REF_TYPE != tag ]]; then build="$build-dev"; fi
+          echo "TKLL_BUILD_COMMIT=$build" >> "$GITHUB_ENV"
+          python3 scripts/release.py check
+          python3 -m unittest discover -s scripts
+      - name: Build and test the kernel and CLI
+        run: |
+          rustup default stable
+          cargo fmt --check
+          cargo test --locked
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo build --locked
+          python3 scripts/release.py check --graph target/debug/tkll
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: bash scripts/ci-map.sh
+      - name: Test the server and map
+        run: |
+          python3 -m unittest map.test_server
+          pnpm --dir map check
+          pnpm --dir map test
+      - name: Verify skill discovery and concurrent browser sessions
+        if: runner.os == 'Linux'
+        env:
+          DISABLE_TELEMETRY: '1'
+        run: |
+          mkdir "$RUNNER_TEMP/skill-test"
+          (
+            cd "$RUNNER_TEMP/skill-test"
+            npx --yes skills@1.11.0 add "$GITHUB_WORKSPACE" --skill tekelili -a codex --yes --copy
+            diff -r "$GITHUB_WORKSPACE/.agents/skills/tekelili" .agents/skills/tekelili
+          )
+          pnpm --dir map test:browser
+      - name: Run the installed binary without development assets
+        if: inputs.package
+        run: |
+          cargo build --release --locked --features embed-ui
+          mv target/map target/map-build
+          TKLL_TEST_ASSETS="$PWD/target/map-build" TKLL_BIN="$PWD/target/release/tkll" python3 -m unittest map.test_server
+          python3 scripts/release.py package
+          python3 scripts/release.py smoke
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.package
+        with:
+          name: tkll-${{ matrix.os }}
+          path: target/dist/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
