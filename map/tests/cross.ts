@@ -63,11 +63,13 @@ await run(async (page, url) => {
   const inspect = (id: string) => details.locator(`[data-action="edge"][data-id="${id}"]`).click()
   const collapsed = async () => {
     await page.goto(url)
+    // Level zero is present even before the initial graph response arrives.
+    const direct = edges.locator('.edge[data-id="direct"]')
+    await direct.waitFor({ state: 'attached' })
     await page.locator('#level option[value="0"]:checked').waitFor({ state: 'attached' })
     assert.equal(await summary.count(), 1)
     assert.equal(await summary.getAttribute('data-ids'), 'specific')
     assert.equal(await edges.locator('.edge:not(.summary)').count(), 1)
-    const direct = edges.locator('.edge[data-id="direct"]')
     const dash = (selector: string) =>
       edges.locator(selector).evaluate((path) => getComputedStyle(path).strokeDasharray)
     assert.equal(await dash('.edge[data-id="direct"] .curve'), 'none')
