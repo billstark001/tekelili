@@ -1,6 +1,7 @@
 import { arrangeLabels, arrangeHints } from './labels.js'
 import { routeScene, type Stroke } from './routing.js'
 import { icon, type Icon } from './icons.js'
+import { LiveMap, type Base } from './sync.js'
 import {
   index,
   project,
@@ -23,7 +24,7 @@ import {
   type Placement,
 } from './layout.js'
 import {
-  api,
+  history,
   dialog,
   esc,
   message,
@@ -31,7 +32,7 @@ import {
   preview,
   source,
   status,
-  undo,
+  syncNotice,
   type Snapshot,
   type Operation,
   type Check,
@@ -53,6 +54,13 @@ main.classList.toggle('hide-library', innerWidth <= 1100)
 main.classList.toggle('hide-details', narrow())
 
 let snapshot: Snapshot, graph: Graph, items: Items
+let layoutBase: Base | undefined
+const live = new LiveMap({
+  held: () => dialog.open || !!canvas.onpointermove || !!layoutBase,
+  display,
+  status: syncStatus,
+})
+dialog.addEventListener('close', () => live.resume())
 let scene: ReturnType<typeof project>
 let view: View
 let selected = '',
@@ -87,15 +95,32 @@ function dirty(): Operation[] {
   return changes
 }
 
+function syncStatus() {
+  const warning = live.warning
+  el('sync').hidden = !warning
+  el('sync').textContent = warning
+  el('sync').title = warning
+  syncNotice(warning)
+  if (!snapshot) return
+  const undo = action('undo')
+  const restore = !layoutBase && live.ownEdit === 'undo'
+  undo.disabled = !layoutBase && !live.ownEdit
+  undo.title = layoutBase ? '撤销布局草稿' : restore ? '恢复上次撤销的内容' : '撤销我的提交'
+  undo.setAttribute('aria-label', undo.title)
+  undo.classList.toggle('restore', restore)
+  action('history').disabled = !!layoutBase || snapshot.history.previous == null
+  action('save').disabled = !layoutBase || !!warning
+}
+
 function header() {
   const count = dirty().length
   el('workspace').textContent = snapshot.workspace
+  el('build').textContent = `v${snapshot.version} · ${snapshot.commit}`
   el('revision').textContent = 'r' + snapshot.revision
+  el('revision').title = `Tekelili ${snapshot.version} · ${snapshot.commit} · 工作图 r${snapshot.revision}`
   el('revision').classList.toggle('dirty', !!count)
-  action('save').disabled = !count
   el('save-label').textContent = count ? `保存布局 · ${count}` : '保存布局'
-  action('undo').disabled = !!count || snapshot.history.previous == null
-  action('undo').title = count ? '请先保存或放弃布局草稿' : '撤销上一批修改'
+  syncStatus()
   const failures = snapshot.checks.filter((c) => !c.matches)
   const warnings = snapshot.checks.filter((c) => c.matches && c.warning)
   const health = el('health')
@@ -116,7 +141,7 @@ function header() {
   trail.hidden = !view.path && !pathStart
   trail.innerHTML =
     (view.path
-      ? `双向最短路径 · ${view.path.edges.length} 条关系`
+      ? `已追踪路径 · ${view.path.edges.length} 条关系`
       : `从 ${esc(label(pathStart).name)} 出发，选择终点`) + button('clearPath', '取消路径', 'close')
 }
 
@@ -687,39 +712,63 @@ function visit(id: string) {
   render()
 }
 
-async function load(after?: string) {
-  const data = await api<Snapshot>('state')
+// Keep a traced route when a new, shorter route appears elsewhere.
+function reconcileView() {
+  if (!graph.links.has(pathStart)) pathStart = ''
+  if (!Object.hasOwn(items, selected)) selected = view.root
+  if (placement && !Object.hasOwn(items, placement)) placement = null
+  if (view.all && !graph.levels.includes(view.level)) view.level = graph.levels[0] ?? 0
+  const path = view.path
+  if (
+    path &&
+    !path.edges.every((edge, i) =>
+      graph.links
+        .get(path.nodes[i])
+        ?.some((link) => link.edge.id === edge && link.other === path.nodes[i + 1]),
+    )
+  ) {
+    view.path = null
+    view.expanded.add(view.root)
+    message('追踪的关系已变化，请重新选择路径')
+  }
+}
+
+function display(data: Snapshot, after?: string) {
+  const reset = !snapshot || data.generation !== snapshot.generation
+  const scroll = details.scrollTop
+  const results = el('results').scrollTop
   snapshot = data
+  layoutBase = undefined
   items = Object.assign(Object.create(null), snapshot.items)
   graph = index(items)
-  past.length = 0
-  pathStart = ''
+  if (reset) {
+    past.length = 0
+    placement = null
+    pathStart = ''
+  } else {
+    for (let i = past.length - 1; i >= 0; --i) if (!graph.links.has(past[i].view.root)) past.splice(i, 1)
+  }
   if (after && graph.links.has(after)) focus(after)
-  else if (!view || !graph.links.has(view.root)) {
+  else if (reset || !graph.links.has(view.root)) {
     focus(graph.home)
     view.all = graph.levels.length > 1
     if (view.all) view.level = graph.levels[0]
   } else {
-    if (!Object.hasOwn(items, selected)) selected = view.root
-    if (view.all && !graph.levels.includes(view.level)) view.level = graph.levels[0] ?? 0
-    if (view.path) view.path = pathBetween(graph, view.root, view.path.nodes.at(-1)!)
+    reconcileView()
+    render(false)
+    details.scrollTop = scroll
+    el('results').scrollTop = results
+    return
   }
   render()
-}
-async function saved(after?: string) {
-  dialog.close()
-  try {
-    await load(after)
-    message('已保存 · r' + snapshot.revision)
-  } catch (err) {
-    message('图已写入，请重新读取。' + String(err))
-  }
 }
 
 // Layout gestures accumulate a draft. Text edits have their own explicit
 // preview; neither batch copies unrelated visible evidence into inputs.
 function edit(kind: string, id: string) {
   if (dirty().length) return message('请先保存布局，或重新读取以放弃布局草稿。')
+  const base = snapshot
+  const target = selected
   const create = kind === 'new' || kind === 'addNote'
   const note = kind === 'editNote' || kind === 'addNote'
   const old = !create ? items[id] : undefined
@@ -727,9 +776,10 @@ function edit(kind: string, id: string) {
   const second = old?.type === 'annotation' ? old.content : old?.type === 'abstraction' ? old.description : ''
   const title = (create ? '新建' : '编辑') + (note ? '备注' : '概念')
   const rule = old?.type === 'annotation' ? old.rule : undefined
+  const key = create ? uid(note ? 'note' : 'concept') : id
   modal(
     title,
-    `<label>${note ? '出处' : '名称'}<input name="first" required value="${esc(first)}"></label>
+    `<small>r${base.revision} · ${esc(key)}</small><label>${note ? '出处' : '名称'}<input name="first" required value="${esc(first)}"></label>
     <label>${note ? '内容' : '说明'}<textarea name="second" ${note ? 'required' : ''}>${esc(second)}</textarea></label>
     ${rule ? `<label class="row"><input name="take" type="checkbox" required>接管规则 ${esc(rule)} 的备注，改为人工维护</label>` : ''}
     ${old?.sources?.length ? '<small>改动正文会复核此对象的全部依据。</small>' : ''}`,
@@ -738,19 +788,25 @@ function edit(kind: string, id: string) {
       const a = String(form.get('first')).trim(),
         b = String(form.get('second')).trim()
       if (!a || (note && !b)) throw Error('请填写必填项')
-      const key = create ? uid(note ? 'note' : 'concept') : id
       const item = note
-        ? { ...old, type: 'annotation' as const, target: selected, origin: a, content: b, rule: undefined }
+        ? { ...old, type: 'annotation' as const, target, origin: a, content: b, rule: undefined }
         : { ...old, type: 'abstraction' as const, name: a, description: b }
-      await preview(snapshot.revision, [{ op: create ? 'create' : 'update', id: key, item }], () =>
-        saved(kind === 'new' ? key : undefined),
+      await preview(
+        live,
+        base,
+        [{ op: create ? 'create' : 'update', id: key, item }],
+        kind === 'new' ? key : undefined,
       )
     },
+    true,
   )
 }
 function draft(refit = true) {
+  // The displayed snapshot is pinned throughout the gesture or modal.
+  layoutBase = dirty().length ? (layoutBase ?? snapshot) : undefined
   graph = index(items)
   render(refit)
+  live.resume()
 }
 function place(center?: Point) {
   const current = currentRow()
@@ -841,21 +897,27 @@ function toggle(name: string) {
 
 async function run(button: HTMLElement) {
   const { action: op, id = '' } = button.dataset
-  if (!snapshot) return load()
+  if (!snapshot) return live.reload()
   switch (op) {
     case 'reload':
-      if (dirty().length)
+      if (layoutBase)
         return modal('放弃未保存的布局？', '<p>重新读取工作区会丢弃当前草稿。</p>', '放弃并刷新', () =>
-          load(),
+          live.reload(true),
         )
-      await load()
-      message('已重新读取工作区')
+      await live.reload()
       break
     case 'save':
-      await preview(snapshot.revision, dirty(), () => saved())
+      if (layoutBase) await preview(live, layoutBase, dirty())
+      break
+    case 'history':
+      history(live, snapshot, true)
       break
     case 'undo':
-      undo(snapshot, () => saved())
+      if (layoutBase) {
+        modal('撤销布局草稿？', '<p>放弃本地布局调整，已保存的工作图保持不变。</p>', '撤销草稿', () =>
+          display(snapshot),
+        )
+      } else if (live.ownEdit) history(live, snapshot, false)
       break
     case 'review':
       review()
@@ -949,6 +1011,7 @@ async function run(button: HTMLElement) {
       if (prev) {
         ;({ view, camera, selected, placement } = prev)
         pathStart = ''
+        reconcileView()
         render(false)
       }
       break
@@ -1030,6 +1093,7 @@ level.onchange = () => {
   navigate(n, pos && n === pos.level + 1 ? pos : undefined)
 }
 search.oninput = () => {
+  if (!snapshot) return
   list()
   draw()
 }
@@ -1053,6 +1117,7 @@ document.addEventListener('keydown', (e) => {
 canvas.addEventListener(
   'wheel',
   (e) => {
+    if (!snapshot) return
     e.preventDefault()
     const rect = canvas.getBoundingClientRect()
     zoom(camera.k * Math.exp(-e.deltaY * 0.002), e.clientX - rect.x, e.clientY - rect.y)
@@ -1062,6 +1127,7 @@ canvas.addEventListener(
 canvas.addEventListener('pointerdown', (e) => {
   const hit = e.target as Element
   if (
+    !snapshot ||
     e.button !== 0 ||
     !e.isPrimary ||
     hit.closest('.tools,#trail,#empty,#slice,#outside,.expand,.drill,.edge,.region button')
@@ -1099,7 +1165,7 @@ canvas.addEventListener('pointerdown', (e) => {
     window.removeEventListener('pointerup', finish)
     window.removeEventListener('pointercancel', finish)
     canvas.classList.remove('drag')
-    if (!moved || !row) return
+    if (!moved || !row) return live.resume()
     if (ev.type !== 'pointercancel') {
       selected = row.target
       placement = row.id ?? uid('pos')
@@ -1121,7 +1187,7 @@ canvas.addEventListener('pointerdown', (e) => {
   window.addEventListener('pointercancel', finish)
 })
 window.addEventListener('beforeunload', (e) => {
-  if (snapshot && dirty().length) e.preventDefault()
+  if (layoutBase || (dialog.open && dialog.querySelector('[data-current]'))) e.preventDefault()
 })
 // Opening an inspector should not reset a semantic zoom.
 let viewport: Point = [canvas.clientWidth, canvas.clientHeight]
@@ -1135,4 +1201,4 @@ new ResizeObserver(() => {
   }
   viewport = [w, h]
 }).observe(canvas)
-load().catch((err) => modal('无法打开地图', `<p>${esc(String(err))}</p>`))
+live.start()

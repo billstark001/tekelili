@@ -8,6 +8,7 @@ const shapes = {
   back: 'm10 5-7 7 7 7M3 12h18',
   arrow: 'M3 12h18m-7-7 7 7-7 7',
   check: 'm4 12 5 5L20 6',
+  history: 'M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v5l3 2',
   undo: 'M9 4 3 10l6 6M3 10h12a6 6 0 0 1 0 12',
   refresh: 'M20 11a8 8 0 1 0-2 7M20 4v7h-7',
   fit: 'M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5',

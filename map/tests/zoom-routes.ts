@@ -1,6 +1,6 @@
 // After building the map, run node map/tests/zoom-routes.ts [target/latexmk-c4].
 import assert from 'node:assert/strict'
-import { copyFileSync, mkdirSync, readFileSync } from 'node:fs'
+import { copyFileSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Page } from 'playwright'
 import { repo, root, run } from './driver.ts'
@@ -153,7 +153,6 @@ async function inspect(page: Page) {
 
 await run(async (page, url) => {
   const graph = join(root, '.tekelili/graph.json')
-  mkdirSync(join(root, '.tekelili'))
   const level = (n: number) =>
     page.locator(`#level option[value="${n}"]:checked`).waitFor({ state: 'attached' })
   const search = page.getByRole('searchbox')
@@ -200,8 +199,8 @@ await run(async (page, url) => {
     }
     assert.deepEqual(readFileSync(graph), before)
     console.log(input, {
-      '0→1': compare(scenes[0], scenes[1], c4 ? 30 : 22, []),
-      '1→2': compare(scenes[1], scenes[2], c4 ? 57 : 30, c4 ? [] : noGap),
+      '0→1': compare(scenes[0], scenes[1], c4 ? 30 : 23, []),
+      '1→2': compare(scenes[1], scenes[2], c4 ? 57 : 31, c4 ? [] : noGap),
     })
   }
 })

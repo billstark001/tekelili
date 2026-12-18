@@ -10,14 +10,17 @@
   </head>
   <body>
     <header>
-      <div class="brand"><img src="/icon.svg" alt="" />Tekelili</div>
+      <div class="brand"><img src="/icon.svg" alt="" /><span>Tekelili</span></div>
       <div class="workspace">
         <span data-icon="folder"></span><b id="workspace"></b><span>/</span>概念地图
       </div>
       <div class="spacer"></div>
+      <small id="build"></small>
+      <small id="sync" role="status" hidden></small>
       <span id="revision"></span>
       <button data-action="reload" title="重新读取工作区" data-icon="refresh"></button>
-      <button data-action="undo" title="撤销上一批修改" data-icon="undo" disabled></button>
+      <button data-action="history" title="最近一次修改" data-icon="history" disabled></button>
+      <button data-action="undo" title="撤销我的提交" data-icon="undo" disabled></button>
       <button data-action="save" class="primary" disabled>
         <span data-icon="save"></span><span id="save-label">保存布局</span>
       </button>

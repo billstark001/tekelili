@@ -1,13 +1,12 @@
 // Spec §8.1.9. Run with node map/tests/multiple.ts target/latexmk-c4.
 import assert from 'node:assert/strict'
-import { copyFileSync, mkdirSync, readFileSync } from 'node:fs'
+import { copyFileSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { root, run } from './driver.ts'
 
 const input = join(process.argv[2] ?? 'target/latexmk-c4', 'stress.json')
 await run(async (page, url) => {
   const graph = join(root, '.tekelili/graph.json')
-  mkdirSync(join(root, '.tekelili'))
   copyFileSync(input, graph)
   const before = readFileSync(graph)
   const details = page.locator('#details')

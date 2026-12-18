@@ -1,13 +1,12 @@
 // Spec 8.1.7. Exercised on a private copy, never on the investigation archive.
 import assert from 'node:assert/strict'
-import { cpSync, mkdirSync, writeFileSync } from 'node:fs'
+import { cpSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { checks, cli, repo, root, run } from './driver.ts'
 
 await run(async (page, url) => {
   const lab = process.env.TKLL_LAB || join(repo, 'target/longitudinal')
   cpSync(join(lab, 'src4', 'packages'), join(root, 'packages'), { recursive: true })
-  mkdirSync(join(root, '.tekelili'))
   cpSync(join(lab, 'C4/graph.json'), join(root, '.tekelili/graph.json'))
   const before = checks()
   assert.equal(before.length, 84)

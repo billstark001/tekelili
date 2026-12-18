@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
 import { once } from 'node:events'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { createInterface } from 'node:readline'
@@ -10,9 +10,10 @@ import type { Snapshot } from '../dialogs.ts'
 
 export const repo = resolve(import.meta.dirname, '../..')
 export const root = mkdtempSync(join(tmpdir(), 'tkll-map-'))
+const binary = process.env.TKLL_BIN || join(repo, 'target/debug/tkll')
 export function cli(args: string[], batch?: object) {
   return JSON.parse(
-    execFileSync(join(repo, 'target/debug/tkll'), ['--root', root, '--json', ...args], {
+    execFileSync(binary, ['--root', root, '--json', ...args], {
       cwd: root,
       encoding: 'utf8',
       input: JSON.stringify(batch),
@@ -21,7 +22,8 @@ export function cli(args: string[], batch?: object) {
 }
 
 export async function run(check: (page: Page, url: string) => Promise<void>) {
-  const server = spawn('python3', ['map/server.py', '--no-open', '--root', root], { cwd: repo })
+  mkdirSync(join(root, '.tekelili'))
+  const server = spawn(binary, ['serve', '--no-open', '--root', root], { cwd: repo })
   let browser: Browser | undefined
   try {
     await once(server, 'spawn')

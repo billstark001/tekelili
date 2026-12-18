@@ -2,10 +2,8 @@
 
 import argparse
 import json
-import os
 import shutil
 import subprocess
-import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
@@ -204,41 +202,13 @@ def create(workspace, archive, mode):
     print(mode, graph, len(adds), "additions; original objects unchanged")
 
 
-def serve(workspace, variant):
-    """Use the regular map and assets, including the built-in label layout."""
-    graph = workspace / (variant + ".json")
-    if not graph.is_file():
-        raise SystemExit("Generate a new C4 layout first.")
-    os.execv(
-        sys.executable,
-        [
-            sys.executable,
-            REPO / "map/server.py",
-            "--no-open",
-            "--root",
-            workspace,
-            "--graph",
-            graph,
-        ],
-    )
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "output", type=Path, help="New directory, e.g. target/latexmk-c4"
     )
     parser.add_argument("--lab", type=Path, default=REPO / "target/longitudinal")
-    parser.add_argument(
-        "--serve",
-        nargs="?",
-        const="shared",
-        choices=("flat", "single", "shared", "stress"),
-        help="Serve an existing layout on a loopback port (default: shared)",
-    )
     args = parser.parse_args()
-    if args.serve:
-        return serve(args.output, args.serve)
     archive = args.lab / "C4/graph.json"
     snapshot = archive.read_bytes()
     args.output.mkdir(parents=True, exist_ok=False)

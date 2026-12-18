@@ -10,7 +10,7 @@ import { chromium, type Page } from 'playwright'
 const [, , workspace, shots] = process.argv
 if (!workspace) throw Error('Expected a workspace created by experiments/longitudinal/spatial/spatial.py')
 if (shots) mkdirSync(shots)
-const script = resolve(import.meta.dirname, '../../experiments/longitudinal/spatial/spatial.py')
+const tkll = process.env.TKLL_BIN || resolve(import.meta.dirname, '../../target/debug/tkll')
 const reads = ['c4d', 'c4n', 'c4w', 'e19', 'e21', 'e25']
 
 async function inspect(page: Page, name: string) {
@@ -134,8 +134,7 @@ try {
   for (const [mode, check] of Object.entries({ shared, stress })) {
     const file = join(workspace, mode + '.json')
     const before = readFileSync(file)
-    const args = mode === 'shared' ? [] : [mode]
-    const server = spawn('python3', [script, workspace, '--serve', ...args], {
+    const server = spawn(tkll, ['serve', '--no-open', '--root', workspace, '--graph', file], {
       stdio: ['ignore', 'pipe', 'inherit'],
     })
     try {

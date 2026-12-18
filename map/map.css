@@ -200,6 +200,30 @@ header {
 .workspace span:not([data-icon]) {
   color: #c9cad4;
 }
+#build {
+  font: 11px var(--mono);
+  margin-right: 10px;
+}
+#sync,
+dialog .sync-notice {
+  font-size: 12px;
+  color: #8c520c;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #fff5e3;
+}
+#sync {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+#sync:not([hidden]) ~ #revision:before {
+  background: #d58b2b;
+}
+[data-action='undo'].restore svg {
+  transform: scaleX(-1);
+}
 #revision {
   font: 12px var(--mono);
   color: #656779;
@@ -895,10 +919,29 @@ main.hide-details #details {
   display: none;
 }
 @media (max-width: 1100px) {
+  #build {
+    display: none;
+  }
+  #sync {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    max-width: 100%;
+  }
+  header {
+    position: relative;
+  }
   #library {
     position: absolute;
     inset: 0 auto 0 0;
     box-shadow: 4px 0 18px #1515330b;
+  }
+}
+@media (max-width: 400px) {
+  .brand span {
+    display: none;
   }
 }
 @media (max-width: 760px) {

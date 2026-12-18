@@ -11,11 +11,11 @@ test('自举图每个尺度都能还原同一组有向原边，模块不被替�
   const before = structuredClone(seed)
   const graph = index(seed)
   const ids = graph.relations.map((r) => r.id).sort()
-  assert.equal(ids.length, 47)
+  assert.equal(ids.length, 48)
   for (const [level, totals] of [
-    [4, 11, 18, 25],
-    [24, 5, 6, 17],
-    [47, 0, 0, 0],
+    [5, 11, 18, 25],
+    [25, 5, 6, 17],
+    [48, 0, 0, 0],
   ].entries()) {
     const { lines, internal, unresolved } = project(graph, { ...view, level })
     const direct = lines.filter((l) => !l.members)

@@ -93,7 +93,7 @@ node "$lab/swaps.mts" "$out/shared.json"
 node map/tests/spatial.ts "$out"
 node map/tests/multiple.ts "$out"
 node map/tests/zoom-routes.ts "$out"
-python3 "$lab/spatial.py" "$out" --serve
+target/debug/tkll serve --root "$out" --graph "$out/shared.json"
 ```
 
-最后一条命令启动正式地图，输出本地地址，默认显示下载器两处的 `shared` 副本。使用 `--serve stress` 可看会话状态也有副位置的版本。还可选 `single` 或 `flat`，单层图初始显示局部，点「全图」看网格。换位脚本仅打印位置对和测量结果，不改图。`spatial.ts` 可额外传一个新目录保存三张当前版本的截图。
+最后一条命令启动正式地图，输出本地地址，默认显示下载器两处的 `shared` 副本。将 `shared.json` 换成 `stress.json` 可看会话状态也有副位置的版本。还可选 `single` 或 `flat`，单层图初始显示局部，点「全图」看网格。换位脚本仅打印位置对和测量结果，不改图。`spatial.ts` 可额外传一个新目录保存三张当前版本的截图。

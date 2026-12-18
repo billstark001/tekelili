@@ -129,8 +129,8 @@ async function check(page: Page, url: string) {
   await confirm.waitFor()
   create(added.revision, { other: { type: 'abstraction', name: '外部修改', description: '' } })
   const concurrent = find()
-  await confirm.click()
-  await page.getByRole('alert').filter({ hasText: 'revision conflict' }).waitFor()
+  await page.locator('#dialog .sync-notice').filter({ hasText: '工作区已更新' }).waitFor()
+  assert.ok(await confirm.isDisabled(), '过期预览应禁止发布')
   assert.deepEqual(find(), concurrent, '预览后的外部修改不能被覆盖')
 }
 
