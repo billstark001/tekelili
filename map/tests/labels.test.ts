@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { labelPositions, samplePiece, slide } from '../labels.ts'
+import { arrangeLabels, labelPositions, samplePiece, slide } from '../labels.ts'
+import type { Line, Row } from '../layout.ts'
+import type { Stroke } from '../routing.ts'
 
 const box = (x = 0, y = 0, w = 56, h = 22) => ({ x, y, w, h })
 const horizontal = Array.from({ length: 17 }, (_, i) => ({ x: (i - 8) * 24, y: 0 }))
@@ -63,6 +65,69 @@ test('negative-coordinate neighbors include tall cards and pinned labels across 
   const [first, second] = labelPositions(labels, [box(-48, -45, 64, 78)], [], [box(0, -1)])
   assert.equal(first.y, -1)
   assert.ok(second.x > 56 && second.y === 0)
+})
+
+test('path strips include nearby warning corners and long crossings regardless of distant lines', () => {
+  const path = horizontal.map(({ x }) => ({ x, y: -12 }))
+  const labels = [{ box: box(0, -12, 112, 44), paths: [path] }]
+  const distant = Array.from({ length: 80 }, (_, i) => [
+    { x: 900, y: (i - 40) * 128 },
+    { x: 910, y: (i - 40) * 128 },
+  ])
+  for (const trunk of [
+    [
+      { x: 0, y: 8 },
+      { x: 0, y: 70 },
+    ],
+    [
+      { x: 0, y: -5000 },
+      { x: 0, y: 5000 },
+    ],
+  ]) {
+    const expected = labelPositions(labels, [], [trunk])
+    assert.notEqual(expected[0].x, 0)
+    assert.deepEqual(labelPositions(labels, [], [...distant, trunk]), expected)
+  }
+})
+
+test('labels exclude trunks, reserve warning space and return unscaled hint dimensions', () => {
+  const a: Row = { id: 'a', target: 'a', center: [-100, 0], size: [20, 22] }
+  const b: Row = { id: 'b', target: 'b', center: [300, 0], size: [20, 22] }
+  const line: Line = {
+    a,
+    b,
+    edge: { type: 'relation', id: 'ab', from: 'a', to: 'b', predicate: 'x', description: '' },
+  }
+  const trunk: Stroke = {
+    lines: [line, line],
+    arrow: false,
+    d: '',
+    pieces: [
+      [
+        [0, 20],
+        [0, 20],
+        [0, 80],
+        [0, 80],
+      ],
+    ],
+    mid: [0, 20],
+  }
+  const branch: Stroke = {
+    ...trunk,
+    lines: [{ ...line, ambiguous: true }],
+    pieces: [
+      [
+        [-192, 0],
+        [-192, 0],
+        [192, 0],
+        [192, 0],
+      ],
+    ],
+    mid: [0, 0],
+  }
+  const routes = [trunk, branch]
+  assert.deepEqual(arrangeLabels([a, b], routes, [56]), [box(96, 0)])
+  assert.deepEqual(arrangeLabels([a, b], [trunk, { ...branch, lines: [line] }], [56]), [box()])
 })
 
 test('直连与汇总沿原线错开，避开无关线和卡片，重绘保持投影', () => {

@@ -67,27 +67,30 @@ function labelMeter(element: Element) {
   }
 }
 
-// A cubic never leaves the bounds of its control points. Include every
-// subpath and the label, even for strokes whose endpoints are off screen.
+// Shared branches can put the ends of a single stroke far apart. Bound
+// each cubic separately. The convex hull of its four controls encloses it.
 function strokeBounds(stroke: Stroke, box?: { x: number; y: number; w: number; h: number }) {
-  let left = Infinity,
-    top = Infinity,
-    right = -Infinity,
-    bottom = -Infinity
+  const spans = []
   if (box) {
-    left = box.x - box.w
-    top = box.y - box.h
-    right = box.x + box.w
-    bottom = box.y + box.h
+    // Include the enlarged warning at distant zoom levels.
+    const { x, y, w, h } = box
+    spans.push({ left: x - w, top: y - h, right: x + w, bottom: y + h })
   }
-  for (const piece of stroke.pieces)
-    for (const [x, y] of piece) {
-      left = Math.min(left, x)
-      top = Math.min(top, y)
-      right = Math.max(right, x)
-      bottom = Math.max(bottom, y)
+  for (const piece of stroke.pieces) {
+    for (let i = 3; i < piece.length; i += 3) {
+      const [ax, ay] = piece[i - 3],
+        [bx, by] = piece[i - 2],
+        [cx, cy] = piece[i - 1],
+        [dx, dy] = piece[i]
+      spans.push({
+        left: Math.min(ax, bx, cx, dx),
+        top: Math.min(ay, by, cy, dy),
+        right: Math.max(ax, bx, cx, dx),
+        bottom: Math.max(ay, by, cy, dy),
+      })
     }
-  return { left, top, right, bottom }
+  }
+  return spans
 }
 
 export function createRenderer(
@@ -137,14 +140,35 @@ export function createRenderer(
       h = canvas.clientHeight
     const { x, y, k } = at
     // Leave room for enlarged arrowheads and small pans near a boundary.
-    const margin = 160
-    for (const { group, stroke, bounds } of current.edges) {
-      const distant =
-        x + k * bounds.right < -margin ||
-        y + k * bounds.bottom < -margin ||
-        x + k * bounds.left > w + margin ||
-        y + k * bounds.top > h + margin
-      if (distant !== (group.style.display === 'none')) group.style.display = distant ? 'none' : ''
+    const margin = 100
+    const left = (-x - margin) / k,
+      right = (w - x + margin) / k
+    const top = (-y - margin) / k,
+      bottom = (h - y + margin) / k
+    for (let i = 0; i < current.cards.length; i++) {
+      const card = current.cards[i]
+      const {
+        center: [cx, cy],
+        size: [w, h],
+      } = scene.shown[i]
+      const distant = cx + w / 2 < left || cx - w / 2 > right || cy + h / 2 < top || cy - h / 2 > bottom
+      if (card.distant !== distant) {
+        card.distant = distant
+        card.node.classList.toggle('distant', distant)
+      }
+    }
+    for (const edge of current.edges) {
+      const { group, stroke } = edge
+      const visible = edge.bounds.some(
+        (b) => b.right >= left && b.bottom >= top && b.left <= right && b.top <= bottom,
+      )
+      const changed = edge.visible !== visible
+      if (changed) {
+        group.style.display = visible ? '' : 'none'
+        edge.visible = visible
+      }
+      if (!visible) continue
+      if (changed || mount) paintEdge(edge)
       const through = !stroke.lines.some(
         ({ a, b }) => inViewport(a, camera, w, h) || inViewport(b, camera, w, h),
       )
@@ -155,6 +179,11 @@ export function createRenderer(
       world.replaceChildren(current.root)
     }
     outside = view.all ? outsideGroups(current.routed, camera, w, h) : []
+    drawHints(true)
+  }
+
+  function drawHints(moved: boolean) {
+    if (!current) return
     const html = outside
       .map(({ side, entries }) => {
         const edges = new Set(entries.flatMap(({ line }) => original(line)))
@@ -166,34 +195,64 @@ export function createRenderer(
       })
       .join('')
     if (html !== hintMarkup) hints.innerHTML = hintMarkup = html
+    else if (!moved) return
     if (outside.length) arrangeHints(canvas, camera, scene.shown, current.labels)
   }
 
-  function edgeSvg({ lines, d, mid: [mx, my] }: Stroke, index: number, edges: Edge[]) {
+  function caption(line: Line) {
+    const { edge, members } = line
+    const suffix = members ? ' ×' + members.length : line.ambiguous ? ' · ' + t('unresolved') : ''
+    const reserve =
+      members && members.length > 1
+        ? ' ' + '8'.repeat(String(members.length - 1).length) + '/' + members.length
+        : suffix
+    const { width, verb } = measure(predicate(edge.predicate), suffix, reserve)
+    return { width, verb: members ? verb : verb + suffix }
+  }
+
+  function edgeSvg({ lines, d }: Stroke, index: number, edges: Edge[]) {
     const line = lines[0]
     const trunk = lines.length > 1
     const { edge, members } = line
-    const suffix = members ? ' ×' + edges.length : line.ambiguous ? ' · ' + t('unresolved') : ''
-    const reserve =
-      members && edges.length > 1
-        ? ' ' + '8'.repeat(String(edges.length - 1).length) + '/' + edges.length
-        : suffix
-    const { width, verb } = measure(predicate(edge.predicate), suffix, reserve)
     const attrs =
       members || trunk
         ? `data-action="${trunk ? 'trunk' : 'summary'}" data-ids="${esc(edges.map((e) => e.id).join(' '))}"`
         : `data-action="edge" ${attr(edge.id)}`
-    const title = edges.map((e) => names(e) + ' · ' + e.id + ' ' + e.description).join('\n')
     return `<g ${attrs} data-index="${index}" class="edge ${trunk ? 'trunk' : ''} ${line.ambiguous ? 'ambiguous' : ''} ${members ? 'summary' : ''}">
-    <title>${esc(title)}</title>
-    ${d ? `<path class="hit" d="${d}"/><path class="curve" d="${d}"/>` : ''}
-    ${
-      trunk
-        ? ''
-        : `<g class="edge-label" transform="translate(${mx},${my})">
-    <rect x="${-width / 2}" y="-11" width="${width}" height="22" rx="6"/>
-    <text y="4" text-anchor="middle">${esc(members ? verb : verb + suffix)}</text></g>`
-    }</g>`
+    ${d ? `<path class="curve" d="${d}"/>` : ''}</g>`
+  }
+
+  // Keep the canonical path in stacking order. Defer hit areas, titles,
+  // labels and marker references until their stroke approaches the viewport.
+  function paintEdge(edge: ReturnType<typeof build>['edges'][number]) {
+    const { group, path, stroke, members, box, verb } = edge
+    if (!edge.ready) {
+      const title = members.map((e) => names(e) + ' · ' + e.id + ' ' + e.description).join('\n')
+      group.insertAdjacentHTML(
+        'afterbegin',
+        `<title>${esc(title)}</title>${path ? `<path class="hit" d="${stroke.d}"/>` : ''}`,
+      )
+      edge.hit = group.querySelector('.hit')
+      if (box) {
+        group.insertAdjacentHTML(
+          'beforeend',
+          `<g class="edge-label" transform="translate(${box.x},${box.y})">
+        <rect x="${-box.w / 2}" y="-11" width="${box.w}" height="22" rx="6"/>
+        <text y="4" text-anchor="middle">${esc(verb)}</text></g>`,
+        )
+        if (box.line.members) edge.text = group.querySelector('text')
+      }
+      edge.ready = true
+    }
+    if (stroke.arrow && path) {
+      const url = `url(#arrow-${edge.matched ? 'selected' : edge.color})`
+      if (path.getAttribute('marker-end') !== url) path.setAttribute('marker-end', url)
+    }
+    if (edge.text) {
+      const n = members.filter((e) => queryHits.has(e.id) || view.path?.edges.includes(e.id)).length
+      const value = verb + ' ' + (n && n < members.length ? n + '/' : '×') + members.length
+      if (edge.text.textContent !== value) edge.text.textContent = value
+    }
   }
   const markers =
     '<defs>' +
@@ -223,7 +282,7 @@ export function createRenderer(
     const nodes = scene.shown
       .map(({ target: id, center: [x, y], size: [w, h], id: pid }, i) => {
         const { name, code } = label(id)
-        const hidden = graph.links.get(id)!.filter((l) => !visible.has(l.edge)).length
+        const hidden = view.all ? 0 : graph.links.get(id)!.filter((l) => !visible.has(l.edge)).length
         const expanded = view.expanded.has(id)
         const children = pid && graph.children.has(pid)
         return `<button class="node ${pid ? '' : 'temporary'} ${children ? 'grouped' : ''}" data-action="select"
@@ -244,19 +303,29 @@ export function createRenderer(
       })
       .join('')
     root.innerHTML = `<div id="regions">${regions}</div><svg id="edges" xmlns="http://www.w3.org/2000/svg">${markers}${strokes.map((s, i) => edgeSvg(s, i, members[i])).join('')}</svg><div id="nodes">${nodes}</div>`
-    const boxes = arrangeLabels(root, strokes, scene)
+    const captions = logical.map((r) => caption(r.line))
+    const boxes = arrangeLabels(
+      scene.shown,
+      strokes,
+      captions.map((c) => c.width),
+      scene,
+    )
     const labels = boxes.map((box, i) => ({ ...box, line: logical[i].line }))
     const edges = [...root.querySelectorAll<SVGGElement>('.edge')].map((group, i) => {
-      const text = group.classList.contains('summary') && group.querySelector('text')
+      const j = i - trunks.length
       return {
         group,
         stroke: strokes[i],
-        bounds: strokeBounds(strokes[i], boxes[i - trunks.length]),
+        bounds: strokeBounds(strokes[i], boxes[j]),
         members: members[i],
-        hit: group.querySelector('.hit'),
         path: group.querySelector('.curve'),
-        text,
-        verb: text ? text.textContent! : '',
+        box: labels[j],
+        verb: captions[j]?.verb,
+        hit: null as Element | null,
+        text: null as SVGTextElement | null,
+        ready: false,
+        visible: undefined as boolean | undefined,
+        matched: false,
         color: '',
       }
     })
@@ -264,6 +333,7 @@ export function createRenderer(
       node,
       color: '',
       count: -1,
+      distant: false,
     }))
     return {
       root,
@@ -311,7 +381,7 @@ export function createRenderer(
       }
     })
     for (const edge of layer.edges) {
-      const { members, group, path, stroke, text } = edge
+      const { members, group } = edge
       const matched = members.some((e) => queryHits.has(e.id))
       const color = members.some((e) => e.id === selected || view.path?.edges.includes(e.id))
         ? 'selected'
@@ -325,15 +395,9 @@ export function createRenderer(
         if (color) group.classList.add(color)
         edge.color = color
       }
-      group.classList.toggle('matched', matched)
-      if (stroke.arrow && path) {
-        const url = `url(#arrow-${matched ? 'selected' : color})`
-        if (path.getAttribute('marker-end') !== url) path.setAttribute('marker-end', url)
-      }
-      if (text) {
-        const n = members.filter((e) => queryHits.has(e.id) || view.path?.edges.includes(e.id)).length
-        const value = edge.verb + ' ' + (n && n < members.length ? n + '/' : '×') + members.length
-        if (text.textContent !== value) text.textContent = value
+      if (matched !== edge.matched) {
+        group.classList.toggle('matched', matched)
+        edge.matched = matched
       }
     }
   }
@@ -347,9 +411,14 @@ export function createRenderer(
     const layer = layers.get(scene) ?? build(frame.placement)
     layers.set(scene, layer)
     decorate(layer)
-    const mount = layer !== current
+    // Search and selection cannot move an endpoint. Only camera or viewport
+    // changes need to retest visibility and regroup offscreen destinations.
+    if (layer === current) {
+      for (const edge of layer.edges) if (edge.visible) paintEdge(edge)
+      return drawHints(false)
+    }
     current = layer
-    drawOutside(at, mount)
+    drawOutside(at, true)
   }
 
   // Keep the projection immutable during a drag. This makes cancellation

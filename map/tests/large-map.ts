@@ -60,6 +60,10 @@ await run(async (page, url) => {
   assert.ok(original && path)
   assert.equal(await page.locator('html').getAttribute('data-sampled'), null)
   assert.equal(await distant.evaluate((el) => getComputedStyle(el).display), 'none')
+  assert.equal(await distant.locator('.edge-label, .hit').count(), 0)
+  const farCard = page.locator('.node[data-id=c0]')
+  assert.match(await farCard.ariaSnapshot(), /Card 0/)
+  assert.equal(await farCard.locator('.text').isVisible(), false)
 
   await card.click()
   const search = page.locator('#search')
@@ -71,11 +75,17 @@ await run(async (page, url) => {
 
   // A pan/zoom can expose previously distant ink. Fit brings every card
   // back, and returning to the detailed level reuses the same projection.
+  await search.fill('e1-1')
   await card.focus()
   await page.keyboard.press('f')
   await page.waitForFunction(
     () => getComputedStyle(document.querySelector('.edge[data-id=e1-1]')!).display !== 'none',
   )
+  assert.equal(await distant.locator('.edge-label, .hit').count(), 2)
+  assert.equal(await distant.locator('.curve').getAttribute('marker-end'), 'url(#arrow-selected)')
+  assert.ok(await farCard.locator('.text').isVisible())
+  await search.clear()
+  assert.notEqual(await distant.locator('.curve').getAttribute('marker-end'), 'url(#arrow-selected)')
   await level.selectOption('0')
   await level.selectOption('1')
   assert.ok(await original.evaluate((el) => el.isConnected))

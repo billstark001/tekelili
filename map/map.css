@@ -653,6 +653,11 @@ kbd {
 .node.temporary {
   border-style: dashed;
 }
+/* Keep the named button and its tab stop, but skip offscreen text layout.
+   Focus restores the full contents even when reached from the keyboard. */
+.node.distant:not(:focus) > * {
+  display: none;
+}
 .node .text code {
   font-size: 11.5px;
   margin-top: 6px;

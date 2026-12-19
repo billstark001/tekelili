@@ -3,6 +3,7 @@ import type { Camera, Line, Row } from './layout.ts'
 
 // Place labels in map coordinates. Only the edge hints follow the camera.
 type Point = { x: number; y: number }
+type Sample = Point & { distance: number }
 type Box = Point & { w: number; h: number }
 type Label = { box: Box; paths: Point[][] }
 
@@ -47,6 +48,28 @@ function boundsOfPath(path: Point[], owner: number) {
   return { path, owner, left, top, right, bottom }
 }
 
+// A candidate only needs paths in its horizontal strip. Expand each path by
+// the tallest label's clearance and cap the number of strips even on long edges.
+function pathBands(lines: ReturnType<typeof boundsOfPath>[], height: number) {
+  let low = Infinity,
+    high = -Infinity
+  for (const line of lines) {
+    low = Math.min(low, line.top)
+    high = Math.max(high, line.bottom)
+  }
+  if (lines.length < 64 || !Number.isFinite(high - low)) return () => lines
+  const margin = Math.max(height, 16) / 2 + 4
+  const count = 128
+  const step = Math.max(2 * margin, (high - low) / count)
+  const row = (y: number) => Math.max(0, Math.min(count - 1, Math.floor((y - low) / step)))
+  const rows = Array.from({ length: count }, (): typeof lines => [])
+  for (const line of lines) {
+    const last = row(line.bottom + margin)
+    for (let j = row(line.top - margin); j <= last; j++) rows[j].push(line)
+  }
+  return (y: number) => rows[row(y)]
+}
+
 // Test the line between samples too. Straight sections of long routes can
 // easily cross a label without any sample falling inside the box.
 function crosses({ x, y, w, h }: Box, path: Point[]) {
@@ -68,44 +91,48 @@ function crosses({ x, y, w, h }: Box, path: Point[]) {
 
 // Try the original label spot first, then candidates from the center out.
 // Give short, boxed-in routes first choice. Never move a card or reroute a line.
+const fractions = [8, 6, 10, 4, 12, 3, 13, 7, 9, 5, 11, 2, 14]
 export function labelPositions(labels: Label[], cards: Box[], trunks: Point[][] = [], previous: Box[] = []) {
-  let height = 0
-  for (const { box } of labels) height = Math.max(height, box.h)
-  for (const card of cards) height = Math.max(height, card.h)
-  const obstacles = bands(height + 3)
-  const placed = bands(height + 3)
+  let labelHeight = 0
+  for (const { box } of labels) labelHeight = Math.max(labelHeight, box.h)
+  const placed = bands(labelHeight + 3)
+  let obstacleHeight = labelHeight
+  for (const card of cards) obstacleHeight = Math.max(obstacleHeight, card.h)
+  const obstacles = bands(obstacleHeight + 3)
   cards.forEach(obstacles.add)
   const result: Box[] = []
-  const order = labels.flatMap(({ box, paths }, i) => {
+  const order = []
+  for (let i = 0; i < labels.length; i++) {
+    const { box, paths } = labels[i]
     // The same routes and cards let us pin unchanged labels while a translated
     // predicate or a different count is fitted into the remaining space.
     const old = previous[i]
     if (old && old.w === box.w && old.h === box.h) {
       result[i] = old
       placed.add(old)
-      return []
+      continue
     }
     const choices = [box]
     for (const path of paths) {
-      for (const n of [8, 6, 10, 4, 12, 3, 13, 7, 9, 5, 11, 2, 14]) {
+      for (const n of fractions) {
         const { x, y } = path[Math.round((n * (path.length - 1)) / 16)]
-        choices.push({ ...box, x, y })
+        choices.push({ x, y, w: box.w, h: box.h })
       }
     }
     const free = choices.filter((p) => !obstacles.blocked(p))
-    return [{ i, choices: free.length ? free : choices, room: free.length }]
-  })
+    order.push({ i, choices: free.length ? free : choices, room: free.length })
+  }
   if (!order.length) return result
   const lines = trunks.map((path) => boundsOfPath(path, -1))
   labels.forEach(({ paths }, i) => {
     for (const path of paths) lines.push(boundsOfPath(path, i))
   })
+  const nearby = pathBands(lines, labelHeight)
   for (const { i, choices } of order.sort((a, b) => a.room - b.room)) {
-    const clear = choices.filter((p) => !placed.blocked(p))
     const unobstructed = (p: Box) => {
       const dx = p.w / 2 + 3,
         dy = p.h / 2 + 3
-      for (const line of lines) {
+      for (const line of nearby(p.y)) {
         if (
           line.owner === i ||
           line.right <= p.x - dx ||
@@ -118,13 +145,21 @@ export function labelPositions(labels: Label[], cards: Box[], trunks: Point[][] 
       }
       return true
     }
-    result[i] =
-      clear.find(unobstructed) ??
+    // Most labels fit near their midpoint. Only test later choices if an
+    // earlier one is blocked. Keep the clear choices for the fallback pass.
+    const clear: Box[] = []
+    for (const p of choices) {
+      if (placed.blocked(p)) continue
+      if (unobstructed(p)) {
+        result[i] = p
+        break
+      }
+      clear.push(p)
+    }
+    result[i] ??=
       // Even if a corner crosses a route, keep the label center clickable
       // outside the other route's 20 px transparent hit stroke.
-      clear.find(({ x, y }) => unobstructed({ x, y, w: 16, h: 16 })) ??
-      clear[0] ??
-      choices[0]
+      clear.find(({ x, y }) => unobstructed({ x, y, w: 16, h: 16 })) ?? clear[0] ?? choices[0]
     placed.add(result[i])
   }
   return result
@@ -134,8 +169,13 @@ export function labelPositions(labels: Label[], cards: Box[], trunks: Point[][] 
 // Flatten it once, then walk the cumulative length for all the label choices.
 // Sampling each piece independently keeps gaps in a shared route empty.
 export function samplePiece(piece: Stroke['pieces'][number]): Point[] {
+  return sample(piece, [])
+}
+
+function sample(piece: Stroke['pieces'][number], points: Sample[]): Point[] {
   const [x, y] = piece[0]
-  const points = [{ x, y, distance: 0 }]
+  points[0] = { x, y, distance: 0 }
+  let used = 1
   let length = 0
   for (let i = 0; i + 3 < piece.length; i += 3) {
     const [ax, ay] = piece[i],
@@ -158,10 +198,16 @@ export function samplePiece(piece: Stroke['pieces'][number]): Point[] {
         s = 1 - t
       const x = s * s * s * ax + 3 * s * t * (s * bx + t * cx) + t * t * t * dx
       const y = s * s * s * ay + 3 * s * t * (s * by + t * cy) + t * t * t * dy
-      const last = points[points.length - 1]
+      const last = points[used - 1]
       if (x === last.x && y === last.y) continue
       length += Math.hypot(x - last.x, y - last.y)
-      points.push({ x, y, distance: length })
+      const next = points[used]
+      if (next) {
+        next.x = x
+        next.y = y
+        next.distance = length
+      } else points.push({ x, y, distance: length })
+      used++
     }
   }
   if (!length || !Number.isFinite(length)) return Array<Point>(17).fill({ x, y })
@@ -176,7 +222,7 @@ export function samplePiece(piece: Stroke['pieces'][number]): Point[] {
     const t = (distance - a.distance) / (b.distance - a.distance)
     samples.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t })
   }
-  const end = points[points.length - 1]
+  const end = points[used - 1]
   samples.push({ x: end.x, y: end.y })
   return samples
 }
@@ -186,36 +232,30 @@ export function samplePiece(piece: Stroke['pieces'][number]): Point[] {
 // paths can be collected as soon as the layer has been built.
 const layouts = new WeakMap<object, Box[]>()
 
-export function arrangeLabels(canvas: HTMLElement, routes: Stroke[], projection: object = routes) {
-  const trunks = routes
-    .filter((stroke) => stroke.lines.length > 1)
-    .flatMap((stroke) => stroke.pieces.map(samplePiece))
-  const cards = [...canvas.querySelectorAll<HTMLElement>('.node')].map(({ style }) => {
-    const w = parseFloat(style.width),
-      h = parseFloat(style.height)
-    return { x: parseFloat(style.left) + w / 2, y: parseFloat(style.top) + h / 2, w, h }
-  })
-  const labels = [...canvas.querySelectorAll<SVGGElement>('.edge-label')]
-  const geometry = labels.map((label) => {
-    const edge = label.closest<SVGGElement>('.edge')!
-    const stroke = routes[Number(edge.dataset.index)]
-    const [x, y] = stroke.mid
-    const rect = label.querySelector('rect')!
+export function arrangeLabels(cards: Row[], routes: Stroke[], widths: number[], projection: object = routes) {
+  // Reuse the temporary arc-length table. Every returned path owns its
+  // samples, so a shorter piece can safely overwrite the start of the table.
+  const points: Sample[] = []
+  const samplePath = (piece: Stroke['pieces'][number]) => sample(piece, points)
+  // Routes start with all shared trunks. Widths and results index only the
+  // logical strokes, including those whose SVG is outside the current view.
+  const offset = routes.length - widths.length
+  const trunks = routes.slice(0, offset).flatMap((stroke) => stroke.pieces.map(samplePath))
+  const geometry = widths.map((width, i) => {
+    const {
+      lines,
+      pieces,
+      mid: [x, y],
+    } = routes[offset + i]
     // Reserve the enlarged warning at every zoom, but return the unscaled
     // dimensions so the camera can position hints against the actual ink.
-    const scale = edge.classList.contains('ambiguous') ? 2 : 1
-    const w = Number(rect.getAttribute('width')) * scale
-    const h = Number(rect.getAttribute('height')) * scale
-    return { paths: stroke.pieces.map(samplePiece), box: { x, y, w, h }, scale }
+    const scale = lines[0].ambiguous ? 2 : 1
+    return { paths: pieces.map(samplePath), box: { x, y, w: width * scale, h: 22 * scale } }
   })
-  const positions = labelPositions(geometry, cards, trunks, layouts.get(projection))
+  const obstacles = cards.map(({ center: [x, y], size: [w, h] }) => ({ x, y, w, h }))
+  const positions = labelPositions(geometry, obstacles, trunks, layouts.get(projection))
   layouts.set(projection, positions)
-  return labels.map((label, i) => {
-    const { x, y, w, h } = positions[i]
-    const scale = geometry[i].scale
-    label.setAttribute('transform', `translate(${x},${y})`)
-    return { x, y, w: w / scale, h: h / scale }
-  })
+  return positions.map(({ x, y }, i) => ({ x, y, w: widths[i], h: 22 }))
 }
 
 // Slide on one axis only. The closest open slot starts at a blocker boundary.
