@@ -41,6 +41,13 @@ await run(async (page, url) => {
   const file = join(root, '.tekelili/graph.json')
   const before = readFileSync(file)
   await page.addInitScript(() => {
+    // Give each stage a deterministic idle period, independent of CI load.
+    let periods = 0
+    window.requestIdleCallback = (work) =>
+      window.setTimeout(() => {
+        work({ didTimeout: false, timeRemaining: () => 50 })
+        document.documentElement.dataset.idle = String(++periods)
+      })
     const measure = SVGGeometryElement.prototype.getPointAtLength
     SVGGeometryElement.prototype.getPointAtLength = function (n) {
       document.documentElement.dataset.sampled = 'yes'
@@ -50,6 +57,9 @@ await run(async (page, url) => {
   await page.goto(url)
   const level = page.locator('#level')
   await page.locator('.node[data-id=home]').waitFor()
+  await page.waitForFunction(() => Number(document.documentElement.dataset.idle) >= 2)
+  assert.equal(await level.inputValue(), '0')
+  assert.equal(await page.locator('#nodes .node').count(), 1)
   await level.selectOption('1')
   const card = page.locator('.node[data-id=c58]')
   const line = page.locator('.edge[data-id=e58-1] .curve')

@@ -104,6 +104,7 @@ export function createRenderer(
   let measure: ReturnType<typeof labelMeter>
   let current: ReturnType<typeof build> | undefined
   let layers = new WeakMap<Scene, ReturnType<typeof build>>()
+  const pending = new WeakMap<Scene, ReturnType<typeof routeScene>>()
   let locale = language.peek()
   function refreshFont() {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
@@ -264,11 +265,23 @@ export function createRenderer(
       .join('') +
     '</defs>'
 
+  // Prepare a neighboring level in two idle periods. A real navigation
+  // between stages can immediately reuse the routes. No speculative layer
+  // is mounted, and neither stage changes the active view.
+  function prepare(view: View, scene: Scene) {
+    if (layers.has(scene)) return
+    if (!pending.has(scene)) pending.set(scene, routeScene(graph, view, scene))
+    return () => {
+      if (pending.has(scene)) layers.set(scene, build(view, scene, null))
+    }
+  }
+
   // A projection owns its routed geometry and its DOM. Search, selection
   // and pointer motion only change decorations or the moving endpoints.
-  function build(placement: string | null) {
+  function build(view: View, scene: Scene, placement: string | null) {
     const root = document.createElement('div')
-    const { logical, trunks } = routeScene(graph, view, scene, placement)
+    const { logical, trunks } = pending.get(scene) ?? routeScene(graph, view, scene, placement)
+    pending.delete(scene)
     const strokes = [...trunks, ...logical.map((r) => r.stroke)]
     const members = strokes.map((s) => [...new Set(s.lines.flatMap(original))])
     const visible = new Set(scene.lines.map((line) => line.edge))
@@ -408,7 +421,7 @@ export function createRenderer(
       locale = language.value
       layers = new WeakMap()
     }
-    const layer = layers.get(scene) ?? build(frame.placement)
+    const layer = layers.get(scene) ?? build(view, scene, frame.placement)
     layers.set(scene, layer)
     decorate(layer)
     // Search and selection cannot move an endpoint. Only camera or viewport
@@ -437,6 +450,7 @@ export function createRenderer(
     }
   }
   return {
+    prepare,
     draw,
     drawOutside,
     updateInk,

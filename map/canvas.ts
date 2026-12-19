@@ -86,6 +86,52 @@ function projection(v = view.value, preferred = placement.value) {
   if (levels.size > 3) levels.delete(levels.keys().next().value!)
   return result
 }
+
+// Only use spare cache space and idle time for the next finer level. Never
+// force a timeout while the user is busy. Browsers without idle callbacks
+// follow the same on-demand path as a direct jump.
+let warmTimer: number | undefined
+function warmNext() {
+  clearTimeout(warmTimer)
+  const v = view.value
+  const level = v.level + 1
+  if (
+    !v.all ||
+    !window.requestIdleCallback ||
+    !graph.value.levels.includes(level) ||
+    levels.has(level) ||
+    levels.size >= 3 ||
+    layoutBase.value ||
+    graph.value.positions.length + graph.value.relations.length > 1024
+  )
+    return
+  const source = scene.value
+  const idle = (work: () => void, retries = 8): void => {
+    window.requestIdleCallback((deadline) => {
+      if (source !== scene.value || document.hidden || canvas.onpointermove || settleInk !== undefined) return
+      if (deadline.timeRemaining() < 32) {
+        if (retries) idle(work, retries - 1)
+        return
+      }
+      work()
+    })
+  }
+  warmTimer = window.setTimeout(
+    () =>
+      idle(() => {
+        if (levels.size >= 3 || levels.has(level)) return
+        const next = { ...v, level }
+        const projected = projection(next, null)
+        // Routing and label placement have indivisible passes. Avoid doing
+        // speculative work on dense projections that can exceed an idle period.
+        if (projected.lines.length + projected.shown.length > 768) return
+        const finish = renderer.prepare(next, projected)
+        if (finish) idle(finish)
+      }),
+    180,
+  )
+}
+
 function render(refit = true, projected = projection(), details: Panel | null = null) {
   view.value = { ...view.value }
   scene.value = projected
@@ -94,6 +140,7 @@ function render(refit = true, projected = projection(), details: Panel | null = 
   placement.value = activePosition.value?.id ?? null
   if (refit) fit()
   else transform()
+  warmNext()
 }
 
 // These panels describe a fixed set of original edges. Crossing a scale
