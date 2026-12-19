@@ -4,8 +4,12 @@ use sha2::{Digest, Sha256};
 use std::{
     cell::OnceCell,
     collections::BTreeMap,
+    fs::File,
+    io::Read,
     path::{Component, Path},
     str::Utf8Error,
+    sync::Mutex,
+    thread,
 };
 
 /// A file or UTF-8 excerpt. Lines and columns are one-based and inclusive.
@@ -90,10 +94,10 @@ impl<'a> FileView<'a> {
 
 // Group a single operation's sources by path and restore the original order.
 // No file data survives into a subsequent call, especially preview -> commit.
-fn by_file<'a, T>(
+fn by_file<'a, T: Send>(
     workspace: &Workspace,
     sources: impl IntoIterator<Item = &'a Source>,
-    visit: impl Fn(&'a Source, std::result::Result<&FileView<'_>, &Error>) -> T,
+    visit: impl Fn(&'a Source, std::result::Result<&FileView<'_>, &Error>) -> T + Sync,
 ) -> Vec<T> {
     let mut groups = BTreeMap::<_, Vec<_>>::new();
     let mut results = Vec::new();
@@ -104,14 +108,55 @@ fn by_file<'a, T>(
             .push((results.len(), source));
         results.push(None);
     }
-    for group in groups.into_values() {
-        let bytes = group[0].1.read(workspace);
-        let file = bytes.as_ref().map(|data| FileView::new(data));
-        for (i, source) in group {
-            results[i] = Some(visit(source, file.as_ref().map_err(|&error| error)));
+    let results = Mutex::new(results);
+    let groups: Vec<_> = groups.into_values().collect();
+    let process = |groups: &[Vec<(usize, &'a Source)>]| {
+        for group in groups {
+            let input = group[0].1.open(workspace);
+            // Keep a single file's bytes live at a time, even for large inputs.
+            let mut results = results.lock().unwrap();
+            let bytes = input.and_then(read);
+            let file = bytes.as_ref().map(|data| FileView::new(data));
+            for &(i, source) in group {
+                results[i] = Some(visit(source, file.as_ref().map_err(|&error| error)));
+            }
         }
+    };
+    // Directory traversal and validating handle identities can dominate
+    // a large inspection. Overlap opens on neighboring paths. Count files
+    // rather than anchors so a heavily cited file doesn't spawn any threads.
+    const FILES_PER_WORKER: usize = 32;
+    const MAX_WORKERS: usize = 8;
+    let workers = (groups.len() / FILES_PER_WORKER).min(MAX_WORKERS);
+    if workers < 2 {
+        process(&groups);
+    } else {
+        thread::scope(|scope| {
+            let mut chunks = groups.chunks(groups.len().div_ceil(workers));
+            let first = chunks.next().unwrap();
+            for chunk in chunks {
+                if thread::Builder::new()
+                    .spawn_scoped(scope, move || process(chunk))
+                    .is_err()
+                {
+                    process(chunk);
+                }
+            }
+            process(first);
+        });
     }
-    results.into_iter().map(Option::unwrap).collect()
+    results
+        .into_inner()
+        .unwrap()
+        .into_iter()
+        .map(Option::unwrap)
+        .collect()
+}
+
+fn read(mut file: File) -> Result<Vec<u8>> {
+    let mut bytes = Vec::new();
+    file.read_to_end(&mut bytes)?;
+    Ok(bytes)
 }
 
 pub(super) fn inspect_sources<'a>(
@@ -241,21 +286,18 @@ impl Source {
         Ok(())
     }
 
-    fn read(&self, workspace: &Workspace) -> Result<Vec<u8>> {
+    fn open(&self, workspace: &Workspace) -> Result<File> {
         self.validate_range()?;
         #[cfg(windows)]
         {
-            use std::io::Read;
-            let mut bytes = Vec::new();
-            workspace.open_source(&self.path)?.read_to_end(&mut bytes)?;
-            Ok(bytes)
+            Ok(workspace.open_source(&self.path)?)
         }
         #[cfg(not(windows))]
-        self.read_path(workspace)
+        self.open_path(workspace)
     }
 
     #[cfg(not(windows))]
-    fn read_path(&self, workspace: &Workspace) -> Result<Vec<u8>> {
+    fn open_path(&self, workspace: &Workspace) -> Result<File> {
         let root = workspace.root();
         let path = root.join(&self.path).canonicalize()?;
         let rel = path
@@ -268,7 +310,7 @@ impl Source {
                 && path.is_file(),
             "expected a source file outside graph storage"
         );
-        Ok(std::fs::read(path)?)
+        Ok(File::open(path)?)
     }
 
     fn selection(&self, lines: &[&str]) -> Result<String> {
@@ -304,7 +346,8 @@ impl Source {
     }
 
     pub(super) fn capture(&self, workspace: &Workspace) -> Result<Self> {
-        self.capture_view(&FileView::new(&self.read(workspace)?))
+        let file = self.open(workspace)?;
+        self.capture_view(&FileView::new(&read(file)?))
     }
 
     fn check(&self, file: std::result::Result<&FileView<'_>, &Error>) -> Result<()> {
@@ -515,6 +558,41 @@ impl Source {
 mod tests {
     use super::*;
     use std::fs;
+
+    #[test]
+    fn large_checks_keep_input_order_and_reopen_sources_on_each_pass() {
+        let root = tempfile::tempdir().unwrap();
+        let workspace = Workspace::open(root.path(), None).unwrap();
+        let mut sources = Vec::new();
+        for i in (0..80).rev() {
+            let path = format!("d{}/file{i}", i % 5);
+            let file = root.path().join(&path);
+            fs::create_dir_all(file.parent().unwrap()).unwrap();
+            fs::write(&file, format!("line {i}")).unwrap();
+            sources.push(workspace.anchor(path, None, None, None).unwrap());
+        }
+        sources.push(sources[0].clone());
+        check_inputs(&workspace, &sources).unwrap();
+        fs::write(root.path().join(&sources[0].path), "edited").unwrap();
+        fs::remove_file(root.path().join(&sources[1].path)).unwrap();
+
+        let checks = inspect_sources(&workspace, &sources, true);
+        assert_eq!(checks.len(), sources.len());
+        for (i, (check, source)) in checks.iter().zip(&sources).enumerate() {
+            assert_eq!(check.at, source.path);
+            let problem = match i {
+                0 | 80 => Some("source_changed"),
+                1 => Some("source_unavailable"),
+                _ => None,
+            };
+            assert_eq!(check.problem_code, problem);
+            assert_eq!(check.matches, problem.is_none());
+        }
+        let Err(Error::InputChanged { at, .. }) = check_inputs(&workspace, &sources) else {
+            panic!("input edits must invalidate the batch");
+        };
+        assert_eq!(at, sources[0].path);
+    }
 
     #[test]
     fn interleaved_references_reuse_one_file_view_only_inside_the_current_operation() {

@@ -5,11 +5,12 @@ use axum::{
     body::Bytes,
     extract::State,
     http::{HeaderMap, StatusCode as Code},
+    response::{IntoResponse, Response},
 };
-use serde::{Deserialize, de::DeserializeOwned};
+use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
-use std::sync::Arc;
-use tekelili::{Batch, Snapshot};
+use std::{borrow::Cow, collections::BTreeMap, sync::Arc};
+use tekelili::{Batch, History, Item, Snapshot};
 
 type Answer = Reply<Json<Value>>;
 
@@ -74,22 +75,43 @@ fn map_check(check: tekelili::Check<'_>) -> Value {
     row
 }
 
-pub(super) async fn state(State(app): State<App>, body: Bytes) -> Answer {
+#[derive(Serialize)]
+struct StateBody<'a> {
+    workspace: Cow<'a, str>,
+    revision: u64,
+    instance: &'a str,
+    generation: u64,
+    version: &'static str,
+    commit: &'static str,
+    items: &'a BTreeMap<String, Item>,
+    checks: Vec<Value>,
+    history: History,
+}
+
+pub(super) async fn state(State(app): State<App>, body: Bytes) -> Reply<Response> {
     parse::<Empty>(&body)?;
     let graphs = app.graphs;
     tokio::task::spawn_blocking(move || {
         let (snapshot, generation) = graphs.current(None)?;
-        Ok(Json(json!({
-            "workspace": graphs.workspace.root().file_name().unwrap_or_default().to_string_lossy(),
-            "revision": snapshot.revision(),
-            "instance": graphs.instance,
-            "generation": generation,
-            "version": env!("CARGO_PKG_VERSION"),
-            "commit": option_env!("TKLL_BUILD_COMMIT").unwrap_or("dev"),
-            "items": snapshot.items(),
-            "checks": snapshot.checks().into_iter().map(map_check).collect::<Vec<_>>(),
-            "history": snapshot.history(),
-        })))
+        // Serialize directly from the snapshot on this blocking worker, without
+        // building a second JSON object tree on the async request path.
+        let state = StateBody {
+            workspace: graphs
+                .workspace
+                .root()
+                .file_name()
+                .unwrap_or_default()
+                .to_string_lossy(),
+            revision: snapshot.revision(),
+            instance: &graphs.instance,
+            generation,
+            version: env!("CARGO_PKG_VERSION"),
+            commit: option_env!("TKLL_BUILD_COMMIT").unwrap_or("dev"),
+            items: snapshot.items(),
+            checks: snapshot.checks().into_iter().map(map_check).collect(),
+            history: snapshot.history(),
+        };
+        Ok(Json(state).into_response())
     })
     .await
     .map_err(Failure::internal)?
