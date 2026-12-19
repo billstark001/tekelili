@@ -1,5 +1,5 @@
 import { results } from './search.js'
-import { batch, effect } from '@preact/signals'
+import { batch, computed, effect } from '@preact/signals'
 import { type Snapshot, Failure } from './api.js'
 import { sameGeneration } from './sync.js'
 import {
@@ -53,6 +53,7 @@ let renderer: ReturnType<typeof createRenderer>
 let camera: Camera = { x: 0, y: 0, k: 1 }
 const past: { view: View; camera: Camera; selected: string; placement: string | null }[] = []
 const el = (id: string) => canvas.querySelector<HTMLElement>('#' + id)!
+const filtering = computed(() => !!query.value.trim())
 const frame = () => ({
   graph: graph.value,
   scene: scene.value,
@@ -60,15 +61,32 @@ const frame = () => ({
   selected: selected.value,
   placement: placement.value,
   queryHits: results.value.hits,
-  filtering: !!query.value.trim(),
+  filtering: filtering.value,
 })
 let items: Items
 let resume: () => void
-function render(
-  refit = true,
-  projected = project(graph.value, view.value, placement.value),
-  details: Panel | null = null,
-) {
+// Full-map projections depend only on the index, level and choice of copy.
+// Keep a small working set while zooming. Local expansions and traced paths
+// depend on mutable navigation state, so always project them afresh.
+const levels = new Map<number, ReturnType<typeof project>>()
+let indexed: typeof graph.value
+function projection(v = view.value, preferred = placement.value) {
+  const g = graph.value
+  if (g !== indexed) {
+    indexed = g
+    levels.clear()
+  }
+  if (!v.all) return project(g, v, preferred)
+  const target = preferred && position(preferred)?.target
+  if (target && g.positions.some((p) => p.target === target && p.id !== preferred))
+    return project(g, v, preferred)
+  const result = levels.get(v.level) ?? project(g, v)
+  levels.delete(v.level)
+  levels.set(v.level, result)
+  if (levels.size > 3) levels.delete(levels.keys().next().value!)
+  return result
+}
+function render(refit = true, projected = projection(), details: Panel | null = null) {
   view.value = { ...view.value }
   scene.value = projected
   panel.value = details
@@ -91,16 +109,26 @@ function showDetails(data: Panel | null = null) {
   if (narrow()) libraryOpen.value = false
 }
 
-function transform() {
+let settleInk: number | undefined
+function updateInk() {
+  if (renderer.showing(scene.value)) renderer.updateInk(camera.k)
+  settleInk = undefined
+}
+function transform(wheeling = false) {
   const { x, y, k } = camera
   el('world').style.transform = `translate(${x}px,${y}px) scale(${k})`
-  // Preserve screen stroke and dash sizes when the world rebases by 4×.
-  // At very distant fits let ink shrink with the remaining space.
-  canvas.style.setProperty('--line-unit', 1 / Math.max(k, 0.5) + 'px')
+  // Repainting the entire SVG at every wheel tick stalls compositing.
+  // Scale existing ink during a gesture, correcting widths at rest and
+  // immediately on semantic zoom (the world rebases by 4×).
+  clearTimeout(settleInk)
+  if (wheeling) settleInk = window.setTimeout(updateInk, 90)
+  else updateInk()
   canvas.style.backgroundSize = (k < 0.65 ? 40 : 22) * k + 'px ' + (k < 0.65 ? 40 : 22) * k + 'px'
   canvas.style.backgroundPosition = `${x}px ${y}px`
   canvas.classList.toggle('far', k < 0.58)
-  renderer.drawOutside(camera)
+  canvas.classList.toggle('compact', k >= 1.07)
+  // A new projection paints its hints after routing, never on the old scene.
+  if (renderer.showing(scene.value)) renderer.drawOutside(camera)
   zoomPercent.value = Math.round(k * 100)
 }
 function fit() {
@@ -119,20 +147,20 @@ function fit() {
   camera = { x: w / 2 - k * x.mid, y: h / 2 - k * y.mid, k }
   transform()
 }
-function inViewport(row: Row, at: typeof camera) {
+function inViewport(row: Row, at: typeof camera, width = canvas.clientWidth, height = canvas.clientHeight) {
   const [x, y] = row.center,
     [w, h] = row.size
   return (
-    Math.abs(at.x + x * at.k - canvas.clientWidth / 2) < (canvas.clientWidth + w * at.k) / 2 &&
-    Math.abs(at.y + y * at.k - canvas.clientHeight / 2) < (canvas.clientHeight + h * at.k) / 2
+    Math.abs(at.x + x * at.k - width / 2) < (width + w * at.k) / 2 &&
+    Math.abs(at.y + y * at.k - height / 2) < (height + h * at.k) / 2
   )
 }
-function zoom(k: number, x = canvas.clientWidth / 2, y = canvas.clientHeight / 2) {
+function zoom(k: number, x = canvas.clientWidth / 2, y = canvas.clientHeight / 2, wheeling = false) {
   if (!snapshot || canvas.onpointermove) return
   const next = zoomAt(camera, view.value.level, k, [x, y], graph.value.levels)
   if (next.level !== view.value.level) {
     const candidate = { ...view.value, level: next.level }
-    const projected = project(graph.value, candidate, placement.value)
+    const projected = projection(candidate)
     // A blank or unrelated part of a sparse map shouldn't take over the viewport.
     const readable = projected.shown.some((row) => {
       if (!inViewport(row, next.camera)) return false
@@ -141,7 +169,7 @@ function zoom(k: number, x = canvas.clientWidth / 2, y = canvas.clientHeight / 2
     })
     if (!readable) {
       camera = zoomAt(camera, view.value.level, k, [x, y], []).camera
-      return transform()
+      return transform(wheeling)
     }
     camera = next.camera
     view.value = candidate
@@ -149,7 +177,7 @@ function zoom(k: number, x = canvas.clientWidth / 2, y = canvas.clientHeight / 2
     return
   }
   camera = next.camera
-  transform()
+  transform(wheeling)
 }
 
 // Explicit navigation centers a chosen place. Wheel zoom above never snaps
@@ -179,7 +207,7 @@ function navigate(n: number, pos?: Placement, spatial = false, locate?: string) 
         )
       : 1
   view.value.level = n
-  const projected = project(graph.value, view.value, placement.value)
+  const projected = projection()
   // Jumping over a level can land in the gap between two components.
   // Preserve the chosen area when possible, otherwise use its nearest card.
   const next = { x: x - cx * k, y: y - cy * k, k }
@@ -337,8 +365,7 @@ function select(id: string, row?: string | null) {
   if (pathStart.value && items[id]?.type === 'abstraction') return visit(id)
   selected.value = id
   placement.value = row ?? null
-  if (row && (scene.value.groups.get(id)?.length ?? 0) > 1)
-    scene.value = project(graph.value, view.value, row)
+  if (row && (scene.value.groups.get(id)?.length ?? 0) > 1) scene.value = projection(view.value, row)
   placement.value = activePosition.value?.id ?? null
   showDetails()
 }
@@ -475,7 +502,7 @@ export function mountCanvas(element: HTMLElement, onIdle: () => void) {
       if (!snapshot) return
       e.preventDefault()
       const rect = canvas.getBoundingClientRect()
-      batch(() => zoom(camera.k * Math.exp(-e.deltaY * 0.002), e.clientX - rect.x, e.clientY - rect.y))
+      batch(() => zoom(camera.k * Math.exp(-e.deltaY * 0.002), e.clientX - rect.x, e.clientY - rect.y, true))
     },
     { passive: false },
   )
@@ -500,6 +527,7 @@ export function mountCanvas(element: HTMLElement, onIdle: () => void) {
     const node = hit.closest<HTMLElement>('.node')
     const row: Row | undefined = node ? scene.value.shown[Number(node.dataset.row)] : undefined
     const start = row?.center
+    let center = start
     const initial = { ...camera }
     let moved = false
     canvas.onpointermove = (event) => {
@@ -515,8 +543,8 @@ export function mountCanvas(element: HTMLElement, onIdle: () => void) {
         canvas.classList.add('drag')
       }
       if (row && start) {
-        row.center = [Math.round(start[0] + dx / camera.k), Math.round(start[1] + dy / camera.k)]
-        renderer.draw(frame(), camera, true)
+        center = [Math.round(start[0] + dx / camera.k), Math.round(start[1] + dy / camera.k)]
+        renderer.drag(row, [center[0] - start[0], center[1] - start[1]])
       } else {
         camera.x = initial.x + dx
         camera.y = initial.y + dy
@@ -532,26 +560,26 @@ export function mountCanvas(element: HTMLElement, onIdle: () => void) {
       canvas.removeEventListener('pointerleave', finish)
       canvas.removeEventListener('lostpointercapture', finish)
       canvas.classList.remove('drag')
-      if (!moved || !row) return resume()
-      if (ev.type !== 'pointerup') {
-        row.center = start!
-        renderer.draw(frame(), camera, true)
-        return resume()
-      }
-      selected.value = row.target
-      placement.value = row.id ?? uid('pos')
-      const original = row.id ? (items[row.id] as Placement) : null
-      items[placement.value] = original
-        ? { ...original, center: convert(row.center, view.value.level, original.level) }
-        : {
-            type: 'placement',
-            target: selected.value,
-            size: row.size,
-            center: row.center,
-            level: view.value.level,
-            primary: !graph.value.primary(selected.value),
-          }
-      draft(false)
+      if (!moved || !row || !center) return resume()
+      renderer.drag(row, [0, 0])
+      if (ev.type !== 'pointerup') return resume()
+      const dropped = center
+      batch(() => {
+        selected.value = row.target
+        placement.value = row.id ?? uid('pos')
+        const original = row.id ? (items[row.id] as Placement) : null
+        items[placement.value] = original
+          ? { ...original, center: convert(dropped, view.value.level, original.level) }
+          : {
+              type: 'placement',
+              target: selected.value,
+              size: row.size,
+              center: dropped,
+              level: view.value.level,
+              primary: !graph.value.primary(selected.value),
+            }
+        draft(false)
+      })
     }
     window.addEventListener('pointerup', finish)
     window.addEventListener('pointercancel', finish)

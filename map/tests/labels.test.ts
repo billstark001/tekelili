@@ -1,10 +1,69 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { labelPositions, slide } from '../labels.ts'
+import { labelPositions, samplePiece, slide } from '../labels.ts'
 
 const box = (x = 0, y = 0, w = 56, h = 22) => ({ x, y, w, h })
 const horizontal = Array.from({ length: 17 }, (_, i) => ({ x: (i - 8) * 24, y: 0 }))
 const vertical = horizontal.map(({ x }) => ({ x: 0, y: x }))
+
+test('samples follow arc length on a cubic with nonuniform speed', () => {
+  const points = samplePiece([
+    [0, 0],
+    [0, 200],
+    [200, 200],
+    [200, 0],
+  ])
+  assert.equal(points.length, 17)
+  for (const [i, p] of points.entries()) {
+    // On this curve y = 600t(1-t) and the integrated speed is a cubic.
+    let lo = 0,
+      hi = 1
+    for (let n = 0; n < 40; n++) {
+      const t = (lo + hi) / 2
+      if (600 * (t - t * t) + 400 * t ** 3 < i * 25) lo = t
+      else hi = t
+    }
+    const x = 200 * lo * lo * (3 - 2 * lo),
+      y = 600 * lo * (1 - lo)
+    assert.ok(Math.hypot(p.x - x, p.y - y) < 0.05)
+  }
+})
+
+test('long detours sample across cubic joins and tolerate zero-length stems', () => {
+  const points = samplePiece([
+    [0, 0],
+    [0, 0],
+    [0, 80],
+    [0, 80],
+    [0, 80],
+    [0, 80],
+    [0, 80],
+    [0, 80],
+    [560, 80],
+    [560, 80],
+  ])
+  assert.equal(points.length, 49)
+  assert.deepEqual(points[6], { x: 0, y: 80 })
+  assert.deepEqual(points[12], { x: 80, y: 80 })
+  assert.deepEqual(points[48], { x: 560, y: 80 })
+  const collapsed = samplePiece([
+    [2, -5],
+    [2, -5],
+    [2, -5],
+    [2, -5],
+  ])
+  assert.ok(collapsed.every((p) => p.x === 2 && p.y === -5))
+})
+
+test('negative-coordinate neighbors include tall cards and pinned labels across bands', () => {
+  const labels = [
+    { box: box(0, -1), paths: [horizontal] },
+    { box: box(), paths: [horizontal] },
+  ]
+  const [first, second] = labelPositions(labels, [box(-48, -45, 64, 78)], [], [box(0, -1)])
+  assert.equal(first.y, -1)
+  assert.ok(second.x > 56 && second.y === 0)
+})
 
 test('直连与汇总沿原线错开，避开无关线和卡片，重绘保持投影', () => {
   const routes = [

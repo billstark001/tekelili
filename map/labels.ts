@@ -1,3 +1,6 @@
+import type { Stroke } from './routing.ts'
+import type { Camera, Line, Row } from './layout.ts'
+
 // Place labels in map coordinates. Only the edge hints follow the camera.
 type Point = { x: number; y: number }
 type Box = Point & { w: number; h: number }
@@ -5,6 +8,43 @@ type Label = { box: Box; paths: Point[][] }
 
 function overlaps(a: Box, b: Box) {
   return 2 * Math.abs(a.x - b.x) < a.w + b.w + 6 && 2 * Math.abs(a.y - b.y) < a.h + b.h + 6
+}
+
+// A band is as tall as the largest box plus its clearance. Only the current
+// band and its two neighbors can contain a conflicting center.
+function bands(height: number) {
+  const rows = new Map<number, Box[]>()
+  return {
+    add(box: Box) {
+      const row = Math.floor(box.y / height)
+      const boxes = rows.get(row)
+      if (boxes) boxes.push(box)
+      else rows.set(row, [box])
+    },
+    blocked(box: Box) {
+      const row = Math.floor(box.y / height)
+      for (let offset = -1; offset <= 1; offset++) {
+        const boxes = rows.get(row + offset)
+        if (!boxes) continue
+        for (const b of boxes) if (overlaps(box, b)) return true
+      }
+      return false
+    },
+  }
+}
+
+function boundsOfPath(path: Point[], owner: number) {
+  let left = Infinity,
+    top = Infinity,
+    right = -Infinity,
+    bottom = -Infinity
+  for (const p of path) {
+    left = Math.min(left, p.x)
+    top = Math.min(top, p.y)
+    right = Math.max(right, p.x)
+    bottom = Math.max(bottom, p.y)
+  }
+  return { path, owner, left, top, right, bottom }
 }
 
 // Test the line between samples too. Straight sections of long routes can
@@ -29,6 +69,12 @@ function crosses({ x, y, w, h }: Box, path: Point[]) {
 // Try the original label spot first, then candidates from the center out.
 // Give short, boxed-in routes first choice. Never move a card or reroute a line.
 export function labelPositions(labels: Label[], cards: Box[], trunks: Point[][] = [], previous: Box[] = []) {
+  let height = 0
+  for (const { box } of labels) height = Math.max(height, box.h)
+  for (const card of cards) height = Math.max(height, card.h)
+  const obstacles = bands(height + 3)
+  const placed = bands(height + 3)
+  cards.forEach(obstacles.add)
   const result: Box[] = []
   const order = labels.flatMap(({ box, paths }, i) => {
     // The same routes and cards let us pin unchanged labels while a translated
@@ -36,6 +82,7 @@ export function labelPositions(labels: Label[], cards: Box[], trunks: Point[][] 
     const old = previous[i]
     if (old && old.w === box.w && old.h === box.h) {
       result[i] = old
+      placed.add(old)
       return []
     }
     const choices = [box]
@@ -45,14 +92,32 @@ export function labelPositions(labels: Label[], cards: Box[], trunks: Point[][] 
         choices.push({ ...box, x, y })
       }
     }
-    const free = choices.filter((p) => !cards.some((card) => overlaps(p, card)))
+    const free = choices.filter((p) => !obstacles.blocked(p))
     return [{ i, choices: free.length ? free : choices, room: free.length }]
   })
+  if (!order.length) return result
+  const lines = trunks.map((path) => boundsOfPath(path, -1))
+  labels.forEach(({ paths }, i) => {
+    for (const path of paths) lines.push(boundsOfPath(path, i))
+  })
   for (const { i, choices } of order.sort((a, b) => a.room - b.room)) {
-    const clear = choices.filter((p) => !result.some((r) => overlaps(p, r)))
-    const unobstructed = (p: Box) =>
-      !trunks.some((path) => crosses(p, path)) &&
-      !labels.some((other, j) => j !== i && other.paths.some((path) => crosses(p, path)))
+    const clear = choices.filter((p) => !placed.blocked(p))
+    const unobstructed = (p: Box) => {
+      const dx = p.w / 2 + 3,
+        dy = p.h / 2 + 3
+      for (const line of lines) {
+        if (
+          line.owner === i ||
+          line.right <= p.x - dx ||
+          line.left >= p.x + dx ||
+          line.bottom <= p.y - dy ||
+          line.top >= p.y + dy
+        )
+          continue
+        if (crosses(p, line.path)) return false
+      }
+      return true
+    }
     result[i] =
       clear.find(unobstructed) ??
       // Even if a corner crosses a route, keep the label center clickable
@@ -60,67 +125,96 @@ export function labelPositions(labels: Label[], cards: Box[], trunks: Point[][] 
       clear.find(({ x, y }) => unobstructed({ x, y, w: 16, h: 16 })) ??
       clear[0] ??
       choices[0]
+    placed.add(result[i])
   }
   return result
 }
 
-// A redraw after searching or selecting often has identical paths. Reuse
-// samples by path data, retaining only the last projection per canvas.
-type Layout = { routes: object; samples: Map<string, Point[]>; positions: Box[] }
-const layouts = new WeakMap<HTMLElement, Layout>()
-
-export function arrangeLabels(canvas: HTMLElement, routes: object) {
-  const previous = layouts.get(canvas)
-  const next = new Map<string, Point[]>()
-  function sample(path: SVGPathElement) {
-    const d = path.getAttribute('d')?.trim()
-    if (!d) return []
-    // Do not connect the gap between two branches of a shared route.
-    return d.split(/(?=M)/).map((key) => {
-      let points = next.get(key) ?? previous?.samples.get(key)
-      if (!points) {
-        const part = key === d ? path : (path.cloneNode(false) as SVGPathElement)
-        if (part !== path) part.setAttribute('d', key)
-        const length = part.getTotalLength()
-        const steps = length > 500 ? 48 : 16
-        points = Array.from({ length: steps + 1 }, (_, i) => {
-          const { x, y } = part.getPointAtLength((i * length) / steps)
-          return { x, y }
-        })
-      }
-      next.set(key, points)
-      return points
-    })
+// A piece starts at a move command and continues through one or more cubics.
+// Flatten it once, then walk the cumulative length for all the label choices.
+// Sampling each piece independently keeps gaps in a shared route empty.
+export function samplePiece(piece: Stroke['pieces'][number]): Point[] {
+  const [x, y] = piece[0]
+  const points = [{ x, y, distance: 0 }]
+  let length = 0
+  for (let i = 0; i + 3 < piece.length; i += 3) {
+    const [ax, ay] = piece[i],
+      [bx, by] = piece[i + 1],
+      [cx, cy] = piece[i + 2],
+      [dx, dy] = piece[i + 3]
+    // Linear interpolation error per axis is bounded by max |B''| / (8 n²).
+    // For a cubic, |B''| is at most six times its largest second difference.
+    // Aim below 1/40 map pixel, with bounded work even for very distant cards.
+    const second = Math.max(
+      Math.abs(ax - 2 * bx + cx),
+      Math.abs(ay - 2 * by + cy),
+      Math.abs(bx - 2 * cx + dx),
+      Math.abs(by - 2 * cy + dy),
+    )
+    const straight = ax === bx && ay === by && cx === dx && cy === dy
+    const steps = straight ? 1 : Math.max(1, Math.min(512, Math.ceil(Math.sqrt(32 * second))))
+    for (let j = 1; j <= steps; j++) {
+      const t = j / steps,
+        s = 1 - t
+      const x = s * s * s * ax + 3 * s * t * (s * bx + t * cx) + t * t * t * dx
+      const y = s * s * s * ay + 3 * s * t * (s * by + t * cy) + t * t * t * dy
+      const last = points[points.length - 1]
+      if (x === last.x && y === last.y) continue
+      length += Math.hypot(x - last.x, y - last.y)
+      points.push({ x, y, distance: length })
+    }
   }
-  const trunks = [...canvas.querySelectorAll<SVGPathElement>('.edge.trunk .curve')].flatMap(sample)
+  if (!length || !Number.isFinite(length)) return Array<Point>(17).fill({ x, y })
+  const steps = length > 500 ? 48 : 16
+  const samples = [{ x, y }]
+  let j = 1
+  for (let i = 1; i < steps; i++) {
+    const distance = length * (i / steps)
+    while (points[j].distance < distance) j++
+    const a = points[j - 1],
+      b = points[j]
+    const t = (distance - a.distance) / (b.distance - a.distance)
+    samples.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t })
+  }
+  const end = points[points.length - 1]
+  samples.push({ x: end.x, y: end.y })
+  return samples
+}
+
+// A projection can be rebuilt in another language or after a font change.
+// Only keep its placed boxes, so unchanged labels stay pinned. The sampled
+// paths can be collected as soon as the layer has been built.
+const layouts = new WeakMap<object, Box[]>()
+
+export function arrangeLabels(canvas: HTMLElement, routes: Stroke[], projection: object = routes) {
+  const trunks = routes
+    .filter((stroke) => stroke.lines.length > 1)
+    .flatMap((stroke) => stroke.pieces.map(samplePiece))
   const cards = [...canvas.querySelectorAll<HTMLElement>('.node')].map(({ style }) => {
     const w = parseFloat(style.width),
       h = parseFloat(style.height)
     return { x: parseFloat(style.left) + w / 2, y: parseFloat(style.top) + h / 2, w, h }
   })
   const labels = [...canvas.querySelectorAll<SVGGElement>('.edge-label')]
-  const positions = labelPositions(
-    labels.map((label) => {
-      const edge = label.closest('.edge')!
-      const paths = [...edge.querySelectorAll<SVGPathElement>('.curve')].flatMap(sample)
-      const { e: x, f: y } = label.transform.baseVal.getItem(0).matrix
-      const rect = label.querySelector('rect')!
-      // Reserve the enlarged ambiguity warning even while the ordinary
-      // labels are hidden at far zoom. Search count space comes from edgeSvg.
-      const scale = edge.classList.contains('ambiguous') ? 2 : 1
-      return {
-        paths,
-        box: { x, y, w: rect.width.baseVal.value * scale, h: rect.height.baseVal.value * scale },
-      }
-    }),
-    cards,
-    trunks,
-    previous?.routes === routes ? previous.positions : [],
-  )
-  layouts.set(canvas, { routes, samples: next, positions })
-  labels.forEach((label, i) => {
-    const { x, y } = positions[i]
+  const geometry = labels.map((label) => {
+    const edge = label.closest<SVGGElement>('.edge')!
+    const stroke = routes[Number(edge.dataset.index)]
+    const [x, y] = stroke.mid
+    const rect = label.querySelector('rect')!
+    // Reserve the enlarged warning at every zoom, but return the unscaled
+    // dimensions so the camera can position hints against the actual ink.
+    const scale = edge.classList.contains('ambiguous') ? 2 : 1
+    const w = Number(rect.getAttribute('width')) * scale
+    const h = Number(rect.getAttribute('height')) * scale
+    return { paths: stroke.pieces.map(samplePiece), box: { x, y, w, h }, scale }
+  })
+  const positions = labelPositions(geometry, cards, trunks, layouts.get(projection))
+  layouts.set(projection, positions)
+  return labels.map((label, i) => {
+    const { x, y, w, h } = positions[i]
+    const scale = geometry[i].scale
     label.setAttribute('transform', `translate(${x},${y})`)
+    return { x, y, w: w / scale, h: h / scale }
   })
 }
 
@@ -159,17 +253,44 @@ function bounds(el: Element): Box {
   return { x: left + w / 2, y: top + h / 2, w, h }
 }
 
-export function arrangeHints(canvas: HTMLElement, k: number) {
-  canvas.classList.toggle('compact', k >= 1.07)
+export function arrangeHints(
+  canvas: HTMLElement,
+  camera: Camera,
+  cards: Row[],
+  labels: (Box & { line: Line })[],
+) {
   const hints = [...canvas.querySelectorAll<HTMLElement>('.offscreen')]
   if (!hints.length) return
   // Batch viewport measurements before writing the final translations.
   for (const hint of hints) hint.style.translate = ''
   const view = bounds(canvas)
-  const occupied = [...canvas.querySelectorAll('.node,.region button,.edge-label rect,.tools,#slice,#trail')]
+  const occupied = [...canvas.querySelectorAll('.region button,.tools,#slice,#trail')]
     .map(bounds)
     .filter((b) => b.w && b.h)
   const boxes = hints.map(bounds)
+  // Project known geometry instead of measuring every card and SVG rect on
+  // every wheel and pan event. Keep the CSS zoom thresholds in sync.
+  const { k } = camera
+  const ox = view.x - view.w / 2 + camera.x,
+    oy = view.y - view.h / 2 + camera.y
+  function add(cx: number, cy: number, width: number, height: number) {
+    const x = ox + k * cx,
+      y = oy + k * cy,
+      w = k * width,
+      h = k * height
+    if (2 * Math.abs(x - view.x) <= view.w + w + 10 && 2 * Math.abs(y - view.y) <= view.h + h + 10)
+      occupied.push({ x, y, w, h })
+  }
+  for (const {
+    center: [x, y],
+    size: [w, h],
+  } of cards)
+    add(x, y, w, h)
+  for (const { x, y, w, h, line } of labels) {
+    if (k < 0.58 && !line.ambiguous) continue
+    const scale = k < 0.58 ? 2 : k >= 1.07 && line.members ? 0.86 : 1
+    add(x, y, w * scale, h * scale)
+  }
   hints.forEach((hint, i) => {
     const vertical = hint.matches('.left,.right')
     const box = boxes[i]
