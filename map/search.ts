@@ -32,7 +32,7 @@ const index = computed(() => {
 })
 
 type Results = { visible: Entry[]; hits: Set<string> }
-let previous: Results | undefined
+let previous: { rows: Entry[]; fields: Map<Entry, string[]>; term: string; results: Results } | undefined
 export const results = computed(() => {
   const g = graph.value
   const term = query.value.trim().toLowerCase()
@@ -42,12 +42,19 @@ export const results = computed(() => {
     return { visible: rows, hits: new Set<string>() }
   }
   const { fields } = index.value
-  const visible = rows.filter((row) => fields.get(row)!.some((s) => s.includes(term)))
-  // Further typing often keeps exactly the same matches. Preserve both the
-  // list and canvas decorations, while the search field still updates.
-  const last = previous?.visible
-  if (previous && last?.length === visible.length && visible.every((row, i) => row === last[i]))
-    return previous
+  // Adding characters anywhere around the previous substring can only
+  // remove matches. Never reuse candidates across index or filter changes.
+  const last = previous?.fields === fields && previous.rows === rows ? previous : undefined
+  const candidates = last && term.includes(last.term) ? last.results.visible : rows
+  const visible = candidates.filter((row) => fields.get(row)!.some((s) => s.includes(term)))
+  if (
+    last &&
+    last.results.visible.length === visible.length &&
+    visible.every((row, i) => row === last.results.visible[i])
+  ) {
+    last.term = term
+    return last.results
+  }
   const hits = new Set<string>()
   for (const row of visible) {
     const target = row.type === 'annotation' ? row.target : row.id
@@ -59,8 +66,8 @@ export const results = computed(() => {
       hits.add(edge.to)
     }
   }
-  previous = { visible, hits }
-  return previous
+  previous = { rows, fields, term, results: { visible, hits } }
+  return previous.results
 })
 export function relevant({ id }: Pick<Edge, 'id'>) {
   return results.value.hits.has(id) || !!view.value.path?.edges.includes(id) || id === selected.value

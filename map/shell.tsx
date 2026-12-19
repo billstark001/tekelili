@@ -1,5 +1,6 @@
 import { missing, primaryIds, results } from './search.js'
-import { batch, computed } from '@preact/signals'
+import { batch } from '@preact/signals'
+import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { t, predicate, problem } from './i18n.js'
 import { map } from './canvas.js'
 import { live, history, open, edit, canSave, saveLayout } from './editor.js'
@@ -131,64 +132,137 @@ function Health() {
     </button>
   )
 }
-const buttons = computed(() => {
-  const g = graph.value
-  const rows = results.value.visible
-  if (!rows.length) return <p class="hint">{t('noResults')}</p>
-  const entries = rows.map((row) => {
-    const id = row.id,
-      target = row.type === 'annotation' ? row.target : id
-    const title =
-      row.type === 'annotation' ? row.origin : row.type === 'relation' ? row.predicate : row.name
-    const { name, code } =
-      row.type === 'abstraction'
-        ? label(id)
-        : { name: row.type === 'annotation' ? row.content : predicate(row.predicate), code: id }
-    const glyph =
-      row.type === 'annotation'
-        ? 'note'
-        : row.type === 'relation'
-          ? 'branch'
-          : primaryIds.value.has(id)
-            ? 'cube'
-            : 'pin'
-    return (
-      <button
-        key={id}
-        data-id={id}
-        data-action="visit"
-        class={'result ' + (selected.value === target ? 'active' : '')}
-        title={title + ' · ' + id}
-        onClick={() => batch(() => map.visit(id))}
-      >
-        <Glyph name={glyph} size={16} />
-        <span class="text">
-          <span>{name}</span>
-          <code>{code}</code>
-        </span>
-        {checks(id).some(issues) ? (
-          <span class="flag">
-            <Glyph name="warning" size={13} />
-          </span>
-        ) : (
-          <span class="degree">{g.links.get(id)?.length}</span>
-        )}
-      </button>
-    )
-  })
 
-  // Share visibility tracking across a group. Every result remains in the
-  // document, in tab order, including matches below the scroll viewport.
-  const size = 24
-  return Array.from({ length: Math.ceil(entries.length / size) }, (_, i) => {
-    const group = entries.slice(i * size, (i + 1) * size)
-    return (
-      <div class="result-group" key={i} style={{ '--count': group.length }}>
-        {group}
-      </div>
-    )
-  })
-})
+// A 55px button with a one-pixel margin on each side. Render a small
+// buffer above and below the viewport during wheel, touch and key scrolling.
+const rowHeight = 57
+function Results() {
+  const list = useRef<HTMLDivElement>(null)
+  const [top, setTop] = useState(0)
+  const [count, setCount] = useState(16)
+  const [focus, setFocus] = useState<string | null>(null)
+  const rows = results.value.visible
+  const g = graph.value
+  useLayoutEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.height) setCount(Math.ceil(entry.contentRect.height / rowHeight) + 1)
+    })
+    observer.observe(list.current!)
+    return () => observer.disconnect()
+  }, [])
+  useLayoutEffect(() => {
+    if (!top) return
+    list.current!.scrollTop = 0
+    setTop(0)
+  }, [query.value, unplaced.value])
+
+  // Keep the tab entry points and both neighbors of the focused button
+  // mounted even if the user scrolled far away without moving focus.
+  const indices = new Set<number>()
+  const pin = (i: number) => {
+    if (i >= 0 && i < rows.length) indices.add(i)
+  }
+  pin(0)
+  pin(rows.length - 1)
+  if (focus !== null) {
+    const i = rows.findIndex((row) => row.id === focus)
+    pin(i - 1)
+    pin(i)
+    pin(i + 1)
+  }
+  const small = rows.length <= 48
+  const start = small ? 0 : Math.max(0, Math.min(top, rows.length - count) - 5)
+  const end = small ? rows.length : Math.min(rows.length, top + count + 5)
+  for (let i = start; i < end; i++) indices.add(i)
+
+  const entries = [...indices]
+    .sort((a, b) => a - b)
+    .map((i) => {
+      const row = rows[i]
+      const id = row.id,
+        target = row.type === 'annotation' ? row.target : id
+      const title =
+        row.type === 'annotation' ? row.origin : row.type === 'relation' ? row.predicate : row.name
+      const { name, code } =
+        row.type === 'abstraction'
+          ? label(id)
+          : { name: row.type === 'annotation' ? row.content : predicate(row.predicate), code: id }
+      const glyph =
+        row.type === 'annotation'
+          ? 'note'
+          : row.type === 'relation'
+            ? 'branch'
+            : primaryIds.value.has(id)
+              ? 'cube'
+              : 'pin'
+      return (
+        <div
+          key={id}
+          class="result-row"
+          role="listitem"
+          aria-posinset={i + 1}
+          aria-setsize={rows.length}
+          style={{ top: i * rowHeight + 'px' }}
+        >
+          <button
+            data-id={id}
+            data-action="visit"
+            class={'result ' + (selected.value === target ? 'active' : '')}
+            title={title + ' · ' + id}
+            onClick={() => batch(() => map.visit(id))}
+            onFocus={() => setFocus(id)}
+            onBlur={({ relatedTarget }) => {
+              if (!(relatedTarget instanceof Node) || !list.current?.contains(relatedTarget)) setFocus(null)
+            }}
+            onKeyDown={(event) => {
+              if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+              let next: number
+              if (event.key === 'ArrowDown') next = i + 1
+              else if (event.key === 'ArrowUp') next = i - 1
+              else if (event.key === 'Home') next = 0
+              else if (event.key === 'End') next = rows.length - 1
+              else return
+              event.preventDefault()
+              list.current?.querySelector<HTMLButtonElement>(`[aria-posinset="${next + 1}"] .result`)?.focus()
+            }}
+          >
+            <Glyph name={glyph} size={16} />
+            <span class="text">
+              <span>{name}</span>
+              <code>{code}</code>
+            </span>
+            {checks(id).some(issues) ? (
+              <span class="flag">
+                <Glyph name="warning" size={13} />
+              </span>
+            ) : (
+              <span class="degree">{g.links.get(id)?.length}</span>
+            )}
+          </button>
+        </div>
+      )
+    })
+  return (
+    <div
+      id="results"
+      ref={list}
+      onScroll={(event) => setTop(Math.max(0, Math.ceil(event.currentTarget.scrollTop / rowHeight)))}
+    >
+      {rows.length ? (
+        <div
+          role="list"
+          aria-label={t('index')}
+          class="result-track"
+          style={{ height: rows.length * rowHeight + 'px' }}
+        >
+          {entries}
+        </div>
+      ) : (
+        <p class="hint">{t('noResults')}</p>
+      )}
+    </div>
+  )
+}
 
 export function Library() {
   const g = graph.value,
@@ -240,7 +314,7 @@ export function Library() {
           {t('unplaced')} {missing.value.length}
         </button>
       </div>
-      <div id="results">{buttons.value}</div>
+      <Results />
       <Health />
     </aside>
   )
@@ -253,6 +327,24 @@ function Scale() {
     </button>
   )
 }
+// Only the search chip tracks each keystroke, independently of both toolbars.
+function Slice() {
+  const text = query.value.trim()
+  return (
+    <div id="slice" hidden={!text}>
+      <Glyph name="search" size={14} />
+      <span>{text}</span>
+      <Button
+        action="clearSearch"
+        style="plain"
+        title={t('clearSearch')}
+        symbol="close"
+        click={() => (query.value = '')}
+      />
+    </div>
+  )
+}
+
 export function Tools() {
   const v = view.value,
     g = graph.value,
@@ -331,17 +423,7 @@ export function Tools() {
           click={map.clearPath}
         />
       </div>
-      <div id="slice" hidden={!query.value.trim()}>
-        <Glyph name="search" size={14} />
-        <span>{query.value.trim()}</span>
-        <Button
-          action="clearSearch"
-          style="plain"
-          title={t('clearSearch')}
-          symbol="close"
-          click={() => (query.value = '')}
-        />
-      </div>
+      <Slice />
       <div id="empty" hidden={!!s.shown.length || !live.displayed.value}>
         {g.concepts.length ? (
           t('emptyLevel')
