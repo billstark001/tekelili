@@ -29,13 +29,52 @@ function fixture() {
 
 function route(items: Items, level: number) {
   const graph = index(items)
+  return renderLevel(graph, level)
+}
+
+function renderLevel(graph: ReturnType<typeof index>, level: number, preferred?: string) {
   const view: View = { level, all: true, path: null, root: graph.home, expanded: new Set() }
-  const scene = project(graph, view)
+  const scene = project(graph, view, preferred)
   const before = structuredClone(scene)
-  const result = routeScene(graph, view, scene)
+  const result = routeScene(graph, view, scene, preferred)
   assert.deepEqual(scene, before)
   return result
 }
+
+test('stepping in matches a direct jump across edits, local views and temporary displacements', () => {
+  const items = fixture()
+  const expected = route(items, 1)
+  const graph = index(items)
+  renderLevel(graph, 0)
+  assert.deepEqual(renderLevel(graph, 1), expected)
+
+  const local: View = { level: 0, all: false, root: 'a', expanded: new Set(['a']), path: null }
+  routeScene(graph, local, project(graph, local))
+  assert.deepEqual(renderLevel(graph, 1), expected)
+
+  const full = { ...local, all: true }
+  const temporary = project(graph, full)
+  temporary.shown[0].center[0] += 40
+  routeScene(graph, full, temporary)
+  assert.deepEqual(renderLevel(graph, 1), expected)
+
+  items.left = place('a', -260, 0)
+  const edited = route(items, 1)
+  assert.notDeepEqual(edited, expected)
+  renderLevel(graph, 0)
+  assert.deepEqual(renderLevel(index(items), 1), edited)
+})
+
+test('another preferred copy changes the parent corridor even when endpoint IDs survive', () => {
+  const items = fixture()
+  items.copy = { ...place('a', 0, -170), primary: false }
+  const graph = index(items)
+  renderLevel(graph, 0, 'left')
+  const original = renderLevel(graph, 1, 'left')
+  const alternate = renderLevel(graph, 1, 'copy')
+  assert.notEqual(alternate.logical[1].full, original.logical[1].full)
+  assert.deepEqual(alternate, renderLevel(index(items), 1, 'copy'))
+})
 
 test('公共段和相同终点的分支各画一次，保留原始方向及单独的直接关系', () => {
   const items = fixture()

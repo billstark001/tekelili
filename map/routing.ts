@@ -1,7 +1,8 @@
-// Routes, including their shared pieces, live only for one projection. Construct
-// coarser levels first so a direct jump and a wheel zoom give identical results.
+// Construct coarser levels first so a direct jump and a wheel zoom give
+// identical results. A finer projection can reuse a finished parent route.
 import {
   project,
+  convert,
   ratio,
   maxVisibleGap,
   type Graph,
@@ -81,21 +82,30 @@ const weights = Array.from({ length: 12 }, (_, i) => {
     s = 1 - t
   return { t, s, start: s ** 3, bend: 3 * s * t, end: t ** 3 }
 })
+function cubic(p: Piece, i: number, { s, t, start, bend, end }: (typeof weights)[number]): Point {
+  const a = p[i],
+    b = p[i + 1],
+    c = p[i + 2],
+    d = p[i + 3]
+  return [
+    start * a[0] + bend * (s * b[0] + t * c[0]) + end * d[0],
+    start * a[1] + bend * (s * b[1] + t * c[1]) + end * d[1],
+  ]
+}
 function sample(p: Piece) {
-  const points = [first(p)]
-  for (let i = 0; i + 3 < p.length; i += 3) {
-    const a = p[i],
-      b = p[i + 1],
-      c = p[i + 2],
-      d = p[i + 3]
-    for (const { s, t, start, bend, end } of weights) {
-      points.push([
-        start * a[0] + bend * (s * b[0] + t * c[0]) + end * d[0],
-        start * a[1] + bend * (s * b[1] + t * c[1]) + end * d[1],
-      ])
-    }
-  }
+  const points = new Array<Point>(1 + weights.length * ((p.length - 1) / 3))
+  points[0] = first(p)
+  let n = 1
+  for (let i = 0; i + 3 < p.length; i += 3) for (const step of weights) points[n++] = cubic(p, i, step)
   return points
+}
+
+// Label placement needs only the middle sample. Even-length chains have
+// that point on a joint, odd-length chains halfway along the central cubic.
+function midpoint(p: Piece): Point {
+  const segments = (p.length - 1) / 3
+  const i = Math.floor(segments / 2) * 3
+  return segments % 2 ? cubic(p, i, weights[weights.length / 2 - 1]) : p[i]
 }
 
 // Segment/rectangle separating axes. Test whole intervals to catch even a
@@ -111,8 +121,10 @@ function blocked(trail: Trail, row: Row) {
     return false
   const { points } = trail
   for (let i = 1; i < points.length; i++) {
-    const [a, b] = points[i - 1],
-      [c, d] = points[i]
+    const a = points[i - 1][0],
+      b = points[i - 1][1],
+      c = points[i][0],
+      d = points[i][1]
     if (
       Math.abs(a + c - 2 * x) < w + Math.abs(c - a) &&
       Math.abs(b + d - 2 * y) < h + Math.abs(d - b) &&
@@ -364,9 +376,11 @@ function routeLevel(graph: Graph, scene: Scene, coarser: Route[]) {
       Number(!!a.members) - Number(!!b.members) ||
       (a.edge.id < b.edge.id ? -1 : a.edge.id > b.edge.id ? 1 : 0),
   )
-  const groups = Map.groupBy(ordered, ({ a, b }) =>
-    JSON.stringify([a.id ?? a.target, b.id ?? b.target].sort()),
-  )
+  const groups = Map.groupBy(ordered, ({ a, b }) => {
+    const left = a.id ?? a.target,
+      right = b.id ?? b.target
+    return JSON.stringify(left < right ? [left, right] : [right, left])
+  })
   for (const group of groups.values()) {
     for (const [i, source] of group.entries()) {
       const line = { ...source },
@@ -389,17 +403,53 @@ function routeLevel(graph: Graph, scene: Scene, coarser: Route[]) {
   return routes
 }
 
-export function routeScene(graph: Graph, view: View, scene: Scene, preferred?: string | null) {
-  let routes: Route[] = []
+// Only retain the most recent full level with a successor. Index replacement
+// invalidates the cache on edits or workspace changes. A different preferred
+// appearance or a shifted maxVisibleGap window can change inherited geometry.
+type Parent = { from: number; level: number; choice: string | null; routes: Route[] }
+const parents = new WeakMap<Graph, Parent>()
+
+function routesFor(graph: Graph, view: View, scene: Scene, preferred?: string | null) {
+  if (!view.all) return routeLevel(graph, scene, [])
+  const item = preferred && graph.items[preferred]
+  const choice =
+    item &&
+    item.type === 'placement' &&
+    graph.positions.some((p) => p.target === item.target && p.id !== preferred)
+      ? preferred
+      : null
   let from = view.level
-  while (view.all && view.level - from < maxVisibleGap && graph.levels.includes(from - 1)) from--
-  for (let level = from; level <= view.level; level++) {
+  while (view.level - from < maxVisibleGap && graph.levels.includes(from - 1)) from--
+  let routes: Route[] = []
+  let next = from
+  const parent = parents.get(graph)
+  if (parent && parent.from === from && parent.level < view.level && parent.choice === choice) {
+    routes = parent.routes
+    next = parent.level + 1
+  }
+  for (let level = next; level <= view.level; level++) {
     routes = routeLevel(
       graph,
       level === view.level ? scene : project(graph, { ...view, level }, preferred),
       routes,
     )
   }
+  // A temporary displacement in the supplied projection must never seed
+  // another level. Saved layout changes will have their own graph index.
+  if (
+    view.level - from < maxVisibleGap &&
+    graph.levels.includes(view.level + 1) &&
+    scene.shown.every(({ id, center }) => {
+      const row = id && graph.items[id]
+      return row && row.type === 'placement' && same(center, convert(row.center, row.level, view.level))
+    })
+  )
+    parents.set(graph, { from, level: view.level, choice, routes })
+  return routes
+}
+
+export function routeScene(graph: Graph, view: View, scene: Scene, preferred?: string | null) {
+  const routes = routesFor(graph, view, scene, preferred)
   const stems = new Map<Point, Piece>()
   const owners = new Map<Piece, { lines: Line[]; d: string; start?: Row; end?: Row }>()
   const paths = routes.map(({ line, core }) => {
@@ -435,13 +485,9 @@ export function routeScene(graph: Graph, view: View, scene: Scene, preferred?: s
     const longest = candidates.reduce((a, b) =>
       distance(first(a), last(a)) > distance(first(b), last(b)) ? a : b,
     )
-    const points = sample(longest)
-    const mid = points[(points.length - 1) / 2]
-    return {
-      line,
-      full: pieces.map(data).join(''),
-      stroke: stroke([line], own, mid),
-    }
+    const ink = stroke([line], own, midpoint(longest))
+    const full = own.length === pieces.length ? ink.d : pieces.map(data).join('')
+    return { line, full, stroke: ink }
   })
   return { logical, trunks }
 }
