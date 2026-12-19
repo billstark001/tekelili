@@ -402,6 +402,13 @@ kbd {
   padding: 0 9px 15px;
   flex: 1;
 }
+.result-group {
+  display: flex;
+  flex-direction: column;
+  content-visibility: auto;
+  /* Reserve each row and both margins while this group is off screen. */
+  contain-intrinsic-height: calc(var(--count) * 57px);
+}
 .result {
   height: 55px;
   width: 100%;

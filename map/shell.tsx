@@ -1,5 +1,5 @@
-import { results } from './search.js'
-import { batch } from '@preact/signals'
+import { missing, primaryIds, results } from './search.js'
+import { batch, computed } from '@preact/signals'
 import { t, predicate, problem } from './i18n.js'
 import { map } from './canvas.js'
 import { live, history, open, edit, canSave, saveLayout } from './editor.js'
@@ -131,6 +131,65 @@ function Health() {
     </button>
   )
 }
+const buttons = computed(() => {
+  const g = graph.value
+  const rows = results.value.visible
+  if (!rows.length) return <p class="hint">{t('noResults')}</p>
+  const entries = rows.map((row) => {
+    const id = row.id,
+      target = row.type === 'annotation' ? row.target : id
+    const title =
+      row.type === 'annotation' ? row.origin : row.type === 'relation' ? row.predicate : row.name
+    const { name, code } =
+      row.type === 'abstraction'
+        ? label(id)
+        : { name: row.type === 'annotation' ? row.content : predicate(row.predicate), code: id }
+    const glyph =
+      row.type === 'annotation'
+        ? 'note'
+        : row.type === 'relation'
+          ? 'branch'
+          : primaryIds.value.has(id)
+            ? 'cube'
+            : 'pin'
+    return (
+      <button
+        key={id}
+        data-id={id}
+        data-action="visit"
+        class={'result ' + (selected.value === target ? 'active' : '')}
+        title={title + ' · ' + id}
+        onClick={() => batch(() => map.visit(id))}
+      >
+        <Glyph name={glyph} size={16} />
+        <span class="text">
+          <span>{name}</span>
+          <code>{code}</code>
+        </span>
+        {checks(id).some(issues) ? (
+          <span class="flag">
+            <Glyph name="warning" size={13} />
+          </span>
+        ) : (
+          <span class="degree">{g.links.get(id)?.length}</span>
+        )}
+      </button>
+    )
+  })
+
+  // Share visibility tracking across a group. Every result remains in the
+  // document, in tab order, including matches below the scroll viewport.
+  const size = 24
+  return Array.from({ length: Math.ceil(entries.length / size) }, (_, i) => {
+    const group = entries.slice(i * size, (i + 1) * size)
+    return (
+      <div class="result-group" key={i} style={{ '--count': group.length }}>
+        {group}
+      </div>
+    )
+  })
+})
+
 export function Library() {
   const g = graph.value,
     rows = results.value.visible
@@ -178,56 +237,10 @@ export function Library() {
           class={unplaced.value ? 'active' : ''}
           onClick={() => (unplaced.value = true)}
         >
-          {t('unplaced')} {g.concepts.filter((c) => !g.primary(c.id)).length}
+          {t('unplaced')} {missing.value.length}
         </button>
       </div>
-      <div id="results">
-        {rows.length ? (
-          rows.map((row) => {
-            const id = row.id,
-              target = row.type === 'annotation' ? row.target : id
-            const title =
-              row.type === 'annotation' ? row.origin : row.type === 'relation' ? row.predicate : row.name
-            const { name, code } =
-              row.type === 'abstraction'
-                ? label(id)
-                : { name: row.type === 'annotation' ? row.content : predicate(row.predicate), code: id }
-            const glyph =
-              row.type === 'annotation'
-                ? 'note'
-                : row.type === 'relation'
-                  ? 'branch'
-                  : g.primary(id)
-                    ? 'cube'
-                    : 'pin'
-            return (
-              <button
-                key={id}
-                data-id={id}
-                data-action="visit"
-                class={'result ' + (selected.value === target ? 'active' : '')}
-                title={title + ' · ' + id}
-                onClick={() => batch(() => map.visit(id))}
-              >
-                <Glyph name={glyph} size={16} />
-                <span class="text">
-                  <span>{name}</span>
-                  <code>{code}</code>
-                </span>
-                {checks(id).some(issues) ? (
-                  <span class="flag">
-                    <Glyph name="warning" size={13} />
-                  </span>
-                ) : (
-                  <span class="degree">{g.links.get(id)?.length}</span>
-                )}
-              </button>
-            )
-          })
-        ) : (
-          <p class="hint">{t('noResults')}</p>
-        )}
-      </div>
+      <div id="results">{buttons.value}</div>
       <Health />
     </aside>
   )
