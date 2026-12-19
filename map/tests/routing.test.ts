@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { index, project, type Items, type View, type Placement } from '../layout.ts'
-import { routeScene } from '../routing.ts'
+import { dragPath, routeScene } from '../routing.ts'
 
 const place = (target: string, x: number, y: number, level = 0): Placement => ({
   type: 'placement',
@@ -57,6 +57,52 @@ test('公共段和相同终点的分支各画一次，保留原始方向及单�
     assert.equal(stroke.arrow, false)
     assert.equal(stroke.d + trunks.map((t) => t.d).join(''), full)
   }
+})
+
+test('dragging a shared target moves its terminal branch but leaves the common corridor alone', () => {
+  const { logical, trunks } = route(fixture(), 1)
+  const { line, stroke } = logical.find((l) => l.line.edge.id === 'xz')!
+  const branch = trunks.find((t) => t.arrow)!
+  const corridor = trunks.find((t) => !t.arrow)!
+  const before = structuredClone(branch)
+  const [p, q, c, d] = branch.pieces[0]
+  assert.equal(
+    dragPath(branch, line.b, [11, -8]),
+    `M${p}C${q} ${c[0] + 11},${c[1] - 8} ${d[0] + 11},${d[1] - 8}`,
+  )
+  assert.equal(dragPath(branch, line.b, [0, 0]), branch.d)
+  assert.equal(dragPath(stroke, line.b, [11, -8]), null)
+  assert.equal(dragPath(corridor, line.b, [11, -8]), null)
+  assert.deepEqual(branch, before)
+})
+
+test('a branch preview preserves subpath gaps, other appearances and endpoint tangents', () => {
+  const items = fixture()
+  items.value = place('z', 1200, -130, 1)
+  items.peer = place('d', 1200, 130, 1)
+  items.yz = { type: 'relation', predicate: '读取', from: 'y', to: 'd', description: '' }
+  const { logical } = route(items, 1)
+  const { line, stroke } = logical.find((l) => l.line.edge.id === 'xz')!
+  assert.equal(stroke.pieces.length, 2)
+  const [p, q, c, d] = stroke.pieces[0]
+  const tail = stroke.d.slice(stroke.d.lastIndexOf('M'))
+  assert.equal(
+    dragPath(stroke, line.a, [-13, 4]),
+    `M${p[0] - 13},${p[1] + 4}C${q[0] - 13},${q[1] + 4} ${c} ${d}${tail}`,
+  )
+  assert.equal(dragPath(stroke, { ...line.a, id: 'copy' }, [-13, 4]), null)
+})
+
+test('the route broad phase keeps clearance even between samples of a long segment', () => {
+  const items = fixture()
+  items.left = place('a', -10000, 0)
+  items.right = place('b', 10000, 0)
+  items.blocker = place('c', 3200, 50)
+  const direct = () => route(items, 0).logical.find((r) => r.line.edge.id === 'direct')!.stroke
+  // Card half-height 43, stroke clearance 6. The near miss needs no detour.
+  assert.equal(direct().pieces[0].length, 4)
+  items.blocker = place('c', 3200, 48)
+  assert.equal(direct().pieces[0].length, 10)
 })
 
 test('a short branch from a shared boundary enters the target without turning back', () => {
@@ -115,4 +161,7 @@ test('极远的空层、原始自环均不生成无效坐标', () => {
   assert.equal(logical.length, 1)
   assert.equal(logical[0].line.edge.id, 'loop')
   assert.doesNotMatch(logical[0].full, /Infinity|NaN/)
+  const { line, stroke } = logical[0]
+  const moved = stroke.d.replace(/(-?\d+),(-?\d+)/g, (_, x, y) => `${Number(x) + 2},${Number(y) + 3}`)
+  assert.equal(dragPath(stroke, line.a, [2, 3]), moved)
 })

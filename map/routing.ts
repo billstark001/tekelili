@@ -15,37 +15,84 @@ type Scene = ReturnType<typeof project>
 // Each piece is one or more connected cubics (start, control, control, end, ...).
 type Piece = Point[]
 function bounds(points: Point[]) {
-  const xs = points.map((p) => p[0]),
-    ys = points.map((p) => p[1])
-  return {
-    points,
-    left: Math.min(...xs),
-    right: Math.max(...xs),
-    top: Math.min(...ys),
-    bottom: Math.max(...ys),
+  let left = Infinity,
+    right = -Infinity,
+    top = Infinity,
+    bottom = -Infinity
+  for (const p of points) {
+    left = Math.min(left, p[0])
+    right = Math.max(right, p[0])
+    top = Math.min(top, p[1])
+    bottom = Math.max(bottom, p[1])
   }
+  return { points, left, right, top, bottom }
 }
 type Trail = ReturnType<typeof bounds>
 type Route = { line: Line; core: Piece[] }
-export type Stroke = { lines: Line[]; d: string; arrow: boolean; mid: Point }
-const first = (p: Piece) => p[0]
+export type Stroke = {
+  lines: Line[]
+  d: string
+  pieces: readonly (readonly Point[])[]
+  start?: Row
+  end?: Row
+  arrow: boolean
+  mid: Point
+}
+const first = (p: readonly Point[]) => p[0]
 const last = (p: Piece) => p[p.length - 1]
 const same = (a: Point, b: Point) => a[0] === b[0] && a[1] === b[1]
-function path(piece: Piece) {
+function path(piece: readonly Point[]) {
   let d = 'M' + first(piece)
   for (let i = 1; i < piece.length; i += 3) d += 'C' + piece[i] + ' ' + piece[i + 1] + ' ' + piece[i + 2]
   return d
 }
+
+// Preview one drag in map coordinates. Only an actual endpoint and its
+// tangent move. An intermediate shared corridor has neither attachment.
+export function dragPath(stroke: Stroke, row: Row, [dx, dy]: Point): string | null {
+  const start = stroke.start === row,
+    end = stroke.end === row
+  if (!start && !end) return null
+  if (!dx && !dy) return stroke.d
+  // A self-loop, including the short stem to its port, moves as one unit.
+  const loop = start && end
+  let d = ''
+  for (const piece of stroke.pieces) {
+    const moveStart = loop || (start && piece === stroke.pieces[0])
+    const moveEnd = loop || (end && piece === stroke.pieces.at(-1))
+    if (!moveStart && !moveEnd) {
+      d += path(piece)
+      continue
+    }
+    const points = piece.slice()
+    for (let i = 0; i < points.length; i++)
+      if (loop || (moveStart && i < 2) || (moveEnd && i >= points.length - 2))
+        points[i] = [points[i][0] + dx, points[i][1] + dy]
+    d += path(points)
+  }
+  return d
+}
+
 const distance = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1])
+// Every cubic uses the same twelve samples. Keep their evaluation order so
+// near-tangent intersections give the same result at every zoom level.
+const weights = Array.from({ length: 12 }, (_, i) => {
+  const t = (i + 1) / 12,
+    s = 1 - t
+  return { t, s, start: s ** 3, bend: 3 * s * t, end: t ** 3 }
+})
 function sample(p: Piece) {
   const points = [first(p)]
   for (let i = 0; i + 3 < p.length; i += 3) {
-    for (let step = 1; step <= 12; step++) {
-      const t = step / 12,
-        s = 1 - t
-      const axis = (j: number) =>
-        s ** 3 * p[i][j] + 3 * s * t * (s * p[i + 1][j] + t * p[i + 2][j]) + t ** 3 * p[i + 3][j]
-      points.push([axis(0), axis(1)])
+    const a = p[i],
+      b = p[i + 1],
+      c = p[i + 2],
+      d = p[i + 3]
+    for (const { s, t, start, bend, end } of weights) {
+      points.push([
+        start * a[0] + bend * (s * b[0] + t * c[0]) + end * d[0],
+        start * a[1] + bend * (s * b[1] + t * c[1]) + end * d[1],
+      ])
     }
   }
   return points
@@ -53,10 +100,16 @@ function sample(p: Piece) {
 
 // Segment/rectangle separating axes. Test whole intervals to catch even a
 // thin card on a long connector, leaving a little clearance for the stroke.
-function blocked(points: Point[], row: Row) {
-  const [x, y] = row.center,
+function blocked(trail: Trail, row: Row) {
+  const x = row.center[0],
+    y = row.center[1],
     w = row.size[0] + 12,
     h = row.size[1] + 12
+  // Most cards are nowhere near the proposed route. Include the stroke
+  // clearance when culling them, including on inherited segments.
+  if (trail.right < x - w / 2 || trail.left > x + w / 2 || trail.bottom < y - h / 2 || trail.top > y + h / 2)
+    return false
+  const { points } = trail
   for (let i = 1; i < points.length; i++) {
     const [a, b] = points[i - 1],
       [c, d] = points[i]
@@ -84,20 +137,34 @@ function port(r: Row, other: Row, axis: number, offset: number) {
 function side(a: Point, b: Point, c: Point) {
   return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
 }
-function intersects(points: Point[], other: Point[]) {
+function intersects(points: Point[], other: Trail) {
   for (let i = 1; i < points.length; i++) {
     const a = points[i - 1],
       b = points[i]
-    for (let j = 1; j < other.length; j++) {
-      const c = other[j - 1],
-        d = other[j]
-      if (side(a, b, c) > 0 !== side(a, b, d) > 0 && side(c, d, a) > 0 !== side(c, d, b) > 0) return true
+    if (
+      Math.max(a[0], b[0]) < other.left ||
+      Math.min(a[0], b[0]) > other.right ||
+      Math.max(a[1], b[1]) < other.top ||
+      Math.min(a[1], b[1]) > other.bottom
+    )
+      continue
+    // Adjacent segments share an endpoint, so its orientation is already known.
+    let c = other.points[0],
+      above = side(a, b, c) > 0
+    for (let j = 1; j < other.points.length; j++) {
+      const d = other.points[j],
+        next = side(a, b, d) > 0
+      if (above !== next && side(c, d, a) > 0 !== side(c, d, b) > 0) return true
+      c = d
+      above = next
     }
   }
   return false
 }
 
-function connect(a: Row, b: Row, lane: number, cards: Row[], used: Trail[]) {
+type Routing = { cards: Row[]; used: Trail[]; ports: Map<number, number[]>[] }
+
+function connect(a: Row, b: Row, lane: number, { cards, used, ports }: Routing) {
   if (a === b) {
     const [x, y] = a.center,
       top = y - a.size[1] / 2
@@ -118,11 +185,12 @@ function connect(a: Row, b: Row, lane: number, cards: Row[], used: Trail[]) {
   function free(r: Row, other: Row) {
     const p = port(r, other, i, lane)
     if (r.size[j] < 50) return p
+    // Only existing endpoints on this axis can occupy a candidate port.
+    const busy = ports[i].get(p[i])
     for (const delta of [0, 16, -16, 32, -32]) {
       const y = p[j] + delta
       if (Math.abs(y - r.center[j]) > r.size[j] / 2 - 14) continue
-      const occupied = (x: Point) => x[i] === p[i] && Math.abs(x[j] - y) < 1
-      if (!used.some(({ points }) => occupied(first(points)) || occupied(last(points)))) {
+      if (!busy?.some((v) => Math.abs(v - y) < 1)) {
         p[j] = y
         break
       }
@@ -134,39 +202,47 @@ function connect(a: Row, b: Row, lane: number, cards: Row[], used: Trail[]) {
   const mid = (p[i] + q[i]) / 2
   // Only parallel lanes need an offset. On a lone branch the last control
   // point must line up with the port, since SVG uses that tangent for the arrow.
-  const bend = lane
-    ? ((lane * (i ? 82 : 29) + (a.center[j] + b.center[j] - p[j] - q[j]) / 2) * 4) / 3
-    : 0
+  const bend = lane ? ((lane * (i ? 82 : 29) + (a.center[j] + b.center[j] - p[j] - q[j]) / 2) * 4) / 3 : 0
   // Give the arrow a longer straight approach when most of the travel is sideways.
   const approach = !lane && Math.abs(q[j] - p[j]) > Math.abs(q[i] - p[i]) ? p[i] : mid
   const direct = [p, pt(mid, p[j] + bend), pt(approach, q[j] + bend), q]
-  const obstacles = cards.filter((r) => r !== a && r !== b)
   let best = direct,
-    points = sample(direct)
-  const hits = obstacles.filter((r) => blocked(points, r))
+    trail = bounds(sample(direct))
+  const hits = cards.filter((r) => r !== a && r !== b && blocked(trail, r))
   let count = hits.length
-  const crossings = (line: Point[]) => {
-    const b = bounds(line)
-    return used.filter(
-      (r) =>
+  function crossings(b: Trail, detour = 0, limit = Infinity) {
+    let n = 0
+    for (const r of used) {
+      if (
         r.left <= b.right &&
         r.right >= b.left &&
         r.top <= b.bottom &&
         r.bottom >= b.top &&
         !same(first(r.points), p) &&
         !same(last(r.points), q) &&
-        intersects(line, r.points),
-    ).length
+        intersects(b.points, r)
+      ) {
+        n++
+        if (n + detour >= limit) break
+      }
+    }
+    return n
   }
-  let cost = crossings(points)
+  let cost = crossings(trail)
   function tryPath(candidate: Piece, detour: number) {
-    const line = sample(candidate)
-    const n = obstacles.filter((r) => blocked(line, r)).length
-    if (n > count) return
-    const penalty = crossings(line) + detour
+    // Score only until this candidate has lost. Fewer card hits always win,
+    // otherwise a tie on crossings plus detour keeps the earlier path.
+    if (!count && detour >= cost) return
+    const line = bounds(sample(candidate))
+    let n = 0
+    for (const r of cards) {
+      if (r !== a && r !== b && blocked(line, r) && ++n > count) return
+    }
+    if (n === count && detour >= cost) return
+    const penalty = crossings(line, detour, n === count ? cost : Infinity) + detour
     if (n < count || penalty < cost) {
       best = candidate
-      points = line
+      trail = line
       count = n
       cost = penalty
     }
@@ -193,7 +269,14 @@ function connect(a: Row, b: Row, lane: number, cards: Row[], used: Trail[]) {
       )
     }
   }
-  used.push(bounds(points))
+  used.push(trail)
+  for (const axis of [0, 1]) {
+    for (const point of [p, q]) {
+      const busy = ports[axis].get(point[axis]) ?? []
+      busy.push(point[1 - axis])
+      ports[axis].set(point[axis], busy)
+    }
+  }
   return best
 }
 
@@ -241,10 +324,10 @@ function routeLevel(graph: Graph, scene: Scene, coarser: Route[]) {
   const obstructed = new Map<Piece, boolean>()
   function blockedAtThisLevel(piece: Piece) {
     if (!obstructed.has(piece)) {
-      const points = sample(piece)
+      const trail = bounds(sample(piece))
       obstructed.set(
         piece,
-        scene.shown.some((r) => blocked(points, r)),
+        scene.shown.some((r) => blocked(trail, r)),
       )
     }
     return obstructed.get(piece)
@@ -261,7 +344,7 @@ function routeLevel(graph: Graph, scene: Scene, coarser: Route[]) {
     if (!core.some(blockedAtThisLevel)) return core
   }
   const routes: Route[] = []
-  const used: Trail[] = []
+  const routing: Routing = { cards, used: [], ports: [new Map(), new Map()] }
   // Several children can reach the same card via the same inherited
   // portal. Share that branch too, without merging unrelated predicates.
   const branches = new Map<Point, Map<string, Piece>>()
@@ -271,7 +354,7 @@ function routeLevel(graph: Graph, scene: Scene, coarser: Route[]) {
     const key = JSON.stringify([row.id, lane, out])
     if (!byRow.has(key)) {
       const portal: Row = { ...row, center: anchor, size: [0, 0] }
-      byRow.set(key, out ? connect(row, portal, lane, cards, used) : connect(portal, row, lane, cards, used))
+      byRow.set(key, out ? connect(row, portal, lane, routing) : connect(portal, row, lane, routing))
     }
     return byRow.get(key)!
   }
@@ -300,7 +383,7 @@ function routeLevel(graph: Graph, scene: Scene, coarser: Route[]) {
           else core.push(leg(row, anchor, lane, false))
         }
       }
-      routes.push({ line, core: core ?? [connect(a, b, lane, cards, used)] })
+      routes.push({ line, core: core ?? [connect(a, b, lane, routing)] })
     }
   }
   return routes
@@ -318,29 +401,35 @@ export function routeScene(graph: Graph, view: View, scene: Scene, preferred?: s
     )
   }
   const stems = new Map<Point, Piece>()
-  const owners = new Map<Piece, Line[]>()
-  const ends = new Set<Piece>()
+  const owners = new Map<Piece, { lines: Line[]; d: string; start?: Row; end?: Row }>()
   const paths = routes.map(({ line, core }) => {
     const pieces = [
       ...stem(stems, line.a, first(core[0]), false),
       ...core,
       ...stem(stems, line.b, last(core.at(-1)!), true),
     ]
-    ends.add(pieces.at(-1)!)
     for (const piece of pieces) {
-      const lines = owners.get(piece) ?? []
-      lines.push(line)
-      owners.set(piece, lines)
+      const info = owners.get(piece) ?? { lines: [], d: path(piece) }
+      info.lines.push(line)
+      owners.set(piece, info)
     }
+    owners.get(pieces[0])!.start = line.a
+    owners.get(pieces.at(-1)!)!.end = line.b
     return { line, pieces }
   })
+  const data = (p: Piece) => owners.get(p)!.d
+  function stroke(lines: Line[], pieces: Piece[], mid: Point): Stroke {
+    const start = owners.get(pieces[0])?.start,
+      end = owners.get(pieces.at(-1)!)?.end
+    return { lines, pieces, d: pieces.map(data).join(''), start, end, arrow: !!end, mid }
+  }
   const trunks: Stroke[] = []
   const logical = paths.map(({ line, pieces }) => {
     const own: Piece[] = []
     for (const p of pieces) {
-      const lines = owners.get(p)!
+      const { lines } = owners.get(p)!
       if (lines.length === 1) own.push(p)
-      else if (lines[0] === line) trunks.push({ lines, d: path(p), arrow: ends.has(p), mid: first(p) })
+      else if (lines[0] === line) trunks.push(stroke(lines, [p], first(p)))
     }
     const candidates = own.length ? own : pieces
     const longest = candidates.reduce((a, b) =>
@@ -350,8 +439,8 @@ export function routeScene(graph: Graph, view: View, scene: Scene, preferred?: s
     const mid = points[(points.length - 1) / 2]
     return {
       line,
-      full: pieces.map(path).join(''),
-      stroke: { lines: [line], d: own.map(path).join(''), arrow: own.at(-1) === pieces.at(-1), mid },
+      full: pieces.map(data).join(''),
+      stroke: stroke([line], own, mid),
     }
   })
   return { logical, trunks }
