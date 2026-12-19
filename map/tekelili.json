@@ -1,6 +1,6 @@
 {
   "current": {
-    "revision": 18,
+    "revision": 19,
     "items": {
       "abstraction": {
         "sources": [
@@ -67,10 +67,10 @@
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 140,
-            "end": 160,
+            "start": 185,
+            "end": 205,
             "sha256": "9e24ef8813a48197f361c76e060126aa2ac2a8a1e7fc579f010ff1c9a7bd406e",
-            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a",
             "context_sha256": "2f97cde0e195bc9cbde3abe63f2c6634e022096940d74eb5207d6b3b44dada5e"
           },
           {
@@ -187,18 +187,18 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 140,
-            "end": 171,
+            "start": 185,
+            "end": 216,
             "sha256": "a07591b35ad04bfc4d5289b2bc30b39a5b43bba780cb65df22176f33d6f26f4a",
-            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a",
             "context_sha256": "67cd38882fbde6359ae901b3c45b5c4180dbf1063938c03a06875e4551508b8a"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 428,
-            "end": 443,
+            "start": 471,
+            "end": 486,
             "sha256": "284dc88b6e77a3065108b074323545d6c44ca25bb2f8d9d06d6db778fd2c10f3",
-            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a",
             "context_sha256": "fd62f7baf0fa5fc13271009a7ed81b325f2f4c256d2e36ad232b236d35621d74"
           }
         ],
@@ -210,18 +210,18 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 311,
-            "end": 332,
+            "start": 354,
+            "end": 375,
             "sha256": "73f1f60e8571c422b4eacef5a33c83fc0b81094eb5d9cb972c9af1548cf5e45f",
-            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a",
             "context_sha256": "6d948ada1ed6d4f5acfd945fb4057e67f42e38f9e4e9e455ef6aa46fea07382c"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 128,
-            "end": 134,
+            "start": 173,
+            "end": 179,
             "sha256": "d47a941ffe9853cb0e92b0664aa80f68e9c85b0a22710c1882c4fbd287f0cd17",
-            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a",
             "context_sha256": "bd98bdbde052b28fc3565ca98f402196913bf100552ac53a239fd19a470e946c"
           }
         ],
@@ -359,25 +359,24 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 244,
-            "end": 272,
-            "sha256": "5f87e2250704fddfcc076720e67408b727273e63d0aea192d02bb55818c27de2",
-            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71"
+            "start": 289,
+            "end": 314,
+            "sha256": "962e12509c07742e0e1d2b225bb5f9202a79a4b693f57f295c5220004e9d58d8",
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 275,
-            "end": 308,
-            "sha256": "8c5c2f77233756a969a0232621ca48b214dba9a1a9f31ac490fe7f7cb14cdf4b",
-            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
-            "context_sha256": "4ca5a7e27d52771eea5a80a5f508886d02c2ea47f03ad098bd54a6d6e97e7dac"
+            "start": 316,
+            "end": 351,
+            "sha256": "a165a95b00b0c3efcc63349dcbc8e4f1dc3d81715bb322b3e6f5a4ff891b83b4",
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 64,
-            "end": 90,
+            "start": 68,
+            "end": 94,
             "sha256": "cbcd8bdfd0e579cd2c08894252261bf0711ffc45dd28399deb586fef3202aa02",
-            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a",
             "context_sha256": "d49e378dc52661af17a88cf10b419cadb92d3fbe6336d3d08d215a8d31e02efc"
           },
           {
@@ -431,7 +430,7 @@
             "start": 115,
             "end": 124,
             "sha256": "3edb3823fc5f0ef3e036379c052c786bb24ad7bec0cd6ef6c1a6102b3a502096",
-            "file_sha256": "612d0fe34598e87ef537db5471dc4abe0cfdaadf64396b7631f025aa489ad1df",
+            "file_sha256": "7e4209b450a03b302f393e118b9abfed3a360efa7eaaffec6bc337e12a823e48",
             "context_sha256": "56cb14145e1d93fb79d529aa3c9baa8a61e413b6cca7094fe1d63337880b06ee"
           },
           {
@@ -664,10 +663,10 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 357,
-            "end": 395,
+            "start": 400,
+            "end": 438,
             "sha256": "83a55c719ce092a4557d28c6a489861ff7a1edf9f47a0612965085116c267c19",
-            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a",
             "context_sha256": "8126f0344390be0c7d09d6a39f1f4cb41f96d89e60817d76019d1cb597785db1"
           }
         ],
@@ -939,7 +938,7 @@
             "start": 4,
             "end": 42,
             "sha256": "5c08d9e291f18cc4971441a27b65cfcacb5d26354a034adbd5659cc3cc094e90",
-            "file_sha256": "9070a9bd7dfcef7cb1f5125c7a5688fd3b9e1a9084d1a3dfe4159b253602280f",
+            "file_sha256": "a6b84284b336d1202465c077684068049c4256654df9b43e220d5b61eb7005ad",
             "context_sha256": "6b36911c72fa2ab83e2e304208f91d599540249a61d6ea19d8c62635dfafa450"
           },
           {
@@ -947,7 +946,7 @@
             "start": 60,
             "end": 97,
             "sha256": "57d127f6d79f98c2877ca4740b5c7b1e71a0a823aba71ebd1b359036c74b5023",
-            "file_sha256": "9070a9bd7dfcef7cb1f5125c7a5688fd3b9e1a9084d1a3dfe4159b253602280f",
+            "file_sha256": "a6b84284b336d1202465c077684068049c4256654df9b43e220d5b61eb7005ad",
             "context_sha256": "2658878190385128831f736818a8275a4f3497721d0cb91c6d7167afe7c4527b"
           },
           {
@@ -968,26 +967,26 @@
         "sources": [
           {
             "path": "map/canvas.ts",
-            "start": 194,
-            "end": 199,
+            "start": 222,
+            "end": 227,
             "sha256": "b602d3ffc2e54823d5d77f2b52bdc5799b672679e1f462bb41c06aed0f9527b8",
-            "file_sha256": "ed9e37d0e0ad2cb1c565d7bce40c53ec7ee63f79fcc7f8a0d5b28e802256a0f0",
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
             "context_sha256": "f7607fa558e7b4c06598c2666b82e31af37eafc9deb6b77ca0d31ab2041e08db"
           },
           {
             "path": "map/canvas.ts",
-            "start": 354,
-            "end": 364,
+            "start": 381,
+            "end": 391,
             "sha256": "70d63ac2fc642a08a88a7197f91bb78b15c9ec4d498efecc083c7c06da0f7b28",
-            "file_sha256": "ed9e37d0e0ad2cb1c565d7bce40c53ec7ee63f79fcc7f8a0d5b28e802256a0f0",
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
             "context_sha256": "74004a466fd503d8053842a4e14eab9b28b8fd482e1c63d88bb162c8968aee7e"
           },
           {
             "path": "map/canvas.ts",
-            "start": 263,
-            "end": 289,
+            "start": 291,
+            "end": 317,
             "sha256": "2057e47c59e568b42a1cc4e6645381bae96da1cb56e8a53d8ad473ef1543eb1c",
-            "file_sha256": "ed9e37d0e0ad2cb1c565d7bce40c53ec7ee63f79fcc7f8a0d5b28e802256a0f0",
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
             "context_sha256": "f0850374f0497998b2e0d1d951f7c8fc7939029f1b9384878b39f18cc35e1f5c"
           }
         ],
@@ -1054,7 +1053,7 @@
             "start": 80,
             "end": 109,
             "sha256": "936c305abe3051817c826e84df5d3a0e2a87ad068895bffe04b2a5bb6cc1c056",
-            "file_sha256": "612d0fe34598e87ef537db5471dc4abe0cfdaadf64396b7631f025aa489ad1df",
+            "file_sha256": "7e4209b450a03b302f393e118b9abfed3a360efa7eaaffec6bc337e12a823e48",
             "context_sha256": "b98e117eaf40383121f962b2e964620753f23c6ba5e189bb4324a35881a77397"
           },
           {
@@ -1067,10 +1066,10 @@
           },
           {
             "path": "map/canvas.ts",
-            "start": 316,
-            "end": 322,
+            "start": 344,
+            "end": 350,
             "sha256": "342258d8fb6b0052811b7a6ee9a709e7f37fc26d006fad19f3d89b97bd0a7974",
-            "file_sha256": "ed9e37d0e0ad2cb1c565d7bce40c53ec7ee63f79fcc7f8a0d5b28e802256a0f0",
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
             "context_sha256": "aac12adcdad4143c4cf1e844b7f5b0fbbafec2df17a1f2737d6a8e837ac6f5c6"
           }
         ],
@@ -1143,17 +1142,17 @@
         "sources": [
           {
             "path": "src/server/api.rs",
-            "start": 77,
-            "end": 96,
-            "sha256": "732752c933d214e4570fe105173269d1c46383a2523b7c1f478a068674cee547",
-            "file_sha256": "edde49b145aca3291dfc02fc8984088783fd08b6be82581c5bbe29aebfa97644"
+            "start": 78,
+            "end": 118,
+            "sha256": "b4310147a2620b9aee34af23f04e1269759ff2cd6c042a74cb667a3ea1723767",
+            "file_sha256": "dbae92cb726dd0a8006ce6a41475a05a7e7343fb1bb026117f805aea6da2cd83"
           },
           {
             "path": "src/server/api.rs",
-            "start": 98,
-            "end": 131,
+            "start": 120,
+            "end": 153,
             "sha256": "ef3acedeeafc3b14dd5f8dcce7e3ab8f59ad2944016ab132d8d24fdc5136b658",
-            "file_sha256": "edde49b145aca3291dfc02fc8984088783fd08b6be82581c5bbe29aebfa97644"
+            "file_sha256": "dbae92cb726dd0a8006ce6a41475a05a7e7343fb1bb026117f805aea6da2cd83"
           },
           {
             "path": "src/server/security.rs",
@@ -1173,18 +1172,18 @@
         "sources": [
           {
             "path": "map/canvas.ts",
-            "start": 263,
-            "end": 289,
+            "start": 291,
+            "end": 317,
             "sha256": "2057e47c59e568b42a1cc4e6645381bae96da1cb56e8a53d8ad473ef1543eb1c",
-            "file_sha256": "ed9e37d0e0ad2cb1c565d7bce40c53ec7ee63f79fcc7f8a0d5b28e802256a0f0",
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
             "context_sha256": "f0850374f0497998b2e0d1d951f7c8fc7939029f1b9384878b39f18cc35e1f5c"
           },
           {
             "path": "map/canvas.ts",
-            "start": 242,
-            "end": 261,
+            "start": 270,
+            "end": 289,
             "sha256": "8626c8e81eaa701480effdfa5a806d01f11af5d58ccf6a9ca0c5c15e761d9c65",
-            "file_sha256": "ed9e37d0e0ad2cb1c565d7bce40c53ec7ee63f79fcc7f8a0d5b28e802256a0f0",
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
             "context_sha256": "166984fdedbfd8bc028f5e7d57d8c892dd4329cd9cbc01d0229a3294ee6ef40b"
           }
         ],
@@ -1219,10 +1218,10 @@
           },
           {
             "path": "map/canvas.ts",
-            "start": 425,
-            "end": 439,
+            "start": 452,
+            "end": 466,
             "sha256": "5e7d9400b8f1242bf8437be2a647e03f7b90ea4510aa3920e479a64a937cf1dd",
-            "file_sha256": "ed9e37d0e0ad2cb1c565d7bce40c53ec7ee63f79fcc7f8a0d5b28e802256a0f0",
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
             "context_sha256": "5a8d694466471c30d1dc09645c75e3a9c044c9106b4b50ff9c5ebfa919dd5013"
           },
           {
@@ -1246,7 +1245,7 @@
             "start": 85,
             "end": 100,
             "sha256": "dd8d8ba9d1e35be148ed0aed83e91a82860832876dfb13a6696e590029ab6678",
-            "file_sha256": "612d0fe34598e87ef537db5471dc4abe0cfdaadf64396b7631f025aa489ad1df",
+            "file_sha256": "7e4209b450a03b302f393e118b9abfed3a360efa7eaaffec6bc337e12a823e48",
             "context_sha256": "5c76848640701c81e40aa2d6cba99dac0c0fd8d46b5e124804f3db9cf7ec34bf"
           }
         ],
@@ -1345,17 +1344,17 @@
         "sources": [
           {
             "path": "src/server/api.rs",
-            "start": 60,
-            "end": 96,
-            "sha256": "e1316406c45e8bb11722ff5b74c358825df19dbbd0c4469151f43e974b0d0476",
-            "file_sha256": "edde49b145aca3291dfc02fc8984088783fd08b6be82581c5bbe29aebfa97644"
+            "start": 61,
+            "end": 118,
+            "sha256": "ee733d1b5f6196201ddfc12c84bc0d532465210a70fbbe28da873206e7ccdfc9",
+            "file_sha256": "dbae92cb726dd0a8006ce6a41475a05a7e7343fb1bb026117f805aea6da2cd83"
           },
           {
             "path": "src/server/api.rs",
-            "start": 157,
-            "end": 202,
+            "start": 179,
+            "end": 224,
             "sha256": "6da68eda7941bf587e3b83f853d65e413d56bd0ef89e700e1c40d252c619b877",
-            "file_sha256": "edde49b145aca3291dfc02fc8984088783fd08b6be82581c5bbe29aebfa97644",
+            "file_sha256": "dbae92cb726dd0a8006ce6a41475a05a7e7343fb1bb026117f805aea6da2cd83",
             "context_sha256": "7ccdce4a14d2a45df544b745c29ef00cf64e6f1e12dd25bdcfbc9ad6cb36d5a4"
           }
         ],
@@ -1482,10 +1481,10 @@
           {
             "path": "map/search.ts",
             "start": 7,
-            "end": 37,
-            "sha256": "84d30fe715d0f1eabf93946f1abdfe9df8d22029cfab139f55cc0f63ec47d6ee",
-            "file_sha256": "5a1fdfb3729b672c2a82329a3e91d26dc72c5c9453c181de0004aef3ff549bb1",
-            "context_sha256": "0ef92c607de09eed80528531648ebf33c03b81bd92551bca81a20aeb437d818b"
+            "end": 64,
+            "sha256": "b652f6b616589dcbf9c3a56ea196a52b286950b967c2944658e4012a5ee08c33",
+            "file_sha256": "6081c86f9a3d5141f3357e54d0931908702167c31a5ed72e0137d8a471459614",
+            "context_sha256": "36bc3dde3d035d037a0fe753c5e27658dd8efa5fee45d82f629826ed91b94e87"
           },
           {
             "path": "map/layout.ts",
@@ -1497,43 +1496,39 @@
           },
           {
             "path": "map/renderer.ts",
-            "start": 181,
-            "end": 200,
-            "sha256": "9a2a43216b7b5c06e21a03947a1c0725456f79445f4506a476ba1b66945ea9bf",
-            "file_sha256": "cc41272b242f8f8508d0e56d91a880b5c7b3a08065d9f15c10f1694d848865d6",
-            "context_sha256": "e2490d50a5c1aa82df0b1d7e1a062de5c02f1445d8ac18edbcfeaeae2814c4ca"
+            "start": 279,
+            "end": 339,
+            "sha256": "099a44f59aeae6da042b1fe7620642920b49246eb3c43b6a58ae8fafd5b42196",
+            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba"
           },
           {
             "path": "map/renderer.ts",
-            "start": 133,
-            "end": 170,
-            "sha256": "5d9dcacc22523d4fcfa35b2e5dbde2ba9c17c0e2f4786027a26cb6780b9a3cde",
-            "file_sha256": "cc41272b242f8f8508d0e56d91a880b5c7b3a08065d9f15c10f1694d848865d6",
-            "context_sha256": "9c6f277ddf68182fc230d50ad1bc4657821c8b5273d20883062093e5dada2b52"
+            "start": 172,
+            "end": 197,
+            "sha256": "be5b71949e8dfb4d1e9caeccfbcd80ee739570198bef9609aa5e58f1348d2c94",
+            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba",
+            "context_sha256": "f49dce487edb9b9f3a8c922601f6c4480c159b7feda28871fa9ef732f984349d"
           },
           {
             "path": "map/labels.ts",
-            "start": 30,
-            "end": 65,
-            "sha256": "07899fe1a5de6719272068cb509b0240f4ae4dbd5b290b360f1503649424558e",
-            "file_sha256": "4bccadf80c6881b7d36a27737a683a2e9be648a9ebc26532ed92213dd7b553fc",
-            "context_sha256": "a22c3d13de773344fe5901532873e02729f3486f4c71c8df39f6671c310353e6"
+            "start": 69,
+            "end": 131,
+            "sha256": "f6bb34bb6a283083dd836f1ca09b2a6b9ac70884eb84eefcbee99c7ba8e13043",
+            "file_sha256": "91578266e5188caac1afa8dd8e24b336636da94b0c07213abd2d7882bcd92667"
           },
           {
             "path": "map/renderer.ts",
-            "start": 111,
-            "end": 132,
-            "sha256": "4eeeffd277d2b6e611ac3e2b7581903604df75e85fef029f7ebf659749852807",
-            "file_sha256": "cc41272b242f8f8508d0e56d91a880b5c7b3a08065d9f15c10f1694d848865d6",
-            "context_sha256": "efbac6775844ab5608a641916c17fa6c026d5eaf20254ebb54eb34e82462e85e"
+            "start": 131,
+            "end": 170,
+            "sha256": "93b8870294f5478b3cce8a6f5a80ea78114c0f552461d8046371791357c6a845",
+            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba"
           },
           {
             "path": "map/renderer.ts",
-            "start": 39,
-            "end": 69,
-            "sha256": "76fbee9cc1256ab7631f153ecb608d7142db6ee02dadf59439e68104a333c915",
-            "file_sha256": "cc41272b242f8f8508d0e56d91a880b5c7b3a08065d9f15c10f1694d848865d6",
-            "context_sha256": "7aa84e4051040baa1ef6c332cbb35ee7d7a13bb7a32efcdd6352d7081501471d"
+            "start": 40,
+            "end": 68,
+            "sha256": "01a41d090375cddeb3b9c61beb73a6e6e66f36c5e30a8b591b997db38a7fa84f",
+            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba"
           },
           {
             "path": "map/i18n.ts",
@@ -1541,6 +1536,20 @@
             "end": 59,
             "sha256": "bced1de36d30cd5011d0355564f2fc9fd0542af45132eadb68305a97781f71ee",
             "file_sha256": "4cc383e8b0c00df8b840c1a9999181590891c12069335c64c3b8b069a65cff5c"
+          },
+          {
+            "path": "map/labels.ts",
+            "start": 184,
+            "end": 219,
+            "sha256": "342e1f626cdfa4ebd19677c39366b0b1fb8d42267a2dc031f203a8dd34035394",
+            "file_sha256": "91578266e5188caac1afa8dd8e24b336636da94b0c07213abd2d7882bcd92667"
+          },
+          {
+            "path": "map/renderer.ts",
+            "start": 341,
+            "end": 353,
+            "sha256": "0b97159dc1128cadba429318e547dff81b7daffca16827bd7c623d31dab91559",
+            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba"
           }
         ],
         "type": "abstraction",
@@ -1558,32 +1567,33 @@
           },
           {
             "path": "map/canvas.ts",
-            "start": 81,
-            "end": 86,
+            "start": 99,
+            "end": 104,
             "sha256": "68de0e3cbdebbfe0760a25864ebd4b9bfe56b47ac4bda7e3c33d4b56b0382950",
-            "file_sha256": "ed9e37d0e0ad2cb1c565d7bce40c53ec7ee63f79fcc7f8a0d5b28e802256a0f0"
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1"
           },
           {
             "path": "map/canvas.ts",
-            "start": 130,
-            "end": 149,
-            "sha256": "2415644fe3eb2c17603a18ff4a89409d859a357db052bc04f3b289acf9ea2045",
-            "file_sha256": "ed9e37d0e0ad2cb1c565d7bce40c53ec7ee63f79fcc7f8a0d5b28e802256a0f0"
+            "start": 158,
+            "end": 178,
+            "sha256": "62b5da9d0d3fedb7aca896cfd5e8734e10f885f6e8a71c100cdda0cb1d956652",
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "context_sha256": "e6322dcf5a0a353603a1d30dc3df8b084df6addee47744668e5088894ae88699"
           },
           {
             "path": "map/canvas.ts",
-            "start": 482,
-            "end": 504,
-            "sha256": "e27572e08ce291e2f80b17a65f375170e4565776eb0e002855a7e170ec020237",
-            "file_sha256": "ed9e37d0e0ad2cb1c565d7bce40c53ec7ee63f79fcc7f8a0d5b28e802256a0f0",
+            "start": 509,
+            "end": 532,
+            "sha256": "4336c5de49b7456efa707d784f63e81868a7a1963614a28b3d7b8df1ccbd4a96",
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
             "context_sha256": "eaaebc0fa6221e76e18dd8b34f286e3f9b92bc77e9f5b1404d4b7a421d8845a5"
           },
           {
             "path": "map/map.css",
-            "start": 496,
-            "end": 507,
+            "start": 503,
+            "end": 514,
             "sha256": "e834a880902b173af91d80d0bd632a5fffe7c3e03966bc73d082a8c9c494b989",
-            "file_sha256": "9070a9bd7dfcef7cb1f5125c7a5688fd3b9e1a9084d1a3dfe4159b253602280f",
+            "file_sha256": "a6b84284b336d1202465c077684068049c4256654df9b43e220d5b61eb7005ad",
             "context_sha256": "c522ee0a79e37a5d13f045f240fc5380d7b9524fabb436d09cb14f292ee75579"
           },
           {
@@ -1612,10 +1622,10 @@
           },
           {
             "path": "src/server/api.rs",
-            "start": 98,
-            "end": 131,
+            "start": 120,
+            "end": 153,
             "sha256": "ef3acedeeafc3b14dd5f8dcce7e3ab8f59ad2944016ab132d8d24fdc5136b658",
-            "file_sha256": "edde49b145aca3291dfc02fc8984088783fd08b6be82581c5bbe29aebfa97644"
+            "file_sha256": "dbae92cb726dd0a8006ce6a41475a05a7e7343fb1bb026117f805aea6da2cd83"
           },
           {
             "path": "map/tests/rejected.ts",
@@ -1646,7 +1656,7 @@
             "start": 43,
             "end": 51,
             "sha256": "117ff95675b4c224e7452ac995ae259912a9b8e76a8b71b52c2c242ce1000dce",
-            "file_sha256": "612d0fe34598e87ef537db5471dc4abe0cfdaadf64396b7631f025aa489ad1df",
+            "file_sha256": "7e4209b450a03b302f393e118b9abfed3a360efa7eaaffec6bc337e12a823e48",
             "context_sha256": "015be3900e3bd72c0bbe9c3ac9321d0279f86969fe4043e2383f0af6241e9ae7"
           },
           {
@@ -1669,7 +1679,7 @@
             "start": 91,
             "end": 100,
             "sha256": "5d87787205c84aa9654c5bcd121d98360bc233c59c6fd6b5a07988bd641702a1",
-            "file_sha256": "612d0fe34598e87ef537db5471dc4abe0cfdaadf64396b7631f025aa489ad1df",
+            "file_sha256": "7e4209b450a03b302f393e118b9abfed3a360efa7eaaffec6bc337e12a823e48",
             "context_sha256": "d40e498a72c0b8746403a6155d8d6dda4e7d50517d1d5e037e345e0d9f4ea330"
           }
         ],
@@ -1758,10 +1768,10 @@
         "sources": [
           {
             "path": "src/server/api.rs",
-            "start": 139,
-            "end": 147,
+            "start": 161,
+            "end": 169,
             "sha256": "013d8e3a58e38ce70cad6935f82211798157eaddfb1b6f2d72e7eb6506b5c980",
-            "file_sha256": "edde49b145aca3291dfc02fc8984088783fd08b6be82581c5bbe29aebfa97644"
+            "file_sha256": "dbae92cb726dd0a8006ce6a41475a05a7e7343fb1bb026117f805aea6da2cd83"
           },
           {
             "path": "src/kernel/store.rs",
@@ -1798,85 +1808,137 @@
           },
           {
             "path": "map/canvas.ts",
-            "start": 122,
-            "end": 153,
-            "sha256": "9da0cbf059432d106542d21dc0ab2e39c10704bfc4d590c23a0584daa7f16ef1",
-            "file_sha256": "ed9e37d0e0ad2cb1c565d7bce40c53ec7ee63f79fcc7f8a0d5b28e802256a0f0"
+            "start": 150,
+            "end": 181,
+            "sha256": "386982adfb58cda703e4f6d0c80ac7f25eeaaa5bf216299a5f64a115c343e529",
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1"
           },
           {
             "path": "map/canvas.ts",
-            "start": 155,
-            "end": 193,
-            "sha256": "736350431de0899e19dfe2a8d885ed90df47543c2dd1dc839741d2a952044fe8",
-            "file_sha256": "ed9e37d0e0ad2cb1c565d7bce40c53ec7ee63f79fcc7f8a0d5b28e802256a0f0",
+            "start": 183,
+            "end": 221,
+            "sha256": "fe82b19853d0b0a662ea765a3781e0efef8a1403a5335adbd33c01c4ef76a81f",
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
             "context_sha256": "d2896af5c79683cc54df009d5af8e3727b806d8e8f0eaac83592e53f64f71e88"
           },
           {
             "path": "map/renderer.ts",
-            "start": 107,
-            "end": 132,
-            "sha256": "3509909498b0529969d20038d32dce6a55fb6a754a84e3307d1ed408be101402",
-            "file_sha256": "cc41272b242f8f8508d0e56d91a880b5c7b3a08065d9f15c10f1694d848865d6",
-            "context_sha256": "938fbcfe9585849a41226c96ba8eed80e965fcf0cea973bf27db4d43d071764a"
+            "start": 128,
+            "end": 170,
+            "sha256": "939e675fce7b9ba43676bbd7299eb8037417e1ff6567e675e52bfe8eb76a7c78",
+            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba",
+            "context_sha256": "c08955401a6739ad9e8b65b413a1e86906413343fcda934a29aa12e1926c2ef7"
           },
           {
             "path": "map/routing.ts",
-            "start": 239,
-            "end": 262,
-            "sha256": "73e62e5b858c2e5577894e593c839d1e028ec4a33a74aefb4e7246c6658c15f0",
-            "file_sha256": "0e0b4717bea6b3d3b66e77b4bc216f91336a959e83aa8812c1038d15c4e5a7cc",
+            "start": 322,
+            "end": 345,
+            "sha256": "7ab02edf53740de668625a4f9f086a8f62961cf34c51af42c93a1c7185585658",
+            "file_sha256": "3bd47d244e98a9bc496cf55f61bb4eb69eef2080afb8dbf155cd7bc13e33b91e",
             "context_sha256": "0fde91536807e0b4734a152a749c5294e38eede8120a95c382b1f6edee25a3f5"
           },
           {
             "path": "map/routing.ts",
-            "start": 278,
-            "end": 305,
-            "sha256": "6443f6339cf13fbfa0b82c7dd9a06c3237f0b16643878aa8d474c38e45183d72",
-            "file_sha256": "0e0b4717bea6b3d3b66e77b4bc216f91336a959e83aa8812c1038d15c4e5a7cc",
-            "context_sha256": "ece3c62a563e5f39744d31df1d4179fbe830260ec79c08b64e60336506d59c89"
+            "start": 361,
+            "end": 390,
+            "sha256": "0d3e18784e85315d936aa17e780ce05c6e1d13fe13d57c3d9c68f0fc148e9707",
+            "file_sha256": "3bd47d244e98a9bc496cf55f61bb4eb69eef2080afb8dbf155cd7bc13e33b91e"
           },
           {
             "path": "map/routing.ts",
-            "start": 310,
-            "end": 356,
-            "sha256": "d6d315611c40dfc71294bc12b036cfd3682a67153c29eb570bbfcb205ce56cd1",
-            "file_sha256": "0e0b4717bea6b3d3b66e77b4bc216f91336a959e83aa8812c1038d15c4e5a7cc",
-            "context_sha256": "b45ef156ca071be959d2836ad988c28dce778b291e2d8186aa99a7d9fc9befda"
+            "start": 392,
+            "end": 447,
+            "sha256": "b29e3bc4a202ba5fbca65f3bb962edbf884c42a3d7bd3ae4a755c6aeac06c55e",
+            "file_sha256": "3bd47d244e98a9bc496cf55f61bb4eb69eef2080afb8dbf155cd7bc13e33b91e"
           },
           {
             "path": "map/labels.ts",
-            "start": 162,
-            "end": 181,
-            "sha256": "0ad75bd12c5180d19339e833d92e07411e333cc42d5ad387d81103a47ec3b387",
-            "file_sha256": "4bccadf80c6881b7d36a27737a683a2e9be648a9ebc26532ed92213dd7b553fc"
+            "start": 256,
+            "end": 302,
+            "sha256": "3285ec5156768452055855fabcbf63189b4ea392a5e5c161ed485e3b3b5e137d",
+            "file_sha256": "91578266e5188caac1afa8dd8e24b336636da94b0c07213abd2d7882bcd92667"
           },
           {
             "path": "map/canvas.ts",
-            "start": 94,
-            "end": 105,
-            "sha256": "5a7208c60229d55d722b561ac423a6a7424271a1e010ace7bd129a9a94811bc3",
-            "file_sha256": "ed9e37d0e0ad2cb1c565d7bce40c53ec7ee63f79fcc7f8a0d5b28e802256a0f0",
-            "context_sha256": "e10d0f13ceda22d992b7439092e3cf2236bc81b2e725fd09a2ab5abc26676dd8"
+            "start": 112,
+            "end": 133,
+            "sha256": "3cb32f576399378d2f5cd3942bb8ce219e7c08522022e30549cdf1c13bf49d81",
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "context_sha256": "6d59d452a66e460a97baf81028c356d42e3dd35a2ab1cb8856affe0d5283d9f5"
           },
           {
             "path": "map/routing.ts",
-            "start": 132,
-            "end": 142,
-            "sha256": "e71606a8f01deebfdcee4defb6ac69f889c09f17de14ff3ab978a48c0585db54",
-            "file_sha256": "0e0b4717bea6b3d3b66e77b4bc216f91336a959e83aa8812c1038d15c4e5a7cc",
-            "context_sha256": "0bb7d672b71d736bce9217e0413cae92d54caa56ab7714e3d26fa5efd6f3f9cb"
+            "start": 200,
+            "end": 208,
+            "sha256": "6f15a263e757ea5ca0d0f34102d3db3bc9b881e6a74643938e04d82d01221291",
+            "file_sha256": "3bd47d244e98a9bc496cf55f61bb4eb69eef2080afb8dbf155cd7bc13e33b91e",
+            "context_sha256": "bc59994ae48dc69d5daa2a000fdf78b890125129ae6fe0004145f1c5c911e2ff"
           },
           {
             "path": "map/tests/routing.test.ts",
-            "start": 62,
-            "end": 82,
+            "start": 108,
+            "end": 128,
             "sha256": "d98601e4d50938262e96618796c57da796469ca463324220b6985e3e25aa2659",
-            "file_sha256": "cef9f14e195954744cf2785634db6949081431e9e22d06fa56ddbd9bf48f363a"
+            "file_sha256": "cb000a50f439ef04b3191d3de0a9f568d9ae594002e03940faf0faf0c3851be3"
+          },
+          {
+            "path": "map/canvas.ts",
+            "start": 69,
+            "end": 87,
+            "sha256": "3e08b7d702bc8e9bf492b5c66eb2dad5433395ae3b2d20195d90b1172b3851c4",
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "context_sha256": "f3334b7454f03c5490c55d0bb4ee43ad3fc258a02394625ca094dfc15b114b71"
+          },
+          {
+            "path": "map/renderer.ts",
+            "start": 72,
+            "end": 91,
+            "sha256": "6a47899e7e5a64bff5bddb5aae2d09b44a15275ac284cd0e44c4b8aef8cce8f5",
+            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba",
+            "context_sha256": "a669ec85f08896fea0670469926752699e1111a95e9ea69437d422dd5814a936"
+          },
+          {
+            "path": "map/tests/large-map.ts",
+            "start": 60,
+            "end": 90,
+            "sha256": "5d373e8c00274632a9058a1546c201a522ee79b950f77c250bb7ffe4dea496d4",
+            "file_sha256": "eab40c4275c4d302f08d7451185a71738e7973cc42ee8de30efaa91cd24c7965",
+            "context_sha256": "549f774dbbf48380c804eebd64874381c1e728225dbd9d18785ebcea263cff49"
+          },
+          {
+            "path": "map/renderer.ts",
+            "start": 355,
+            "end": 369,
+            "sha256": "9dae2a43d161a07fd775f31794e3de8430546cee9f9b8247253c6a8f599b83b0",
+            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba",
+            "context_sha256": "f119966fec50cc9591741952875971b5a41c1f4e885e9a819b946eb8571eff3d"
+          },
+          {
+            "path": "map/canvas.ts",
+            "start": 533,
+            "end": 582,
+            "sha256": "00806fac85a09ca79dcc4a7ec3e3381f0e1d802f9391f024d6e93e661ac44ef9",
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "context_sha256": "a279ffefc453660ad3108675663a5c96b64052081b0b8034f8578ab4c56216a7"
+          },
+          {
+            "path": "map/routing.ts",
+            "start": 50,
+            "end": 74,
+            "sha256": "097aa3920083ddacb91f7f2a4a784c041707a38ca566403b7d39a6b2728a8685",
+            "file_sha256": "3bd47d244e98a9bc496cf55f61bb4eb69eef2080afb8dbf155cd7bc13e33b91e"
+          },
+          {
+            "path": "map/tests/large-map.ts",
+            "start": 91,
+            "end": 113,
+            "sha256": "9dc3542a909a85f2b1774673dd943f44548e1ada49746586a590f0345cdaae7f",
+            "file_sha256": "eab40c4275c4d302f08d7451185a71738e7973cc42ee8de30efaa91cd24c7965"
           }
         ],
         "type": "abstraction",
         "name": "zoom 语义缩放",
-        "description": "相邻层坐标按 4 倍换算。滚轮保持指针锚点，使用不同的进退阈值。展开后卡片成为区域，边框仍可作为端点。按原边和位置归属保留公共段，从边界向内部扇出。点击共享线段可查原边。遇到新障碍时局部绕行。屏外提示沿边缘避让，可查看原边或定位。常用倍率下线宽和虚线间距按屏幕尺寸保持稳定。没有并行偏移时，从区域边界直达卡片的曲线垂直于目标边缘，避免箭头在末端回折。"
+        "description": "相邻层坐标按 4 倍换算。滚轮保持指针锚点，使用不同的进退阈值。展开后卡片成为区域，边框仍可作为端点。按原边和位置归属保留公共段，从边界向内部扇出。点击共享线段可查原边。遇到新障碍时局部绕行。屏外提示沿边缘避让，可查看原边或定位。连续滚轮缩放时线条跟随画面缩放，停下 90 毫秒后或跨层时校准屏幕线宽与虚线间距。全图最多复用最近三层的布局，屏外连线按控制点和标签范围判断是否需要绘制。没有并行偏移时，从区域边界直达卡片的曲线垂直于目标边缘，避免箭头在末端回折。拖动时只预览卡片和相关线段的端点，松手时重算布局，取消时恢复原位。"
       },
       "neighbors": {
         "type": "relation",
@@ -2633,10 +2695,10 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 443,
-            "end": 449,
+            "start": 486,
+            "end": 492,
             "sha256": "01d5bbf798fe80950c531bc3f6d0d360f97d658bdbd6988bd12a79feecc4408d",
-            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71"
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a"
           }
         ],
         "type": "relation",
@@ -2893,26 +2955,33 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 357,
-            "end": 365,
+            "start": 400,
+            "end": 408,
             "sha256": "7981e4e0830d75f8a5ce1a94f27950638ce2ab9a89ddc00dfa515a8f35c3a541",
-            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a",
             "context_sha256": "ec538e07ab1ac706d37a0c020120a7b151e38286f2755c233a563d0ceb38052a"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 92,
-            "end": 134,
-            "sha256": "925819ae458a9853511c990a1def96bfc9a3f23581317f7ec1431a989ac1e3a6",
-            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
+            "start": 96,
+            "end": 179,
+            "sha256": "8f090df458353f33963c0cf6ad7ecfc0cd92e270028b6760ef72aff5e18fe6ca",
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a",
             "context_sha256": "ebfeb2e480423775a144e31bc78deb59960733fed3279c604246b3317dcbd468"
+          },
+          {
+            "path": "src/kernel/source.rs",
+            "start": 562,
+            "end": 595,
+            "sha256": "5263ab45e89f5350585755f304324e3f84e9e6ad1879882d682facf4a76d248e",
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a"
           }
         ],
         "type": "relation",
         "from": "inspect",
         "predicate": "调用",
         "to": "digest",
-        "description": "一次检查按路径分组。同文件的引用共享字节、整文件摘要和按需拆分的行，逐处用 capture_view 核对。预览和提交各自重读。"
+        "description": "一次检查按路径分组。同文件的引用共享字节、整文件摘要和按需拆分的行，逐处用 capture_view 核对。预览和提交各自重读。大批量检查最多使用八个线程并行打开文件，读取和核对仍逐文件进行，输出按原输入顺序排列。"
       },
       "scope": {
         "type": "relation",
@@ -2984,10 +3053,10 @@
           },
           {
             "path": "src/server/api.rs",
-            "start": 36,
-            "end": 58,
+            "start": 37,
+            "end": 59,
             "sha256": "06e74f349d3b5c58e50520244c893b6f39604380cb32a8eaa8575e9bfdf62be5",
-            "file_sha256": "edde49b145aca3291dfc02fc8984088783fd08b6be82581c5bbe29aebfa97644"
+            "file_sha256": "dbae92cb726dd0a8006ce6a41475a05a7e7343fb1bb026117f805aea6da2cd83"
           },
           {
             "path": "src/preferences/mod.rs",
@@ -3050,11 +3119,10 @@
           },
           {
             "path": "map/renderer.ts",
-            "start": 181,
-            "end": 200,
-            "sha256": "9a2a43216b7b5c06e21a03947a1c0725456f79445f4506a476ba1b66945ea9bf",
-            "file_sha256": "cc41272b242f8f8508d0e56d91a880b5c7b3a08065d9f15c10f1694d848865d6",
-            "context_sha256": "e2490d50a5c1aa82df0b1d7e1a062de5c02f1445d8ac18edbcfeaeae2814c4ca"
+            "start": 279,
+            "end": 339,
+            "sha256": "099a44f59aeae6da042b1fe7620642920b49246eb3c43b6a58ae8fafd5b42196",
+            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba"
           }
         ],
         "type": "relation",
@@ -3067,17 +3135,17 @@
         "sources": [
           {
             "path": "map/canvas.ts",
-            "start": 130,
-            "end": 153,
-            "sha256": "c62da0e89d0ba67071e2b6ae338ee8d73a21c9968b6252fd019f138caf722c10",
-            "file_sha256": "ed9e37d0e0ad2cb1c565d7bce40c53ec7ee63f79fcc7f8a0d5b28e802256a0f0"
+            "start": 158,
+            "end": 181,
+            "sha256": "74404ed360aa6d8d899255e0436d20014e106efb4c1247f3a4532ce96a490bd9",
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1"
           },
           {
             "path": "map/canvas.ts",
-            "start": 155,
-            "end": 193,
-            "sha256": "736350431de0899e19dfe2a8d885ed90df47543c2dd1dc839741d2a952044fe8",
-            "file_sha256": "ed9e37d0e0ad2cb1c565d7bce40c53ec7ee63f79fcc7f8a0d5b28e802256a0f0",
+            "start": 183,
+            "end": 221,
+            "sha256": "fe82b19853d0b0a662ea765a3781e0efef8a1403a5335adbd33c01c4ef76a81f",
+            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
             "context_sha256": "d2896af5c79683cc54df009d5af8e3727b806d8e8f0eaac83592e53f64f71e88"
           }
         ],
@@ -3098,26 +3166,26 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 14,
-            "end": 28,
+            "start": 18,
+            "end": 32,
             "sha256": "1a5a83572152ab118bafda133940c356e8bb3ce05dbef92c02b81d2529d82451",
-            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a",
             "context_sha256": "e30266d6193870eace695958f787a48ef4a82f53a1ebf532996870510ddacbb9"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 222,
-            "end": 242,
+            "start": 267,
+            "end": 287,
             "sha256": "062fdbd90a09ca1f8bc6c6c0dcc211be335078c1bd6fb09e86889b9d8daa8608",
-            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71",
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a",
             "context_sha256": "8fdc9fc5062fa415af4a936bc420a070410713235b0d563d8e769d1d52468cf1"
           },
           {
             "path": "src/kernel/source.rs",
-            "start": 451,
-            "end": 471,
+            "start": 494,
+            "end": 514,
             "sha256": "a8008e8922bfc814eabe7617b92fef6a1dbf49b5dcb7d0fd759df9fcb70818ae",
-            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71"
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a"
           },
           {
             "path": "map/test_server.py",
@@ -3165,10 +3233,10 @@
         "sources": [
           {
             "path": "src/kernel/source.rs",
-            "start": 396,
-            "end": 411,
+            "start": 439,
+            "end": 454,
             "sha256": "294823a8afbb47c6902ae36dfc9857b4f404b0c916326632f5e5565e51e32553",
-            "file_sha256": "73f92068a8f12c343be9d3930a76dc62f6e7914d982cee40322631fb743c7a71"
+            "file_sha256": "6e88c122d512100af0cc71b15825c47962adb92dd99e67aeff85d7931bdf410a"
           }
         ],
         "type": "relation",
