@@ -1,6 +1,6 @@
 {
   "current": {
-    "revision": 19,
+    "revision": 20,
     "items": {
       "abstraction": {
         "sources": [
@@ -427,10 +427,10 @@
           },
           {
             "path": "map/shell.tsx",
-            "start": 115,
-            "end": 124,
+            "start": 116,
+            "end": 125,
             "sha256": "3edb3823fc5f0ef3e036379c052c786bb24ad7bec0cd6ef6c1a6102b3a502096",
-            "file_sha256": "7e4209b450a03b302f393e118b9abfed3a360efa7eaaffec6bc337e12a823e48",
+            "file_sha256": "ce79aa516d7fee8db63782e2d0f2f90bc3651796e57c67d275ff89d1481f8c86",
             "context_sha256": "56cb14145e1d93fb79d529aa3c9baa8a61e413b6cca7094fe1d63337880b06ee"
           },
           {
@@ -938,7 +938,7 @@
             "start": 4,
             "end": 42,
             "sha256": "5c08d9e291f18cc4971441a27b65cfcacb5d26354a034adbd5659cc3cc094e90",
-            "file_sha256": "a6b84284b336d1202465c077684068049c4256654df9b43e220d5b61eb7005ad",
+            "file_sha256": "42831fd5904a42b25e03cf5319b4fd155ffee8a1e116099852fca0c9fe44ec08",
             "context_sha256": "6b36911c72fa2ab83e2e304208f91d599540249a61d6ea19d8c62635dfafa450"
           },
           {
@@ -946,7 +946,7 @@
             "start": 60,
             "end": 97,
             "sha256": "57d127f6d79f98c2877ca4740b5c7b1e71a0a823aba71ebd1b359036c74b5023",
-            "file_sha256": "a6b84284b336d1202465c077684068049c4256654df9b43e220d5b61eb7005ad",
+            "file_sha256": "42831fd5904a42b25e03cf5319b4fd155ffee8a1e116099852fca0c9fe44ec08",
             "context_sha256": "2658878190385128831f736818a8275a4f3497721d0cb91c6d7167afe7c4527b"
           },
           {
@@ -967,26 +967,26 @@
         "sources": [
           {
             "path": "map/canvas.ts",
-            "start": 222,
-            "end": 227,
+            "start": 269,
+            "end": 274,
             "sha256": "b602d3ffc2e54823d5d77f2b52bdc5799b672679e1f462bb41c06aed0f9527b8",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b",
             "context_sha256": "f7607fa558e7b4c06598c2666b82e31af37eafc9deb6b77ca0d31ab2041e08db"
           },
           {
             "path": "map/canvas.ts",
-            "start": 381,
-            "end": 391,
+            "start": 428,
+            "end": 438,
             "sha256": "70d63ac2fc642a08a88a7197f91bb78b15c9ec4d498efecc083c7c06da0f7b28",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b",
             "context_sha256": "74004a466fd503d8053842a4e14eab9b28b8fd482e1c63d88bb162c8968aee7e"
           },
           {
             "path": "map/canvas.ts",
-            "start": 291,
-            "end": 317,
+            "start": 338,
+            "end": 364,
             "sha256": "2057e47c59e568b42a1cc4e6645381bae96da1cb56e8a53d8ad473ef1543eb1c",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b",
             "context_sha256": "f0850374f0497998b2e0d1d951f7c8fc7939029f1b9384878b39f18cc35e1f5c"
           }
         ],
@@ -1050,10 +1050,10 @@
           },
           {
             "path": "map/shell.tsx",
-            "start": 80,
-            "end": 109,
+            "start": 81,
+            "end": 110,
             "sha256": "936c305abe3051817c826e84df5d3a0e2a87ad068895bffe04b2a5bb6cc1c056",
-            "file_sha256": "7e4209b450a03b302f393e118b9abfed3a360efa7eaaffec6bc337e12a823e48",
+            "file_sha256": "ce79aa516d7fee8db63782e2d0f2f90bc3651796e57c67d275ff89d1481f8c86",
             "context_sha256": "b98e117eaf40383121f962b2e964620753f23c6ba5e189bb4324a35881a77397"
           },
           {
@@ -1066,10 +1066,10 @@
           },
           {
             "path": "map/canvas.ts",
-            "start": 344,
-            "end": 350,
+            "start": 391,
+            "end": 397,
             "sha256": "342258d8fb6b0052811b7a6ee9a709e7f37fc26d006fad19f3d89b97bd0a7974",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b",
             "context_sha256": "aac12adcdad4143c4cf1e844b7f5b0fbbafec2df17a1f2737d6a8e837ac6f5c6"
           }
         ],
@@ -1172,18 +1172,18 @@
         "sources": [
           {
             "path": "map/canvas.ts",
-            "start": 291,
-            "end": 317,
+            "start": 338,
+            "end": 364,
             "sha256": "2057e47c59e568b42a1cc4e6645381bae96da1cb56e8a53d8ad473ef1543eb1c",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b",
             "context_sha256": "f0850374f0497998b2e0d1d951f7c8fc7939029f1b9384878b39f18cc35e1f5c"
           },
           {
             "path": "map/canvas.ts",
-            "start": 270,
-            "end": 289,
+            "start": 317,
+            "end": 336,
             "sha256": "8626c8e81eaa701480effdfa5a806d01f11af5d58ccf6a9ca0c5c15e761d9c65",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b",
             "context_sha256": "166984fdedbfd8bc028f5e7d57d8c892dd4329cd9cbc01d0229a3294ee6ef40b"
           }
         ],
@@ -1218,10 +1218,10 @@
           },
           {
             "path": "map/canvas.ts",
-            "start": 452,
-            "end": 466,
+            "start": 499,
+            "end": 513,
             "sha256": "5e7d9400b8f1242bf8437be2a647e03f7b90ea4510aa3920e479a64a937cf1dd",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b",
             "context_sha256": "5a8d694466471c30d1dc09645c75e3a9c044c9106b4b50ff9c5ebfa919dd5013"
           },
           {
@@ -1242,10 +1242,10 @@
         "sources": [
           {
             "path": "map/shell.tsx",
-            "start": 85,
-            "end": 100,
+            "start": 86,
+            "end": 101,
             "sha256": "dd8d8ba9d1e35be148ed0aed83e91a82860832876dfb13a6696e590029ab6678",
-            "file_sha256": "7e4209b450a03b302f393e118b9abfed3a360efa7eaaffec6bc337e12a823e48",
+            "file_sha256": "ce79aa516d7fee8db63782e2d0f2f90bc3651796e57c67d275ff89d1481f8c86",
             "context_sha256": "5c76848640701c81e40aa2d6cba99dac0c0fd8d46b5e124804f3db9cf7ec34bf"
           }
         ],
@@ -1481,9 +1481,9 @@
           {
             "path": "map/search.ts",
             "start": 7,
-            "end": 64,
-            "sha256": "b652f6b616589dcbf9c3a56ea196a52b286950b967c2944658e4012a5ee08c33",
-            "file_sha256": "6081c86f9a3d5141f3357e54d0931908702167c31a5ed72e0137d8a471459614",
+            "end": 71,
+            "sha256": "fd44609232e46b763b0f90e9ca89b1760cce3b946c0d8c5d493e4fb13918e340",
+            "file_sha256": "4600e503bcb65f0bc8bb02f2718f25fbf126e32dbf8a4365c851ce1cb2a26540",
             "context_sha256": "36bc3dde3d035d037a0fe753c5e27658dd8efa5fee45d82f629826ed91b94e87"
           },
           {
@@ -1496,39 +1496,39 @@
           },
           {
             "path": "map/renderer.ts",
-            "start": 279,
-            "end": 339,
-            "sha256": "099a44f59aeae6da042b1fe7620642920b49246eb3c43b6a58ae8fafd5b42196",
-            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba"
+            "start": 362,
+            "end": 416,
+            "sha256": "a3b81052ef737debb74ddec46b3d80a84ae55af229e81873b926e073614a9d42",
+            "file_sha256": "5da9f0026c2f6cbd6354795e63ecd1765e6b002e0d65c2b8f747822f2a096a04"
           },
           {
             "path": "map/renderer.ts",
-            "start": 172,
-            "end": 197,
-            "sha256": "be5b71949e8dfb4d1e9caeccfbcd80ee739570198bef9609aa5e58f1348d2c94",
-            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba",
-            "context_sha256": "f49dce487edb9b9f3a8c922601f6c4480c159b7feda28871fa9ef732f984349d"
+            "start": 203,
+            "end": 257,
+            "sha256": "786ad184081ed90103dc2949c1970b53103138deae8c2b3ddf6bc7aeda354196",
+            "file_sha256": "5da9f0026c2f6cbd6354795e63ecd1765e6b002e0d65c2b8f747822f2a096a04",
+            "context_sha256": "edf94e843fbe552f87a42cf8ea0f6a36f8eb41765ef88d212e4168ab35344302"
           },
           {
             "path": "map/labels.ts",
-            "start": 69,
-            "end": 131,
-            "sha256": "f6bb34bb6a283083dd836f1ca09b2a6b9ac70884eb84eefcbee99c7ba8e13043",
-            "file_sha256": "91578266e5188caac1afa8dd8e24b336636da94b0c07213abd2d7882bcd92667"
+            "start": 92,
+            "end": 166,
+            "sha256": "a82255a39b16628fcc2376846f21e60b0a2db2557e77cb71c7014fb9ac6fa0c9",
+            "file_sha256": "7c5d37ba79de8272acd3f33961b20972a2c419ad3ac57fe8acd7798b208fee44"
           },
           {
             "path": "map/renderer.ts",
-            "start": 131,
-            "end": 170,
-            "sha256": "93b8870294f5478b3cce8a6f5a80ea78114c0f552461d8046371791357c6a845",
-            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba"
+            "start": 135,
+            "end": 201,
+            "sha256": "5179ce2ebc887d29b519e979247b74c94a024865779aa9eebfd7b10e32468970",
+            "file_sha256": "5da9f0026c2f6cbd6354795e63ecd1765e6b002e0d65c2b8f747822f2a096a04"
           },
           {
             "path": "map/renderer.ts",
             "start": 40,
             "end": 68,
             "sha256": "01a41d090375cddeb3b9c61beb73a6e6e66f36c5e30a8b591b997db38a7fa84f",
-            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba"
+            "file_sha256": "5da9f0026c2f6cbd6354795e63ecd1765e6b002e0d65c2b8f747822f2a096a04"
           },
           {
             "path": "map/i18n.ts",
@@ -1539,22 +1539,65 @@
           },
           {
             "path": "map/labels.ts",
-            "start": 184,
-            "end": 219,
-            "sha256": "342e1f626cdfa4ebd19677c39366b0b1fb8d42267a2dc031f203a8dd34035394",
-            "file_sha256": "91578266e5188caac1afa8dd8e24b336636da94b0c07213abd2d7882bcd92667"
+            "start": 230,
+            "end": 259,
+            "sha256": "548cd52360b74ad7301eb9ee5544d21ddd44991324f138362eac66d689b71ef8",
+            "file_sha256": "7c5d37ba79de8272acd3f33961b20972a2c419ad3ac57fe8acd7798b208fee44"
           },
           {
             "path": "map/renderer.ts",
-            "start": 341,
-            "end": 353,
-            "sha256": "0b97159dc1128cadba429318e547dff81b7daffca16827bd7c623d31dab91559",
-            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba"
+            "start": 418,
+            "end": 435,
+            "sha256": "3d250e0273c61f8a397a6df207741588fa222549e5b8de0c2030431709fc9d7e",
+            "file_sha256": "5da9f0026c2f6cbd6354795e63ecd1765e6b002e0d65c2b8f747822f2a096a04"
+          },
+          {
+            "path": "map/labels.ts",
+            "start": 51,
+            "end": 71,
+            "sha256": "e95ed3658c12e568e10db04fabd8676e53285fd5c8b1e0c8e0233d669cdf3ac8",
+            "file_sha256": "7c5d37ba79de8272acd3f33961b20972a2c419ad3ac57fe8acd7798b208fee44"
+          },
+          {
+            "path": "map/tests/labels.test.ts",
+            "start": 70,
+            "end": 131,
+            "sha256": "582926557431baf408d86724f12b4f29e3f0c105b628e9265dd5b4e010e58cfe",
+            "file_sha256": "0e820d533bbeeb00e8cd8f391108daddde0c22d80a2110c2fbaecabe77c2980e"
+          },
+          {
+            "path": "map/shell.tsx",
+            "start": 136,
+            "end": 265,
+            "sha256": "9b6846e588e58a1c8734490e85785d981010b94018a6504562b4f85e86b34926",
+            "file_sha256": "ce79aa516d7fee8db63782e2d0f2f90bc3651796e57c67d275ff89d1481f8c86"
+          },
+          {
+            "path": "map/shell.tsx",
+            "start": 330,
+            "end": 346,
+            "sha256": "0e799d604c54e002c6833cc91f11be5c2a49865e17f53803da347661a2bc7835",
+            "file_sha256": "ce79aa516d7fee8db63782e2d0f2f90bc3651796e57c67d275ff89d1481f8c86"
+          },
+          {
+            "path": "map/map.css",
+            "start": 400,
+            "end": 424,
+            "sha256": "bf6e514264803cd0d57fae82e1e59fb4e483dc1b0d3665e6bb0948fc1c0b9da9",
+            "file_sha256": "42831fd5904a42b25e03cf5319b4fd155ffee8a1e116099852fca0c9fe44ec08",
+            "context_sha256": "19347b3f6656260e3ea97f0ae56b7f6fe5913ff5d46be79e97a0c9f2e51fb6c6"
+          },
+          {
+            "path": "map/tests/search-results.ts",
+            "start": 1,
+            "end": 77,
+            "sha256": "02398bcbdc1f0449ed6a59f5979006bfd85afec2cd1abefbae398b2ea113b4db",
+            "file_sha256": "505164c266b9808c645a1a43f9dd10c4da949a2a7e230ce88fe63c87c484fac6"
           }
         ],
         "type": "abstraction",
         "name": "highlights 查询高亮",
-        "description": "搜索概念、关系、备注和依据位置。命中关系时标出两端，备注指向目标。按矩形覆盖把命中提示带到外层，作为临时调查切片。标签沿线避让，汇总预留命中数。两端都在屏外的过路线默认淡化，命中后恢复。清除搜索保留布局和走线。内置谓词可按规范键或当前译名查找。切换语言时保留查询和路线，按本地化后的字宽重新避让。"
+        "description": "搜索概念、关系、备注和依据位置。命中关系时标出两端，备注指向目标。按矩形覆盖把命中提示带到外层，作为临时调查切片。标签沿线避让，汇总预留命中数。两端都在屏外的过路线默认淡化，命中后恢复。清除搜索保留布局和走线。内置谓词可按规范键或当前译名查找。切换语言时保留查询和路线，按本地化后的字宽重新避让。在同一索引和筛选范围内，延长查询词只复查上次的结果。超过 48 项时，列表按视口渲染，保留首尾、焦点和相邻项。支持 Tab、方向键、Home 和 End 导航。"
       },
       "map-selection": {
         "sources": [
@@ -1567,33 +1610,33 @@
           },
           {
             "path": "map/canvas.ts",
-            "start": 99,
-            "end": 104,
+            "start": 146,
+            "end": 151,
             "sha256": "68de0e3cbdebbfe0760a25864ebd4b9bfe56b47ac4bda7e3c33d4b56b0382950",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1"
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b"
           },
           {
             "path": "map/canvas.ts",
-            "start": 158,
-            "end": 178,
+            "start": 205,
+            "end": 225,
             "sha256": "62b5da9d0d3fedb7aca896cfd5e8734e10f885f6e8a71c100cdda0cb1d956652",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b",
             "context_sha256": "e6322dcf5a0a353603a1d30dc3df8b084df6addee47744668e5088894ae88699"
           },
           {
             "path": "map/canvas.ts",
-            "start": 509,
-            "end": 532,
+            "start": 556,
+            "end": 579,
             "sha256": "4336c5de49b7456efa707d784f63e81868a7a1963614a28b3d7b8df1ccbd4a96",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b",
             "context_sha256": "eaaebc0fa6221e76e18dd8b34f286e3f9b92bc77e9f5b1404d4b7a421d8845a5"
           },
           {
             "path": "map/map.css",
-            "start": 503,
-            "end": 514,
+            "start": 506,
+            "end": 517,
             "sha256": "e834a880902b173af91d80d0bd632a5fffe7c3e03966bc73d082a8c9c494b989",
-            "file_sha256": "a6b84284b336d1202465c077684068049c4256654df9b43e220d5b61eb7005ad",
+            "file_sha256": "42831fd5904a42b25e03cf5319b4fd155ffee8a1e116099852fca0c9fe44ec08",
             "context_sha256": "c522ee0a79e37a5d13f045f240fc5380d7b9524fabb436d09cb14f292ee75579"
           },
           {
@@ -1653,10 +1696,10 @@
         "sources": [
           {
             "path": "map/shell.tsx",
-            "start": 43,
-            "end": 51,
+            "start": 44,
+            "end": 52,
             "sha256": "117ff95675b4c224e7452ac995ae259912a9b8e76a8b71b52c2c242ce1000dce",
-            "file_sha256": "7e4209b450a03b302f393e118b9abfed3a360efa7eaaffec6bc337e12a823e48",
+            "file_sha256": "ce79aa516d7fee8db63782e2d0f2f90bc3651796e57c67d275ff89d1481f8c86",
             "context_sha256": "015be3900e3bd72c0bbe9c3ac9321d0279f86969fe4043e2383f0af6241e9ae7"
           },
           {
@@ -1676,10 +1719,10 @@
           },
           {
             "path": "map/shell.tsx",
-            "start": 91,
-            "end": 100,
+            "start": 92,
+            "end": 101,
             "sha256": "5d87787205c84aa9654c5bcd121d98360bc233c59c6fd6b5a07988bd641702a1",
-            "file_sha256": "7e4209b450a03b302f393e118b9abfed3a360efa7eaaffec6bc337e12a823e48",
+            "file_sha256": "ce79aa516d7fee8db63782e2d0f2f90bc3651796e57c67d275ff89d1481f8c86",
             "context_sha256": "d40e498a72c0b8746403a6155d8d6dda4e7d50517d1d5e037e345e0d9f4ea330"
           }
         ],
@@ -1808,137 +1851,173 @@
           },
           {
             "path": "map/canvas.ts",
-            "start": 150,
-            "end": 181,
+            "start": 197,
+            "end": 228,
             "sha256": "386982adfb58cda703e4f6d0c80ac7f25eeaaa5bf216299a5f64a115c343e529",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1"
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b"
           },
           {
             "path": "map/canvas.ts",
-            "start": 183,
-            "end": 221,
+            "start": 230,
+            "end": 268,
             "sha256": "fe82b19853d0b0a662ea765a3781e0efef8a1403a5335adbd33c01c4ef76a81f",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b",
             "context_sha256": "d2896af5c79683cc54df009d5af8e3727b806d8e8f0eaac83592e53f64f71e88"
           },
           {
             "path": "map/renderer.ts",
-            "start": 128,
-            "end": 170,
-            "sha256": "939e675fce7b9ba43676bbd7299eb8037417e1ff6567e675e52bfe8eb76a7c78",
-            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba",
+            "start": 132,
+            "end": 201,
+            "sha256": "95d4ae09d38b97b9803d23210f9de24d2c545e66390ffc45a81137446dcdb02e",
+            "file_sha256": "5da9f0026c2f6cbd6354795e63ecd1765e6b002e0d65c2b8f747822f2a096a04",
             "context_sha256": "c08955401a6739ad9e8b65b413a1e86906413343fcda934a29aa12e1926c2ef7"
           },
           {
             "path": "map/routing.ts",
-            "start": 322,
-            "end": 345,
+            "start": 334,
+            "end": 357,
             "sha256": "7ab02edf53740de668625a4f9f086a8f62961cf34c51af42c93a1c7185585658",
-            "file_sha256": "3bd47d244e98a9bc496cf55f61bb4eb69eef2080afb8dbf155cd7bc13e33b91e",
+            "file_sha256": "69af1a8f1a5b8fbf48a053a10c26f3d7d0d3c91b3c7d32e2739f2d0f771b1f52",
             "context_sha256": "0fde91536807e0b4734a152a749c5294e38eede8120a95c382b1f6edee25a3f5"
           },
           {
             "path": "map/routing.ts",
-            "start": 361,
-            "end": 390,
-            "sha256": "0d3e18784e85315d936aa17e780ce05c6e1d13fe13d57c3d9c68f0fc148e9707",
-            "file_sha256": "3bd47d244e98a9bc496cf55f61bb4eb69eef2080afb8dbf155cd7bc13e33b91e"
+            "start": 373,
+            "end": 404,
+            "sha256": "81a458eb41f2848f5d410c84c61dd25f85f949d77671099b7a5fd79c9f35eb02",
+            "file_sha256": "69af1a8f1a5b8fbf48a053a10c26f3d7d0d3c91b3c7d32e2739f2d0f771b1f52"
           },
           {
             "path": "map/routing.ts",
-            "start": 392,
-            "end": 447,
-            "sha256": "b29e3bc4a202ba5fbca65f3bb962edbf884c42a3d7bd3ae4a755c6aeac06c55e",
-            "file_sha256": "3bd47d244e98a9bc496cf55f61bb4eb69eef2080afb8dbf155cd7bc13e33b91e"
+            "start": 451,
+            "end": 493,
+            "sha256": "cbb3a00aeca5a52b82fdb631043c554346b0ae4315fa37126cdfda836c6c0810",
+            "file_sha256": "69af1a8f1a5b8fbf48a053a10c26f3d7d0d3c91b3c7d32e2739f2d0f771b1f52"
           },
           {
             "path": "map/labels.ts",
-            "start": 256,
-            "end": 302,
+            "start": 296,
+            "end": 342,
             "sha256": "3285ec5156768452055855fabcbf63189b4ea392a5e5c161ed485e3b3b5e137d",
-            "file_sha256": "91578266e5188caac1afa8dd8e24b336636da94b0c07213abd2d7882bcd92667"
+            "file_sha256": "7c5d37ba79de8272acd3f33961b20972a2c419ad3ac57fe8acd7798b208fee44"
           },
           {
             "path": "map/canvas.ts",
-            "start": 112,
-            "end": 133,
+            "start": 159,
+            "end": 180,
             "sha256": "3cb32f576399378d2f5cd3942bb8ce219e7c08522022e30549cdf1c13bf49d81",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b",
             "context_sha256": "6d59d452a66e460a97baf81028c356d42e3dd35a2ab1cb8856affe0d5283d9f5"
           },
           {
             "path": "map/routing.ts",
-            "start": 200,
-            "end": 208,
+            "start": 212,
+            "end": 220,
             "sha256": "6f15a263e757ea5ca0d0f34102d3db3bc9b881e6a74643938e04d82d01221291",
-            "file_sha256": "3bd47d244e98a9bc496cf55f61bb4eb69eef2080afb8dbf155cd7bc13e33b91e",
+            "file_sha256": "69af1a8f1a5b8fbf48a053a10c26f3d7d0d3c91b3c7d32e2739f2d0f771b1f52",
             "context_sha256": "bc59994ae48dc69d5daa2a000fdf78b890125129ae6fe0004145f1c5c911e2ff"
           },
           {
             "path": "map/tests/routing.test.ts",
-            "start": 108,
-            "end": 128,
+            "start": 147,
+            "end": 167,
             "sha256": "d98601e4d50938262e96618796c57da796469ca463324220b6985e3e25aa2659",
-            "file_sha256": "cb000a50f439ef04b3191d3de0a9f568d9ae594002e03940faf0faf0c3851be3"
+            "file_sha256": "e4e87bc0a90c1c224b0725b1982a2d337d255af2ae9c2aa7760ee8c4e6fac096"
           },
           {
             "path": "map/canvas.ts",
             "start": 69,
             "end": 87,
             "sha256": "3e08b7d702bc8e9bf492b5c66eb2dad5433395ae3b2d20195d90b1172b3851c4",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b",
             "context_sha256": "f3334b7454f03c5490c55d0bb4ee43ad3fc258a02394625ca094dfc15b114b71"
           },
           {
             "path": "map/renderer.ts",
             "start": 72,
-            "end": 91,
-            "sha256": "6a47899e7e5a64bff5bddb5aae2d09b44a15275ac284cd0e44c4b8aef8cce8f5",
-            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba",
-            "context_sha256": "a669ec85f08896fea0670469926752699e1111a95e9ea69437d422dd5814a936"
+            "end": 94,
+            "sha256": "83d2deebb158d9c290a9cfe05f424831ecdb0eaa38e9c52fb00c8f1fe9256813",
+            "file_sha256": "5da9f0026c2f6cbd6354795e63ecd1765e6b002e0d65c2b8f747822f2a096a04",
+            "context_sha256": "7d2973f047add92ba29babed610d8718ba91521985f61e0888e93eea55e4e7d7"
           },
           {
             "path": "map/tests/large-map.ts",
-            "start": 60,
-            "end": 90,
-            "sha256": "5d373e8c00274632a9058a1546c201a522ee79b950f77c250bb7ffe4dea496d4",
-            "file_sha256": "eab40c4275c4d302f08d7451185a71738e7973cc42ee8de30efaa91cd24c7965",
-            "context_sha256": "549f774dbbf48380c804eebd64874381c1e728225dbd9d18785ebcea263cff49"
+            "start": 41,
+            "end": 109,
+            "sha256": "b195a7b87190a326086be5420623a8efc9d44999c293eb7085095635463f2af7",
+            "file_sha256": "96471148aecb896b0e47e15692d3aebfd386299f82e89893c6f8683457afb62f"
           },
           {
             "path": "map/renderer.ts",
-            "start": 355,
-            "end": 369,
+            "start": 437,
+            "end": 451,
             "sha256": "9dae2a43d161a07fd775f31794e3de8430546cee9f9b8247253c6a8f599b83b0",
-            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba",
+            "file_sha256": "5da9f0026c2f6cbd6354795e63ecd1765e6b002e0d65c2b8f747822f2a096a04",
             "context_sha256": "f119966fec50cc9591741952875971b5a41c1f4e885e9a819b946eb8571eff3d"
           },
           {
             "path": "map/canvas.ts",
-            "start": 533,
-            "end": 582,
+            "start": 580,
+            "end": 629,
             "sha256": "00806fac85a09ca79dcc4a7ec3e3381f0e1d802f9391f024d6e93e661ac44ef9",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b",
             "context_sha256": "a279ffefc453660ad3108675663a5c96b64052081b0b8034f8578ab4c56216a7"
           },
           {
             "path": "map/routing.ts",
-            "start": 50,
-            "end": 74,
+            "start": 51,
+            "end": 75,
             "sha256": "097aa3920083ddacb91f7f2a4a784c041707a38ca566403b7d39a6b2728a8685",
-            "file_sha256": "3bd47d244e98a9bc496cf55f61bb4eb69eef2080afb8dbf155cd7bc13e33b91e"
+            "file_sha256": "69af1a8f1a5b8fbf48a053a10c26f3d7d0d3c91b3c7d32e2739f2d0f771b1f52"
           },
           {
             "path": "map/tests/large-map.ts",
-            "start": 91,
-            "end": 113,
+            "start": 111,
+            "end": 133,
             "sha256": "9dc3542a909a85f2b1774673dd943f44548e1ada49746586a590f0345cdaae7f",
-            "file_sha256": "eab40c4275c4d302f08d7451185a71738e7973cc42ee8de30efaa91cd24c7965"
+            "file_sha256": "96471148aecb896b0e47e15692d3aebfd386299f82e89893c6f8683457afb62f"
+          },
+          {
+            "path": "map/canvas.ts",
+            "start": 90,
+            "end": 144,
+            "sha256": "7dd3e9a82d932fc12de6bd86cfca1f8ee588a28e1961a8ae309430a224c5bef1",
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b"
+          },
+          {
+            "path": "map/renderer.ts",
+            "start": 268,
+            "end": 285,
+            "sha256": "593f71474c8eef26a6277b9a13d1f6f46ddb57718e5b4d25defdf7252eae2191",
+            "file_sha256": "5da9f0026c2f6cbd6354795e63ecd1765e6b002e0d65c2b8f747822f2a096a04",
+            "context_sha256": "79d821055eeb5f8d43a2b4024ef6fa1bbe74ff6d1ddc098fb604e85ad7402d5d"
+          },
+          {
+            "path": "map/map.css",
+            "start": 656,
+            "end": 660,
+            "sha256": "9c0456e49c5f8f08cdfe967fff64d3f7f4ca9c74b39bd5f5dca7bb77bb26475c",
+            "file_sha256": "42831fd5904a42b25e03cf5319b4fd155ffee8a1e116099852fca0c9fe44ec08",
+            "context_sha256": "bc639fd10dd32ac7f5ccf01bc471b02ee43482aa24cc891ad8b2e54937babb7a"
+          },
+          {
+            "path": "map/routing.ts",
+            "start": 406,
+            "end": 449,
+            "sha256": "054bb5f7eb94ba5f3aed3154878ddf39c8fbbaf3104fa49df80e37cee1abd87a",
+            "file_sha256": "69af1a8f1a5b8fbf48a053a10c26f3d7d0d3c91b3c7d32e2739f2d0f771b1f52"
+          },
+          {
+            "path": "map/tests/routing.test.ts",
+            "start": 44,
+            "end": 77,
+            "sha256": "5193e47c5d52f7de9ca1556324aa7e5486020ff7754bd7d7d8e2f3038edaf949",
+            "file_sha256": "e4e87bc0a90c1c224b0725b1982a2d337d255af2ae9c2aa7760ee8c4e6fac096"
           }
         ],
         "type": "abstraction",
         "name": "zoom 语义缩放",
-        "description": "相邻层坐标按 4 倍换算。滚轮保持指针锚点，使用不同的进退阈值。展开后卡片成为区域，边框仍可作为端点。按原边和位置归属保留公共段，从边界向内部扇出。点击共享线段可查原边。遇到新障碍时局部绕行。屏外提示沿边缘避让，可查看原边或定位。连续滚轮缩放时线条跟随画面缩放，停下 90 毫秒后或跨层时校准屏幕线宽与虚线间距。全图最多复用最近三层的布局，屏外连线按控制点和标签范围判断是否需要绘制。没有并行偏移时，从区域边界直达卡片的曲线垂直于目标边缘，避免箭头在末端回折。拖动时只预览卡片和相关线段的端点，松手时重算布局，取消时恢复原位。"
+        "description": "相邻层坐标按 4 倍换算。滚轮保持指针锚点，使用不同的进退阈值。展开后卡片成为区域，边框仍可作为端点。按原边和位置归属保留公共段，从边界向内部扇出。点击共享线段可查原边。遇到新障碍时局部绕行。屏外提示沿边缘避让，可查看原边或定位。连续滚轮缩放时线条跟随画面缩放，停下 90 毫秒后或跨层时校准屏幕线宽与虚线间距。全图最多缓存三层布局，浏览器空闲时可先为下一层计算路线、准备图层。连线按每段曲线的控制点和标签范围判断可见性。靠近视口时才创建点击区域、标题和标签，远处卡片保留可聚焦的按钮。没有并行偏移时，从区域边界直达卡片的曲线垂直于目标边缘，避免箭头在末端回折。拖动时只预览卡片和相关线段的端点，松手时重算布局，取消时恢复原位。"
       },
       "neighbors": {
         "type": "relation",
@@ -3119,10 +3198,10 @@
           },
           {
             "path": "map/renderer.ts",
-            "start": 279,
-            "end": 339,
-            "sha256": "099a44f59aeae6da042b1fe7620642920b49246eb3c43b6a58ae8fafd5b42196",
-            "file_sha256": "9cf5f75d70bcbda8b0f14af60b307242fef4fdac1f3db631acb2159292ee4dba"
+            "start": 362,
+            "end": 416,
+            "sha256": "a3b81052ef737debb74ddec46b3d80a84ae55af229e81873b926e073614a9d42",
+            "file_sha256": "5da9f0026c2f6cbd6354795e63ecd1765e6b002e0d65c2b8f747822f2a096a04"
           }
         ],
         "type": "relation",
@@ -3135,17 +3214,17 @@
         "sources": [
           {
             "path": "map/canvas.ts",
-            "start": 158,
-            "end": 181,
+            "start": 205,
+            "end": 228,
             "sha256": "74404ed360aa6d8d899255e0436d20014e106efb4c1247f3a4532ce96a490bd9",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1"
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b"
           },
           {
             "path": "map/canvas.ts",
-            "start": 183,
-            "end": 221,
+            "start": 230,
+            "end": 268,
             "sha256": "fe82b19853d0b0a662ea765a3781e0efef8a1403a5335adbd33c01c4ef76a81f",
-            "file_sha256": "7578f5d348d51a88b2f532a5800db80aa2ffe92592b92ba1edd5468d77be27c1",
+            "file_sha256": "8d576fc66d8c6dd5797c31ed7045f60c6c0a3b1f06aae14f3715cda852b0ae6b",
             "context_sha256": "d2896af5c79683cc54df009d5af8e3727b806d8e8f0eaac83592e53f64f71e88"
           }
         ],
