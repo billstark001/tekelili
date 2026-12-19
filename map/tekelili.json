@@ -1,6 +1,6 @@
 {
   "current": {
-    "revision": 20,
+    "revision": 21,
     "items": {
       "abstraction": {
         "sources": [
@@ -295,10 +295,10 @@
         "sources": [
           {
             "path": "src/kernel/store.rs",
-            "start": 315,
-            "end": 320,
+            "start": 364,
+            "end": 369,
             "sha256": "147906c61a479e0fb329001af6f8bd9ffbc4fc5a82c31aaf6d2c8728469bc951",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "7963a945cfca9f9c4c2ebe95a6cf4b763a4e2399dc3a9590ed945043f6f98b24"
           }
         ],
@@ -497,7 +497,7 @@
             "start": 126,
             "end": 178,
             "sha256": "b954effed2e13a1d490f982a2a89b0852e1d5f68b64b1bc1e1d639fa0a2d0be6",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467"
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad"
           }
         ],
         "type": "abstraction",
@@ -603,7 +603,7 @@
             "start": 96,
             "end": 121,
             "sha256": "df77a33ec4aef797e9ca61cafd444bd7972db7703ed41c30d6c7eb1437f9c6d5",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "7487d080a4d27498fadaf89d14ecb233fcf0f090c4ada95b566086f3935b4c56"
           },
           {
@@ -643,7 +643,7 @@
             "start": 127,
             "end": 173,
             "sha256": "da71b23d4fdf96fcca2c3eb32e4f052067a3306c2ab815dbe0b197174ef6f075",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "dc05c8a5292b15c6247e5c54e4a7a29860e8a1ced7664f3b3803040ef8bf1a59"
           },
           {
@@ -688,7 +688,7 @@
             "start": 176,
             "end": 177,
             "sha256": "e4c661dc6f9bc0b94231f9a68d9e81baded22632db46448f538bda4fe4779e9a",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "8213f5f4a875c67535c04d5d4460e022e8ceef0ee2e8252862fbb4fb0f71afeb"
           }
         ],
@@ -751,32 +751,31 @@
             "start": 71,
             "end": 80,
             "sha256": "4c8e903abd7f3a2323a7628add7b6fc1af0414626925d51d19fae1f7ddcd9bbc",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "71939068e1f1079dda3a65020988c59eec1f02808037e409a13b734cbcafa4c6"
           },
           {
             "path": "src/kernel/store.rs",
-            "start": 278,
-            "end": 293,
+            "start": 327,
+            "end": 342,
             "sha256": "67c47abf9ef77cad7842763da0662946ac8e249be53ba63e9d902e63ea58bca2",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "4c9ac930031fca6e590f16349982c7af52cd70d25570b9b3e9115c36f6109037"
           },
           {
             "path": "src/kernel/store.rs",
-            "start": 306,
-            "end": 315,
+            "start": 355,
+            "end": 364,
             "sha256": "7b2e28e387ed7a53c50762e0adf53c47151ebad3fbb6ee77f0ee9db457af64f6",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "89d13fb41f58625b3ea161f08771b32b18ce6a467e3bf479b5e33133f818da01"
           },
           {
             "path": "src/kernel/store.rs",
-            "start": 182,
-            "end": 198,
-            "sha256": "2072b2c6edf057f994fedc33e55e3821f2a9d89cba88468978580858868b7da6",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
-            "context_sha256": "5769cc6d8266fed996df124368990b6b4c464f0ecc75a4c676a26c4571b92b04"
+            "start": 181,
+            "end": 248,
+            "sha256": "2fbfe8d78bd818b863aea80d211efab5acb309f4329d06b1f973293a97275f5f",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad"
           }
         ],
         "type": "relation",
@@ -1089,10 +1088,10 @@
           },
           {
             "path": "src/kernel/store.rs",
-            "start": 278,
-            "end": 288,
+            "start": 327,
+            "end": 337,
             "sha256": "fc8a34419b935aa99b935b636646820a12b7a10d976ca5ffb440654106b66c13",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "1f754bd580e22cf4d20a5b157dc2b5c8be7b190e8ca39586386ffe56121770b9"
           },
           {
@@ -1451,7 +1450,7 @@
             "start": 148,
             "end": 173,
             "sha256": "29719518e536c1c99b7975a869da19c2f88f10d4d10891fa9eec783dab11fdcc",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "342b2e2ea5021662b5fcf719cfb6e1bef6388f03f8c1234751a2a4f23fbb3a5d"
           },
           {
@@ -1818,10 +1817,10 @@
           },
           {
             "path": "src/kernel/store.rs",
-            "start": 254,
-            "end": 268,
+            "start": 303,
+            "end": 317,
             "sha256": "7807627135c5f421c1db4535413437a09df2d1884a834d219a4300119ed6ebdc",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "51e6292512491ca3702154b4237b7e227c638431338b86cb4bd9839bcc4ba85b"
           },
           {
@@ -2097,7 +2096,7 @@
             "start": 149,
             "end": 154,
             "sha256": "b8be0d164fe35f4fe387a0ca2446257a30e0fd4c62495f7204074ec286244fb8",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "541396978f303a9c5fb65bcc61b160a35bd5432014fc43942e304da6de60fffc"
           },
           {
@@ -2750,10 +2749,10 @@
         "sources": [
           {
             "path": "src/kernel/store.rs",
-            "start": 307,
-            "end": 312,
+            "start": 356,
+            "end": 361,
             "sha256": "6cea938952d1d97e4088be46cd519df4f93b6dcb3f855ee7def09cd0f4a84aa2",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "a4c9a08e29cf7a0a2ed182a2f9d703823c172b00886f08d49ce5c5c039770d01"
           }
         ],
@@ -2790,31 +2789,44 @@
         "sources": [
           {
             "path": "src/kernel/store.rs",
-            "start": 253,
-            "end": 268,
+            "start": 302,
+            "end": 317,
             "sha256": "4f6f69e267333168d8489690c7fb1648e8371ee25841b0ea4f8fd7003a2a4ff5",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467"
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad"
           },
           {
             "path": "src/kernel/store.rs",
-            "start": 182,
-            "end": 198,
-            "sha256": "2072b2c6edf057f994fedc33e55e3821f2a9d89cba88468978580858868b7da6",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
-            "context_sha256": "5769cc6d8266fed996df124368990b6b4c464f0ecc75a4c676a26c4571b92b04"
+            "start": 181,
+            "end": 248,
+            "sha256": "2fbfe8d78bd818b863aea80d211efab5acb309f4329d06b1f973293a97275f5f",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad"
           },
           {
             "path": "src/kernel/store.rs",
-            "start": 221,
-            "end": 225,
+            "start": 270,
+            "end": 274,
             "sha256": "e3a6aefa8254d2eb833c1d57ce564c6b9eb67cefdb3c1dba490e557a3d6c76c3",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "a0e2932cfd777d8dd5ae20bb21785e66815e71a5ca44a5e133213f6e55f3b98a"
+          },
+          {
+            "path": "src/kernel/store/windows_tests.rs",
+            "start": 7,
+            "end": 46,
+            "sha256": "bbfb98d306d4df23c2ae5247b3167803d9dab9e206a8f82de0779badb5f79781",
+            "file_sha256": "0497a304d86e8503eb3706de36801ec2ab357aa3a13b1220bacc2cd800535555"
+          },
+          {
+            "path": "src/kernel/store/windows_tests.rs",
+            "start": 48,
+            "end": 95,
+            "sha256": "a51051933635c43113d821a988ae43a715917732840f3ed19405be378404d4ae",
+            "file_sha256": "0497a304d86e8503eb3706de36801ec2ab357aa3a13b1220bacc2cd800535555"
           }
         ],
         "type": "abstraction",
         "name": "publish 原子发布",
-        "description": "在同目录写临时文件并同步，复核输入后替换图。init 以 revision 0 创建空图，禁止覆盖已有路径。撤销也通过这里发布，但传入空复核清单。"
+        "description": "在同目录写临时文件并同步，复核输入后替换图。init 以 revision 0 创建空图，禁止覆盖已有路径。撤销也通过这里发布，但传入空复核清单。Windows 下若父目录出现共享冲突，或替换现有图时因读取占用而被拒绝，保持写锁并用原临时文件最多重试六次。每次等待后复核输入。初始化始终禁止覆盖同名文件。"
       },
       "race": {
         "sources": [
@@ -3300,7 +3312,7 @@
             "start": 15,
             "end": 20,
             "sha256": "642f115a72064bfe1d18567aeb06c93c98762ad83d664545246096fa492470b8",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "92710198be9d5da112794e54dd8ddb4168487679475f370f5c384438d131a34c"
           }
         ],
@@ -3328,10 +3340,10 @@
         "sources": [
           {
             "path": "src/kernel/store.rs",
-            "start": 254,
-            "end": 267,
+            "start": 303,
+            "end": 316,
             "sha256": "489569a7853212e8976e409e58ce90b1b040c96f5535c12d35258dfe4f019a83",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "d16bf564db3d13a898c7346f3bbde385974008f8892bce327d7133cf277d88cd"
           },
           {
@@ -3351,10 +3363,10 @@
         "sources": [
           {
             "path": "src/kernel/store.rs",
-            "start": 290,
-            "end": 302,
+            "start": 339,
+            "end": 351,
             "sha256": "64d3cf5ddce7821a15b4bc3c86b5e6d8b9fd54d72d06f0530b38d4f509b3f522",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "611348405ef096f8c72232601b6e10d62ac423d6ea8fd3d9836b9ab04e6df7e5"
           },
           {
@@ -3398,18 +3410,18 @@
         "sources": [
           {
             "path": "src/kernel/store.rs",
-            "start": 209,
-            "end": 217,
+            "start": 258,
+            "end": 266,
             "sha256": "ded274e5eb05d2c4eaca88de90d1498848c44ed85f6db65827650ff0d031619c",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "e6c5f6013b044ab0b61559362928fd6fdfa97e630798eaf361061434366feb96"
           },
           {
             "path": "src/kernel/store.rs",
-            "start": 278,
-            "end": 302,
+            "start": 327,
+            "end": 351,
             "sha256": "1a15a3098708ab781db06df8b4549d5ba837b4e640b5b092a4fb735718022d30",
-            "file_sha256": "58d56b91b494477ac181bdcdafadf4a17c5ecf73c4dfc17281fe89500c4ee467",
+            "file_sha256": "6ac6bbad729ad1836d42ee8ca3073cd80d29cdd17c28095cb0d652a73e5f89ad",
             "context_sha256": "91d2d342e72ab8ee2dac984edc173e116d916de0db8ad8125a67984607fe6afc"
           }
         ],

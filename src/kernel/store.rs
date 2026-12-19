@@ -188,13 +188,62 @@ fn publish(workspace: &Workspace, data: &Store, inputs: &[Source]) -> Result<()>
         writer.flush()?;
     }
     tmp.as_file().sync_all()?;
-    check_inputs(workspace, inputs)?;
-    if data.current.revision == 0 {
-        // Initial creation must not replace a dangling symlink or a racing file.
-        tmp.persist_noclobber(path).map_err(|e| e.error)?;
-    } else {
-        tmp.persist(path).map_err(|e| e.error)?;
+    persist(
+        workspace,
+        tmp,
+        data.current.revision == 0,
+        inputs,
+        #[cfg(windows)]
+        std::thread::sleep,
+    )
+}
+
+#[cfg(windows)]
+fn sharing_conflict(error: &io::Error, create: bool) -> bool {
+    use windows_sys::Win32::Foundation::{ERROR_ACCESS_DENIED, ERROR_SHARING_VIOLATION};
+
+    // A source check briefly pins the parent directory. MoveFileExW can
+    // also report ACCESS_DENIED when a reader still has the old graph open.
+    match error.raw_os_error().map(|code| code as u32) {
+        Some(ERROR_SHARING_VIOLATION) => true,
+        Some(ERROR_ACCESS_DENIED) => !create,
+        _ => false,
     }
+}
+
+fn persist(
+    workspace: &Workspace,
+    tmp: NamedTempFile,
+    create: bool,
+    inputs: &[Source],
+    #[cfg(windows)] mut wait: impl FnMut(std::time::Duration),
+) -> Result<()> {
+    let path = workspace.graph_path();
+    let install = |file: NamedTempFile| {
+        // Even a retry must not replace a dangling symlink or a racing file.
+        if create {
+            file.persist_noclobber(path)
+        } else {
+            file.persist(path)
+        }
+    };
+    check_inputs(workspace, inputs)?;
+
+    // Keep the writer lock and the synced file. Only retry the failed
+    // rename, never the transaction. Inputs can change while we wait.
+    #[cfg(windows)]
+    let mut tmp = tmp;
+    #[cfg(windows)]
+    for ms in [1, 2, 4, 8, 16, 32] {
+        match install(tmp) {
+            Ok(_) => return Ok(()),
+            Err(e) if sharing_conflict(&e.error, create) => tmp = e.file,
+            Err(e) => return Err(e.error.into()),
+        }
+        wait(std::time::Duration::from_millis(ms));
+        check_inputs(workspace, inputs)?;
+    }
+    install(tmp).map_err(|e| e.error)?;
     Ok(())
 }
 
@@ -319,3 +368,6 @@ impl<'a> Transaction<'a> {
         })
     }
 }
+
+#[cfg(all(test, windows))]
+mod windows_tests;
