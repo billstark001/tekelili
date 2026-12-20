@@ -15,8 +15,16 @@ await run(async (page, url) => {
   const go = async (id: string) => {
     await details.locator(`.line [data-id="${id}"]`).click()
   }
+  // The full result list is windowed. Use the search field to bring the
+  // intended entry into view and clear the filter before inspecting it.
+  const visit = async (id: string) => {
+    const search = page.getByRole('searchbox')
+    await search.fill(id)
+    await page.locator(`#results [data-id="${id}"]`).click()
+    await search.clear()
+  }
   const fromState = async () => {
-    await page.locator('#results [data-id=state]').click()
+    await visit('state')
     assert.equal(await page.locator('#edges .edge').count(), 10)
     assert.match(await details.innerText(), /LatestJobID.*LastSuccessfulJobID/)
   }
@@ -85,7 +93,7 @@ await run(async (page, url) => {
   const ref = before.find((c) => c.id === 'report')!
   writeFileSync(join(root, ref.source.path), 'changed\n')
   await page.reload()
-  await page.locator('#results [data-id=report]').click()
+  await visit('report')
   assert.equal(await page.locator('#revision').innerText(), 'r' + next.revision)
   assert.equal(await details.locator('[data-note=i17] p').innerText(), content)
   assert.equal(checks().find((c) => c.id === 'report')?.matches, false)

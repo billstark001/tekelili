@@ -27,13 +27,28 @@ async function inspect(page: Page, name: string) {
       labels = rects('.edge-label rect'),
       hints = rects('.offscreen'),
       tools = rects('.tools,#slice,#trail')
+    // Count the whole projection independently of viewport culling. Each
+    // drawn logical stroke must have a label, including fully shared routes.
+    const routes = [...canvas.querySelectorAll('#edges .edge:not(.trunk)')]
+    const drawn = routes.filter((edge) => getComputedStyle(edge).display !== 'none')
     const pairs = labels.flatMap((a, i) => labels.slice(i + 1).filter((b) => overlap(a, b))).length
     const cards = labels.flatMap((a) => nodes.filter((n) => overlap(a, n))).length
     const blocked = hints.flatMap((h) => nodes.filter((n) => overlap(h, n))).length
     const obscured = hints.flatMap((h) => [...labels, ...tools].filter((r) => overlap(h, r))).length
-    return { labels: labels.length, pairs, cards, hints: hints.length, blocked, obscured }
+    return {
+      routes: routes.length,
+      drawn: drawn.length,
+      labels: labels.length,
+      pairs,
+      cards,
+      hints: hints.length,
+      blocked,
+      obscured,
+    }
   })
   console.log(name, counts)
+  assert.ok(counts.drawn > 0)
+  assert.equal(counts.labels, counts.drawn)
   if (shots && ['overview', 'live', 'recover'].includes(name))
     await canvas.screenshot({ path: join(shots, name + '.png') })
   return counts
@@ -55,13 +70,14 @@ async function shared(page: Page) {
   for (const [name, count] of Object.entries({ overview: 19, live: 44 })) {
     if (name === 'live') await enter('live')
     const counts = await inspect(page, name)
-    assert.equal(counts.labels, count)
+    assert.equal(counts.routes, count)
     assert.equal(counts.pairs, 0)
     assert.equal(counts.cards, 0)
     const before = await geometry()
     await search.fill('LastSuccessfulJobID')
     const filtered = await inspect(page, name + '-query')
-    assert.equal(filtered.labels, count)
+    assert.equal(filtered.routes, count)
+    assert.equal(filtered.labels, counts.labels)
     assert.equal(filtered.pairs, 0)
     assert.equal(filtered.cards, 0)
     assert.deepEqual(await geometry(), before)
@@ -82,7 +98,7 @@ async function shared(page: Page) {
   assert.match(await page.locator('#details .original[data-id="c4x"]').innerText(), /successID/)
   await enter('recover')
   const recover = await inspect(page, 'recover')
-  assert.equal(recover.labels, 132)
+  assert.equal(recover.routes, 132)
   assert.equal(recover.cards, 0)
   assert.ok(recover.hints > 0)
   assert.equal(recover.blocked, 0)
