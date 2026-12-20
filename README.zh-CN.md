@@ -25,7 +25,7 @@ SELECT old_name AS old_name FROM users
 
 ## 从源码试用地图
 
-**0.0.2 支持 Windows、macOS 和 Linux。** 同一个程序提供独立 CLI 和本机地图服务，服务只在 `tkll serve` 运行期间常驻。可以直接[安装发行版](#安装发行版)，也可以从仓库源码构建。如果已经解压示例包，请使用安装好的 CLI 在 `tekelili-example` 内运行 `tkll serve`。[开发顺序](artifacts/tekelili_spec.md#9-开发顺序与后续能力的引入条件)中的 M5 将检验真人交接和对照效果。已有的 [Agent 实验](experiments/RESULTS.md)还不能说明地图能否帮助人更快接手。
+**0.0.3 支持 Windows、macOS 和 Linux。** 同一个程序提供独立 CLI 和本机地图服务，服务只在 `tkll serve` 运行期间常驻。可以直接[安装发行版](#安装发行版)，也可以从仓库源码构建。如果已经解压示例包，请使用安装好的 CLI 在 `tekelili-example` 内运行 `tkll serve`。[开发顺序](artifacts/tekelili_spec.md#9-开发顺序与后续能力的引入条件)中的 M5 将检验真人交接和对照效果。已有的 [Agent 实验](experiments/RESULTS.md)还不能说明地图能否帮助人更快接手。
 
 需要 Rust 1.89+、Node.js 24+ 和 [map/package.json](map/package.json) 指定的 pnpm。从仓库根目录运行以下命令构建内嵌地图的版本，打开一份可编辑的[自举图](map/tekelili.json)副本。源码引用仍指向当前检出的文件。
 
@@ -62,14 +62,14 @@ tkll --graph "$example/graph.json" serve
 
 ## 安装发行版
 
-使用有权读取仓库的 [GitHub CLI](https://cli.github.com/manual/gh_release_download) 安装 [v0.0.2](https://github.com/billstark001/tekelili/releases/tag/v0.0.2)。
+使用有权读取仓库的 [GitHub CLI](https://cli.github.com/manual/gh_release_download) 安装 [v0.0.3](https://github.com/billstark001/tekelili/releases/tag/v0.0.3)。
 
 **Windows x86-64 · PowerShell 5.1+**
 
 ```powershell
-gh release download v0.0.2 -R billstark001/tekelili -p install-cli.ps1 -O install-cli.ps1
+gh release download v0.0.3 -R billstark001/tekelili -p install-cli.ps1 -O install-cli.ps1
 if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
-.\install-cli.ps1 -Release v0.0.2
+.\install-cli.ps1 -Release v0.0.3
 $env:Path = "$HOME\.local\bin;$env:Path"
 tkll --version
 ```
@@ -79,12 +79,12 @@ tkll --version
 **macOS ARM64 / Linux x86-64 · Bash**
 
 ```sh
-(installer=$(gh release download v0.0.2 -R billstark001/tekelili -p install-cli.sh -O -) && printf '%s\n' "$installer" | bash -s -- --release v0.0.2)
+(installer=$(gh release download v0.0.3 -R billstark001/tekelili -p install-cli.sh -O -) && printf '%s\n' "$installer" | bash -s -- --release v0.0.3)
 ```
 
 [安装脚本](scripts/install-cli.sh)按平台选择包，核对同一版的 SHA-256 后替换 `~/.local/bin/tkll`。可用 `--bin-dir DIR` 指定目录。脚本不修改 shell 启动配置。如果找不到命令，运行 `export PATH="$HOME/.local/bin:$PATH"`。卸载时对同一目录运行 `bash scripts/install-cli.sh --uninstall` 或删除已安装的二进制。项目中的工作图和用户偏好会保留。
 
-运行发行版无需 Python、Rust 或 Node。可选示例 `tekelili-v0.0.2-example.tar.gz` 包含工作图、引用原文和五个 Skill 练习。核对同版 `SHA256SUMS` 后解压到新目录，在该目录运行 `tkll serve --root tekelili-example`。开发和实验相关链接需要完整仓库。请勿向仓库授权范围以外转发示例原文。
+运行发行版无需 Python、Rust 或 Node。可选示例 `tekelili-v0.0.3-example.tar.gz` 包含工作图、引用原文和五个 Skill 练习。核对同版 `SHA256SUMS` 后解压到新目录，在该目录运行 `tkll serve --root tekelili-example`。开发和实验相关链接需要完整仓库。请勿向仓库授权范围以外转发示例原文。
 
 ## 在自己的项目中使用
 
@@ -142,9 +142,9 @@ JSON
 # 从本地源码安装
 npx skills add /path/to/tekelili --skill tekelili -a codex
 # 按发布标签安装
-npx skills add billstark001/tekelili@v0.0.2 --skill tekelili -a codex
+npx skills add billstark001/tekelili@v0.0.3 --skill tekelili -a codex
 # 全局安装，无需交互
-npx --yes skills@1.11.0 add billstark001/tekelili@v0.0.2 --skill tekelili -a codex -g --yes --copy
+npx --yes skills@1.11.0 add billstark001/tekelili@v0.0.3 --skill tekelili -a codex -g --yes --copy
 ```
 
 可以请 Agent 追查一项改动并核对依据。五个[独立用例](.agents/skills/tekelili/references/)覆盖字段迁移、约定替换、局部修复引用、会话状态和翻译引发的行为变化。从已安装的 Skill 目录运行，使用 POSIX shell（Windows 可用 Git Bash）和同版本的 `tkll`。[修复用例](.agents/skills/tekelili/references/repair.md)演示只修复一处已核实的引用，同时保留另一处待调查的引用。
@@ -191,6 +191,6 @@ python3 scripts/release.py package
 python3 scripts/release.py smoke
 ```
 
-版本以 `Cargo.toml` 为准。修改后运行 `cargo check` 和 `python3 scripts/release.py sync`，复核受影响的示例引用。日常改动归入 [Unreleased](CHANGELOG.md#unreleased)，发布时移入带日期的章节，以 `python3 scripts/release.py notes v0.0.2` 核对发布说明。手动运行[发行工作流](.github/workflows/release.yml)只演练构建。推送匹配的新标签后，检查通过才会发布，再从已发布的安装包复查安装。已发布版本禁止覆盖。
+版本以 `Cargo.toml` 为准。修改后运行 `cargo check` 和 `python3 scripts/release.py sync`，复核受影响的示例引用。日常改动归入 [Unreleased](CHANGELOG.md#unreleased)，发布时移入带日期的章节，以 `python3 scripts/release.py notes v0.0.3` 核对发布说明。手动运行[发行工作流](.github/workflows/release.yml)只演练构建。推送匹配的新标签后，检查通过才会发布，再从已发布的安装包复查安装。已发布版本禁止覆盖。
 
 反馈问题时请附软件版本、构建标识、图修订、系统与架构、操作步骤及预期和实际结果。请先移除私有代码、绝对路径和敏感业务信息。

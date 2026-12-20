@@ -3,7 +3,7 @@ name: tekelili
 description: Use the local tkll CLI to trace a software change through an existing Tekelili concept graph, check its source anchors, or record reusable decisions and findings. Use for Tekelili investigations and authorized graph edits.
 compatibility: Requires a local tkll binary from the same Tekelili release.
 metadata:
-  version: "0.0.2"
+  version: "0.0.3"
 ---
 
 # Tekelili investigations

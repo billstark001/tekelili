@@ -5,6 +5,21 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.0.3] - 2026-12-20
+
+[Installation and upgrade guide](https://github.com/billstark001/tekelili/blob/v0.0.3/README.md#install-a-release) · [中文安装说明](https://github.com/billstark001/tekelili/blob/v0.0.3/README.zh-CN.md#安装发行版)
+
+### Changed
+
+- Open large maps faster with parallel source file opens and direct snapshot serialization.
+- Zoom into detailed areas with less waiting. The map reuses routes and layers, defers offscreen drawing and can prepare the next level while the browser is idle.
+- Drag cards with live endpoint previews. Releasing a card recalculates its routes, and cancelling restores the original geometry.
+- Search large result sets with less work per keystroke. Use the arrow keys, Home and End to navigate the list.
+
+### Fixed
+
+- On Windows, retry brief file sharing conflicts during atomic graph writes. Each retry rechecks source inputs and keeps the original writer lock. Initialization still refuses to overwrite an existing graph.
+
 ## [0.0.2] - 2026-12-19
 
 [Installation and upgrade guide](https://github.com/billstark001/tekelili/blob/v0.0.2/README.md#install-a-release) · [中文安装说明](https://github.com/billstark001/tekelili/blob/v0.0.2/README.zh-CN.md#安装发行版)

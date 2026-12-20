@@ -3,7 +3,7 @@
 .SYNOPSIS
 Install tkll on Windows x64. With no arguments, use the latest GitHub release.
 .EXAMPLE
-.\scripts\install-cli.ps1 -Release v0.0.2
+.\scripts\install-cli.ps1 -Release v0.0.3
 .EXAMPLE
 .\scripts\install-cli.ps1 -Local target\release\tkll.exe -BinDir .\bin
 .EXAMPLE

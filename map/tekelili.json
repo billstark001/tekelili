@@ -1,6 +1,6 @@
 {
   "current": {
-    "revision": 21,
+    "revision": 22,
     "items": {
       "abstraction": {
         "sources": [
@@ -791,7 +791,7 @@
             "start": 20,
             "end": 21,
             "sha256": "214ea6730a875b58672fcb215528a8eccba2a67e0bcd7cc8b28259c9510eb0e1",
-            "file_sha256": "f267b2757f139c5650c7882b1701cce976af3e5a5d1d5ef3abe65953c09712e2",
+            "file_sha256": "8e94bc3cee06da3b0235f193e5832ef667300800d9108fe939b0164dcc9782e3",
             "context_sha256": "aaf2db38cc68aae1980d6e0a53c4ae1d9b57478f2e25108e14e5176e818afe20"
           }
         ],
@@ -2834,7 +2834,7 @@
             "path": "README.md",
             "start": 171,
             "sha256": "d55c2c5e92debb2e9027acd8a882e79e152d2eea59397becbb7dd8baaeb5c334",
-            "file_sha256": "abd847ae97f4dd4a11d0f54052064daf775634c3184913c07d938ff5a579a19b"
+            "file_sha256": "df4e2180f2ce660b3463c5ee7d601664dde8852f641053fce21791cf20d1c3cc"
           }
         ],
         "type": "annotation",
@@ -2986,7 +2986,7 @@
             "start": 57,
             "end": 59,
             "sha256": "563f50da3face1e31525a547ab90724c3b7548cacf4bb9001a71c94ebdfde152",
-            "file_sha256": "f267b2757f139c5650c7882b1701cce976af3e5a5d1d5ef3abe65953c09712e2",
+            "file_sha256": "8e94bc3cee06da3b0235f193e5832ef667300800d9108fe939b0164dcc9782e3",
             "context_sha256": "53fccdb81d1d81ab7bfa0b1eb4c323dba5f3537e14d591b722e51bbe869f594d"
           }
         ],
@@ -3086,9 +3086,9 @@
           {
             "path": "README.md",
             "start": 26,
-            "sha256": "056956eeca61b68c86e872ce972402e2605a8583c3f1b219eeff1f89af6a9ff1",
-            "file_sha256": "abd847ae97f4dd4a11d0f54052064daf775634c3184913c07d938ff5a579a19b",
-            "context_sha256": "20c4e28cbd52f13fa5b7fa45a422547a96c2eb6f676dfb142b2bb3f94dafa30a"
+            "sha256": "b8c2094632541a2c9b8edb1c3a79e5514ccdcbf31c5cda676ec3899552bf61bb",
+            "file_sha256": "df4e2180f2ce660b3463c5ee7d601664dde8852f641053fce21791cf20d1c3cc",
+            "context_sha256": "edf42d8f2735af28c46a6b3e13b55841e4e9d13bf2f7f6d25d530d27dad208eb"
           },
           {
             "path": "artifacts/tekelili_spec.md",
@@ -3102,14 +3102,14 @@
             "path": "README.md",
             "start": 148,
             "sha256": "62aade1e6337d3ffc268ec3a5d4fc87c797791987b5f6fba0b590e8a6ea1d7d2",
-            "file_sha256": "abd847ae97f4dd4a11d0f54052064daf775634c3184913c07d938ff5a579a19b"
+            "file_sha256": "df4e2180f2ce660b3463c5ee7d601664dde8852f641053fce21791cf20d1c3cc"
           },
           {
             "path": ".agents/skills/tekelili/SKILL.md",
             "start": 23,
             "end": 45,
             "sha256": "42877c0cf5055da26ba7fe4ff78bf0044569a03f4b40b4e3d15730391a0e2fce",
-            "file_sha256": "f267b2757f139c5650c7882b1701cce976af3e5a5d1d5ef3abe65953c09712e2"
+            "file_sha256": "8e94bc3cee06da3b0235f193e5832ef667300800d9108fe939b0164dcc9782e3"
           },
           {
             "path": "artifacts/tekelili_spec.md",
@@ -3121,7 +3121,7 @@
         ],
         "type": "annotation",
         "target": "cli",
-        "content": "0.0.2 支持 Windows x86-64、macOS ARM64 和 Linux x86-64。独立 CLI 和本机浏览器地图共用内核。地图服务仅在 tkll serve 运行期间常驻。配套 Skill 提供五个独立练习，覆盖字段迁移、决策更新、引用修复、任务状态和译文依赖。M5 再做真人交接。",
+        "content": "0.0.3 支持 Windows x86-64、macOS ARM64 和 Linux x86-64。独立 CLI 和本机浏览器地图共用内核。地图服务仅在 tkll serve 运行期间常驻。配套 Skill 提供五个独立练习，覆盖字段迁移、决策更新、引用修复、任务状态和译文依赖。M5 再做真人交接。",
         "origin": "README 与项目要求 §9"
       },
       "serve": {
