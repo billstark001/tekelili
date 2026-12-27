@@ -2,7 +2,7 @@ import { missing, primaryIds, results } from './search.js'
 import { batch } from '@preact/signals'
 import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { t, predicate, problem } from './i18n.js'
-import { map } from './canvas.js'
+import { map, layoutSteps } from './canvas.js'
 import { live, history, open, edit, canSave, saveLayout } from './editor.js'
 import { SettingsButton } from './settings.js'
 import { toast } from './feedback.js'
@@ -93,7 +93,7 @@ export function Header() {
         action="undo"
         title={t(draft ? 'undoLayout' : restore ? 'restoreMine' : 'undoMine')}
         style={restore ? 'restore' : ''}
-        symbol="undo"
+        symbol={draft ? 'remove' : 'undo'}
         disabled={!draft && !own}
         click={() => (draft ? open({ kind: 'undoLayout' }) : history(false))}
       />
@@ -351,6 +351,7 @@ export function Tools() {
     s = scene.value
   const levels = [...new Set([v.level, ...g.levels])].sort((a, b) => a - b)
   const start = pathStart.value
+  const steps = layoutSteps.value
   const message = v.path
     ? t('pathCount', { n: v.path.edges.length })
     : t('pathTo', { name: label(start).name })
@@ -445,6 +446,24 @@ export function Tools() {
           <span class="sep" />
           <Button action="fit" title={t('fit')} symbol="fit" click={map.fit} />
         </div>
+        {(steps.undo || steps.redo) && (
+          <div class="group">
+            <Button
+              action="undoStep"
+              title={t('undoStep')}
+              disabled={!steps.undo}
+              symbol="undo"
+              click={() => map.layoutStep('undo')}
+            />
+            <Button
+              action="redoStep"
+              title={t('redoStep')}
+              disabled={!steps.redo}
+              symbol="undo"
+              click={() => map.layoutStep('redo')}
+            />
+          </div>
+        )}
         <div class="spacer" />
         {v.all && !!g.relations.length && (
           <Button

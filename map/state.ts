@@ -16,20 +16,7 @@ export const graph = signal(index({}))
 export const view = signal<View>({ level: 0, root: '', expanded: new Set(), all: false, path: null })
 export const scene = signal(project(graph.value, view.value, null))
 export const layoutBase = signal<Snapshot>()
-export const edits = computed(() => {
-  const changes: Operation[] = []
-  const before = layoutBase.value?.items
-  if (!before) return changes
-  const items = graph.value.items
-  for (const [id, item] of Object.entries(items)) {
-    if (item.type !== 'placement' || JSON.stringify(before[id]) === JSON.stringify(item)) continue
-    changes.push({ op: Object.hasOwn(before, id) ? 'update' : 'create', id, item })
-  }
-  for (const [id, item] of Object.entries(before)) {
-    if (item.type === 'placement' && !Object.hasOwn(items, id)) changes.push({ op: 'delete', id })
-  }
-  return changes
-})
+export const edits = signal<Operation[]>([])
 export type Panel =
   | { kind: 'relations' | 'multiple' | 'internal'; area?: string }
   | { kind: 'trunk' | 'summary'; edges: Edge[]; ends?: [string, string] }

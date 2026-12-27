@@ -307,7 +307,8 @@ dialog .sync-notice {
   text-overflow: ellipsis;
   min-width: 0;
 }
-[data-action='undo'].restore svg {
+[data-action='undo'].restore svg,
+[data-action='redoStep'] svg {
   transform: scaleX(-1);
 }
 #revision {
@@ -1387,6 +1388,7 @@ main.hide-details #details {
 @container (max-width: 580px) {
   .tools > button[data-action='relations'] {
     white-space: normal;
+    overflow-wrap: anywhere;
     padding: 3px 6px;
     min-height: 38px;
     height: auto;

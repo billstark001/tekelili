@@ -45,6 +45,8 @@ export const messages = {
   undoMine: ['Undo my change', '撤销我的提交', '自分の変更を取り消す'],
   restoreMine: ['Redo my change', '恢复上次撤销的内容', '取り消した変更をやり直す'],
   undoLayout: ['Discard layout draft', '撤销布局草稿', '配置の下書きを破棄'],
+  undoStep: ['Undo layout step (Ctrl/⌘ Z)', '撤销一步布局 (Ctrl/⌘ Z)', '配置を一手戻す (Ctrl/⌘ Z)'],
+  redoStep: ['Redo layout step (Ctrl/⌘ Shift Z)', '重做一步布局 (Ctrl/⌘ Shift Z)', '配置を一手やり直す (Ctrl/⌘ Shift Z)'],
   saveLayout: ['Save layout', '保存布局', '配置を保存'],
   index: ['Concepts', '概念索引', '概念一覧'],
   newConcept: ['New concept', '新建概念', '概念を追加'],

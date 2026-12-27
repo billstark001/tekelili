@@ -1,6 +1,7 @@
 import { results } from './search.js'
-import { batch, computed, effect } from '@preact/signals'
+import { batch, computed, effect, signal } from '@preact/signals'
 import { type Snapshot, Failure } from './api.js'
+import { LayoutHistory, type PlacementEdits } from './layout-history.js'
 import { sameGeneration } from './sync.js'
 import {
   project,
@@ -64,6 +65,8 @@ const frame = () => ({
   filtering: filtering.value,
 })
 let items: Items
+let layoutHistory = new LayoutHistory({})
+export const layoutSteps = signal(layoutHistory.available)
 let resume: () => void
 // Full-map projections depend only on the index, level and choice of copy.
 // Keep a small working set while zooming. Local expansions and traced paths
@@ -339,9 +342,8 @@ function display(data: Snapshot, after?: string) {
   const reset = !snapshot || !sameGeneration(data, snapshot)
   snapshot = data
   checkIndex.value = Map.groupBy(data.checks, (c) => c.id)
-  layoutBase.value = undefined
-  items = Object.assign(Object.create(null), snapshot.items)
-  graph.value = index(items)
+  layoutHistory = new LayoutHistory(snapshot.items)
+  indexDraft()
   if (reset) {
     past.length = 0
     placement.value = null
@@ -368,7 +370,7 @@ function place(center?: Point) {
   const existing = graph.value.positions.filter((p) => p.level === view.value.level)
   const primary = !graph.value.primary(selected.value)
   placement.value = uid('pos')
-  items[placement.value] = {
+  const copy: Placement = {
     type: 'placement',
     target: selected.value,
     center: freeSpace(existing, spot),
@@ -376,22 +378,45 @@ function place(center?: Point) {
     level: view.value.level,
     primary,
   }
-  draft()
+  draft([[placement.value, copy]])
 }
 function removePosition() {
   if (!placement.value) return
   const old = items[placement.value] as Placement
-  delete items[placement.value]
+  const changes: PlacementEdits = [[placement.value, null]]
   const next = graph.value.positions.find((p) => p.target === selected.value && p.id !== placement.value)
-  if (old.primary && next) items[next.id] = { ...(items[next.id] as Placement), primary: true }
+  if (old.primary && next) changes.push([next.id, { ...position(next.id), primary: true }])
   placement.value = null
   if (view.value.all && !next) focus(selected.value)
-  draft()
+  draft(changes)
 }
-function draft(refit = true) {
+function draft(changes: PlacementEdits, refit = true) {
+  layoutHistory.edit(changes, refit)
+  indexDraft()
+  finishDraft(refit)
+}
+function layoutStep(direction: 'undo' | 'redo') {
+  if (canvas.onpointermove) return
+  const result = layoutHistory.step(direction)
+  if (!result) return
+  indexDraft()
+  if (position(result.id)?.target === selected.value) {
+    placement.value = result.id
+    if (result.level !== undefined) view.value.level = result.level
+  }
+  finishDraft(result.refit)
+}
+function indexDraft() {
+  layoutSteps.value = layoutHistory.available
+  items = layoutHistory.items
   graph.value = index(items)
-  layoutBase.value ??= snapshot
-  if (!edits.value.length) layoutBase.value = undefined
+  edits.value = layoutHistory.operations
+  // A clean canvas can follow a remote write. Displaying any new snapshot
+  // resets both stacks so redo can never apply a patch to another revision.
+  layoutBase.value = edits.value.length ? snapshot : undefined
+}
+function finishDraft(refit: boolean) {
+  reconcileView()
   render(refit)
   resume()
 }
@@ -401,12 +426,11 @@ function updatePosition(id: string, n: number, size: Point, primary: boolean) {
   const center = convert(old.center, old.level, n)
   if (!center.every(Number.isFinite) || convert(center, n, old.level).some((v, i) => v !== old.center[i]))
     throw new Failure('overflow')
-  if (primary)
-    for (const p of graph.value.positions)
-      if (p.target === old.target && p.id !== id) items[p.id] = { ...position(p.id), primary: false }
-  items[id] = { ...old, center, primary: old.primary || primary, level: n, size }
+  const changes: PlacementEdits = [[id, { ...old, center, primary: old.primary || primary, level: n, size }]]
+  const prior = graph.value.primary(old.target)
+  if (primary && prior && prior.id !== id) changes.push([prior.id, { ...position(prior.id), primary: false }])
   view.value.level = n
-  draft()
+  draft(changes)
 }
 function select(id: string, row?: string | null) {
   if (pathStart.value && items[id]?.type === 'abstraction') return visit(id)
@@ -488,6 +512,7 @@ export const map = {
   updatePosition,
   removePosition,
   place: () => place(),
+  layoutStep,
   undoDraft: () => display(snapshot),
   held: () => Boolean(canvas?.onpointermove || layoutBase.value),
   drill: (id: string) => step(id, true),
@@ -615,7 +640,7 @@ export function mountCanvas(element: HTMLElement, onIdle: () => void) {
         selected.value = row.target
         placement.value = row.id ?? uid('pos')
         const original = row.id ? (items[row.id] as Placement) : null
-        items[placement.value] = original
+        const droppedPlacement: Placement = original
           ? { ...original, center: convert(dropped, view.value.level, original.level) }
           : {
               type: 'placement',
@@ -625,7 +650,7 @@ export function mountCanvas(element: HTMLElement, onIdle: () => void) {
               level: view.value.level,
               primary: !graph.value.primary(selected.value),
             }
-        draft(false)
+        draft([[placement.value, droppedPlacement]], false)
       })
     }
     window.addEventListener('pointerup', finish)

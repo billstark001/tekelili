@@ -1,6 +1,6 @@
 import { render } from 'preact'
 import { batch } from '@preact/signals'
-import { mountCanvas, map } from './canvas.js'
+import { mountCanvas, map, layoutSteps } from './canvas.js'
 import { live, modal, connectEditor } from './editor.js'
 import { libraryOpen, detailsOpen, narrow, pathStart, view, layoutBase } from './state.js'
 import { localizeDocument, t } from './i18n.js'
@@ -33,6 +33,7 @@ function App() {
 
 function keyboard(e: KeyboardEvent) {
   if (modal.value || settingsOpen.value || !live.displayed.value || e.isComposing) return
+  const target = e.target as HTMLElement
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault()
     libraryOpen.value = true
@@ -42,8 +43,15 @@ function keyboard(e: KeyboardEvent) {
       input.focus()
       input.select()
     })
-  } else if ((e.target as Element).matches('input,select,textarea')) return
-  else if (e.key === 'f') map.fit()
+  } else if (target.matches('input,select,textarea') || target.isContentEditable) return
+  else if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.defaultPrevented) {
+    const key = e.key.toLowerCase()
+    if (key !== 'z' && !(e.ctrlKey && !e.shiftKey && key === 'y')) return
+    const direction = key === 'y' || e.shiftKey ? 'redo' : 'undo'
+    if (!layoutSteps.value[direction]) return
+    e.preventDefault()
+    map.layoutStep(direction)
+  } else if (e.key === 'f') map.fit()
   else if (e.key === 'Escape') {
     if (pathStart.value || view.value.path) map.clearPath()
     else if (narrow()) libraryOpen.value = detailsOpen.value = false
