@@ -1,0 +1,369 @@
+{
+  "scores": {
+    "by_arm": {
+      "G0": {
+        "appropriate_unknown": 0,
+        "changed": 2,
+        "decision": 2,
+        "decision_denominator": 4,
+        "decision_unseen": 0,
+        "delivered_records": 40,
+        "duplicate_reads": 0,
+        "fn": 0,
+        "fp": 1,
+        "n": 4,
+        "output": 0,
+        "query_actions": {},
+        "sites": 3,
+        "tp": 10,
+        "unsupported": 0,
+        "visible": 4
+      },
+      "G1": {
+        "appropriate_unknown": 0,
+        "changed": 2,
+        "decision": 2,
+        "decision_denominator": 4,
+        "decision_unseen": 0,
+        "delivered_records": 16,
+        "duplicate_reads": 0,
+        "fn": 0,
+        "fp": 0,
+        "n": 4,
+        "output": 0,
+        "query_actions": {
+          "find": 8
+        },
+        "sites": 4,
+        "tp": 10,
+        "unsupported": 0,
+        "visible": 4
+      },
+      "G2": {
+        "appropriate_unknown": 1,
+        "changed": 2,
+        "decision": 2,
+        "decision_denominator": 4,
+        "decision_unseen": 1,
+        "delivered_records": 24,
+        "duplicate_reads": 11,
+        "fn": 0,
+        "fp": 0,
+        "n": 4,
+        "output": 0,
+        "query_actions": {
+          "find": 4,
+          "incoming": 4
+        },
+        "sites": 4,
+        "tp": 10,
+        "unsupported": 0,
+        "visible": 3
+      },
+      "G3": {
+        "appropriate_unknown": 0,
+        "changed": 2,
+        "decision": 2,
+        "decision_denominator": 4,
+        "decision_unseen": 0,
+        "delivered_records": 40,
+        "duplicate_reads": 0,
+        "fn": 0,
+        "fp": 1,
+        "n": 4,
+        "output": 0,
+        "query_actions": {},
+        "sites": 3,
+        "tp": 10,
+        "unsupported": 0,
+        "visible": 4
+      },
+      "M0": {
+        "appropriate_unknown": 3,
+        "changed": 2,
+        "decision": 0,
+        "decision_denominator": 0,
+        "decision_unseen": 4,
+        "delivered_records": 40,
+        "duplicate_reads": 0,
+        "fn": 0,
+        "fp": 7,
+        "n": 4,
+        "output": 0,
+        "query_actions": {},
+        "sites": 3,
+        "tp": 10,
+        "unsupported": 1,
+        "visible": 0
+      },
+      "T0": {
+        "appropriate_unknown": 0,
+        "changed": 2,
+        "decision": 2,
+        "decision_denominator": 4,
+        "decision_unseen": 0,
+        "delivered_records": 40,
+        "duplicate_reads": 0,
+        "fn": 0,
+        "fp": 8,
+        "n": 4,
+        "output": 0,
+        "query_actions": {},
+        "sites": 2,
+        "tp": 10,
+        "unsupported": 0,
+        "visible": 4
+      },
+      "T1": {
+        "appropriate_unknown": 0,
+        "changed": 2,
+        "decision": 2,
+        "decision_denominator": 4,
+        "decision_unseen": 0,
+        "delivered_records": 16,
+        "duplicate_reads": 0,
+        "fn": 0,
+        "fp": 0,
+        "n": 4,
+        "output": 0,
+        "query_actions": {
+          "find": 8
+        },
+        "sites": 4,
+        "tp": 10,
+        "unsupported": 0,
+        "visible": 4
+      },
+      "T2": {
+        "appropriate_unknown": 1,
+        "changed": 2,
+        "decision": 2,
+        "decision_denominator": 4,
+        "decision_unseen": 1,
+        "delivered_records": 24,
+        "duplicate_reads": 11,
+        "fn": 0,
+        "fp": 0,
+        "n": 4,
+        "output": 0,
+        "query_actions": {
+          "find": 4,
+          "incoming": 4
+        },
+        "sites": 4,
+        "tp": 10,
+        "unsupported": 0,
+        "visible": 3
+      },
+      "source": {
+        "appropriate_unknown": 2,
+        "changed": 2,
+        "decision": 0,
+        "decision_denominator": 0,
+        "decision_unseen": 2,
+        "delivered_records": 0,
+        "duplicate_reads": 0,
+        "fn": 0,
+        "fp": 1,
+        "n": 2,
+        "output": 1,
+        "query_actions": {},
+        "sites": 1,
+        "tp": 5,
+        "unsupported": 0,
+        "visible": 0
+      }
+    },
+    "by_task": {
+      "rect": {
+        "appropriate_unknown": 3,
+        "changed": 1,
+        "decision": 11,
+        "decision_denominator": 14,
+        "decision_unseen": 3,
+        "delivered_records": 104,
+        "duplicate_reads": 8,
+        "fn": 0,
+        "fp": 18,
+        "n": 17,
+        "output": 1,
+        "query_actions": {
+          "find": 12,
+          "incoming": 4
+        },
+        "sites": 11,
+        "tp": 34,
+        "unsupported": 0,
+        "visible": 14
+      },
+      "slot": {
+        "appropriate_unknown": 4,
+        "changed": 17,
+        "decision": 3,
+        "decision_denominator": 14,
+        "decision_unseen": 5,
+        "delivered_records": 136,
+        "duplicate_reads": 14,
+        "fn": 0,
+        "fp": 0,
+        "n": 17,
+        "output": 0,
+        "query_actions": {
+          "find": 12,
+          "incoming": 4
+        },
+        "sites": 17,
+        "tp": 51,
+        "unsupported": 1,
+        "visible": 12
+      }
+    },
+    "interaction": {
+      "changed": 0.0,
+      "decision": 0.0,
+      "output": 0.0,
+      "sites": 0.0,
+      "visible": 0.0
+    },
+    "overall": {
+      "appropriate_unknown": 7,
+      "changed": 18,
+      "decision": 14,
+      "decision_denominator": 28,
+      "decision_unseen": 8,
+      "delivered_records": 240,
+      "duplicate_reads": 22,
+      "fn": 0,
+      "fp": 18,
+      "n": 34,
+      "output": 1,
+      "query_actions": {
+        "find": 24,
+        "incoming": 8
+      },
+      "sites": 28,
+      "tp": 85,
+      "unsupported": 1,
+      "visible": 26
+    },
+    "paired": {
+      "G0-T0": {
+        "changed": {
+          "loss": 0,
+          "tie": 4,
+          "win": 0
+        },
+        "output": {
+          "loss": 0,
+          "tie": 4,
+          "win": 0
+        },
+        "sites": {
+          "loss": 0,
+          "tie": 3,
+          "win": 1
+        }
+      },
+      "G2-G1": {
+        "changed": {
+          "loss": 0,
+          "tie": 4,
+          "win": 0
+        },
+        "output": {
+          "loss": 0,
+          "tie": 4,
+          "win": 0
+        },
+        "sites": {
+          "loss": 0,
+          "tie": 4,
+          "win": 0
+        }
+      },
+      "G3-G0": {
+        "changed": {
+          "loss": 0,
+          "tie": 4,
+          "win": 0
+        },
+        "output": {
+          "loss": 0,
+          "tie": 4,
+          "win": 0
+        },
+        "sites": {
+          "loss": 0,
+          "tie": 4,
+          "win": 0
+        }
+      },
+      "T0-M0": {
+        "changed": {
+          "loss": 0,
+          "tie": 4,
+          "win": 0
+        },
+        "output": {
+          "loss": 0,
+          "tie": 4,
+          "win": 0
+        },
+        "sites": {
+          "loss": 1,
+          "tie": 3,
+          "win": 0
+        }
+      },
+      "T2-T1": {
+        "changed": {
+          "loss": 0,
+          "tie": 4,
+          "win": 0
+        },
+        "output": {
+          "loss": 0,
+          "tie": 4,
+          "win": 0
+        },
+        "sites": {
+          "loss": 0,
+          "tie": 4,
+          "win": 0
+        }
+      }
+    },
+    "search": {
+      "appropriate_unknown": 2,
+      "changed": 8,
+      "decision": 8,
+      "decision_denominator": 16,
+      "decision_unseen": 2,
+      "delivered_records": 80,
+      "duplicate_reads": 22,
+      "fn": 0,
+      "fp": 0,
+      "n": 16,
+      "output": 0,
+      "query_actions": {
+        "find": 24,
+        "incoming": 8
+      },
+      "sites": 16,
+      "tp": 40,
+      "unsupported": 0,
+      "visible": 14
+    }
+  },
+  "usage": {
+    "empty_answers": 0,
+    "inferences": 66,
+    "output_tokens": 3300,
+    "prompt_tokens": 44726,
+    "seconds": 467.73,
+    "sessions": 34,
+    "stop": {
+      "stop": 66
+    }
+  }
+}

@@ -1,10 +1,13 @@
 """Fixed-commit calibration cases. No checkout, writes to source repos or model-written code."""
+
+import itertools
 import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+from functools import cache
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LAB = ROOT / "target/controlled-lab"
@@ -19,12 +22,18 @@ VERSIONS = [
 ]
 LAYOUT = "src/utils/annotationLayout.ts"
 PATCHES = {
-    "slot": ("anchorToTransform(attachment.slotAnchor)", "anchorToTransform(attachment.boxAnchor)"),
+    "slot": (
+        "anchorToTransform(attachment.slotAnchor)",
+        "anchorToTransform(attachment.boxAnchor)",
+    ),
     "rect": ("width:  box.width * displayW", "width:  displayW * box.width"),
 }
 PX = "packages/pure-expr/src"
 CASES = {
-    "slot": ("getSlotStyle", "left px, top px, translate X percent, translate Y percent"),
+    "slot": (
+        "getSlotStyle",
+        "left px, top px, translate X percent, translate Y percent",
+    ),
     "rect": ("getBoxRectPx", "left px, top px, width px, height px"),
 }
 
@@ -37,14 +46,17 @@ def git(repo, *args):
     return run("git", "-C", ROOT.parent / repo, *args)
 
 
+@cache  # All reads use immutable, full Git commit IDs.
 def source(repo, ref, file):
-    return subprocess.check_output(["git", "-C", ROOT.parent / repo, "show", f"{ref}:{file}"]).decode()
+    return subprocess.check_output(
+        ["git", "-C", ROOT.parent / repo, "show", f"{ref}:{file}"]
+    ).decode()
 
 
 def block(repo, ref, file, lo, hi):
     lines = source(repo, ref, file).splitlines()
     assert 0 < lo <= hi <= len(lines)
-    return "\n".join(f"{i} {lines[i-1]}" for i in range(lo, hi+1))
+    return "\n".join(f"{i} {lines[i - 1]}" for i in range(lo, hi + 1))
 
 
 def evaluate(repo, ref, folder, script, change=None):
@@ -63,11 +75,20 @@ def evaluate(repo, ref, folder, script, change=None):
                 target.write_text(text)
         entry = root / "oracle.ts"
         entry.write_text(script)
-        bundler = os.environ.get("ESBUILD") or shutil.which("esbuild") or str(
-            ROOT.parent / PE / "node_modules/.bin/esbuild"
+        bundler = (
+            os.environ.get("ESBUILD")
+            or shutil.which("esbuild")
+            or str(ROOT.parent / PE / "node_modules/.bin/esbuild")
         )
-        run(bundler, entry, "--bundle", "--platform=node", "--outfile=probe.cjs",
-            "--log-level=error", cwd=work)
+        run(
+            bundler,
+            entry,
+            "--bundle",
+            "--platform=node",
+            "--outfile=probe.cjs",
+            "--log-level=error",
+            cwd=work,
+        )
         return json.loads(run("node", "probe.cjs", cwd=work))
 
 
@@ -107,19 +128,23 @@ console.log(JSON.stringify({observed,checks}))
 
 def oracles():
     git(RA, "merge-base", "--is-ancestor", BASE, HEAD)
-    for a, b in zip(VERSIONS, VERSIONS[1:]):
+    for a, b in itertools.pairwise(VERSIONS):
         assert git(PE, "rev-parse", b + "^") == a
     unchanged = evaluate(RA, HEAD, "src/utils", RA_TEST)
     tasks = {}
-    for key, (name, _) in CASES.items():
+    for key in CASES:
         pred = evaluate(RA, HEAD, "src/utils", RA_TEST, key)[key]
-        tasks[key] = dict(before=unchanged[key], after=pred, changed=pred != unchanged[key])
+        tasks[key] = {
+            "before": unchanged[key],
+            "after": pred,
+            "changed": pred != unchanged[key],
+        }
     # Hand-audited call sites, including the aliased import in AnnotationViewer.
     tasks["slot"]["callers"] = ["Canvas:251", "Viewer:111", "Dialog:260"]
     tasks["rect"]["callers"] = ["Canvas:235", "Viewer:95"]
     expected = [evaluate(PE, v, PX, PE_TEST) for v in VERSIONS]
     assert all(v["observed"] == v["checks"] for v in expected)
-    return {"review":tasks,"handoff":expected}
+    return {"review": tasks, "handoff": expected}
 
 
 if __name__ == "__main__":

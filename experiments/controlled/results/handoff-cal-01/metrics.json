@@ -1,0 +1,143 @@
+{
+  "scores": {
+    "edges": {
+      "reads": {
+        "edges": {
+          "all_correct": 0,
+          "correct": 21,
+          "missed": {
+            "C": 3,
+            "I": 3,
+            "S": 3,
+            "Z": 6
+          },
+          "n": 6,
+          "supported": 21,
+          "tests": 36
+        },
+        "text": {
+          "all_correct": 0,
+          "correct": 24,
+          "missed": {
+            "C": 3,
+            "I": 3,
+            "Z": 6
+          },
+          "n": 6,
+          "supported": 24,
+          "tests": 36
+        }
+      },
+      "same_snapshot": {
+        "both": 21,
+        "neither": 12,
+        "text_only": 3
+      },
+      "updates": {
+        "by_stage": {
+          "1": {
+            "damaged": 0,
+            "required": 6,
+            "verified": 3,
+            "wrong": 3
+          },
+          "2": {
+            "damaged": 3,
+            "required": 12,
+            "verified": 6,
+            "wrong": 9
+          }
+        },
+        "changed_but_already_matching": 0,
+        "damaged": 3,
+        "edited": 27,
+        "invalid_edits": 0,
+        "new_changes": 15,
+        "required": 18,
+        "resolved_late": 3,
+        "retained_errors": 3,
+        "unchanged_resubmitted": 12,
+        "unnecessary": 15,
+        "verified": 9,
+        "verified_new": 6,
+        "wrong": 12
+      }
+    },
+    "text": {
+      "reads": {
+        "edges": {
+          "all_correct": 0,
+          "correct": 20,
+          "missed": {
+            "C": 3,
+            "I": 3,
+            "S": 4,
+            "Z": 6
+          },
+          "n": 6,
+          "supported": 20,
+          "tests": 36
+        },
+        "text": {
+          "all_correct": 0,
+          "correct": 19,
+          "missed": {
+            "C": 3,
+            "I": 3,
+            "S": 5,
+            "Z": 6
+          },
+          "n": 6,
+          "supported": 19,
+          "tests": 36
+        }
+      },
+      "same_snapshot": {
+        "both": 18,
+        "edges_only": 2,
+        "neither": 15,
+        "text_only": 1
+      },
+      "updates": {
+        "by_stage": {
+          "1": {
+            "damaged": 2,
+            "required": 6,
+            "verified": 2,
+            "wrong": 6
+          },
+          "2": {
+            "damaged": 0,
+            "required": 13,
+            "verified": 0,
+            "wrong": 13
+          }
+        },
+        "changed_but_already_matching": 1,
+        "damaged": 2,
+        "edited": 36,
+        "invalid_edits": 0,
+        "new_changes": 15,
+        "required": 19,
+        "resolved_late": 0,
+        "retained_errors": 5,
+        "unchanged_resubmitted": 15,
+        "unnecessary": 17,
+        "verified": 2,
+        "verified_new": 2,
+        "wrong": 19
+      }
+    }
+  },
+  "usage": {
+    "empty_answers": 0,
+    "inferences": 36,
+    "output_tokens": 1729,
+    "prompt_tokens": 48210,
+    "seconds": 278.1,
+    "sessions": 36,
+    "stop": {
+      "stop": 36
+    }
+  }
+}

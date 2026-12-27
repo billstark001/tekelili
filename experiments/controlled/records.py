@@ -1,12 +1,12 @@
 """One historical inventory. Both forms use the same precomputed search and link indexes."""
 
 import hashlib
-from pathlib import Path
-import tempfile
-
-from fixtures import RA, BASE, HEAD, LAYOUT, PATCHES, CASES, block, run, source
-from engine import js
 import json
+import tempfile
+from pathlib import Path
+
+from engine import js
+from fixtures import BASE, CASES, HEAD, LAYOUT, PATCHES, RA, block, run, source
 
 COMPONENTS = {
     "Canvas": "AnnotationCanvas",
@@ -91,7 +91,7 @@ def packet(task, arm, budget):
 def indexes():
     # A disposable Tekelili graph protects the live project from experimental edits.
     nodes = sorted({x for row in EDGES.values() for x in row[:2]})
-    items = {n: dict(type="abstraction", name=n) for n in nodes}
+    items = {n: {"type": "abstraction", "name": n} for n in nodes}
     for key, (a, b, c, n) in EDGES.items():
         path = PATHS[c]
         line = source(RA, BASE, path).splitlines()[n - 1]
@@ -110,9 +110,12 @@ def indexes():
             ],
         }
     for k, (node, _, _) in POLICIES.items():
-        items[k] = dict(
-            type="annotation", target=node, content=row(k, "T"), origin="simulation"
-        )
+        items[k] = {
+            "type": "annotation",
+            "target": node,
+            "content": row(k, "T"),
+            "origin": "simulation",
+        }
     graph = {"current": {"revision": 1, "items": items}}
     linked = {}
     with tempfile.TemporaryDirectory() as work:

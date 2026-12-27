@@ -1,0 +1,454 @@
+{
+  "budgets": {
+    "tight": 6,
+    "wide": 14
+  },
+  "created_utc": "2026-12-27T22:18:05Z",
+  "edges": {
+    "R01": [
+      "Canvas",
+      "getSlotStyle",
+      "Canvas",
+      176
+    ],
+    "R02": [
+      "Canvas",
+      "getBoxRectPx",
+      "Canvas",
+      160
+    ],
+    "R03": [
+      "Dialog",
+      "getSlotStyle",
+      "Dialog",
+      248
+    ],
+    "R04": [
+      "Canvas",
+      "labelStyleToCSS",
+      "Canvas",
+      181
+    ],
+    "R05": [
+      "Viewer",
+      "getSlotStyle",
+      "Viewer",
+      99
+    ],
+    "R06": [
+      "Dialog",
+      "labelStyleToCSS",
+      "Dialog",
+      251
+    ],
+    "R07": [
+      "getSlotStyle",
+      "getAnchorPosPixel",
+      "layout",
+      64
+    ],
+    "R08": [
+      "Editor",
+      "hexToRgba",
+      "Editor",
+      145
+    ],
+    "R09": [
+      "getSlotStyle",
+      "anchorToTransform",
+      "layout",
+      67
+    ],
+    "R10": [
+      "Presets",
+      "hexToRgba",
+      "Presets",
+      104
+    ],
+    "R11": [
+      "Canvas",
+      "boxStyleToCSS",
+      "Canvas",
+      170
+    ]
+  },
+  "engine": {
+    "device": "Device(gpu, 0)",
+    "engine": {
+      "mlx": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "tokenizers": "0.23.3",
+      "transformers": "5.27.1"
+    },
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "model_files": {
+      "added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "chat_template.jinja": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "config.json": "574349e5a343236546fda55e4744a76e181f534182d7dc60ff1bad7e7a502849",
+      "generation_config.json": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "model.safetensors.index.json": "388d811b8b7c2608dd04cce1bcb04a8bf715d19b42790894e6d3427ff429a777",
+      "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "4397cc477eb6d79715ccd2000accd6b3531928f30029665832fa1b255f24d2b9",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "node": "v26.8.1",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "seed": 28431,
+    "sha256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "temp": 0.2
+  },
+  "groups": [
+    "T0",
+    "G0",
+    "M0",
+    "G3",
+    "T1",
+    "G1",
+    "T2",
+    "G2"
+  ],
+  "hidden_tests": {
+    "rect": {
+      "after": [
+        50,
+        25,
+        100,
+        50
+      ],
+      "before": [
+        50,
+        25,
+        100,
+        50
+      ],
+      "callers": [
+        "Canvas:235",
+        "Viewer:95"
+      ],
+      "changed": false
+    },
+    "slot": {
+      "after": [
+        154,
+        21,
+        -100,
+        0
+      ],
+      "before": [
+        154,
+        21,
+        0,
+        -100
+      ],
+      "callers": [
+        "Canvas:251",
+        "Viewer:111",
+        "Dialog:260"
+      ],
+      "changed": true
+    }
+  },
+  "implementation": {
+    "engine.py": "93797c46280da41036e28b0e454216d65d38f30952ddb2494410a39c7b83bda2",
+    "fixtures.py": "3bb4850489bdc29b00fdb4023b482fc9de0487ab1abde8142e59d237dada7298",
+    "records.py": "fdcaf6e6b56174ecce96cc9624b132a08cfa6b250979ee27568a26f0238c8b20",
+    "review.py": "4aa10b3ce47714cd4bff05cd1a9aed6c9fa8bdafe0182e3f0b8072fba0403478"
+  },
+  "index": {
+    "incoming:Canvas": [],
+    "incoming:Dialog": [],
+    "incoming:Editor": [],
+    "incoming:Presets": [],
+    "incoming:Viewer": [],
+    "incoming:anchorToTransform": [
+      "R09"
+    ],
+    "incoming:boxStyleToCSS": [
+      "R11"
+    ],
+    "incoming:getAnchorPosPixel": [
+      "R07"
+    ],
+    "incoming:getBoxRectPx": [
+      "R02",
+      "rect"
+    ],
+    "incoming:getSlotStyle": [
+      "R01",
+      "R03",
+      "R05",
+      "slot"
+    ],
+    "incoming:hexToRgba": [
+      "R08",
+      "R10"
+    ],
+    "incoming:labelStyleToCSS": [
+      "R04",
+      "R06",
+      "font"
+    ],
+    "outgoing:Canvas": [
+      "R01",
+      "R02",
+      "R04",
+      "R11"
+    ],
+    "outgoing:Dialog": [
+      "R03",
+      "R06"
+    ],
+    "outgoing:Editor": [
+      "R08"
+    ],
+    "outgoing:Presets": [
+      "R10"
+    ],
+    "outgoing:Viewer": [
+      "R05"
+    ],
+    "outgoing:anchorToTransform": [],
+    "outgoing:boxStyleToCSS": [],
+    "outgoing:getAnchorPosPixel": [],
+    "outgoing:getBoxRectPx": [
+      "rect"
+    ],
+    "outgoing:getSlotStyle": [
+      "R07",
+      "R09",
+      "slot"
+    ],
+    "outgoing:hexToRgba": [],
+    "outgoing:labelStyleToCSS": [
+      "font"
+    ]
+  },
+  "jobs": [
+    [
+      "slot",
+      "tight",
+      "G1"
+    ],
+    [
+      "rect",
+      "tight",
+      "T1"
+    ],
+    [
+      "slot",
+      "tight",
+      "M0"
+    ],
+    [
+      "rect",
+      "wide",
+      "G0"
+    ],
+    [
+      "rect",
+      "tight",
+      "G1"
+    ],
+    [
+      "rect",
+      "tight",
+      "G0"
+    ],
+    [
+      "rect",
+      "tight",
+      "G2"
+    ],
+    [
+      "slot",
+      "none",
+      "source"
+    ],
+    [
+      "slot",
+      "wide",
+      "T1"
+    ],
+    [
+      "rect",
+      "tight",
+      "T0"
+    ],
+    [
+      "slot",
+      "wide",
+      "T2"
+    ],
+    [
+      "slot",
+      "wide",
+      "G0"
+    ],
+    [
+      "rect",
+      "wide",
+      "M0"
+    ],
+    [
+      "rect",
+      "wide",
+      "G3"
+    ],
+    [
+      "slot",
+      "tight",
+      "G2"
+    ],
+    [
+      "slot",
+      "wide",
+      "G2"
+    ],
+    [
+      "rect",
+      "wide",
+      "T1"
+    ],
+    [
+      "rect",
+      "wide",
+      "G2"
+    ],
+    [
+      "rect",
+      "tight",
+      "M0"
+    ],
+    [
+      "slot",
+      "tight",
+      "G3"
+    ],
+    [
+      "slot",
+      "tight",
+      "T0"
+    ],
+    [
+      "rect",
+      "wide",
+      "G1"
+    ],
+    [
+      "rect",
+      "tight",
+      "G3"
+    ],
+    [
+      "slot",
+      "wide",
+      "T0"
+    ],
+    [
+      "slot",
+      "wide",
+      "G1"
+    ],
+    [
+      "rect",
+      "tight",
+      "T2"
+    ],
+    [
+      "slot",
+      "tight",
+      "T2"
+    ],
+    [
+      "rect",
+      "wide",
+      "T2"
+    ],
+    [
+      "rect",
+      "none",
+      "source"
+    ],
+    [
+      "slot",
+      "tight",
+      "T1"
+    ],
+    [
+      "rect",
+      "wide",
+      "T0"
+    ],
+    [
+      "slot",
+      "tight",
+      "G0"
+    ],
+    [
+      "slot",
+      "wide",
+      "M0"
+    ],
+    [
+      "slot",
+      "wide",
+      "G3"
+    ]
+  ],
+  "neutral": {
+    "rect": [
+      "getTagRectPx",
+      "editor",
+      "L53"
+    ],
+    "slot": [
+      "getFontStyle",
+      "editor",
+      "X82"
+    ]
+  },
+  "patches": {
+    "rect": [
+      "width:  box.width * displayW",
+      "width:  displayW * box.width"
+    ],
+    "slot": [
+      "anchorToTransform(attachment.slotAnchor)",
+      "anchorToTransform(attachment.boxAnchor)"
+    ]
+  },
+  "policies": {
+    "font": [
+      "labelStyleToCSS",
+      "editor",
+      "J16"
+    ],
+    "rect": [
+      "getBoxRectPx",
+      "layout",
+      "K27"
+    ],
+    "slot": [
+      "getSlotStyle",
+      "design",
+      "V41"
+    ]
+  },
+  "primary": "exact four-number output, grouped G3 vs interleaved G0",
+  "refs": [
+    "d81a1b4da230f5cbfde44d41013ce2a2eef18e2d",
+    "01d2d57fb5a0141d73f87e11f838a4ca895d41e2"
+  ],
+  "repo": "rect-annotator",
+  "revision": "605352a2e1cdd9504d194be740641e3361d88a23",
+  "secondary": "changed flag, exact caller sites, decision team and ticket, unknowns",
+  "source_hashes": {
+    "rect": "dfdbca418c550bfd9ffa336c38c8035c8e54cbb751ecf49b7b8f91c1a1c56c76",
+    "slot": "0a828d5ad8074cbd1013ca818e6717d00f298a55190ece1a2bbc12b9a78bc696"
+  },
+  "stage": "calibration",
+  "study": "review",
+  "tkll": "tkll 0.0.3"
+}
