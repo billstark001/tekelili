@@ -1,6 +1,6 @@
 {
   "current": {
-    "revision": 24,
+    "revision": 31,
     "items": {
       "abstraction": {
         "sources": [
@@ -284,6 +284,46 @@
         "to": "kernel",
         "description": "命令入口打开 Workspace。查询从同一份 Snapshot 读取，批次预览、提交、撤销和原文取样直接调用内核。serve 将工作区交给本地地图服务。"
       },
+      "cli-refresh-path": {
+        "sources": [
+          {
+            "path": "src/cli/mod.rs",
+            "start": 33,
+            "end": 54,
+            "sha256": "d62b027522518c1cb816d70abc6b6c159b7f67032b5198077f5a1c81f0694dc1",
+            "file_sha256": "027141a892252abfbc1a26d7568b8ae73277b2d82dfefc7573ef6ff6b86cd48e",
+            "context_sha256": "3f1740ed7a53024c510151c3a649b942cbb5aeccd494eabd4d433de5dd9b151b"
+          },
+          {
+            "path": "src/kernel/workspace.rs",
+            "start": 157,
+            "end": 170,
+            "sha256": "0f3722057a568a97292f626dc99157e9ab341e707d391f12a0a94b4550c481de",
+            "file_sha256": "fa94d06f2a74badb1f276c666a6e4f5bf0c3904ca496d036e07d8fd5d9d6066c",
+            "context_sha256": "e623b7599c94a3616252637dc95c10edc0ac782913ea913c73023217471e8df7"
+          },
+          {
+            "path": "map/test_server.py",
+            "start": 195,
+            "end": 204,
+            "sha256": "213bff60232300ecb427e076a8b168004f8770b0067650045871f71e2d29d0ec",
+            "file_sha256": "72c82f38851fe88ad2471be2b2770d2dd07243fc1f0a1d63f3066c62132481e0",
+            "context_sha256": "e50d1d59f6feed0f48c39528b1c951b737761eb61083dc7a33b993a5a36bd2b2"
+          },
+          {
+            "path": "map/tests/sync.ts",
+            "start": 77,
+            "end": 94,
+            "sha256": "401d401a06ee1b96315804c4441fffe84640696c9e7cdc5f4b5251300ee67f36",
+            "file_sha256": "ffa4bb9c8c13e50c8b93d9c60fde6b4c94bdabbb4b7c4a3131a750a5edfad6a0",
+            "context_sha256": "63ee5426e49ec5a4bfd9174fea040abc8fc31bc51f1a7cba173558193c990a43"
+          }
+        ],
+        "type": "annotation",
+        "target": "map-refresh",
+        "content": "从 CLI 写图到前端自动刷新\nr27 → r28 时，Codex 用 tkll apply 为 placement 添加了 placement-size 备注。用户在已打开的地图中看到了更新。CLI 直接写入服务正在读取的图文件，未调用服务的 /api/apply。\n\n沿有向关系追踪\ncli → write → publish → store → map-events → map-refresh → map-state → map\n\nSSE 通知页面有新修订，POST /api/state 取回内容。这次观察确认了前端能跟进外部写入，未记录哪一次文件检查最先发现变化。",
+        "origin": "自举图演示副本 · r28 写入回执与用户观察（f64084b）"
+      },
       "collect": {
         "type": "relation",
         "from": "edit",
@@ -354,6 +394,12 @@
         "target": "find",
         "content": "Markdown 约定以原文为准，备注保留摘要、原文位置、旧编号和解除条件。用 find --notes 搜旧编号，用 --target 查同一目标的并行约定。核对原文中的替代关系，区分要求签收与已有回执。",
         "origin": "项目要求 §3.4、§5.1"
+      },
+      "demo-b": {
+        "type": "annotation",
+        "target": "map-undo",
+        "content": "演示 B · r26 添加了这条独立备注。打开「最近一次修改」和「近期修改」可对照 r25、r26 和 r27 的差异。",
+        "origin": "协作演示 · 仅用于本地副本"
       },
       "digest": {
         "sources": [
@@ -523,6 +569,55 @@
         "type": "abstraction",
         "name": "edit 批次编辑",
         "description": "在 current 副本上顺序执行 operations。create 禁用已有或退役 ID，update 完整替换同类对象，delete 退役原有 ID。不能同批创建再删除同一 ID。"
+      },
+      "events-refresh": {
+        "sources": [
+          {
+            "path": "src/server/events.rs",
+            "start": 184,
+            "end": 206,
+            "sha256": "dabbadc8220ab094a59880fb976f2a52cb3a0bc3c57f7eaaf1d25ebcda53bac3",
+            "file_sha256": "6474915809f64348aa48d08b93bfed7279e5146f10d8c721ed2670aa0798f086",
+            "context_sha256": "ad6e1e8bb7dbf28a1cd311e1ef7d107cc247f71c15f298ad0e53812790a299b3"
+          },
+          {
+            "path": "map/api.ts",
+            "start": 99,
+            "end": 105,
+            "sha256": "86b80771b9d2eb17cea7c38075acc8e47343b53d70baa5c80459aec350fd1bf5",
+            "file_sha256": "a840fb91aee8bfb715958a6e5efbfe94a77b355a219951f3e4f2c515cf20c0f8",
+            "context_sha256": "f6807d96648c6ed1d2a26f451928b77eb7f67ac12890d309b23694d28560aff5"
+          },
+          {
+            "path": "map/api.ts",
+            "start": 117,
+            "end": 133,
+            "sha256": "33c62852add29257b58ede188cb9cd2200e2f3949e3f8198a7044d31903c60ba",
+            "file_sha256": "a840fb91aee8bfb715958a6e5efbfe94a77b355a219951f3e4f2c515cf20c0f8",
+            "context_sha256": "e57454464558c93d4ffb47ce6ffd87f5c7492968874d6be04d9c39861fd6765b"
+          },
+          {
+            "path": "map/main.tsx",
+            "start": 61,
+            "end": 75,
+            "sha256": "2f483c71be369533dda45a33bddb6c4aa7cb21e21b318cf74176ac33be4bcade",
+            "file_sha256": "959ce5472ea64d75ac5c38cd457ca8fe102079d4db265c6e79a47ceaa5a3ae6f",
+            "context_sha256": "d14759ef1b1782b33e9b51f26a986ae799eca84f32a700354059921435ba6256"
+          },
+          {
+            "path": "map/sync.ts",
+            "start": 62,
+            "end": 87,
+            "sha256": "2140d548329f2646f9270d1e5893e9e81e1b5abba4b893d8c540c85c330ae9f2",
+            "file_sha256": "4ff6a04de6be7b0e5e2c22083fb39ce334d4411d43edbe1131869de60aadbb9b",
+            "context_sha256": "9fe075ac5b88d9f6d656b674d069a94e30df98a3496af587db405e7a6ff6d3cd"
+          }
+        ],
+        "type": "relation",
+        "from": "map-events",
+        "predicate": "SSE 通知",
+        "to": "map-refresh",
+        "description": "浏览器通过 EventSource 订阅 GET /api/events。revision 事件只传实例、代次、修订和可用状态。LiveMap 记录最新通知并尝试刷新，备注正文随快照另取。"
       },
       "evidence": {
         "type": "relation",
@@ -1130,6 +1225,37 @@
         "content": "移动或增删位置形成布局草稿。一次手势可同时改变多个位置，本地保留 64 步撤销和重做。取消预览仍保留草稿。「撤销布局草稿」丢弃整份本地布局更改。「放弃并刷新」须明确确认。外部写入不会覆盖草稿。载入新快照后清空本地历史。",
         "origin": "M4 · 布局草稿，Chrome 副本实测"
       },
+      "map-events": {
+        "sources": [
+          {
+            "path": "src/server/events.rs",
+            "start": 81,
+            "end": 115,
+            "sha256": "548f6703d64a08a4f6a451281dc9e1d6f27443e35d6752758e6a49c63446d27e",
+            "file_sha256": "6474915809f64348aa48d08b93bfed7279e5146f10d8c721ed2670aa0798f086",
+            "context_sha256": "4f4342f6e1256a3de1894501921f083a4390a3cd3e4688b57aedf23ba0dc9d5d"
+          },
+          {
+            "path": "src/server/events.rs",
+            "start": 118,
+            "end": 134,
+            "sha256": "ecb7ef860c90ef01509f274d83c460166d48afb45a99f9062a5b5130b45aff18",
+            "file_sha256": "6474915809f64348aa48d08b93bfed7279e5146f10d8c721ed2670aa0798f086",
+            "context_sha256": "cc538761ecb3ccf979f0f954a43979213f5e4594e4ea8fdfdad6443cdeae08f7"
+          },
+          {
+            "path": "src/server/events.rs",
+            "start": 135,
+            "end": 168,
+            "sha256": "a830ce4e5537c0fb4a3aedc774193cbf2a296f6e18fa0bccf829d4b8af9dfab0",
+            "file_sha256": "6474915809f64348aa48d08b93bfed7279e5146f10d8c721ed2670aa0798f086",
+            "context_sha256": "1680ba5514139db1cf4c7e676a70088f026f4a8f81bcc0d2523ff7a437bf1e51"
+          }
+        ],
+        "type": "abstraction",
+        "name": "Graphs 图文件监测",
+        "description": "tkll serve 监听图文件的父目录。收到目标路径的事件或监听错误后，等待 40 毫秒再检查。即使没有通知，空闲 3 秒也会检查。服务处理快照请求时同样会核对文件标识。"
+      },
       "map-external": {
         "sources": [
           {
@@ -1251,7 +1377,7 @@
             "path": "map/README.md",
             "start": 54,
             "sha256": "6098f6a517b094069a8d24c484cd648f19b91519309863fc292d4631628550da",
-            "file_sha256": "e0000f6edf8315253523bbd6d872303b419412e8e3b68c811cee9ce31acd6d7d"
+            "file_sha256": "368d427b07e8d7fecf774018fb2ca42d53207bd93758935133604729b97a7b6c"
           },
           {
             "path": "map/layout.ts",
@@ -1671,7 +1797,7 @@
             "path": "map/README.md",
             "start": 52,
             "sha256": "ba5ca0589f9480e095f263208a0802113ca0abbdbed7af2d77aec64204742a29",
-            "file_sha256": "e0000f6edf8315253523bbd6d872303b419412e8e3b68c811cee9ce31acd6d7d",
+            "file_sha256": "368d427b07e8d7fecf774018fb2ca42d53207bd93758935133604729b97a7b6c",
             "context_sha256": "4d26115eed64eed231cf5bad2f795e1aac7628bfe06b65222ba3a4e2b6a6efe9"
           },
           {
@@ -1718,6 +1844,37 @@
         "target": "map-zoom",
         "content": "选中汇总或共享线段后，右栏跟随选中的原始关系。跨层缩放可以拆开或合并线条，只有新的选择才替换详情。按住鼠标时暂停滚轮缩放，避免按下的元素在松开前被替换。静态图例允许点击穿透。可点击「展示与行为分离」指向「概念地图」的约束汇总，放大后再点「地图提交」核对右栏。",
         "origin": "M4.12 · 缩放时保留选择"
+      },
+      "map-state": {
+        "sources": [
+          {
+            "path": "src/server/mod.rs",
+            "start": 103,
+            "end": 110,
+            "sha256": "6dfdf5e6685f80435f109c7861f67cb0e9d04dbcd704943dada1dfd8e035bd7c",
+            "file_sha256": "d70241e7d0592edf8e142890ba0a74b5aef49e5f4098ffe3a6c523188eb2c08e",
+            "context_sha256": "63c5a08f03a51e47a1bc7929c0d97ec8769f598f1bcfc45151649242e20883da"
+          },
+          {
+            "path": "src/server/api.rs",
+            "start": 94,
+            "end": 117,
+            "sha256": "1fa704751a2ec4c34206e79521b4babde866feb7b1a1a4447cc86df637bf9eeb",
+            "file_sha256": "b0fdf8cc50d3a8ee9e8cb9a08ad1b935b0e12ac4aac877ec78cc2b99c663c3b0",
+            "context_sha256": "52090864f420f65f60f644bd38606990e5505300b43d690ad8164b5218893320"
+          },
+          {
+            "path": "map/api.ts",
+            "start": 32,
+            "end": 40,
+            "sha256": "7ca526a0cf9c889622c3c13df7a9307e391f36d2f29d0106beb17094f7ac9fc3",
+            "file_sha256": "a840fb91aee8bfb715958a6e5efbfe94a77b355a219951f3e4f2c515cf20c0f8",
+            "context_sha256": "e10f1f576c8d301e2fca08191e81c4e9f2dd53f35bd7398fa2641813d9d1b1b8"
+          }
+        ],
+        "type": "abstraction",
+        "name": "StateBody 地图快照",
+        "description": "POST /api/state 从服务当前快照取得图对象、来源核对结果和最近一次修改，并带回实例、代次和修订。读取期间可能又有写入，所以页面收到的快照可能比触发请求的修订更新。"
       },
       "map-submit": {
         "sources": [
@@ -2262,6 +2419,86 @@
         "to": "abstraction",
         "description": "位置的 target 只能指向抽象。删除主位置后若仍有其他位置，须指定新的主位置。"
       },
+      "placement-size": {
+        "sources": [
+          {
+            "path": "artifacts/tekelili_spec.md",
+            "start": 123,
+            "end": 126,
+            "sha256": "d54e426ee5f70423b218a2cdd0f784235e36d76ddf26eb988ed11739c56fba37",
+            "file_sha256": "d38c4015e3c7aabc08108879d3df4d275f29107a25fc58a82fed36b756961bd9",
+            "context_sha256": "6a340e1a3bbecc85eef6039b226228b096a57eb6a29339066faf233bf1e8055d"
+          },
+          {
+            "path": "map/layout.ts",
+            "start": 420,
+            "end": 440,
+            "sha256": "ae2e98be2ec41e3b572f498181ac8fffd8252c521f51f6d6b92c6d27c6adf707",
+            "file_sha256": "12790d6e2a1eefb212e0bc0cc79d91d585b9ebf3a7e657e6538851d6b966a49e",
+            "context_sha256": "c18b07f0d8ee991fd9fc8ad81a1eb0b85691ea673bbdb294c0f089d05018c2ba"
+          },
+          {
+            "path": "map/layout.ts",
+            "start": 90,
+            "end": 95,
+            "sha256": "0279d5a5cf470713b891f21f6ebc8004bea572c2d6e5126884c4f11acde3bd25",
+            "file_sha256": "12790d6e2a1eefb212e0bc0cc79d91d585b9ebf3a7e657e6538851d6b966a49e",
+            "context_sha256": "b2581260e3ce4601055279e148d84a76e6df41a13af0b8a941c8a8c80bfe3c69"
+          },
+          {
+            "path": "map/layout.ts",
+            "start": 126,
+            "end": 134,
+            "sha256": "abcbd22ea067f4d4343565b42a385130d7f80c50d86f1bbc592cd828e62a85ca",
+            "file_sha256": "12790d6e2a1eefb212e0bc0cc79d91d585b9ebf3a7e657e6538851d6b966a49e",
+            "context_sha256": "bd0cb0c10ee03431b150d45613377590b84b6e2ab3acd7d10255a0f170074756"
+          },
+          {
+            "path": "map/layout.ts",
+            "start": 57,
+            "end": 69,
+            "sha256": "b01cee0367bd4c829d978304c7b67897af519f1a14b6282e3a772b274fceb4e4",
+            "file_sha256": "12790d6e2a1eefb212e0bc0cc79d91d585b9ebf3a7e657e6538851d6b966a49e",
+            "context_sha256": "8332b6fec2923c607a85de4db4a714857a6d417685a969a814123906e9350f3a"
+          },
+          {
+            "path": "map/layout.ts",
+            "start": 477,
+            "end": 483,
+            "sha256": "f3b753426dd0441e4eb03f9c8db72c72198868cbcae80844da78f2ec2e7bd406",
+            "file_sha256": "12790d6e2a1eefb212e0bc0cc79d91d585b9ebf3a7e657e6538851d6b966a49e",
+            "context_sha256": "151683b81acca48cdec5d3f3b6588fb977238f2ae0b52c02de9bcfe713aaf587"
+          },
+          {
+            "path": "map/renderer.ts",
+            "start": 288,
+            "end": 303,
+            "sha256": "929be91c26302af6480129662e4180afb7a680ebda0e18ed41b6deb5a886cab5",
+            "file_sha256": "5da9f0026c2f6cbd6354795e63ecd1765e6b002e0d65c2b8f747822f2a096a04",
+            "context_sha256": "319717160be76d0253c1ab56311de094ccfe2680be2f99458f930321de5e788b"
+          },
+          {
+            "path": "map/canvas.ts",
+            "start": 167,
+            "end": 183,
+            "sha256": "3ddce7582a690952861f88caf5b382409c640e8aff7c02a1fac1e8b8f87598a3",
+            "file_sha256": "c1c588348593eee47a2250f7ec15d798d58061a36bc3702d51d5b54216ef32e9",
+            "context_sha256": "58fc5681f1f70be29d3534644111d4eeb4e9e0febf2bf2b4e7ff7b3792cae36b"
+          },
+          {
+            "path": "map/map.css",
+            "start": 2,
+            "end": 3,
+            "sha256": "b33f7c88390213ae35b839530f40f48307deff4d1b9efdf3e320acb0c6875718",
+            "file_sha256": "8d634bab05f798c9a269bfffc37c21e2e4f1bb4fb39f68a284542586719d5052",
+            "context_sha256": "ae32a8c84f52b59c1cc2954e28bf433a2c923647b05919d77299a9ef06b5fb7a"
+          }
+        ],
+        "type": "annotation",
+        "target": "placement",
+        "content": "Placement 的显示尺寸\nsize = [w, h] 是当前层预留的宽高。换算到下一层后，预留矩形完整包住至少一个位置，就算有子位置。这个判断只看几何范围，与 tkll:contains 无关。\n\n• 普通卡片将 w 限在 198–238，高固定为 86。\n• 有子位置时，折叠卡片将 w 限在 198–240，h 限在 124–144。\n• 深入 d 层后，若显示为区域框，原始 w、h 各乘 4ᵈ。仍显示为普通卡片时只换算中心。\n• 局部视图的临时卡片固定为 198 × 86。\n\n标题长短不改变卡片尺寸。屏幕上的宽高（CSS 像素，含边框）等于上述宽高各乘相机缩放倍率 k。界面显示的百分比经过四舍五入。",
+        "origin": "布局实现 · project 与画布缩放（f64084b）"
+      },
       "policy-refresh": {
         "sources": [
           {
@@ -2622,13 +2859,27 @@
         ],
         "primary": true
       },
+      "pos-map-events": {
+        "type": "placement",
+        "target": "map-events",
+        "level": 1,
+        "center": [
+          -325.0,
+          -383.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
       "pos-map-refresh": {
         "type": "placement",
         "target": "map-refresh",
         "level": 1,
         "center": [
           -155.0,
-          -492.0
+          -564.0
         ],
         "size": [
           198.0,
@@ -2643,6 +2894,20 @@
         "center": [
           155.0,
           -682.0
+        ],
+        "size": [
+          198.0,
+          86.0
+        ],
+        "primary": true
+      },
+      "pos-map-state": {
+        "type": "placement",
+        "target": "map-state",
+        "level": 1,
+        "center": [
+          -11.0,
+          -382.0
         ],
         "size": [
           198.0,
@@ -2669,8 +2934,8 @@
         "target": "map-zoom",
         "level": 1,
         "center": [
-          -155.0,
-          -682.0
+          -242.0,
+          -738.0
         ],
         "size": [
           198.0,
@@ -2913,6 +3178,47 @@
         "name": "publish 原子发布",
         "description": "在同目录写临时文件并同步，复核输入后替换图。init 以 revision 0 创建空图，禁止覆盖已有路径。撤销也通过这里发布，但传入空复核清单。Windows 下若父目录出现共享冲突，或替换现有图时因读取占用而被拒绝，保持写锁并用原临时文件最多重试六次。每次等待后复核输入。初始化始终禁止覆盖同名文件。"
       },
+      "publish-store": {
+        "sources": [
+          {
+            "path": "src/kernel/store.rs",
+            "start": 392,
+            "end": 406,
+            "sha256": "5d4acd358a7a15d82a484801365f648f0398e4e39a49989093b21dff6a5eb4f6",
+            "file_sha256": "9b4204f41c996d14768b601d542bf77ffcf43e0619b320df7fb942263de82a2f",
+            "context_sha256": "48e2b69b361871d645e6bae10308a266878a146b029cb19751dba166d7a73b64"
+          },
+          {
+            "path": "src/kernel/store.rs",
+            "start": 196,
+            "end": 215,
+            "sha256": "7844dcb8f708cde0b5a08b05000480b4b7c8935f1738cfaafbd044a12b623dbc",
+            "file_sha256": "9b4204f41c996d14768b601d542bf77ffcf43e0619b320df7fb942263de82a2f",
+            "context_sha256": "81198a8a04d5984cc6f89a309bb394314a9ced86ec1f8bde051bec2bf7de8fba"
+          },
+          {
+            "path": "src/kernel/store.rs",
+            "start": 236,
+            "end": 245,
+            "sha256": "2ad4d10e52036dfad3b201dbed02fd81ca8dd97c07ca3ae409e2c1745ae43576",
+            "file_sha256": "9b4204f41c996d14768b601d542bf77ffcf43e0619b320df7fb942263de82a2f",
+            "context_sha256": "3a0ef087fa03f12ba7cc1221ba2c7ce4c14d05f3c3bfb163d2f1e477b89fe657"
+          },
+          {
+            "path": "src/kernel/store.rs",
+            "start": 257,
+            "end": 263,
+            "sha256": "9727c484a5243712f06869a4a72166c9a2cbffd3af4be903e43e1fc197b84e78",
+            "file_sha256": "9b4204f41c996d14768b601d542bf77ffcf43e0619b320df7fb942263de82a2f",
+            "context_sha256": "586116dbefbeb7e4e79a7c1480041be8274c76075e3e33e942555e89891fbe6c"
+          }
+        ],
+        "type": "relation",
+        "from": "publish",
+        "predicate": "原子替换",
+        "to": "store",
+        "description": "正式提交将新 Store 写入同目录临时文件，刷盘并复核输入，随后替换工作图文件。预览只返回拟议差异。"
+      },
       "race": {
         "sources": [
           {
@@ -2958,6 +3264,55 @@
         "predicate": "调用",
         "to": "check",
         "description": "正式提交重验清单。预览后显式输入变动，或候选仍在原位但文件中多出一份副本，都会拒绝替换原图。"
+      },
+      "refresh-state": {
+        "sources": [
+          {
+            "path": "map/sync.ts",
+            "start": 88,
+            "end": 104,
+            "sha256": "da541db0a7c349ce633662dd98bbee600fcddb0927e7bedf248a85befcd0ce08",
+            "file_sha256": "4ff6a04de6be7b0e5e2c22083fb39ce334d4411d43edbe1131869de60aadbb9b",
+            "context_sha256": "2695553a8c8c1df7ccc0273bfbb24d5dd0f5ba231edd137c2dd3bbcf04bc50de"
+          },
+          {
+            "path": "map/sync.ts",
+            "start": 117,
+            "end": 134,
+            "sha256": "41ff37788f4f4eff95735b3d239ea8da017de86c70db059d825f6531a59937dd",
+            "file_sha256": "4ff6a04de6be7b0e5e2c22083fb39ce334d4411d43edbe1131869de60aadbb9b",
+            "context_sha256": "08bed3cbad0b3ce1aae290a3ab6f4096f8a998e57687160e4f665a8160faef56"
+          },
+          {
+            "path": "map/api.ts",
+            "start": 66,
+            "end": 79,
+            "sha256": "ef964368a37bd53e4dfa7eb72fb8282d365bc38242d7978de3a5c314a8f0d650",
+            "file_sha256": "a840fb91aee8bfb715958a6e5efbfe94a77b355a219951f3e4f2c515cf20c0f8",
+            "context_sha256": "789b38961612681988cde0dd2e58ff1101abd62195c57f7bb070598b9ba3cbe2"
+          },
+          {
+            "path": "map/editor.ts",
+            "start": 55,
+            "end": 60,
+            "sha256": "50dcf7d69df93df12a132839d644f09db794db6b3b454c515a5cbfc798ee49be",
+            "file_sha256": "4c511ac2d9f3be22aa1651765d88d44455c2d14c120f03d7a2bfe4560c970681",
+            "context_sha256": "12292fafcd962f88a8b48c75cfa7e9312ffd5e130bc607cb0b5431addf4adbe6"
+          },
+          {
+            "path": "map/canvas.ts",
+            "start": 513,
+            "end": 519,
+            "sha256": "a8057585127fd441ca7c9c57b5515ee6de3052d56cdefb39d3af477a5c3a297d",
+            "file_sha256": "c1c588348593eee47a2250f7ec15d798d58061a36bc3702d51d5b54216ef32e9",
+            "context_sha256": "524c3221fcc5a5f1b79626d4c63d975d560af50e1a3369d52a960c4818c4a77d"
+          }
+        ],
+        "type": "relation",
+        "from": "map-refresh",
+        "predicate": "请求快照",
+        "to": "map-state",
+        "description": "同一实例和代次内，图可用、修订前进且页面空闲时，LiveMap.resume 触发 read('auto')，向 /api/state 发 POST 请求。拖动、布局草稿或编辑对话框会推迟刷新。若响应落后于已知修订，重读一次。"
       },
       "rehash": {
         "type": "relation",
@@ -3027,7 +3382,7 @@
             "start": 10,
             "end": 29,
             "sha256": "0c7227ba5064108242adbb71de8ee61bf03137e65c29731ac1f472bfa751e504",
-            "file_sha256": "a064a663ec880ece306f2601ad1f0d8bc83645cacce3e006daf387bd01b5a834"
+            "file_sha256": "1d2044dfa0e6005c4c56aa490f55b63a6b85d93e23c91b39773beb830facfd5b"
           }
         ],
         "type": "abstraction",
@@ -3418,6 +3773,87 @@
         "name": "Source 原文引用",
         "description": "相对路径和 sha256，省略范围即整文件。片段行列从 1 开始且含两端，列限单行。新片段另存整文件版本 file_sha256，可选 context_sha256 须有版本。旧片段仅有选区摘要也可读。三种摘要都须保留完整的 64 个十六进制字符。"
       },
+      "state-map": {
+        "sources": [
+          {
+            "path": "map/sync.ts",
+            "start": 118,
+            "end": 141,
+            "sha256": "2a76e4b1744dcf3bbe25bc5ac096be432ce45ed7e9c68337cc36f50b90d24a3f",
+            "file_sha256": "4ff6a04de6be7b0e5e2c22083fb39ce334d4411d43edbe1131869de60aadbb9b",
+            "context_sha256": "92ffcd685ce4eb4a8986772a817dc19d52fede9bd0e874439e9aeddda4d5bc96"
+          },
+          {
+            "path": "map/shell.tsx",
+            "start": 44,
+            "end": 77,
+            "sha256": "19958d025442eb31899a89e4682efab3ce59705ee943abfe616f036dbd52127c",
+            "file_sha256": "03fa0cc3c17423b859b37fa1203dc22a2b9a0cd74e693241d9deb12b041b35b3",
+            "context_sha256": "761402353a7fca9bacaab926581c516bc1d09369aa28491c89546623ff7c4d74"
+          },
+          {
+            "path": "map/editor.ts",
+            "start": 55,
+            "end": 60,
+            "sha256": "50dcf7d69df93df12a132839d644f09db794db6b3b454c515a5cbfc798ee49be",
+            "file_sha256": "4c511ac2d9f3be22aa1651765d88d44455c2d14c120f03d7a2bfe4560c970681",
+            "context_sha256": "12292fafcd962f88a8b48c75cfa7e9312ffd5e130bc607cb0b5431addf4adbe6"
+          },
+          {
+            "path": "map/canvas.ts",
+            "start": 341,
+            "end": 366,
+            "sha256": "685470cc9ea61fb0cdd7b2b3078f39dc5b0da8b0aa6c6ce2945a8f6aa85e6417",
+            "file_sha256": "c1c588348593eee47a2250f7ec15d798d58061a36bc3702d51d5b54216ef32e9",
+            "context_sha256": "f0850374f0497998b2e0d1d951f7c8fc7939029f1b9384878b39f18cc35e1f5c"
+          },
+          {
+            "path": "map/canvas.ts",
+            "start": 409,
+            "end": 417,
+            "sha256": "b0e2d00a04c9d500a24046c32f0f059184f628d95ca3ccb0a8a79b08ce87ed63",
+            "file_sha256": "c1c588348593eee47a2250f7ec15d798d58061a36bc3702d51d5b54216ef32e9",
+            "context_sha256": "ed697949d1d31548861c3bd24cc013ead16b18aae29c7e10975e2430205d8bcf"
+          },
+          {
+            "path": "map/canvas.ts",
+            "start": 138,
+            "end": 148,
+            "sha256": "b243a89eab963fc378258935c3a31a0ffe065111bebd89093fabbf80a24cec6c",
+            "file_sha256": "c1c588348593eee47a2250f7ec15d798d58061a36bc3702d51d5b54216ef32e9",
+            "context_sha256": "7df59e1507f2fdb983106ae306b074083a6c924fc99c017e9939722d6b2ef828"
+          },
+          {
+            "path": "map/canvas.ts",
+            "start": 552,
+            "end": 561,
+            "sha256": "12504f4eefebd782fd925c218f5c279b0a06a935e61ec7ef1c0a462c84337610",
+            "file_sha256": "c1c588348593eee47a2250f7ec15d798d58061a36bc3702d51d5b54216ef32e9",
+            "context_sha256": "223f0505f269867603cc768f4091cfce22d2fc12b36d81b255a3717f8baabba9"
+          },
+          {
+            "path": "map/search.ts",
+            "start": 13,
+            "end": 33,
+            "sha256": "a202747120328f8dedfbc62ee81202e4069df008893a27dd6c0cd299240dcb8d",
+            "file_sha256": "4600e503bcb65f0bc8bb02f2718f25fbf126e32dbf8a4365c851ce1cb2a26540",
+            "context_sha256": "4caf346fe47265cd106c4405186d98b7e6363f73abd0214a7c64370502f57e94"
+          },
+          {
+            "path": "map/inspector.tsx",
+            "start": 58,
+            "end": 96,
+            "sha256": "a14144b918af01cf666542493469bbbca90d12702825ba700680ca247cdbf010",
+            "file_sha256": "c6c65f6e528ef2f92dcf4a0926d241e43fe8ae3e1d02148de991978725958a7e",
+            "context_sha256": "4484bb8003f9ef61f7895013af2769adfcd4cf26c8059217cfcbf5e94c549c4e"
+          }
+        ],
+        "type": "relation",
+        "from": "map-state",
+        "predicate": "用于更新",
+        "to": "map",
+        "description": "LiveMap 接受有效快照后设置 displayed 并调用 display。页头更新修订号，画布重建索引。原视图仍有效时，reconcileView 和 render(false) 保留镜头并触发重绘。新备注可以在索引中搜索，也会出现在目标概念的详情中。"
+      },
       "status": {
         "sources": [
           {
@@ -3460,6 +3896,39 @@
         "type": "abstraction",
         "name": "Store 图文件",
         "description": "同一份 JSON 保存 current、可选 previous 和最近写入者 author。默认只保留上一个快照。选择保留多次编辑时，journal 与图一起发布，最多共 64 次，较早差异的紧凑 JSON 总量不超过 4 MiB。不保存历史源码。"
+      },
+      "store-events": {
+        "sources": [
+          {
+            "path": "src/server/events.rs",
+            "start": 42,
+            "end": 66,
+            "sha256": "8bd3cf575a9f8268e5b09a333ac97ef61ceac6556ef40ec3f6a65aa0458847b7",
+            "file_sha256": "6474915809f64348aa48d08b93bfed7279e5146f10d8c721ed2670aa0798f086",
+            "context_sha256": "eee120d8ce15093cad650ff321c4f06cd9c882e3ffc1df9cb91e42d40f836335"
+          },
+          {
+            "path": "src/server/events.rs",
+            "start": 135,
+            "end": 168,
+            "sha256": "a830ce4e5537c0fb4a3aedc774193cbf2a296f6e18fa0bccf829d4b8af9dfab0",
+            "file_sha256": "6474915809f64348aa48d08b93bfed7279e5146f10d8c721ed2670aa0798f086",
+            "context_sha256": "1680ba5514139db1cf4c7e676a70088f026f4a8f81bcc0d2523ff7a437bf1e51"
+          },
+          {
+            "path": "src/kernel/workspace.rs",
+            "start": 66,
+            "end": 72,
+            "sha256": "980a8ae5261bf1be958a37a4ed8c3a783304c52babf89a0da3c43db6f7b1e083",
+            "file_sha256": "fa94d06f2a74badb1f276c666a6e4f5bf0c3904ca496d036e07d8fd5d9d6066c",
+            "context_sha256": "f713e8c302c45a475d9053c97ef30a68adc87b249850d648ab0a916822b8d911"
+          }
+        ],
+        "type": "relation",
+        "from": "store",
+        "predicate": "变更触发复核",
+        "to": "map-events",
+        "description": "CLI 和运行中的服务共享同一图文件。Graphs::current 发现文件标识变化或缓存为空时重读快照。修订、代次或可用状态改变后，才更新订阅通知。"
       },
       "suggest": {
         "sources": [
@@ -3592,6 +4061,7 @@
       }
     },
     "retired": [
+      "demo-a",
       "map-cli",
       "pos-l0-cli",
       "pos-l0-history",

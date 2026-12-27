@@ -45,7 +45,7 @@ Start in **Full map**. Point at `图内核` (graph kernel) and zoom in, or selec
 3. Enter serialized writes and search for `dispatch`. Use **From 命令入口** to inspect an edge from outside the viewport. Locate the source, return and inspect `commit` from the frame to atomic publication. The two steps remain separate.
 4. Zoom around the shared segment between the command and kernel regions. Clicking the shared section lists every relation that uses it. A branch or a label selects that branch. Lines crossing the view with both endpoints outside usually fade until a search or a traced path highlights them.
 
-The **Relations** list counts each original relation ID once. It includes internal relations and those whose region remains unresolved. The [projection test](tests/projection.test.ts) checks that all 52 original relations in the sample remain accounted for at each level.
+The **Relations** list counts each original relation ID once. It includes internal relations and those whose region remains unresolved. The [projection test](tests/projection.test.ts) checks that all 57 original relations in the sample remain accounted for at each level.
 
 ## Investigate without changing the graph
 
@@ -54,6 +54,7 @@ The **Relations** list counts each original relation ID once. It includes intern
 **Switch between views.** Local shows the neighborhood of the selected concept. For a summary it starts at the source region. Only regions opened in that neighborhood appear. Switching modes while choosing a path endpoint cancels the pending choice. It never selects an endpoint for you.
 
 - Press **⌘/Ctrl+K** and type `原子发布`. At the outer level, the matching detail lies in the graph kernel. Follow the hit counts through serialized writes to the matching card. Clearing the search keeps the viewport and layout.
+- Search for `cli-refresh-path` to follow a CLI write from the graph file to the browser. The `map-events` card explains the revision notification. The `map-state` card shows how the page fetches the updated content. Search for `placement-size` to see how a card's dimensions change with zoom.
 - Select `展示与行为分离` (`display-policy`) above `概念地图` on the opening screen. The note explains how a translation once changed behavior. Select `约束 ×3` to inspect the constraints on refresh, submission and undo. To trace the rule from code, run `tkll --graph map/tekelili.json find --source map/sync.ts:50` in the checkout. Check other consumers separately, including the verification icons.
 - Search for `撤销` (undo). Follow the `启动` relation from the command entry to the map. Inspect how each calls the kernel. Open `前端撤销与恢复` for the browser's checks before undo and its refresh afterward. Search for `keepundo` to find the note and run `tkll history` against the same graph to verify the latest change.
 - Find `快照取样`, choose **Trace path**, then select `原子发布`. Read `digest ← check ← publish` to inspect the pre-publication checks. Paths use the shortest connection in either direction. Arrows retain each original direction. Verify execution order and conditions in code.
@@ -70,6 +71,8 @@ A concept can appear in multiple places. In the [sorting example](tests/cross.ts
 Adjacent levels use a factor of four. The world center is `center / 4 ** level`. The stored rectangle reserves room for finer detail. A card has its own display size. A fully enclosed rectangle on the next level is accessible from the containing region. A card without detail stays visible in the full map. The displayed percentage is relative to the current level. The wheel tries to enter at 240% and return below 44%. Choosing a level manually can skip intermediate levels.
 
 ## Edit and recover
+
+The repository sample contains only the current snapshot. The revisions mentioned in `demo-b` belong to the original demonstration workspace. Your copy starts recording history with your first edit.
 
 - Dashed cards are temporary query results. Drag one or choose **Place** to add it to a layout draft. Use **Placement** to change the level, size or primary placement, add another copy or remove one. All placements share the name and notes. Removing the last placement leaves the concept in the index.
 - **Save layout** previews the changes. Confirm to write them. Save or discard a layout draft before editing a concept or note. Use the [CLI](../README.md#query-and-maintain-the-graph) to create relations and capture or repair references.
