@@ -147,7 +147,15 @@ npx skills add billstark001/tekelili@v0.0.3 --skill tekelili -a codex
 npx --yes skills@1.11.0 add billstark001/tekelili@v0.0.3 --skill tekelili -a codex -g --yes --copy
 ```
 
-可以请 Agent 追查一项改动并核对依据。五个[独立用例](.agents/skills/tekelili/references/)覆盖字段迁移、约定替换、局部修复引用、会话状态和翻译引发的行为变化。从已安装的 Skill 目录运行，使用 POSIX shell（Windows 可用 Git Bash）和同版本的 `tkll`。[修复用例](.agents/skills/tekelili/references/repair.md)演示只修复一处已核实的引用，同时保留另一处待调查的引用。
+可以请 Agent 追查一项改动并核对依据。五个[独立用例](.agents/skills/tekelili/SKILL.md#optional-exercises)覆盖字段迁移、约定替换、局部修复引用、会话状态和翻译引发的行为变化。从已安装的 Skill 目录运行，使用 POSIX shell（Windows 可用 Git Bash）和同版本的 `tkll`。[修复用例](.agents/skills/tekelili/references/repair.md)演示只修复一处已核实的引用，同时保留另一处待调查的引用。
+
+### 开发版 Skill 的项目策略
+
+入口按任务指向调查、评审、维护和协作四份指南。即使全局安装了 Skill，普通任务遇到没有图也没有使用约定的项目仍会跳过。已有图时按需查阅。希望 Agent 在实现功能时同步维护图，可以在项目的 `AGENTS.md` 中声明路径和范围。例如，一个服务项目可以采用下面的约定。
+
+> 使用项目根目录的 `.tekelili/graph.json`。修改请求处理逻辑前查阅 API 决定。实现接口变更时更新受影响的关系和引用。评审保持只读。实现与已批准要求冲突时报告偏离。
+
+本仓库的 [AGENTS.md](AGENTS.md) 指定维护 `map/tekelili.json` 自举图。解压后的发行示例使用默认路径。[Agent 检查用例](experiments/skill/README.md)在临时项目中验证选图和写回范围。
 
 ## 查询与维护
 

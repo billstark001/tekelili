@@ -145,7 +145,15 @@ npx skills add billstark001/tekelili@v0.0.3 --skill tekelili -a codex
 npx --yes skills@1.11.0 add billstark001/tekelili@v0.0.3 --skill tekelili -a codex -g --yes --copy
 ```
 
-Ask an agent to trace a proposed change and verify its evidence. Five [standalone exercises](.agents/skills/tekelili/references/) cover a column migration, a superseded decision, partial anchor repair, job state and a translation defect. Each runs from the installed skill directory with a POSIX shell (Git Bash on Windows) and the matching `tkll`. The [repair walkthrough](.agents/skills/tekelili/references/repair.md) shows how to preserve a conflicting reference.
+Ask an agent to trace a proposed change and verify its evidence. Five [standalone exercises](.agents/skills/tekelili/SKILL.md#optional-exercises) cover a column migration, a superseded decision, partial anchor repair, job state and a translation defect. Each runs from the installed skill directory with a POSIX shell (Git Bash on Windows) and the matching `tkll`. The [repair walkthrough](.agents/skills/tekelili/references/repair.md) shows how to preserve a conflicting reference.
+
+### Project policy in the development skill
+
+The entry point links to separate guides for investigation, review, maintenance and collaboration. Even when installed globally, the skill skips ordinary tasks in projects without a graph or instructions to use one. The agent can consult an existing graph when relevant. To make updates part of implementation, name the graph and the scope of allowed changes in the project's `AGENTS.md`. For instance, a service could adopt this policy.
+
+> Use `.tekelili/graph.json` from the project root. Check the API decisions before editing handlers. When implementing a contract change, update the affected relationships and references. Keep reviews read-only. Report any conflict with an approved requirement.
+
+This checkout's [AGENTS.md](AGENTS.md) selects `map/tekelili.json` for bootstrap maintenance. The extracted example uses the default path. The [agent checks](experiments/skill/README.md) cover selection and write scope in disposable projects.
 
 ## Query and maintain the graph
 
