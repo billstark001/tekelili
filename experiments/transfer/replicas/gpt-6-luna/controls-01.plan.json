@@ -1,0 +1,10 @@
+{
+  "base_protocol": "e472b01c3036bbe5d05a297c8e731f3e6f802eaf5549f383693c8f4aedecb8fd",
+  "endpoint": "Same joint and secondary metrics, per model. No pooling across versions or repeated inputs.",
+  "evolving_inputs": "Each writer inherits only that model's own snapshots. Deduplicate identical read inputs within model and release.",
+  "fixed_defect": "ownership-01 replays the Astra jobs-2-G omission, regardless of this model's output.",
+  "fixed_inputs": "Direct, edit1, source, gold, last and ownership use identical task inputs to Astra.",
+  "model": "gpt-6-luna",
+  "panel": "controls-01",
+  "runner": "b04aa001f18916254dc196c19a268c3742c909ce1dad206cbc4c748a2cc5b29e"
+}

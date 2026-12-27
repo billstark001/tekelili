@@ -1,0 +1,278 @@
+{
+  "scores": {
+    "bridge": {
+      "correct": 10,
+      "n": 12,
+      "versions": {
+        "b1": {
+          "answered_yes": 4,
+          "correct": 5,
+          "gold_yes": 3,
+          "missed": [
+            "q4"
+          ],
+          "n": 6
+        },
+        "b2": {
+          "answered_yes": 2,
+          "correct": 5,
+          "gold_yes": 3,
+          "missed": [
+            "q4"
+          ],
+          "n": 6
+        }
+      }
+    },
+    "paths": {
+      "answers": {
+        "both": 0,
+        "graph": 0,
+        "graph_only": 0,
+        "n": 16,
+        "neither": 11,
+        "text": 5,
+        "text_only": 5
+      },
+      "cases": {
+        "h1": {
+          "both": 0,
+          "graph": 0,
+          "graph_only": 0,
+          "n": 4,
+          "neither": 1,
+          "text": 3,
+          "text_only": 3
+        },
+        "h2": {
+          "both": 0,
+          "graph": 0,
+          "graph_only": 0,
+          "n": 4,
+          "neither": 2,
+          "text": 2,
+          "text_only": 2
+        },
+        "h3": {
+          "both": 0,
+          "graph": 0,
+          "graph_only": 0,
+          "n": 4,
+          "neither": 4,
+          "text": 0,
+          "text_only": 0
+        },
+        "h4": {
+          "both": 0,
+          "graph": 0,
+          "graph_only": 0,
+          "n": 4,
+          "neither": 4,
+          "text": 0,
+          "text_only": 0
+        }
+      },
+      "errors": {
+        "h1": {
+          "q1": "text_only",
+          "q2": "text_only",
+          "q3": "neither",
+          "q4": "text_only"
+        },
+        "h2": {
+          "q1": "neither",
+          "q2": "neither",
+          "q3": "text_only",
+          "q4": "text_only"
+        },
+        "h3": {
+          "q1": "neither",
+          "q2": "neither",
+          "q3": "neither",
+          "q4": "neither"
+        },
+        "h4": {
+          "q1": "neither",
+          "q2": "neither",
+          "q3": "neither",
+          "q4": "neither"
+        }
+      },
+      "questions": {
+        "live_after": {
+          "both": 0,
+          "graph": 0,
+          "graph_only": 0,
+          "n": 4,
+          "neither": 3,
+          "text": 1,
+          "text_only": 1
+        },
+        "lost_live": {
+          "both": 0,
+          "graph": 0,
+          "graph_only": 0,
+          "n": 4,
+          "neither": 3,
+          "text": 1,
+          "text_only": 1
+        },
+        "minimum_four_hops": {
+          "both": 0,
+          "graph": 0,
+          "graph_only": 0,
+          "n": 4,
+          "neither": 2,
+          "text": 2,
+          "text_only": 2
+        },
+        "replay_after": {
+          "both": 0,
+          "graph": 0,
+          "graph_only": 0,
+          "n": 4,
+          "neither": 3,
+          "text": 1,
+          "text_only": 1
+        }
+      },
+      "tasks": {
+        "both": 0,
+        "graph": 0,
+        "graph_only": 0,
+        "n": 4,
+        "neither": 4,
+        "text": 0,
+        "text_only": 0
+      }
+    },
+    "policy": {
+      "answers": {
+        "both": 1,
+        "graph": 4,
+        "graph_only": 3,
+        "n": 32,
+        "neither": 26,
+        "text": 3,
+        "text_only": 2
+      },
+      "cases": {
+        "p1": {
+          "both": 0,
+          "graph": 0,
+          "graph_only": 0,
+          "n": 8,
+          "neither": 8,
+          "text": 0,
+          "text_only": 0
+        },
+        "p2": {
+          "both": 0,
+          "graph": 0,
+          "graph_only": 0,
+          "n": 8,
+          "neither": 8,
+          "text": 0,
+          "text_only": 0
+        },
+        "p3": {
+          "both": 0,
+          "graph": 3,
+          "graph_only": 3,
+          "n": 8,
+          "neither": 5,
+          "text": 0,
+          "text_only": 0
+        },
+        "p4": {
+          "both": 1,
+          "graph": 1,
+          "graph_only": 0,
+          "n": 8,
+          "neither": 5,
+          "text": 3,
+          "text_only": 2
+        }
+      },
+      "counterfactual": {
+        "changed": {
+          "both": 0,
+          "graph": 0,
+          "graph_only": 0,
+          "n": 8,
+          "neither": 8,
+          "text": 0,
+          "text_only": 0
+        },
+        "stable": {
+          "both": 0,
+          "graph": 1,
+          "graph_only": 1,
+          "n": 8,
+          "neither": 7,
+          "text": 0,
+          "text_only": 0
+        }
+      },
+      "errors": {
+        "p1": {
+          "q1": "neither",
+          "q2": "neither",
+          "q3": "neither",
+          "q4": "neither",
+          "q5": "neither",
+          "q6": "neither",
+          "q7": "neither",
+          "q8": "neither"
+        },
+        "p2": {
+          "q1": "neither",
+          "q2": "neither",
+          "q3": "neither",
+          "q4": "neither",
+          "q5": "neither",
+          "q6": "neither",
+          "q7": "neither",
+          "q8": "neither"
+        },
+        "p3": {
+          "q1": "neither",
+          "q2": "neither",
+          "q3": "neither",
+          "q4": "graph_only",
+          "q5": "neither",
+          "q6": "neither",
+          "q7": "graph_only",
+          "q8": "graph_only"
+        },
+        "p4": {
+          "q1": "neither",
+          "q2": "neither",
+          "q3": "neither",
+          "q5": "text_only",
+          "q6": "neither",
+          "q7": "neither",
+          "q8": "text_only"
+        }
+      },
+      "tasks": {
+        "both": 0,
+        "graph": 0,
+        "graph_only": 0,
+        "n": 4,
+        "neither": 4,
+        "text": 0,
+        "text_only": 0
+      }
+    }
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 250368,
+    "input_tokens": 355507,
+    "output_tokens": 2625,
+    "parse_failures": 0,
+    "reasoning_output_tokens": 1614,
+    "sessions": 18
+  }
+}

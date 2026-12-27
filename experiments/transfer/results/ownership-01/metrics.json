@@ -1,0 +1,52 @@
+{
+  "scores": {
+    "corrected-E": {
+      "correct": 16,
+      "faithful": 16,
+      "missed": []
+    },
+    "corrected-G": {
+      "correct": 16,
+      "faithful": 16,
+      "missed": []
+    },
+    "corrected-T": {
+      "correct": 16,
+      "faithful": 16,
+      "missed": []
+    },
+    "saved-E": {
+      "correct": 14,
+      "faithful": 16,
+      "missed": [
+        "q2",
+        "q4"
+      ]
+    },
+    "saved-G": {
+      "correct": 14,
+      "faithful": 16,
+      "missed": [
+        "q2",
+        "q4"
+      ]
+    },
+    "saved-T": {
+      "correct": 14,
+      "faithful": 16,
+      "missed": [
+        "q2",
+        "q4"
+      ]
+    }
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 72192,
+    "input_tokens": 119318,
+    "output_tokens": 702,
+    "parse_failures": 0,
+    "reasoning_output_tokens": 0,
+    "sessions": 6
+  }
+}

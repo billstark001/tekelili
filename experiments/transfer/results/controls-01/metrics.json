@@ -1,0 +1,209 @@
+{
+  "scores": {
+    "bridge": {
+      "correct": 12,
+      "n": 12,
+      "versions": {
+        "b1": {
+          "answered_yes": 3,
+          "correct": 6,
+          "gold_yes": 3,
+          "missed": [],
+          "n": 6
+        },
+        "b2": {
+          "answered_yes": 3,
+          "correct": 6,
+          "gold_yes": 3,
+          "missed": [],
+          "n": 6
+        }
+      }
+    },
+    "paths": {
+      "answers": {
+        "both": 16,
+        "graph": 16,
+        "graph_only": 0,
+        "n": 16,
+        "neither": 0,
+        "text": 16,
+        "text_only": 0
+      },
+      "cases": {
+        "h1": {
+          "both": 4,
+          "graph": 4,
+          "graph_only": 0,
+          "n": 4,
+          "neither": 0,
+          "text": 4,
+          "text_only": 0
+        },
+        "h2": {
+          "both": 4,
+          "graph": 4,
+          "graph_only": 0,
+          "n": 4,
+          "neither": 0,
+          "text": 4,
+          "text_only": 0
+        },
+        "h3": {
+          "both": 4,
+          "graph": 4,
+          "graph_only": 0,
+          "n": 4,
+          "neither": 0,
+          "text": 4,
+          "text_only": 0
+        },
+        "h4": {
+          "both": 4,
+          "graph": 4,
+          "graph_only": 0,
+          "n": 4,
+          "neither": 0,
+          "text": 4,
+          "text_only": 0
+        }
+      },
+      "errors": {},
+      "questions": {
+        "live_after": {
+          "both": 4,
+          "graph": 4,
+          "graph_only": 0,
+          "n": 4,
+          "neither": 0,
+          "text": 4,
+          "text_only": 0
+        },
+        "lost_live": {
+          "both": 4,
+          "graph": 4,
+          "graph_only": 0,
+          "n": 4,
+          "neither": 0,
+          "text": 4,
+          "text_only": 0
+        },
+        "minimum_four_hops": {
+          "both": 4,
+          "graph": 4,
+          "graph_only": 0,
+          "n": 4,
+          "neither": 0,
+          "text": 4,
+          "text_only": 0
+        },
+        "replay_after": {
+          "both": 4,
+          "graph": 4,
+          "graph_only": 0,
+          "n": 4,
+          "neither": 0,
+          "text": 4,
+          "text_only": 0
+        }
+      },
+      "tasks": {
+        "both": 4,
+        "graph": 4,
+        "graph_only": 0,
+        "n": 4,
+        "neither": 0,
+        "text": 4,
+        "text_only": 0
+      }
+    },
+    "policy": {
+      "answers": {
+        "both": 32,
+        "graph": 32,
+        "graph_only": 0,
+        "n": 32,
+        "neither": 0,
+        "text": 32,
+        "text_only": 0
+      },
+      "cases": {
+        "p1": {
+          "both": 8,
+          "graph": 8,
+          "graph_only": 0,
+          "n": 8,
+          "neither": 0,
+          "text": 8,
+          "text_only": 0
+        },
+        "p2": {
+          "both": 8,
+          "graph": 8,
+          "graph_only": 0,
+          "n": 8,
+          "neither": 0,
+          "text": 8,
+          "text_only": 0
+        },
+        "p3": {
+          "both": 8,
+          "graph": 8,
+          "graph_only": 0,
+          "n": 8,
+          "neither": 0,
+          "text": 8,
+          "text_only": 0
+        },
+        "p4": {
+          "both": 8,
+          "graph": 8,
+          "graph_only": 0,
+          "n": 8,
+          "neither": 0,
+          "text": 8,
+          "text_only": 0
+        }
+      },
+      "counterfactual": {
+        "changed": {
+          "both": 8,
+          "graph": 8,
+          "graph_only": 0,
+          "n": 8,
+          "neither": 0,
+          "text": 8,
+          "text_only": 0
+        },
+        "stable": {
+          "both": 8,
+          "graph": 8,
+          "graph_only": 0,
+          "n": 8,
+          "neither": 0,
+          "text": 8,
+          "text_only": 0
+        }
+      },
+      "errors": {},
+      "tasks": {
+        "both": 4,
+        "graph": 4,
+        "graph_only": 0,
+        "n": 4,
+        "neither": 0,
+        "text": 4,
+        "text_only": 0
+      }
+    }
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 216576,
+    "input_tokens": 358583,
+    "output_tokens": 1471,
+    "parse_failures": 0,
+    "reasoning_output_tokens": 417,
+    "sessions": 18
+  }
+}

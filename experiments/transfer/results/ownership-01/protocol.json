@@ -1,0 +1,21 @@
+{
+  "cli": "codex-cli 0.167.0",
+  "comparison": "Cross all three views and sixteen status/rule queries. Vary only R17 clause. Score exact output sets vs current code and vs displayed facts.",
+  "effort": "medium",
+  "files": {
+    "ownership.py": "895d19f535556d89c5ba2b647dc68813fbddcf26270b084d8433be77f8ad0e9e",
+    "session.py": "68e96be412adb81b9dbf14355aeed0f5d59f13cf2f94aa4f5b778d04348d7dc2",
+    "systems.py": "a868c6f7fc783fb9b39b46c1458c79a567d60b01992b3ad649f81b510c3fdd39"
+  },
+  "max_parallel": 3,
+  "model": "gpt-6.3-astra",
+  "order_seed": 282461,
+  "origin": "history-01 jobs-2-G",
+  "packets": "393addb55ff3ada4e288f92f1fde487ebfea6556242d510859de667adfe973ef",
+  "revision": "f607df0e19e4bc1f61280c3cb4a83ceb1535972f",
+  "selection": "After observing the sole stale clause. No model has seen these tasks.",
+  "stage": "exploratory",
+  "started_utc": "2026-12-27T22:50:04Z",
+  "timeout": 240,
+  "tokens_o200k_base": 627
+}

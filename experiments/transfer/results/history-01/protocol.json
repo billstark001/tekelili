@@ -1,0 +1,64 @@
+{
+  "baselines": "last=prior release truth; gold=current release truth; source=implementation with IDs. Reader does not see producer code except source. For identical reader prompts share one response. No correction by grader.",
+  "blocks": {
+    "events-1": {
+      "gold": "56725ff8035a1908984a68794e73bdcd7441dbb876cc868a0d901bb6f9131528",
+      "probes": "26d72a277cc273dd0e94dcd50d9f989a6c8ff9860d65717da2a5e2e23f6e7d7d",
+      "seed": "1aeded5f0bcf5c46dd1d7faeb87c8da2b44865122f857fadfa296726deca1874",
+      "tokens": {
+        "code": 788,
+        "read": 787,
+        "write": 813
+      }
+    },
+    "events-2": {
+      "gold": "e180179a365b48eb647714ed07a1bb6be1661de10e7738b7097d80dd42a0d0d2",
+      "probes": "45682da5c133df56f70ed11b92950c19a37bbc1402b43d214e5d733bbcad0a95",
+      "seed": "56725ff8035a1908984a68794e73bdcd7441dbb876cc868a0d901bb6f9131528",
+      "tokens": {
+        "code": 789,
+        "read": 787,
+        "write": 814
+      }
+    },
+    "jobs-1": {
+      "gold": "482be0772852ec81cab5c2ffe7170267eba2050b4487d001c7db41025276bddf",
+      "probes": "a57de724d2ff8641c113a94fb79082b85fb32bd73c1b236e9597facfc1617ca1",
+      "seed": "b1640aa03e2b1bba1d1a22cb871edfb31f0b7c89004a67c95a95e4ff0d1efe5f",
+      "tokens": {
+        "code": 781,
+        "read": 801,
+        "write": 806
+      }
+    },
+    "jobs-2": {
+      "gold": "07d0eadc32aadd629d4c015e221a5cedef319ec6b9991b1819c88d1692b0f7ec",
+      "probes": "495e6a008672e497756a639e9e20460919960af24c653c330958ba430fd8e26e",
+      "seed": "482be0772852ec81cab5c2ffe7170267eba2050b4487d001c7db41025276bddf",
+      "tokens": {
+        "code": 782,
+        "read": 801,
+        "write": 807
+      }
+    }
+  },
+  "cli": "codex-cli 0.167.0",
+  "design": "T interleaved sentences, E interleaved edges, G edges grouped by target. Identical facts and IDs. T vs G combined, E vs T notation, G vs E grouping.",
+  "effort": "medium",
+  "files": {
+    "session.py": "68e96be412adb81b9dbf14355aeed0f5d59f13cf2f94aa4f5b778d04348d7dc2",
+    "systems.py": "a868c6f7fc783fb9b39b46c1458c79a567d60b01992b3ad649f81b510c3fdd39",
+    "transfer.py": "8ff791ac50b26a9bf3bfb5f45a475ddb929050d3ef09ff0aca90543a536030b4"
+  },
+  "limits": "No answer retries. Up to 12 updates + 64 distinct independent readers. Interpret paired blocks descriptively, no significance claims.",
+  "maintenance": "Verified new corrections per 16 real flips/block, correct flag and current route required, actual submitted edit mandatory. Also report flag-only, full state, route-only changes, damage, pre-existing errors and repeated submissions.",
+  "max_parallel": 3,
+  "model": "gpt-6.3-astra",
+  "order_seed": 282461,
+  "revision": "cdc773e3c9ca814b426ef708080b137ae742dfde",
+  "secondary": "24 probes per block, 8 unchanged controls including 4 two-flip cases. Also compute labels alone, faithful application of actual records, position of wrong answers and unchanged damage. Counterfactual gold vs last by view.",
+  "stage": "transfer",
+  "started_utc": "2026-12-27T22:47:22Z",
+  "timeout": 240,
+  "transfer": "Primary joint outcome per writer: across 16 single-flip probes/block, verified new correction AND correct new consumer result with both ordered IDs. Average over three read views. Report each cell and block. Reader effects conditional on one exact frozen packet."
+}

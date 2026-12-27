@@ -1,0 +1,62 @@
+{
+  "cli": "codex-cli 0.167.0",
+  "denominators": "Each arm: 4x8 policy, 4x4 cache impact. Bridge: 2x6 JS. No model retries for answer errors.",
+  "effort": "medium",
+  "files": {
+    "bridge.py": "da75d097a12e710f97ed57116d3421b9838594737499b5b65bab87c7f230614c",
+    "controls.py": "d279fb85a55fcc8c6a2c44fb63ac41d18840990f1d464aacaab5efc245805be3",
+    "paths.py": "750c0135f184dff963c2eacf756e09d00ec49bc03dd3fd810bfe4d999bc4ae9d",
+    "policy.py": "034ecfe0cd881664c1c2df1f2fb49b50233e47114b848b15c1d1164f4f425c6d",
+    "session.py": "68e96be412adb81b9dbf14355aeed0f5d59f13cf2f94aa4f5b778d04348d7dc2"
+  },
+  "max_parallel": 3,
+  "model": "gpt-6-sol",
+  "oracle": "ae0cbabd59c70e6d30bc02ecd8d0c491c251f4f68733e75c81336e9b92fe66ab",
+  "order_seed": 282461,
+  "primary": "Strict equality for each required string. Compare paired correctness per case.",
+  "revision": "872e704446e749a9def350ddf64fc96a173913a2",
+  "secondary": "Policy swaps: both versions correct separately for changed and fixed queries. For paths also report exact whole cases and per-question recall. Bridge sanity only.",
+  "stage": "controls",
+  "started_utc": "2026-12-27T22:57:38Z",
+  "timeout": 240,
+  "tokens_o200k_base": {
+    "b1": {
+      "text": 426
+    },
+    "b2": {
+      "text": 437
+    },
+    "h1": {
+      "graph": 747,
+      "text": 747
+    },
+    "h2": {
+      "graph": 750,
+      "text": 750
+    },
+    "h3": {
+      "graph": 749,
+      "text": 749
+    },
+    "h4": {
+      "graph": 772,
+      "text": 772
+    },
+    "p1": {
+      "graph": 630,
+      "text": 630
+    },
+    "p2": {
+      "graph": 630,
+      "text": 630
+    },
+    "p3": {
+      "graph": 631,
+      "text": 631
+    },
+    "p4": {
+      "graph": 631,
+      "text": 631
+    }
+  }
+}
