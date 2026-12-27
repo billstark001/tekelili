@@ -269,6 +269,25 @@ await run(async (page, url) => {
   await page.keyboard.press('Escape')
   await revision(page, 2)
 
+  // A non-SSE response puts Chrome's EventSource in CLOSED, unlike
+  // a broken stream. The subscription must recover without a page reload.
+  let interrupted = 0
+  await page.route(
+    '**/api/events',
+    async (route) => {
+      if (++interrupted === 1) await route.fulfill({ status: 503, body: 'not ready' })
+      else await route.fulfill({ contentType: 'text/event-stream', body: 'event: revision\ndata: {}\n\n' })
+    },
+    { times: 2 },
+  )
+  await page.reload()
+  await revision(page, 2)
+  assert.equal(interrupted, 2)
+  await warning.waitFor({ state: 'hidden' })
+  write(2, '重新订阅后更新')
+  await revision(page, 3)
+  await revision(peer, 12) // The other tab has not accepted the replacement.
+
   await peer.close()
   assert.deepEqual(errors, [])
   console.log('同步通过 · 双页面、CLI、视野、草稿、撤销与恢复、回执竞态和丢失、重连与图替换')

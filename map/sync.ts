@@ -1,8 +1,9 @@
 import { batch, computed, signal } from '@preact/signals'
-import { api, Failure, Rejected, subscribe, type Base, type Snapshot, type Notice } from './api.js'
+import { api, Failure, Rejected, subscribe, validBase, type Base, type Snapshot, type Notice } from './api.ts'
 
 type Edit = 'apply' | 'undo' | 'restore'
 type Receipt = Base & { edit: Edit }
+const conflicts = ['revision_conflict', 'instance_changed', 'graph_replaced', 'graph_unavailable'] as const
 type Hooks = {
   held: () => boolean
   display: (snapshot: Snapshot, after?: string) => void
@@ -24,6 +25,7 @@ export class LiveMap {
   private receipt = signal<Receipt>()
   private connected = signal(false)
   private uncertain = signal(false)
+  private conflict = signal<(typeof conflicts)[number]>()
   private readFailed = signal(false)
   private request = 0
   private reading = false
@@ -44,6 +46,7 @@ export class LiveMap {
     if (data && data.instance !== next.instance) return { code: 'instance_changed' } as const
     if (data && next.generation !== data.generation) return { code: 'graph_replaced' } as const
     if (data && next.revision > data.revision) return { code: 'stale', revision: next.revision } as const
+    if (this.conflict.value) return { code: this.conflict.value } as const
     return null
   })
 
@@ -56,8 +59,8 @@ export class LiveMap {
     return mine && this.canCommit(mine) ? mine.edit : null
   })
 
-  start() {
-    return subscribe((notice) => {
+  start(listen = subscribe) {
+    return listen((notice) => {
       batch(() => {
         this.connected.value = notice !== null
         if (!notice) return
@@ -103,12 +106,18 @@ export class LiveMap {
     if (!this.writing.value) await this.read(discard ? 'discard' : 'manual')
   }
 
-  private async read(reason: 'auto' | 'manual' | 'discard' | 'saved', after?: string) {
+  private async read(
+    reason: 'auto' | 'manual' | 'discard' | 'saved',
+    after?: string,
+    retry = true,
+  ): Promise<void> {
     const request = ++this.request
+    const started = this.latest.value
     this.reading = true
     try {
       const data = await api<Snapshot>('state')
       if (this.request !== request) return
+      if (!validBase(data)) throw new Failure('readError')
       const { instance, generation, revision } = data
       this.observe({ instance, generation, revision, available: true })
       const current = this.displayed.value,
@@ -117,15 +126,24 @@ export class LiveMap {
       // A pointer or editor can take ownership while this read is in flight.
       if ((reason === 'auto' || reason === 'manual') && this.hooks.held()) return
       if ((reason === 'auto' || reason === 'saved') && current && !sameGeneration(data, current)) return
-      if (reason === 'auto' && latest.revision > data.revision) return
+      // A notice can overtake a manual or post-commit refresh too. Only a
+      // current snapshot may consume a draft or clear an unknown outcome.
+      if (latest.revision > revision) {
+        if (retry) return this.read(reason, after, false)
+        throw new Failure('readError')
+      }
       batch(() => {
         this.uncertain.value = false
+        this.conflict.value = undefined
         this.readFailed.value = false
         this.displayed.value = data
         this.hooks.display(data, after)
       })
     } catch (err) {
       if (this.request !== request) return
+      // A fresh notification received during a failing background read still
+      // needs its own refresh. Let resume() service it after releasing the read.
+      if (reason === 'auto' && started !== this.latest.value) return
       this.readFailed.value = true
       if (reason === 'discard') throw err
       this.hooks.failed(err)
@@ -137,6 +155,23 @@ export class LiveMap {
     }
   }
 
+  private async write(base: Base, edit: Edit, body: object): Promise<Receipt> {
+    try {
+      const { revision } = await api<{ revision: number }>(edit === 'apply' ? 'apply' : 'undo', body, base)
+      if (!Number.isSafeInteger(revision) || revision !== base.revision + 1) throw new Failure('uncertain')
+      return { instance: base.instance, generation: base.generation, revision, edit }
+    } catch (err) {
+      if (err instanceof Rejected) {
+        // A conflict can precede SSE. Block this preview immediately,
+        // but leave input and storage errors retryable.
+        this.conflict.value = conflicts.find((code) => code === err.code)
+        throw err
+      }
+      this.uncertain.value = true
+      throw new Failure('uncertain')
+    }
+  }
+
   async commit(base: Base, edit: Edit, body: object, after?: string) {
     if (!this.canCommit(base)) throw new Failure('revision_conflict')
     // Invalidate in-flight reads before the write can lose its receipt.
@@ -144,23 +179,11 @@ export class LiveMap {
     this.reading = false
     this.writing.value = true
     try {
-      const result = await api<{ revision: number }>(edit === 'apply' ? 'apply' : 'undo', body, base)
-      if (!Number.isSafeInteger(result.revision) || result.revision !== base.revision + 1)
-        throw new Failure('uncertain')
-      const receipt = {
-        instance: base.instance,
-        generation: base.generation,
-        revision: result.revision,
-        edit,
-      }
+      const receipt = await this.write(base, edit, body)
       this.receipt.value = receipt
       this.observe({ ...receipt, available: true })
       await this.read('saved', after)
-      this.hooks.saved(result.revision, this.displayed.value!.revision)
-    } catch (err) {
-      if (err instanceof Rejected) throw err
-      this.uncertain.value = true
-      throw new Failure('uncertain')
+      this.hooks.saved(receipt.revision, this.displayed.value!.revision)
     } finally {
       this.writing.value = false
       this.resume()

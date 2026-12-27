@@ -70,9 +70,55 @@ export async function api<T>(
   return data
 }
 
+export function validBase(base: Base) {
+  return (
+    typeof base?.instance === 'string' &&
+    base.instance.length > 0 &&
+    Number.isSafeInteger(base.generation) &&
+    base.generation >= 0 &&
+    Number.isSafeInteger(base.revision) &&
+    base.revision >= 0
+  )
+}
+
 export function subscribe(receive: (notice: Notice | null) => void) {
-  const events = new EventSource('/api/events')
-  events.onerror = () => receive(null)
-  events.addEventListener('revision', (event) => receive(JSON.parse(event.data)))
-  return () => events.close()
+  let active: EventSource | undefined
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let retry = 500
+  function connect() {
+    const events = new EventSource('/api/events')
+    active = events
+    function disconnected() {
+      if (active !== events) return
+      // EventSource handles interruptions itself, but some HTTP failures
+      // (including 503) close it permanently. Never run two subscriptions.
+      if (events.readyState === EventSource.CLOSED) {
+        active = undefined
+        timer = setTimeout(connect, retry)
+        retry = Math.min(10_000, retry * 2)
+      }
+      receive(null)
+    }
+    events.onerror = disconnected
+    events.addEventListener('revision', (event) => {
+      if (active !== events) return
+      let notice: Notice
+      try {
+        notice = JSON.parse(event.data)
+        if (!validBase(notice) || typeof notice.available !== 'boolean') throw new Failure('readError')
+      } catch {
+        events.close()
+        disconnected()
+        return
+      }
+      retry = 500
+      receive(notice)
+    })
+  }
+  connect()
+  return () => {
+    clearTimeout(timer)
+    active?.close()
+    active = undefined
+  }
 }
