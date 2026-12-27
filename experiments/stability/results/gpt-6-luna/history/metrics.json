@@ -1,0 +1,1949 @@
+{
+  "by_cell": {
+    "h1-r1": {
+      "delta_pp": {
+        "joint": 25.0,
+        "stored": 25.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 39,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 24
+          },
+          "faithful": {
+            "hits": 50,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 0,
+            "n": 8
+          },
+          "joint": {
+            "hits": 37,
+            "n": 64
+          },
+          "stored": {
+            "hits": 24,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 13,
+            "n": 16
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 53,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 24
+          },
+          "faithful": {
+            "hits": 53,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 8,
+            "n": 8
+          },
+          "joint": {
+            "hits": 53,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "h1-r2": {
+      "delta_pp": {
+        "joint": -10.938,
+        "stored": 3.125
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 42,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 2,
+            "n": 24
+          },
+          "faithful": {
+            "hits": 48,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 7,
+            "n": 8
+          },
+          "joint": {
+            "hits": 42,
+            "n": 64
+          },
+          "stored": {
+            "hits": 29,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 6,
+            "n": 6
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 35,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 24
+          },
+          "faithful": {
+            "hits": 39,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 6,
+            "n": 8
+          },
+          "joint": {
+            "hits": 35,
+            "n": 64
+          },
+          "stored": {
+            "hits": 30,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 4,
+            "n": 4
+          }
+        }
+      }
+    },
+    "h1-r3": {
+      "delta_pp": {
+        "joint": -14.062,
+        "stored": -6.25
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 50,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 1,
+            "n": 24
+          },
+          "faithful": {
+            "hits": 53,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 6,
+            "n": 8
+          },
+          "joint": {
+            "hits": 49,
+            "n": 64
+          },
+          "stored": {
+            "hits": 29,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 4,
+            "n": 6
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 40,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 4,
+            "n": 24
+          },
+          "faithful": {
+            "hits": 49,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 7,
+            "n": 8
+          },
+          "joint": {
+            "hits": 40,
+            "n": 64
+          },
+          "stored": {
+            "hits": 27,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 9,
+            "n": 10
+          }
+        }
+      }
+    },
+    "h3-r1": {
+      "delta_pp": {
+        "joint": -25.0,
+        "stored": -25.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 45,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 9,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 57,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 22,
+            "n": 24
+          },
+          "joint": {
+            "hits": 45,
+            "n": 64
+          },
+          "stored": {
+            "hits": 26,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 12,
+            "n": 12
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 33,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 49,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 6,
+            "n": 24
+          },
+          "joint": {
+            "hits": 29,
+            "n": 64
+          },
+          "stored": {
+            "hits": 18,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 20,
+            "n": 28
+          }
+        }
+      }
+    },
+    "h3-r2": {
+      "delta_pp": {
+        "joint": -23.438,
+        "stored": -15.625
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 37,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 11,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 48,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 17,
+            "n": 24
+          },
+          "joint": {
+            "hits": 37,
+            "n": 64
+          },
+          "stored": {
+            "hits": 25,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 11,
+            "n": 14
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 22,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 43,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 12,
+            "n": 24
+          },
+          "joint": {
+            "hits": 22,
+            "n": 64
+          },
+          "stored": {
+            "hits": 20,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 21,
+            "n": 24
+          }
+        }
+      }
+    },
+    "h3-r3": {
+      "delta_pp": {
+        "joint": 6.25,
+        "stored": 12.5
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 21,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 6,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 54,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 2,
+            "n": 24
+          },
+          "joint": {
+            "hits": 18,
+            "n": 64
+          },
+          "stored": {
+            "hits": 10,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 36,
+            "n": 44
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 25,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 4,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 52,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 8,
+            "n": 24
+          },
+          "joint": {
+            "hits": 22,
+            "n": 64
+          },
+          "stored": {
+            "hits": 14,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 30,
+            "n": 36
+          }
+        }
+      }
+    },
+    "h5-r1": {
+      "delta_pp": {
+        "joint": -32.812,
+        "stored": -28.125
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 47,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 10,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 55,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 34,
+            "n": 40
+          },
+          "joint": {
+            "hits": 46,
+            "n": 64
+          },
+          "stored": {
+            "hits": 27,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 9,
+            "n": 10
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 26,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 6,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 46,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 26,
+            "n": 40
+          },
+          "joint": {
+            "hits": 25,
+            "n": 64
+          },
+          "stored": {
+            "hits": 18,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 21,
+            "n": 28
+          }
+        }
+      }
+    },
+    "h5-r2": {
+      "delta_pp": {
+        "joint": 17.188,
+        "stored": 31.25
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 18,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 2,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 44,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 9,
+            "n": 40
+          },
+          "joint": {
+            "hits": 14,
+            "n": 64
+          },
+          "stored": {
+            "hits": 10,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 30,
+            "n": 44
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 28,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 8,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 42,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 24,
+            "n": 40
+          },
+          "joint": {
+            "hits": 25,
+            "n": 64
+          },
+          "stored": {
+            "hits": 20,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 17,
+            "n": 24
+          }
+        }
+      }
+    },
+    "h5-r3": {
+      "delta_pp": {
+        "joint": -1.562,
+        "stored": -6.25
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 26,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 8,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 52,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 28,
+            "n": 40
+          },
+          "joint": {
+            "hits": 23,
+            "n": 64
+          },
+          "stored": {
+            "hits": 14,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 29,
+            "n": 36
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 23,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 8,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 59,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 14,
+            "n": 40
+          },
+          "joint": {
+            "hits": 22,
+            "n": 64
+          },
+          "stored": {
+            "hits": 12,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 37,
+            "n": 40
+          }
+        }
+      }
+    }
+  },
+  "by_history": {
+    "1": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 7.292
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 131,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 3,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 151,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 13,
+            "n": 24
+          },
+          "joint": {
+            "hits": 128,
+            "n": 192
+          },
+          "stored": {
+            "hits": 82,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 23,
+            "n": 28
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 128,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 4,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 141,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 21,
+            "n": 24
+          },
+          "joint": {
+            "hits": 128,
+            "n": 192
+          },
+          "stored": {
+            "hits": 89,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 13,
+            "n": 14
+          }
+        }
+      }
+    },
+    "3": {
+      "delta_pp": {
+        "joint": -14.062,
+        "stored": -9.375
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 103,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 26,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 159,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 41,
+            "n": 72
+          },
+          "joint": {
+            "hits": 100,
+            "n": 192
+          },
+          "stored": {
+            "hits": 61,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 59,
+            "n": 70
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 80,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 4,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 144,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 26,
+            "n": 72
+          },
+          "joint": {
+            "hits": 73,
+            "n": 192
+          },
+          "stored": {
+            "hits": 52,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 71,
+            "n": 88
+          }
+        }
+      }
+    },
+    "5": {
+      "delta_pp": {
+        "joint": -5.729,
+        "stored": -1.042
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 91,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 20,
+            "n": 360
+          },
+          "faithful": {
+            "hits": 151,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 71,
+            "n": 120
+          },
+          "joint": {
+            "hits": 83,
+            "n": 192
+          },
+          "stored": {
+            "hits": 51,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 68,
+            "n": 90
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 77,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 22,
+            "n": 360
+          },
+          "faithful": {
+            "hits": 147,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 64,
+            "n": 120
+          },
+          "joint": {
+            "hits": 72,
+            "n": 192
+          },
+          "stored": {
+            "hits": 50,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 75,
+            "n": 92
+          }
+        }
+      }
+    }
+  },
+  "by_last": {
+    "0": {
+      "delta_pp": {
+        "joint": -13.889,
+        "stored": -11.111
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 44,
+            "n": 72
+          },
+          "damaged": {
+            "hits": 6,
+            "n": 108
+          },
+          "faithful": {
+            "hits": 53,
+            "n": 72
+          },
+          "fixed": {
+            "hits": 0,
+            "n": 0
+          },
+          "joint": {
+            "hits": 44,
+            "n": 72
+          },
+          "stored": {
+            "hits": 30,
+            "n": 36
+          },
+          "wrong_inherited": {
+            "hits": 9,
+            "n": 12
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 34,
+            "n": 72
+          },
+          "damaged": {
+            "hits": 10,
+            "n": 108
+          },
+          "faithful": {
+            "hits": 49,
+            "n": 72
+          },
+          "fixed": {
+            "hits": 0,
+            "n": 0
+          },
+          "joint": {
+            "hits": 34,
+            "n": 72
+          },
+          "stored": {
+            "hits": 26,
+            "n": 36
+          },
+          "wrong_inherited": {
+            "hits": 15,
+            "n": 20
+          }
+        }
+      }
+    },
+    "1-2": {
+      "delta_pp": {
+        "joint": -2.778,
+        "stored": 6.944
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 80,
+            "n": 144
+          },
+          "damaged": {
+            "hits": 14,
+            "n": 192
+          },
+          "faithful": {
+            "hits": 112,
+            "n": 144
+          },
+          "fixed": {
+            "hits": 14,
+            "n": 24
+          },
+          "joint": {
+            "hits": 80,
+            "n": 144
+          },
+          "stored": {
+            "hits": 51,
+            "n": 72
+          },
+          "wrong_inherited": {
+            "hits": 32,
+            "n": 42
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 76,
+            "n": 144
+          },
+          "damaged": {
+            "hits": 12,
+            "n": 192
+          },
+          "faithful": {
+            "hits": 105,
+            "n": 144
+          },
+          "fixed": {
+            "hits": 14,
+            "n": 24
+          },
+          "joint": {
+            "hits": 76,
+            "n": 144
+          },
+          "stored": {
+            "hits": 56,
+            "n": 72
+          },
+          "wrong_inherited": {
+            "hits": 29,
+            "n": 32
+          }
+        }
+      }
+    },
+    "3-4": {
+      "delta_pp": {
+        "joint": -13.889,
+        "stored": -8.333
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 129,
+            "n": 216
+          },
+          "damaged": {
+            "hits": 25,
+            "n": 228
+          },
+          "faithful": {
+            "hits": 188,
+            "n": 216
+          },
+          "fixed": {
+            "hits": 50,
+            "n": 96
+          },
+          "joint": {
+            "hits": 124,
+            "n": 216
+          },
+          "stored": {
+            "hits": 71,
+            "n": 108
+          },
+          "wrong_inherited": {
+            "hits": 64,
+            "n": 74
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 102,
+            "n": 216
+          },
+          "damaged": {
+            "hits": 4,
+            "n": 228
+          },
+          "faithful": {
+            "hits": 171,
+            "n": 216
+          },
+          "fixed": {
+            "hits": 42,
+            "n": 96
+          },
+          "joint": {
+            "hits": 94,
+            "n": 216
+          },
+          "stored": {
+            "hits": 62,
+            "n": 108
+          },
+          "wrong_inherited": {
+            "hits": 77,
+            "n": 92
+          }
+        }
+      }
+    },
+    "5": {
+      "delta_pp": {
+        "joint": 4.167,
+        "stored": 6.944
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 72,
+            "n": 144
+          },
+          "damaged": {
+            "hits": 4,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 108,
+            "n": 144
+          },
+          "fixed": {
+            "hits": 61,
+            "n": 96
+          },
+          "joint": {
+            "hits": 63,
+            "n": 144
+          },
+          "stored": {
+            "hits": 42,
+            "n": 72
+          },
+          "wrong_inherited": {
+            "hits": 45,
+            "n": 60
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 73,
+            "n": 144
+          },
+          "damaged": {
+            "hits": 4,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 107,
+            "n": 144
+          },
+          "fixed": {
+            "hits": 55,
+            "n": 96
+          },
+          "joint": {
+            "hits": 69,
+            "n": 144
+          },
+          "stored": {
+            "hits": 47,
+            "n": 72
+          },
+          "wrong_inherited": {
+            "hits": 38,
+            "n": 50
+          }
+        }
+      }
+    }
+  },
+  "by_rep": {
+    "1": {
+      "delta_pp": {
+        "joint": -10.938,
+        "stored": -9.375
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 131,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 19,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 162,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 56,
+            "n": 72
+          },
+          "joint": {
+            "hits": 128,
+            "n": 192
+          },
+          "stored": {
+            "hits": 77,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 34,
+            "n": 38
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 112,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 6,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 148,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 40,
+            "n": 72
+          },
+          "joint": {
+            "hits": 107,
+            "n": 192
+          },
+          "stored": {
+            "hits": 68,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 41,
+            "n": 56
+          }
+        }
+      }
+    },
+    "2": {
+      "delta_pp": {
+        "joint": -5.729,
+        "stored": 6.25
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 97,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 15,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 140,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 33,
+            "n": 72
+          },
+          "joint": {
+            "hits": 93,
+            "n": 192
+          },
+          "stored": {
+            "hits": 64,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 47,
+            "n": 64
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 85,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 8,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 124,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 42,
+            "n": 72
+          },
+          "joint": {
+            "hits": 82,
+            "n": 192
+          },
+          "stored": {
+            "hits": 70,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 42,
+            "n": 52
+          }
+        }
+      }
+    },
+    "3": {
+      "delta_pp": {
+        "joint": -3.125,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 97,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 15,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 159,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 36,
+            "n": 72
+          },
+          "joint": {
+            "hits": 90,
+            "n": 192
+          },
+          "stored": {
+            "hits": 53,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 69,
+            "n": 86
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 88,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 16,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 160,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 29,
+            "n": 72
+          },
+          "joint": {
+            "hits": 84,
+            "n": 192
+          },
+          "stored": {
+            "hits": 53,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 76,
+            "n": 86
+          }
+        }
+      }
+    }
+  },
+  "controls": {
+    "E": {
+      "hits": 67,
+      "n": 96
+    },
+    "G": {
+      "hits": 77,
+      "n": 96
+    }
+  },
+  "cross": {
+    "E": {
+      "E": {
+        "correct": {
+          "hits": 161,
+          "n": 288
+        },
+        "faithful": {
+          "hits": 230,
+          "n": 288
+        },
+        "joint": {
+          "hits": 154,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 76,
+          "n": 94
+        }
+      },
+      "G": {
+        "correct": {
+          "hits": 164,
+          "n": 288
+        },
+        "faithful": {
+          "hits": 231,
+          "n": 288
+        },
+        "joint": {
+          "hits": 157,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 74,
+          "n": 94
+        }
+      }
+    },
+    "G": {
+      "E": {
+        "correct": {
+          "hits": 147,
+          "n": 288
+        },
+        "faithful": {
+          "hits": 222,
+          "n": 288
+        },
+        "joint": {
+          "hits": 141,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 81,
+          "n": 97
+        }
+      },
+      "G": {
+        "correct": {
+          "hits": 138,
+          "n": 288
+        },
+        "faithful": {
+          "hits": 210,
+          "n": 288
+        },
+        "joint": {
+          "hits": 132,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 78,
+          "n": 97
+        }
+      }
+    }
+  },
+  "exploratory": {
+    "editing": {
+      "E": {
+        "affected_omitted": 76,
+        "affected_wrong": 15,
+        "edits_on_unchanged": 108,
+        "empty_valid_edits": 6,
+        "ignored_fields": 2,
+        "perfect_patches": 4,
+        "sessions": 27
+      },
+      "G": {
+        "affected_omitted": 89,
+        "affected_wrong": 16,
+        "edits_on_unchanged": 60,
+        "empty_valid_edits": 5,
+        "ignored_fields": 0,
+        "perfect_patches": 4,
+        "sessions": 27
+      }
+    },
+    "slices": {
+      "1": {
+        "E": {
+          "earlier_only": {
+            "joint": 0,
+            "n": 0,
+            "reader_pairs": 0,
+            "stored": 0
+          },
+          "last_release": {
+            "joint": 18,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 13
+          },
+          "never_touched": {
+            "joint": 110,
+            "n": 72,
+            "reader_pairs": 144,
+            "stored": 69
+          },
+          "touched": {
+            "joint": 18,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 13
+          }
+        },
+        "G": {
+          "earlier_only": {
+            "joint": 0,
+            "n": 0,
+            "reader_pairs": 0,
+            "stored": 0
+          },
+          "last_release": {
+            "joint": 30,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 21
+          },
+          "never_touched": {
+            "joint": 98,
+            "n": 72,
+            "reader_pairs": 144,
+            "stored": 68
+          },
+          "touched": {
+            "joint": 30,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 21
+          }
+        }
+      },
+      "3": {
+        "E": {
+          "earlier_only": {
+            "joint": 35,
+            "n": 36,
+            "reader_pairs": 72,
+            "stored": 19
+          },
+          "last_release": {
+            "joint": 23,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 15
+          },
+          "never_touched": {
+            "joint": 42,
+            "n": 36,
+            "reader_pairs": 72,
+            "stored": 27
+          },
+          "touched": {
+            "joint": 58,
+            "n": 60,
+            "reader_pairs": 120,
+            "stored": 34
+          }
+        },
+        "G": {
+          "earlier_only": {
+            "joint": 10,
+            "n": 36,
+            "reader_pairs": 72,
+            "stored": 6
+          },
+          "last_release": {
+            "joint": 22,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 14
+          },
+          "never_touched": {
+            "joint": 41,
+            "n": 36,
+            "reader_pairs": 72,
+            "stored": 32
+          },
+          "touched": {
+            "joint": 32,
+            "n": 60,
+            "reader_pairs": 120,
+            "stored": 20
+          }
+        }
+      },
+      "5": {
+        "E": {
+          "earlier_only": {
+            "joint": 49,
+            "n": 60,
+            "reader_pairs": 120,
+            "stored": 28
+          },
+          "last_release": {
+            "joint": 22,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 14
+          },
+          "never_touched": {
+            "joint": 12,
+            "n": 12,
+            "reader_pairs": 24,
+            "stored": 9
+          },
+          "touched": {
+            "joint": 71,
+            "n": 84,
+            "reader_pairs": 168,
+            "stored": 42
+          }
+        },
+        "G": {
+          "earlier_only": {
+            "joint": 47,
+            "n": 60,
+            "reader_pairs": 120,
+            "stored": 32
+          },
+          "last_release": {
+            "joint": 17,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 12
+          },
+          "never_touched": {
+            "joint": 8,
+            "n": 12,
+            "reader_pairs": 24,
+            "stored": 6
+          },
+          "touched": {
+            "joint": 64,
+            "n": 84,
+            "reader_pairs": 168,
+            "stored": 44
+          }
+        }
+      }
+    }
+  },
+  "leave_one_rep_out": {
+    "1": {
+      "delta_pp": {
+        "joint": -4.427,
+        "stored": 3.125
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 194,
+            "n": 384
+          },
+          "damaged": {
+            "hits": 30,
+            "n": 432
+          },
+          "faithful": {
+            "hits": 299,
+            "n": 384
+          },
+          "fixed": {
+            "hits": 69,
+            "n": 144
+          },
+          "joint": {
+            "hits": 183,
+            "n": 384
+          },
+          "stored": {
+            "hits": 117,
+            "n": 192
+          },
+          "wrong_inherited": {
+            "hits": 116,
+            "n": 150
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 173,
+            "n": 384
+          },
+          "damaged": {
+            "hits": 24,
+            "n": 432
+          },
+          "faithful": {
+            "hits": 284,
+            "n": 384
+          },
+          "fixed": {
+            "hits": 71,
+            "n": 144
+          },
+          "joint": {
+            "hits": 166,
+            "n": 384
+          },
+          "stored": {
+            "hits": 123,
+            "n": 192
+          },
+          "wrong_inherited": {
+            "hits": 118,
+            "n": 138
+          }
+        }
+      }
+    },
+    "2": {
+      "delta_pp": {
+        "joint": -7.031,
+        "stored": -4.688
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 228,
+            "n": 384
+          },
+          "damaged": {
+            "hits": 34,
+            "n": 432
+          },
+          "faithful": {
+            "hits": 321,
+            "n": 384
+          },
+          "fixed": {
+            "hits": 92,
+            "n": 144
+          },
+          "joint": {
+            "hits": 218,
+            "n": 384
+          },
+          "stored": {
+            "hits": 130,
+            "n": 192
+          },
+          "wrong_inherited": {
+            "hits": 103,
+            "n": 124
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 200,
+            "n": 384
+          },
+          "damaged": {
+            "hits": 22,
+            "n": 432
+          },
+          "faithful": {
+            "hits": 308,
+            "n": 384
+          },
+          "fixed": {
+            "hits": 69,
+            "n": 144
+          },
+          "joint": {
+            "hits": 191,
+            "n": 384
+          },
+          "stored": {
+            "hits": 121,
+            "n": 192
+          },
+          "wrong_inherited": {
+            "hits": 117,
+            "n": 142
+          }
+        }
+      }
+    },
+    "3": {
+      "delta_pp": {
+        "joint": -8.333,
+        "stored": -1.562
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 228,
+            "n": 384
+          },
+          "damaged": {
+            "hits": 34,
+            "n": 432
+          },
+          "faithful": {
+            "hits": 302,
+            "n": 384
+          },
+          "fixed": {
+            "hits": 89,
+            "n": 144
+          },
+          "joint": {
+            "hits": 221,
+            "n": 384
+          },
+          "stored": {
+            "hits": 141,
+            "n": 192
+          },
+          "wrong_inherited": {
+            "hits": 81,
+            "n": 102
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 197,
+            "n": 384
+          },
+          "damaged": {
+            "hits": 14,
+            "n": 432
+          },
+          "faithful": {
+            "hits": 272,
+            "n": 384
+          },
+          "fixed": {
+            "hits": 82,
+            "n": 144
+          },
+          "joint": {
+            "hits": 189,
+            "n": 384
+          },
+          "stored": {
+            "hits": 138,
+            "n": 192
+          },
+          "wrong_inherited": {
+            "hits": 83,
+            "n": 108
+          }
+        }
+      }
+    }
+  },
+  "overall": {
+    "delta_pp": {
+      "joint": -6.597,
+      "stored": -1.042
+    },
+    "writers": {
+      "E": {
+        "correct": {
+          "hits": 325,
+          "n": 576
+        },
+        "damaged": {
+          "hits": 49,
+          "n": 648
+        },
+        "faithful": {
+          "hits": 461,
+          "n": 576
+        },
+        "fixed": {
+          "hits": 125,
+          "n": 216
+        },
+        "joint": {
+          "hits": 311,
+          "n": 576
+        },
+        "stored": {
+          "hits": 194,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 150,
+          "n": 188
+        }
+      },
+      "G": {
+        "correct": {
+          "hits": 285,
+          "n": 576
+        },
+        "damaged": {
+          "hits": 30,
+          "n": 648
+        },
+        "faithful": {
+          "hits": 432,
+          "n": 576
+        },
+        "fixed": {
+          "hits": 111,
+          "n": 216
+        },
+        "joint": {
+          "hits": 273,
+          "n": 576
+        },
+        "stored": {
+          "hits": 191,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 159,
+          "n": 194
+        }
+      }
+    }
+  },
+  "reader_assignment": {
+    "gold-r1": {
+      "E": "read-gold-r1-E",
+      "G": "read-gold-r1-G"
+    },
+    "gold-r2": {
+      "E": "read-gold-r2-E",
+      "G": "read-gold-r2-G"
+    },
+    "gold-r3": {
+      "E": "read-gold-r3-E",
+      "G": "read-gold-r3-G"
+    },
+    "h1-r1-E": {
+      "E": "read-h1-r1-E-E",
+      "G": "read-h1-r1-E-G"
+    },
+    "h1-r1-G": {
+      "E": "read-gold-r1-E",
+      "G": "read-gold-r1-G"
+    },
+    "h1-r2-E": {
+      "E": "read-h1-r2-E-E",
+      "G": "read-h1-r2-E-G"
+    },
+    "h1-r2-G": {
+      "E": "read-h1-r2-G-E",
+      "G": "read-h1-r2-G-G"
+    },
+    "h1-r3-E": {
+      "E": "read-h1-r3-E-E",
+      "G": "read-h1-r3-E-G"
+    },
+    "h1-r3-G": {
+      "E": "read-h1-r3-G-E",
+      "G": "read-h1-r3-G-G"
+    },
+    "h3-r1-E": {
+      "E": "read-h3-r1-E-E",
+      "G": "read-h3-r1-E-G"
+    },
+    "h3-r1-G": {
+      "E": "read-h3-r1-G-E",
+      "G": "read-h3-r1-G-G"
+    },
+    "h3-r2-E": {
+      "E": "read-h3-r2-E-E",
+      "G": "read-h3-r2-E-G"
+    },
+    "h3-r2-G": {
+      "E": "read-h3-r2-G-E",
+      "G": "read-h3-r2-G-G"
+    },
+    "h3-r3-E": {
+      "E": "read-h3-r3-E-E",
+      "G": "read-h3-r3-E-G"
+    },
+    "h3-r3-G": {
+      "E": "read-h3-r3-G-E",
+      "G": "read-h3-r3-G-G"
+    },
+    "h5-r1-E": {
+      "E": "read-h5-r1-E-E",
+      "G": "read-h5-r1-E-G"
+    },
+    "h5-r1-G": {
+      "E": "read-h5-r1-G-E",
+      "G": "read-h5-r1-G-G"
+    },
+    "h5-r2-E": {
+      "E": "read-h5-r2-E-E",
+      "G": "read-h5-r2-E-G"
+    },
+    "h5-r2-G": {
+      "E": "read-h5-r2-G-E",
+      "G": "read-h5-r2-G-G"
+    },
+    "h5-r3-E": {
+      "E": "read-h5-r3-E-E",
+      "G": "read-h5-r3-E-G"
+    },
+    "h5-r3-G": {
+      "E": "read-h5-r3-G-E",
+      "G": "read-h5-r3-G-G"
+    }
+  },
+  "run": {
+    "non_object": 0,
+    "reader_sessions": 40,
+    "sessions": 94,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 1683968,
+      "input_tokens": 1891476,
+      "output_tokens": 13268,
+      "reasoning_output_tokens": 2476
+    }
+  },
+  "snapshots_digest": "5f454976332a34298738e820f62379e2d50b3068fa99afafffc8a5634a6fe693"
+}

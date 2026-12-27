@@ -1,0 +1,740 @@
+{
+  "by_case": {
+    "d2-n0-r1": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d2-n0",
+      "depth": 2,
+      "n": 8,
+      "noise": 0,
+      "rep": 1
+    },
+    "d2-n0-r2": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d2-n0",
+      "depth": 2,
+      "n": 8,
+      "noise": 0,
+      "rep": 2
+    },
+    "d2-n0-r3": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d2-n0",
+      "depth": 2,
+      "n": 8,
+      "noise": 0,
+      "rep": 3
+    },
+    "d2-n24-r1": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d2-n24",
+      "depth": 2,
+      "n": 8,
+      "noise": 24,
+      "rep": 1
+    },
+    "d2-n24-r2": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d2-n24",
+      "depth": 2,
+      "n": 8,
+      "noise": 24,
+      "rep": 2
+    },
+    "d2-n24-r3": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d2-n24",
+      "depth": 2,
+      "n": 8,
+      "noise": 24,
+      "rep": 3
+    },
+    "d2-n72-r1": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d2-n72",
+      "depth": 2,
+      "n": 8,
+      "noise": 72,
+      "rep": 1
+    },
+    "d2-n72-r2": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d2-n72",
+      "depth": 2,
+      "n": 8,
+      "noise": 72,
+      "rep": 2
+    },
+    "d2-n72-r3": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d2-n72",
+      "depth": 2,
+      "n": 8,
+      "noise": 72,
+      "rep": 3
+    },
+    "d4-n0-r1": {
+      "E": 8,
+      "G": 7,
+      "both": 7,
+      "condition": "d4-n0",
+      "depth": 4,
+      "n": 8,
+      "noise": 0,
+      "rep": 1
+    },
+    "d4-n0-r2": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d4-n0",
+      "depth": 4,
+      "n": 8,
+      "noise": 0,
+      "rep": 2
+    },
+    "d4-n0-r3": {
+      "E": 8,
+      "G": 7,
+      "both": 7,
+      "condition": "d4-n0",
+      "depth": 4,
+      "n": 8,
+      "noise": 0,
+      "rep": 3
+    },
+    "d4-n24-r1": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d4-n24",
+      "depth": 4,
+      "n": 8,
+      "noise": 24,
+      "rep": 1
+    },
+    "d4-n24-r2": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d4-n24",
+      "depth": 4,
+      "n": 8,
+      "noise": 24,
+      "rep": 2
+    },
+    "d4-n24-r3": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d4-n24",
+      "depth": 4,
+      "n": 8,
+      "noise": 24,
+      "rep": 3
+    },
+    "d4-n72-r1": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d4-n72",
+      "depth": 4,
+      "n": 8,
+      "noise": 72,
+      "rep": 1
+    },
+    "d4-n72-r2": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d4-n72",
+      "depth": 4,
+      "n": 8,
+      "noise": 72,
+      "rep": 2
+    },
+    "d4-n72-r3": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d4-n72",
+      "depth": 4,
+      "n": 8,
+      "noise": 72,
+      "rep": 3
+    },
+    "d6-n0-r1": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d6-n0",
+      "depth": 6,
+      "n": 8,
+      "noise": 0,
+      "rep": 1
+    },
+    "d6-n0-r2": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d6-n0",
+      "depth": 6,
+      "n": 8,
+      "noise": 0,
+      "rep": 2
+    },
+    "d6-n0-r3": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d6-n0",
+      "depth": 6,
+      "n": 8,
+      "noise": 0,
+      "rep": 3
+    },
+    "d6-n24-r1": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d6-n24",
+      "depth": 6,
+      "n": 8,
+      "noise": 24,
+      "rep": 1
+    },
+    "d6-n24-r2": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d6-n24",
+      "depth": 6,
+      "n": 8,
+      "noise": 24,
+      "rep": 2
+    },
+    "d6-n24-r3": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d6-n24",
+      "depth": 6,
+      "n": 8,
+      "noise": 24,
+      "rep": 3
+    },
+    "d6-n72-r1": {
+      "E": 5,
+      "G": 8,
+      "both": 5,
+      "condition": "d6-n72",
+      "depth": 6,
+      "n": 8,
+      "noise": 72,
+      "rep": 1
+    },
+    "d6-n72-r2": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d6-n72",
+      "depth": 6,
+      "n": 8,
+      "noise": 72,
+      "rep": 2
+    },
+    "d6-n72-r3": {
+      "E": 8,
+      "G": 8,
+      "both": 8,
+      "condition": "d6-n72",
+      "depth": 6,
+      "n": 8,
+      "noise": 72,
+      "rep": 3
+    }
+  },
+  "by_condition": {
+    "d2-n0": {
+      "E": 24,
+      "G": 24,
+      "both": 24,
+      "delta_pp": 0.0,
+      "n": 24,
+      "neither": 0,
+      "packets": {
+        "improved": 0,
+        "tied": 3,
+        "worse": 0
+      },
+      "questions": {
+        "improved": 0,
+        "tied": 24,
+        "worse": 0
+      }
+    },
+    "d2-n24": {
+      "E": 24,
+      "G": 24,
+      "both": 24,
+      "delta_pp": 0.0,
+      "n": 24,
+      "neither": 0,
+      "packets": {
+        "improved": 0,
+        "tied": 3,
+        "worse": 0
+      },
+      "questions": {
+        "improved": 0,
+        "tied": 24,
+        "worse": 0
+      }
+    },
+    "d2-n72": {
+      "E": 24,
+      "G": 24,
+      "both": 24,
+      "delta_pp": 0.0,
+      "n": 24,
+      "neither": 0,
+      "packets": {
+        "improved": 0,
+        "tied": 3,
+        "worse": 0
+      },
+      "questions": {
+        "improved": 0,
+        "tied": 24,
+        "worse": 0
+      }
+    },
+    "d4-n0": {
+      "E": 24,
+      "G": 22,
+      "both": 22,
+      "delta_pp": -8.333,
+      "n": 24,
+      "neither": 0,
+      "packets": {
+        "improved": 0,
+        "tied": 1,
+        "worse": 2
+      },
+      "questions": {
+        "improved": 0,
+        "tied": 22,
+        "worse": 2
+      }
+    },
+    "d4-n24": {
+      "E": 24,
+      "G": 24,
+      "both": 24,
+      "delta_pp": 0.0,
+      "n": 24,
+      "neither": 0,
+      "packets": {
+        "improved": 0,
+        "tied": 3,
+        "worse": 0
+      },
+      "questions": {
+        "improved": 0,
+        "tied": 24,
+        "worse": 0
+      }
+    },
+    "d4-n72": {
+      "E": 24,
+      "G": 24,
+      "both": 24,
+      "delta_pp": 0.0,
+      "n": 24,
+      "neither": 0,
+      "packets": {
+        "improved": 0,
+        "tied": 3,
+        "worse": 0
+      },
+      "questions": {
+        "improved": 0,
+        "tied": 24,
+        "worse": 0
+      }
+    },
+    "d6-n0": {
+      "E": 24,
+      "G": 24,
+      "both": 24,
+      "delta_pp": 0.0,
+      "n": 24,
+      "neither": 0,
+      "packets": {
+        "improved": 0,
+        "tied": 3,
+        "worse": 0
+      },
+      "questions": {
+        "improved": 0,
+        "tied": 24,
+        "worse": 0
+      }
+    },
+    "d6-n24": {
+      "E": 24,
+      "G": 24,
+      "both": 24,
+      "delta_pp": 0.0,
+      "n": 24,
+      "neither": 0,
+      "packets": {
+        "improved": 0,
+        "tied": 3,
+        "worse": 0
+      },
+      "questions": {
+        "improved": 0,
+        "tied": 24,
+        "worse": 0
+      }
+    },
+    "d6-n72": {
+      "E": 21,
+      "G": 24,
+      "both": 21,
+      "delta_pp": 12.5,
+      "n": 24,
+      "neither": 0,
+      "packets": {
+        "improved": 1,
+        "tied": 2,
+        "worse": 0
+      },
+      "questions": {
+        "improved": 3,
+        "tied": 21,
+        "worse": 0
+      }
+    }
+  },
+  "by_depth": {
+    "2": {
+      "E": 72,
+      "G": 72,
+      "both": 72,
+      "delta_pp": 0.0,
+      "n": 72,
+      "neither": 0,
+      "packets": {
+        "improved": 0,
+        "tied": 9,
+        "worse": 0
+      },
+      "questions": {
+        "improved": 0,
+        "tied": 72,
+        "worse": 0
+      }
+    },
+    "4": {
+      "E": 72,
+      "G": 70,
+      "both": 70,
+      "delta_pp": -2.778,
+      "n": 72,
+      "neither": 0,
+      "packets": {
+        "improved": 0,
+        "tied": 7,
+        "worse": 2
+      },
+      "questions": {
+        "improved": 0,
+        "tied": 70,
+        "worse": 2
+      }
+    },
+    "6": {
+      "E": 69,
+      "G": 72,
+      "both": 69,
+      "delta_pp": 4.167,
+      "n": 72,
+      "neither": 0,
+      "packets": {
+        "improved": 1,
+        "tied": 8,
+        "worse": 0
+      },
+      "questions": {
+        "improved": 3,
+        "tied": 69,
+        "worse": 0
+      }
+    }
+  },
+  "by_mode": {
+    "live": {
+      "E": 107,
+      "G": 108,
+      "both": 107,
+      "delta_pp": 0.926,
+      "n": 108,
+      "neither": 0,
+      "packets": {
+        "improved": 1,
+        "tied": 26,
+        "worse": 0
+      },
+      "questions": {
+        "improved": 1,
+        "tied": 107,
+        "worse": 0
+      }
+    },
+    "replay": {
+      "E": 106,
+      "G": 106,
+      "both": 104,
+      "delta_pp": 0.0,
+      "n": 108,
+      "neither": 0,
+      "packets": {
+        "improved": 1,
+        "tied": 24,
+        "worse": 2
+      },
+      "questions": {
+        "improved": 2,
+        "tied": 104,
+        "worse": 2
+      }
+    }
+  },
+  "by_noise": {
+    "0": {
+      "E": 72,
+      "G": 70,
+      "both": 70,
+      "delta_pp": -2.778,
+      "n": 72,
+      "neither": 0,
+      "packets": {
+        "improved": 0,
+        "tied": 7,
+        "worse": 2
+      },
+      "questions": {
+        "improved": 0,
+        "tied": 70,
+        "worse": 2
+      }
+    },
+    "24": {
+      "E": 72,
+      "G": 72,
+      "both": 72,
+      "delta_pp": 0.0,
+      "n": 72,
+      "neither": 0,
+      "packets": {
+        "improved": 0,
+        "tied": 9,
+        "worse": 0
+      },
+      "questions": {
+        "improved": 0,
+        "tied": 72,
+        "worse": 0
+      }
+    },
+    "72": {
+      "E": 69,
+      "G": 72,
+      "both": 69,
+      "delta_pp": 4.167,
+      "n": 72,
+      "neither": 0,
+      "packets": {
+        "improved": 1,
+        "tied": 8,
+        "worse": 0
+      },
+      "questions": {
+        "improved": 3,
+        "tied": 69,
+        "worse": 0
+      }
+    }
+  },
+  "by_rep": {
+    "1": {
+      "E": 69,
+      "G": 71,
+      "both": 68,
+      "delta_pp": 2.778,
+      "n": 72,
+      "neither": 0,
+      "packets": {
+        "improved": 1,
+        "tied": 7,
+        "worse": 1
+      },
+      "questions": {
+        "improved": 3,
+        "tied": 68,
+        "worse": 1
+      }
+    },
+    "2": {
+      "E": 72,
+      "G": 72,
+      "both": 72,
+      "delta_pp": 0.0,
+      "n": 72,
+      "neither": 0,
+      "packets": {
+        "improved": 0,
+        "tied": 9,
+        "worse": 0
+      },
+      "questions": {
+        "improved": 0,
+        "tied": 72,
+        "worse": 0
+      }
+    },
+    "3": {
+      "E": 72,
+      "G": 71,
+      "both": 71,
+      "delta_pp": -1.389,
+      "n": 72,
+      "neither": 0,
+      "packets": {
+        "improved": 0,
+        "tied": 8,
+        "worse": 1
+      },
+      "questions": {
+        "improved": 0,
+        "tied": 71,
+        "worse": 1
+      }
+    }
+  },
+  "exploratory": {
+    "E": {
+      "other_feed": 3,
+      "right_feed": 213
+    },
+    "G": {
+      "other_feed": 2,
+      "right_feed": 214
+    }
+  },
+  "leave_one_rep_out": {
+    "1": {
+      "E": 144,
+      "G": 143,
+      "both": 143,
+      "delta_pp": -0.694,
+      "n": 144,
+      "neither": 0,
+      "packets": {
+        "improved": 0,
+        "tied": 17,
+        "worse": 1
+      },
+      "questions": {
+        "improved": 0,
+        "tied": 143,
+        "worse": 1
+      }
+    },
+    "2": {
+      "E": 141,
+      "G": 142,
+      "both": 139,
+      "delta_pp": 0.694,
+      "n": 144,
+      "neither": 0,
+      "packets": {
+        "improved": 1,
+        "tied": 15,
+        "worse": 2
+      },
+      "questions": {
+        "improved": 3,
+        "tied": 139,
+        "worse": 2
+      }
+    },
+    "3": {
+      "E": 141,
+      "G": 143,
+      "both": 140,
+      "delta_pp": 1.389,
+      "n": 144,
+      "neither": 0,
+      "packets": {
+        "improved": 1,
+        "tied": 16,
+        "worse": 1
+      },
+      "questions": {
+        "improved": 3,
+        "tied": 140,
+        "worse": 1
+      }
+    }
+  },
+  "overall": {
+    "E": 213,
+    "G": 214,
+    "both": 211,
+    "delta_pp": 0.463,
+    "n": 216,
+    "neither": 0,
+    "packets": {
+      "improved": 1,
+      "tied": 24,
+      "worse": 2
+    },
+    "questions": {
+      "improved": 3,
+      "tied": 211,
+      "worse": 2
+    }
+  },
+  "run": {
+    "non_object": 0,
+    "reader_sessions": 0,
+    "sessions": 54,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 988416,
+      "input_tokens": 1104164,
+      "output_tokens": 21588,
+      "reasoning_output_tokens": 18618
+    }
+  }
+}

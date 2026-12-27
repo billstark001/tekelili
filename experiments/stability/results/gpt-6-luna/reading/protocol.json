@@ -1,0 +1,135 @@
+{
+  "cli": "codex-cli 0.167.0",
+  "code": {
+    "../transfer/session.py": "68e96be412adb81b9dbf14355aeed0f5d59f13cf2f94aa4f5b778d04348d7dc2",
+    "ramp.py": "ef463756b692bee1f67c8d4d9dba847abee511df26c7cdbaf7d7c4303b41a522",
+    "ramp_stats.py": "ff8cfbdc8b807e7c5ab741fe339899c3f34c6df1aeda6bb9f10690163f3deee7",
+    "reading.py": "1c11ea1c49e08bc26140b4595dfed0355a1dd965e59072e31179da276109b94f",
+    "study.py": "6f833f48ef176691117a41258ae2abcac59241b96942134ff6ce0c872ccd0a1d"
+  },
+  "concurrency": 3,
+  "design": {
+    "data_hash": "8ef41b434ffbdaf28db8bc9ad04498a1c029c6873b3171446465816de44621f7",
+    "design": "Depth 2/4/6 crossed with 0/24/72 distractors and 3 layouts. Fixed delivery; no query tools.",
+    "primary": "Sol. Exact root recovery per question with G (grouped) vs E (interleaved), paired by same case. Luna is an independent secondary check.",
+    "scoring": "No retries for wrong or malformed answers. Eight exact string fields per prompt. Missing or invalid fields fail.",
+    "stability": "Compare signed paired effects within each repeat, depth, noise and after dropping each repeat. Ties are not gains. Do not treat related items as independent.",
+    "token_counts": {
+      "d2-n0-r1": {
+        "E": 830,
+        "G": 830
+      },
+      "d2-n0-r2": {
+        "E": 830,
+        "G": 830
+      },
+      "d2-n0-r3": {
+        "E": 830,
+        "G": 830
+      },
+      "d2-n24-r1": {
+        "E": 1094,
+        "G": 1094
+      },
+      "d2-n24-r2": {
+        "E": 1094,
+        "G": 1094
+      },
+      "d2-n24-r3": {
+        "E": 1094,
+        "G": 1094
+      },
+      "d2-n72-r1": {
+        "E": 1622,
+        "G": 1622
+      },
+      "d2-n72-r2": {
+        "E": 1622,
+        "G": 1622
+      },
+      "d2-n72-r3": {
+        "E": 1622,
+        "G": 1622
+      },
+      "d4-n0-r1": {
+        "E": 830,
+        "G": 830
+      },
+      "d4-n0-r2": {
+        "E": 830,
+        "G": 830
+      },
+      "d4-n0-r3": {
+        "E": 830,
+        "G": 830
+      },
+      "d4-n24-r1": {
+        "E": 1094,
+        "G": 1094
+      },
+      "d4-n24-r2": {
+        "E": 1094,
+        "G": 1094
+      },
+      "d4-n24-r3": {
+        "E": 1094,
+        "G": 1094
+      },
+      "d4-n72-r1": {
+        "E": 1622,
+        "G": 1622
+      },
+      "d4-n72-r2": {
+        "E": 1622,
+        "G": 1622
+      },
+      "d4-n72-r3": {
+        "E": 1622,
+        "G": 1622
+      },
+      "d6-n0-r1": {
+        "E": 830,
+        "G": 830
+      },
+      "d6-n0-r2": {
+        "E": 830,
+        "G": 830
+      },
+      "d6-n0-r3": {
+        "E": 830,
+        "G": 830
+      },
+      "d6-n24-r1": {
+        "E": 1094,
+        "G": 1094
+      },
+      "d6-n24-r2": {
+        "E": 1094,
+        "G": 1094
+      },
+      "d6-n24-r3": {
+        "E": 1094,
+        "G": 1094
+      },
+      "d6-n72-r1": {
+        "E": 1622,
+        "G": 1622
+      },
+      "d6-n72-r2": {
+        "E": 1622,
+        "G": 1622
+      },
+      "d6-n72-r3": {
+        "E": 1622,
+        "G": 1622
+      }
+    }
+  },
+  "effort": "medium",
+  "model": "gpt-6-luna",
+  "panel": "reading",
+  "revision": "da31836434ddfa6d6e8e71350d4b7b6a1c1c98f9",
+  "seed": 972813,
+  "started_utc": "2026-12-27T23:15:42Z",
+  "time_limit": 240
+}

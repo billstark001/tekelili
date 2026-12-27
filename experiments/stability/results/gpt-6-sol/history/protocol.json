@@ -1,0 +1,31 @@
+{
+  "cli": "codex-cli 0.167.0",
+  "code": {
+    "../transfer/session.py": "68e96be412adb81b9dbf14355aeed0f5d59f13cf2f94aa4f5b778d04348d7dc2",
+    "history.py": "ca88a3baea58d29594e0e9f92a12b60f14f95a8736614f89e45bfc4550a09649",
+    "history_stats.py": "f5ec7dffed092df70de5607d0ea52ad44cb4e1479416f0047de72776ac78d24b",
+    "releases.py": "9f739bae31c40da0ca8167ed7d9196e9231ac8b595883468267e9540a23bd1f5",
+    "study.py": "6f833f48ef176691117a41258ae2abcac59241b96942134ff6ce0c872ccd0a1d"
+  },
+  "concurrency": 4,
+  "design": {
+    "design": "Depth four. 24 unreachable relations. Three relabelings, three independent suffixes v4/v2/v0 to v5 starting at truth. Fresh writer at every update. Keep valid memo/handler assignments, no other edits, never repair errors.",
+    "fixture_hash": "fc1fe2f53e351df83c634b76d9ed9b9bc4c408a5bfdb7e091fa28a17c7d03751",
+    "primary": "Sol. Stored v5 handler and joint (correctly stored AND correct downstream prediction averaged over E and G readers) for all 32 memos. Paired G-E by history and repeat.",
+    "readers": "Cross each final snapshot with every reading view. Deduplicate identical prompts only for readers within model and repeat, including gold controls. All client queries score exact string matches.",
+    "secondary": "Active fixes on the eight affected memos per wave, damage on unchanged, faithful use, reader-only gold, T notation check on Sol, Luna replication.",
+    "stability": "Look for positive paired effects across all three repeats and more than one difficulty, checking leave-one-repeat-out. Ties are not gains. Repeated memos, questions and shared reads are dependent.",
+    "token_counts": {
+      "reader": 1178,
+      "writer": 930
+    },
+    "views": "TEG"
+  },
+  "effort": "medium",
+  "model": "gpt-6-sol",
+  "panel": "history",
+  "revision": "1244afb099a3e108a3db4964419e526f05000f3a",
+  "seed": 972813,
+  "started_utc": "2026-12-27T23:18:41Z",
+  "time_limit": 240
+}

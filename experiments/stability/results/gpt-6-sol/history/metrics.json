@@ -1,0 +1,2888 @@
+{
+  "by_cell": {
+    "h1-r1": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 24
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 8,
+            "n": 8
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 24
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 8,
+            "n": 8
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 24
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 8,
+            "n": 8
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "h1-r2": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 24
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 8,
+            "n": 8
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 24
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 8,
+            "n": 8
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 24
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 8,
+            "n": 8
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "h1-r3": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 63,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 24
+          },
+          "faithful": {
+            "hits": 63,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 8,
+            "n": 8
+          },
+          "joint": {
+            "hits": 63,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 63,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 24
+          },
+          "faithful": {
+            "hits": 63,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 8,
+            "n": 8
+          },
+          "joint": {
+            "hits": 63,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 63,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 24
+          },
+          "faithful": {
+            "hits": 63,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 8,
+            "n": 8
+          },
+          "joint": {
+            "hits": 63,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "h3-r1": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 24,
+            "n": 24
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 24,
+            "n": 24
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 24,
+            "n": 24
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "h3-r2": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 24,
+            "n": 24
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 24,
+            "n": 24
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 24,
+            "n": 24
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "h3-r3": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 63,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 63,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 24,
+            "n": 24
+          },
+          "joint": {
+            "hits": 63,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 63,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 63,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 24,
+            "n": 24
+          },
+          "joint": {
+            "hits": 63,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 63,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 63,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 24,
+            "n": 24
+          },
+          "joint": {
+            "hits": 63,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "h5-r1": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 40,
+            "n": 40
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 40,
+            "n": 40
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 40,
+            "n": 40
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "h5-r2": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 40,
+            "n": 40
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 40,
+            "n": 40
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 64,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 64,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 40,
+            "n": 40
+          },
+          "joint": {
+            "hits": 64,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "h5-r3": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 63,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 63,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 40,
+            "n": 40
+          },
+          "joint": {
+            "hits": 63,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 63,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 63,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 40,
+            "n": 40
+          },
+          "joint": {
+            "hits": 63,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 63,
+            "n": 64
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 63,
+            "n": 64
+          },
+          "fixed": {
+            "hits": 40,
+            "n": 40
+          },
+          "joint": {
+            "hits": 63,
+            "n": 64
+          },
+          "stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    }
+  },
+  "by_history": {
+    "1": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 191,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 191,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 24,
+            "n": 24
+          },
+          "joint": {
+            "hits": 191,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 191,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 191,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 24,
+            "n": 24
+          },
+          "joint": {
+            "hits": 191,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 191,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 72
+          },
+          "faithful": {
+            "hits": 191,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 24,
+            "n": 24
+          },
+          "joint": {
+            "hits": 191,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "3": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 191,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 191,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 72,
+            "n": 72
+          },
+          "joint": {
+            "hits": 191,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 191,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 191,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 72,
+            "n": 72
+          },
+          "joint": {
+            "hits": 191,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 191,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 191,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 72,
+            "n": 72
+          },
+          "joint": {
+            "hits": 191,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "5": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 191,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 360
+          },
+          "faithful": {
+            "hits": 191,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 120,
+            "n": 120
+          },
+          "joint": {
+            "hits": 191,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 191,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 360
+          },
+          "faithful": {
+            "hits": 191,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 120,
+            "n": 120
+          },
+          "joint": {
+            "hits": 191,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 191,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 360
+          },
+          "faithful": {
+            "hits": 191,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 120,
+            "n": 120
+          },
+          "joint": {
+            "hits": 191,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    }
+  },
+  "by_last": {
+    "0": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 72,
+            "n": 72
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 108
+          },
+          "faithful": {
+            "hits": 72,
+            "n": 72
+          },
+          "fixed": {
+            "hits": 0,
+            "n": 0
+          },
+          "joint": {
+            "hits": 72,
+            "n": 72
+          },
+          "stored": {
+            "hits": 36,
+            "n": 36
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 72,
+            "n": 72
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 108
+          },
+          "faithful": {
+            "hits": 72,
+            "n": 72
+          },
+          "fixed": {
+            "hits": 0,
+            "n": 0
+          },
+          "joint": {
+            "hits": 72,
+            "n": 72
+          },
+          "stored": {
+            "hits": 36,
+            "n": 36
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 72,
+            "n": 72
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 108
+          },
+          "faithful": {
+            "hits": 72,
+            "n": 72
+          },
+          "fixed": {
+            "hits": 0,
+            "n": 0
+          },
+          "joint": {
+            "hits": 72,
+            "n": 72
+          },
+          "stored": {
+            "hits": 36,
+            "n": 36
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "1-2": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 144,
+            "n": 144
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 192
+          },
+          "faithful": {
+            "hits": 144,
+            "n": 144
+          },
+          "fixed": {
+            "hits": 24,
+            "n": 24
+          },
+          "joint": {
+            "hits": 144,
+            "n": 144
+          },
+          "stored": {
+            "hits": 72,
+            "n": 72
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 144,
+            "n": 144
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 192
+          },
+          "faithful": {
+            "hits": 144,
+            "n": 144
+          },
+          "fixed": {
+            "hits": 24,
+            "n": 24
+          },
+          "joint": {
+            "hits": 144,
+            "n": 144
+          },
+          "stored": {
+            "hits": 72,
+            "n": 72
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 144,
+            "n": 144
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 192
+          },
+          "faithful": {
+            "hits": 144,
+            "n": 144
+          },
+          "fixed": {
+            "hits": 24,
+            "n": 24
+          },
+          "joint": {
+            "hits": 144,
+            "n": 144
+          },
+          "stored": {
+            "hits": 72,
+            "n": 72
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "3-4": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 213,
+            "n": 216
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 228
+          },
+          "faithful": {
+            "hits": 213,
+            "n": 216
+          },
+          "fixed": {
+            "hits": 96,
+            "n": 96
+          },
+          "joint": {
+            "hits": 213,
+            "n": 216
+          },
+          "stored": {
+            "hits": 108,
+            "n": 108
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 213,
+            "n": 216
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 228
+          },
+          "faithful": {
+            "hits": 213,
+            "n": 216
+          },
+          "fixed": {
+            "hits": 96,
+            "n": 96
+          },
+          "joint": {
+            "hits": 213,
+            "n": 216
+          },
+          "stored": {
+            "hits": 108,
+            "n": 108
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 213,
+            "n": 216
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 228
+          },
+          "faithful": {
+            "hits": 213,
+            "n": 216
+          },
+          "fixed": {
+            "hits": 96,
+            "n": 96
+          },
+          "joint": {
+            "hits": 213,
+            "n": 216
+          },
+          "stored": {
+            "hits": 108,
+            "n": 108
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "5": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 144,
+            "n": 144
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 144,
+            "n": 144
+          },
+          "fixed": {
+            "hits": 96,
+            "n": 96
+          },
+          "joint": {
+            "hits": 144,
+            "n": 144
+          },
+          "stored": {
+            "hits": 72,
+            "n": 72
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 144,
+            "n": 144
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 144,
+            "n": 144
+          },
+          "fixed": {
+            "hits": 96,
+            "n": 96
+          },
+          "joint": {
+            "hits": 144,
+            "n": 144
+          },
+          "stored": {
+            "hits": 72,
+            "n": 72
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 144,
+            "n": 144
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 120
+          },
+          "faithful": {
+            "hits": 144,
+            "n": 144
+          },
+          "fixed": {
+            "hits": 96,
+            "n": 96
+          },
+          "joint": {
+            "hits": 144,
+            "n": 144
+          },
+          "stored": {
+            "hits": 72,
+            "n": 72
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    }
+  },
+  "by_rep": {
+    "1": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 192,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 192,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 72,
+            "n": 72
+          },
+          "joint": {
+            "hits": 192,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 192,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 192,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 72,
+            "n": 72
+          },
+          "joint": {
+            "hits": 192,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 192,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 192,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 72,
+            "n": 72
+          },
+          "joint": {
+            "hits": 192,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "2": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 192,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 192,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 72,
+            "n": 72
+          },
+          "joint": {
+            "hits": 192,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 192,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 192,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 72,
+            "n": 72
+          },
+          "joint": {
+            "hits": 192,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 192,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 192,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 72,
+            "n": 72
+          },
+          "joint": {
+            "hits": 192,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "3": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 189,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 189,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 72,
+            "n": 72
+          },
+          "joint": {
+            "hits": 189,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 189,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 189,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 72,
+            "n": 72
+          },
+          "joint": {
+            "hits": 189,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 189,
+            "n": 192
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 216
+          },
+          "faithful": {
+            "hits": 189,
+            "n": 192
+          },
+          "fixed": {
+            "hits": 72,
+            "n": 72
+          },
+          "joint": {
+            "hits": 189,
+            "n": 192
+          },
+          "stored": {
+            "hits": 96,
+            "n": 96
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    }
+  },
+  "controls": {
+    "E": {
+      "hits": 96,
+      "n": 96
+    },
+    "G": {
+      "hits": 95,
+      "n": 96
+    },
+    "T": {
+      "hits": 96,
+      "n": 96
+    }
+  },
+  "cross": {
+    "E": {
+      "E": {
+        "correct": {
+          "hits": 288,
+          "n": 288
+        },
+        "faithful": {
+          "hits": 288,
+          "n": 288
+        },
+        "joint": {
+          "hits": 288,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      },
+      "G": {
+        "correct": {
+          "hits": 285,
+          "n": 288
+        },
+        "faithful": {
+          "hits": 285,
+          "n": 288
+        },
+        "joint": {
+          "hits": 285,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      },
+      "T": {
+        "correct": {
+          "hits": 288,
+          "n": 288
+        },
+        "faithful": {
+          "hits": 288,
+          "n": 288
+        },
+        "joint": {
+          "hits": 288,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      }
+    },
+    "G": {
+      "E": {
+        "correct": {
+          "hits": 288,
+          "n": 288
+        },
+        "faithful": {
+          "hits": 288,
+          "n": 288
+        },
+        "joint": {
+          "hits": 288,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      },
+      "G": {
+        "correct": {
+          "hits": 285,
+          "n": 288
+        },
+        "faithful": {
+          "hits": 285,
+          "n": 288
+        },
+        "joint": {
+          "hits": 285,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      },
+      "T": {
+        "correct": {
+          "hits": 288,
+          "n": 288
+        },
+        "faithful": {
+          "hits": 288,
+          "n": 288
+        },
+        "joint": {
+          "hits": 288,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      }
+    },
+    "T": {
+      "E": {
+        "correct": {
+          "hits": 288,
+          "n": 288
+        },
+        "faithful": {
+          "hits": 288,
+          "n": 288
+        },
+        "joint": {
+          "hits": 288,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      },
+      "G": {
+        "correct": {
+          "hits": 285,
+          "n": 288
+        },
+        "faithful": {
+          "hits": 285,
+          "n": 288
+        },
+        "joint": {
+          "hits": 285,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      },
+      "T": {
+        "correct": {
+          "hits": 288,
+          "n": 288
+        },
+        "faithful": {
+          "hits": 288,
+          "n": 288
+        },
+        "joint": {
+          "hits": 288,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      }
+    }
+  },
+  "exploratory": {
+    "editing": {
+      "E": {
+        "affected_omitted": 0,
+        "affected_wrong": 0,
+        "edits_on_unchanged": 0,
+        "empty_valid_edits": 0,
+        "ignored_fields": 0,
+        "perfect_patches": 27,
+        "sessions": 27
+      },
+      "G": {
+        "affected_omitted": 0,
+        "affected_wrong": 0,
+        "edits_on_unchanged": 0,
+        "empty_valid_edits": 0,
+        "ignored_fields": 0,
+        "perfect_patches": 27,
+        "sessions": 27
+      },
+      "T": {
+        "affected_omitted": 0,
+        "affected_wrong": 0,
+        "edits_on_unchanged": 0,
+        "empty_valid_edits": 0,
+        "ignored_fields": 0,
+        "perfect_patches": 27,
+        "sessions": 27
+      }
+    },
+    "slices": {
+      "1": {
+        "E": {
+          "earlier_only": {
+            "joint": 0,
+            "n": 0,
+            "reader_pairs": 0,
+            "stored": 0
+          },
+          "last_release": {
+            "joint": 48,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 24
+          },
+          "never_touched": {
+            "joint": 143,
+            "n": 72,
+            "reader_pairs": 144,
+            "stored": 72
+          },
+          "touched": {
+            "joint": 48,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 24
+          }
+        },
+        "G": {
+          "earlier_only": {
+            "joint": 0,
+            "n": 0,
+            "reader_pairs": 0,
+            "stored": 0
+          },
+          "last_release": {
+            "joint": 48,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 24
+          },
+          "never_touched": {
+            "joint": 143,
+            "n": 72,
+            "reader_pairs": 144,
+            "stored": 72
+          },
+          "touched": {
+            "joint": 48,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 24
+          }
+        },
+        "T": {
+          "earlier_only": {
+            "joint": 0,
+            "n": 0,
+            "reader_pairs": 0,
+            "stored": 0
+          },
+          "last_release": {
+            "joint": 48,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 24
+          },
+          "never_touched": {
+            "joint": 143,
+            "n": 72,
+            "reader_pairs": 144,
+            "stored": 72
+          },
+          "touched": {
+            "joint": 48,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 24
+          }
+        }
+      },
+      "3": {
+        "E": {
+          "earlier_only": {
+            "joint": 71,
+            "n": 36,
+            "reader_pairs": 72,
+            "stored": 36
+          },
+          "last_release": {
+            "joint": 48,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 24
+          },
+          "never_touched": {
+            "joint": 72,
+            "n": 36,
+            "reader_pairs": 72,
+            "stored": 36
+          },
+          "touched": {
+            "joint": 119,
+            "n": 60,
+            "reader_pairs": 120,
+            "stored": 60
+          }
+        },
+        "G": {
+          "earlier_only": {
+            "joint": 71,
+            "n": 36,
+            "reader_pairs": 72,
+            "stored": 36
+          },
+          "last_release": {
+            "joint": 48,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 24
+          },
+          "never_touched": {
+            "joint": 72,
+            "n": 36,
+            "reader_pairs": 72,
+            "stored": 36
+          },
+          "touched": {
+            "joint": 119,
+            "n": 60,
+            "reader_pairs": 120,
+            "stored": 60
+          }
+        },
+        "T": {
+          "earlier_only": {
+            "joint": 71,
+            "n": 36,
+            "reader_pairs": 72,
+            "stored": 36
+          },
+          "last_release": {
+            "joint": 48,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 24
+          },
+          "never_touched": {
+            "joint": 72,
+            "n": 36,
+            "reader_pairs": 72,
+            "stored": 36
+          },
+          "touched": {
+            "joint": 119,
+            "n": 60,
+            "reader_pairs": 120,
+            "stored": 60
+          }
+        }
+      },
+      "5": {
+        "E": {
+          "earlier_only": {
+            "joint": 119,
+            "n": 60,
+            "reader_pairs": 120,
+            "stored": 60
+          },
+          "last_release": {
+            "joint": 48,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 24
+          },
+          "never_touched": {
+            "joint": 24,
+            "n": 12,
+            "reader_pairs": 24,
+            "stored": 12
+          },
+          "touched": {
+            "joint": 167,
+            "n": 84,
+            "reader_pairs": 168,
+            "stored": 84
+          }
+        },
+        "G": {
+          "earlier_only": {
+            "joint": 119,
+            "n": 60,
+            "reader_pairs": 120,
+            "stored": 60
+          },
+          "last_release": {
+            "joint": 48,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 24
+          },
+          "never_touched": {
+            "joint": 24,
+            "n": 12,
+            "reader_pairs": 24,
+            "stored": 12
+          },
+          "touched": {
+            "joint": 167,
+            "n": 84,
+            "reader_pairs": 168,
+            "stored": 84
+          }
+        },
+        "T": {
+          "earlier_only": {
+            "joint": 119,
+            "n": 60,
+            "reader_pairs": 120,
+            "stored": 60
+          },
+          "last_release": {
+            "joint": 48,
+            "n": 24,
+            "reader_pairs": 48,
+            "stored": 24
+          },
+          "never_touched": {
+            "joint": 24,
+            "n": 12,
+            "reader_pairs": 24,
+            "stored": 12
+          },
+          "touched": {
+            "joint": 167,
+            "n": 84,
+            "reader_pairs": 168,
+            "stored": 84
+          }
+        }
+      }
+    }
+  },
+  "leave_one_rep_out": {
+    "1": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 381,
+            "n": 384
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 432
+          },
+          "faithful": {
+            "hits": 381,
+            "n": 384
+          },
+          "fixed": {
+            "hits": 144,
+            "n": 144
+          },
+          "joint": {
+            "hits": 381,
+            "n": 384
+          },
+          "stored": {
+            "hits": 192,
+            "n": 192
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 381,
+            "n": 384
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 432
+          },
+          "faithful": {
+            "hits": 381,
+            "n": 384
+          },
+          "fixed": {
+            "hits": 144,
+            "n": 144
+          },
+          "joint": {
+            "hits": 381,
+            "n": 384
+          },
+          "stored": {
+            "hits": 192,
+            "n": 192
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 381,
+            "n": 384
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 432
+          },
+          "faithful": {
+            "hits": 381,
+            "n": 384
+          },
+          "fixed": {
+            "hits": 144,
+            "n": 144
+          },
+          "joint": {
+            "hits": 381,
+            "n": 384
+          },
+          "stored": {
+            "hits": 192,
+            "n": 192
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "2": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 381,
+            "n": 384
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 432
+          },
+          "faithful": {
+            "hits": 381,
+            "n": 384
+          },
+          "fixed": {
+            "hits": 144,
+            "n": 144
+          },
+          "joint": {
+            "hits": 381,
+            "n": 384
+          },
+          "stored": {
+            "hits": 192,
+            "n": 192
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 381,
+            "n": 384
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 432
+          },
+          "faithful": {
+            "hits": 381,
+            "n": 384
+          },
+          "fixed": {
+            "hits": 144,
+            "n": 144
+          },
+          "joint": {
+            "hits": 381,
+            "n": 384
+          },
+          "stored": {
+            "hits": 192,
+            "n": 192
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 381,
+            "n": 384
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 432
+          },
+          "faithful": {
+            "hits": 381,
+            "n": 384
+          },
+          "fixed": {
+            "hits": 144,
+            "n": 144
+          },
+          "joint": {
+            "hits": 381,
+            "n": 384
+          },
+          "stored": {
+            "hits": 192,
+            "n": 192
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "3": {
+      "delta_pp": {
+        "joint": 0.0,
+        "stored": 0.0
+      },
+      "writers": {
+        "E": {
+          "correct": {
+            "hits": 384,
+            "n": 384
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 432
+          },
+          "faithful": {
+            "hits": 384,
+            "n": 384
+          },
+          "fixed": {
+            "hits": 144,
+            "n": 144
+          },
+          "joint": {
+            "hits": 384,
+            "n": 384
+          },
+          "stored": {
+            "hits": 192,
+            "n": 192
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "G": {
+          "correct": {
+            "hits": 384,
+            "n": 384
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 432
+          },
+          "faithful": {
+            "hits": 384,
+            "n": 384
+          },
+          "fixed": {
+            "hits": 144,
+            "n": 144
+          },
+          "joint": {
+            "hits": 384,
+            "n": 384
+          },
+          "stored": {
+            "hits": 192,
+            "n": 192
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "T": {
+          "correct": {
+            "hits": 384,
+            "n": 384
+          },
+          "damaged": {
+            "hits": 0,
+            "n": 432
+          },
+          "faithful": {
+            "hits": 384,
+            "n": 384
+          },
+          "fixed": {
+            "hits": 144,
+            "n": 144
+          },
+          "joint": {
+            "hits": 384,
+            "n": 384
+          },
+          "stored": {
+            "hits": 192,
+            "n": 192
+          },
+          "wrong_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      }
+    }
+  },
+  "overall": {
+    "delta_pp": {
+      "joint": 0.0,
+      "stored": 0.0
+    },
+    "writers": {
+      "E": {
+        "correct": {
+          "hits": 573,
+          "n": 576
+        },
+        "damaged": {
+          "hits": 0,
+          "n": 648
+        },
+        "faithful": {
+          "hits": 573,
+          "n": 576
+        },
+        "fixed": {
+          "hits": 216,
+          "n": 216
+        },
+        "joint": {
+          "hits": 573,
+          "n": 576
+        },
+        "stored": {
+          "hits": 288,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      },
+      "G": {
+        "correct": {
+          "hits": 573,
+          "n": 576
+        },
+        "damaged": {
+          "hits": 0,
+          "n": 648
+        },
+        "faithful": {
+          "hits": 573,
+          "n": 576
+        },
+        "fixed": {
+          "hits": 216,
+          "n": 216
+        },
+        "joint": {
+          "hits": 573,
+          "n": 576
+        },
+        "stored": {
+          "hits": 288,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      },
+      "T": {
+        "correct": {
+          "hits": 573,
+          "n": 576
+        },
+        "damaged": {
+          "hits": 0,
+          "n": 648
+        },
+        "faithful": {
+          "hits": 573,
+          "n": 576
+        },
+        "fixed": {
+          "hits": 216,
+          "n": 216
+        },
+        "joint": {
+          "hits": 573,
+          "n": 576
+        },
+        "stored": {
+          "hits": 288,
+          "n": 288
+        },
+        "wrong_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      }
+    }
+  },
+  "reader_assignment": {
+    "gold-r1": {
+      "E": "read-gold-r1-E",
+      "G": "read-gold-r1-G",
+      "T": "read-gold-r1-T"
+    },
+    "gold-r2": {
+      "E": "read-gold-r2-E",
+      "G": "read-gold-r2-G",
+      "T": "read-gold-r2-T"
+    },
+    "gold-r3": {
+      "E": "read-gold-r3-E",
+      "G": "read-gold-r3-G",
+      "T": "read-gold-r3-T"
+    },
+    "h1-r1-E": {
+      "E": "read-gold-r1-E",
+      "G": "read-gold-r1-G",
+      "T": "read-gold-r1-T"
+    },
+    "h1-r1-G": {
+      "E": "read-gold-r1-E",
+      "G": "read-gold-r1-G",
+      "T": "read-gold-r1-T"
+    },
+    "h1-r1-T": {
+      "E": "read-gold-r1-E",
+      "G": "read-gold-r1-G",
+      "T": "read-gold-r1-T"
+    },
+    "h1-r2-E": {
+      "E": "read-gold-r2-E",
+      "G": "read-gold-r2-G",
+      "T": "read-gold-r2-T"
+    },
+    "h1-r2-G": {
+      "E": "read-gold-r2-E",
+      "G": "read-gold-r2-G",
+      "T": "read-gold-r2-T"
+    },
+    "h1-r2-T": {
+      "E": "read-gold-r2-E",
+      "G": "read-gold-r2-G",
+      "T": "read-gold-r2-T"
+    },
+    "h1-r3-E": {
+      "E": "read-gold-r3-E",
+      "G": "read-gold-r3-G",
+      "T": "read-gold-r3-T"
+    },
+    "h1-r3-G": {
+      "E": "read-gold-r3-E",
+      "G": "read-gold-r3-G",
+      "T": "read-gold-r3-T"
+    },
+    "h1-r3-T": {
+      "E": "read-gold-r3-E",
+      "G": "read-gold-r3-G",
+      "T": "read-gold-r3-T"
+    },
+    "h3-r1-E": {
+      "E": "read-gold-r1-E",
+      "G": "read-gold-r1-G",
+      "T": "read-gold-r1-T"
+    },
+    "h3-r1-G": {
+      "E": "read-gold-r1-E",
+      "G": "read-gold-r1-G",
+      "T": "read-gold-r1-T"
+    },
+    "h3-r1-T": {
+      "E": "read-gold-r1-E",
+      "G": "read-gold-r1-G",
+      "T": "read-gold-r1-T"
+    },
+    "h3-r2-E": {
+      "E": "read-gold-r2-E",
+      "G": "read-gold-r2-G",
+      "T": "read-gold-r2-T"
+    },
+    "h3-r2-G": {
+      "E": "read-gold-r2-E",
+      "G": "read-gold-r2-G",
+      "T": "read-gold-r2-T"
+    },
+    "h3-r2-T": {
+      "E": "read-gold-r2-E",
+      "G": "read-gold-r2-G",
+      "T": "read-gold-r2-T"
+    },
+    "h3-r3-E": {
+      "E": "read-gold-r3-E",
+      "G": "read-gold-r3-G",
+      "T": "read-gold-r3-T"
+    },
+    "h3-r3-G": {
+      "E": "read-gold-r3-E",
+      "G": "read-gold-r3-G",
+      "T": "read-gold-r3-T"
+    },
+    "h3-r3-T": {
+      "E": "read-gold-r3-E",
+      "G": "read-gold-r3-G",
+      "T": "read-gold-r3-T"
+    },
+    "h5-r1-E": {
+      "E": "read-gold-r1-E",
+      "G": "read-gold-r1-G",
+      "T": "read-gold-r1-T"
+    },
+    "h5-r1-G": {
+      "E": "read-gold-r1-E",
+      "G": "read-gold-r1-G",
+      "T": "read-gold-r1-T"
+    },
+    "h5-r1-T": {
+      "E": "read-gold-r1-E",
+      "G": "read-gold-r1-G",
+      "T": "read-gold-r1-T"
+    },
+    "h5-r2-E": {
+      "E": "read-gold-r2-E",
+      "G": "read-gold-r2-G",
+      "T": "read-gold-r2-T"
+    },
+    "h5-r2-G": {
+      "E": "read-gold-r2-E",
+      "G": "read-gold-r2-G",
+      "T": "read-gold-r2-T"
+    },
+    "h5-r2-T": {
+      "E": "read-gold-r2-E",
+      "G": "read-gold-r2-G",
+      "T": "read-gold-r2-T"
+    },
+    "h5-r3-E": {
+      "E": "read-gold-r3-E",
+      "G": "read-gold-r3-G",
+      "T": "read-gold-r3-T"
+    },
+    "h5-r3-G": {
+      "E": "read-gold-r3-E",
+      "G": "read-gold-r3-G",
+      "T": "read-gold-r3-T"
+    },
+    "h5-r3-T": {
+      "E": "read-gold-r3-E",
+      "G": "read-gold-r3-G",
+      "T": "read-gold-r3-T"
+    }
+  },
+  "run": {
+    "non_object": 0,
+    "reader_sessions": 9,
+    "sessions": 90,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 1647360,
+      "input_tokens": 1819818,
+      "output_tokens": 18659,
+      "reasoning_output_tokens": 12413
+    }
+  },
+  "snapshots_digest": "45840462fe1c503974ef4c15fc0a85a79e469dc8e0c6b5cad8fbde61aac0d527"
+}
