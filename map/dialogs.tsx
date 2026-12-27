@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'preact/hooks'
 import { type History } from './api.js'
 import type { Item } from './layout.js'
 import { Button, Glyph } from './controls.js'
-import { live, modal, close, busy, canSubmit, submit, failure } from './editor.js'
+import { live, modal, close, busy, canSubmit, submit, failure, earlierEdits, open } from './editor.js'
 import { issues, label, position } from './state.js'
 import { map } from './canvas.js'
 import { Status, SourceView } from './evidence.js'
@@ -59,6 +59,12 @@ function Changes({ history, invert = false }: { history: History; invert?: boole
           </div>
         )
       })}
+      {!!history.unchangedReferences.length && (
+        <details>
+          <summary>{t('unchangedReferences', { n: history.unchangedReferences.length })}</summary>
+          <code>{history.unchangedReferences.join(', ')}</code>
+        </details>
+      )}
     </div>
   )
 }
@@ -222,18 +228,55 @@ export function Dialog() {
       title = d.check.at
       body = <SourceView {...d} />
       break
-    case 'history': {
-      const { history, revision } = d.base
-      title = t(d.inspect ? 'history' : d.redo ? 'restoreMine' : 'undoMine')
-      action = d.inspect ? (d.redo ? 'redoThis' : 'undoThis') : d.redo ? 'confirmRedo' : 'confirmUndo'
+    case 'revert':
+      title = t('undoChange')
+      action = 'confirmUndo'
       body = (
         <>
+          <p>{d.entry.author} · r{d.entry.revision}</p>
+          <p>{t('selectiveUndo', { n: d.entry.revision, base: d.base.revision })}</p>
+          <Changes history={d.diff} />
+        </>
+      )
+      break
+    case 'history': {
+      const { entry, range, base } = d
+      const old = entry.revision !== base.revision
+      title = t(range ? 'recentEdits' : d.inspect ? 'history' : d.redo ? 'restoreMine' : 'undoMine')
+      action = old ? 'previewUndo' : d.inspect ? (d.redo ? 'redoThis' : 'undoThis') : d.redo ? 'confirmRedo' : 'confirmUndo'
+      body = (
+        <>
+          {range ? (
+            <>
+              <label class="row">
+                {t('revisionLabel')}
+                <select
+                  style={{ maxWidth: '74%' }}
+                  value={entry.revision}
+                  onChange={(e) => {
+                    const next = range.entries.find((h) => h.revision === Number(e.currentTarget.value))
+                    if (next) open({ ...d, entry: next })
+                  }}
+                >
+                  {range.entries.toReversed().map((h) => (
+                    <option key={h.revision} value={h.revision}>r{h.revision} · {h.author}</option>
+                  ))}
+                </select>
+              </label>
+              {!range.complete && <small>{t('historyGap')}</small>}
+            </>
+          ) : d.inspect && base.historyLimit > 1 ? (
+            <Button action="earlier" click={earlierEdits} disabled={!canSubmit.value}>{t('recentEdits')}</Button>
+          ) : null}
           <p>
-            {history.author} · r{revision} ·{' '}
-            {t('restoreHelp', { action: t(d.redo ? 'redo' : 'undo'), n: history.previous! })}
+            {entry.author} · r{entry.revision}
+            {entry.reverts != null && ' · ' + t('revertedEdit', { n: entry.reverts })}
+            {' · '}
+            {old ? t('selectiveUndo', { n: entry.revision, base: base.revision }) :
+              t('restoreHelp', { action: t(d.redo ? 'redo' : 'undo'), n: entry.previous! })}
           </p>
           <p>{t(d.inspect ? 'thisChange' : d.redo ? 'redoChange' : 'undoChange')}</p>
-          <Changes history={history} invert={!d.inspect} />
+          <Changes key={entry.revision} history={entry} invert={!d.inspect} />
         </>
       )
       break

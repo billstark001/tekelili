@@ -288,7 +288,58 @@ await run(async (page, url) => {
   await revision(page, 3)
   await revision(peer, 12) // The other tab has not accepted the replacement.
 
+  // Retain several edits. A reviewed reversal can only target the exact
+  // snapshot used for its preview, even when the new edit was unrelated.
+  await action(peer, 'reload').click()
+  await both(3)
+  cli(['apply', '--history-limit', '8'], {
+    baseRevision: 3,
+    author: 'Design agent',
+    operations: [{ op: 'create', id: 'idea', item: { type: 'abstraction', name: '设计方案' } }],
+  })
+  write(4, '保留后续修改')
+  await both(5)
+  const previewUndo = async (target: number) => {
+    await action(page, 'history').click()
+    await action(page, 'earlier').click()
+    await dialog.locator('select').selectOption(String(target))
+    await dialog.getByRole('button', { name: '预览撤销' }).click()
+  }
+  const accept = dialog.getByRole('button', { name: '确认撤销' })
+  await previewUndo(4)
+  await accept.waitFor()
+  assert.match(await dialog.innerText(), /Design agent · r4/)
+  assert.match(await dialog.locator('.change').innerText(), /移除 · idea/)
+  assert.equal(read().revision, 5)
+  write(5, '预览之后又有写入')
+  await dialog.locator('.sync-notice').filter({ hasText: '更新至 r6' }).waitFor()
+  assert.ok(await accept.isDisabled())
+  await dialog.locator('form').dispatchEvent('submit')
+  await page.keyboard.press('Escape')
+  await both(6)
+  assert.ok(read().items.idea)
+
+  // The same-ID edit is blocked. Re-review the independent edit before
+  // reversing it. Only the writing tab gets the direct redo shortcut.
+  await previewUndo(5)
+  await dialog.locator('.problem').filter({ hasText: 'worker · r6' }).waitFor()
+  await page.keyboard.press('Escape')
+  await previewUndo(4)
+  await accept.click()
+  await both(7)
+  const after = read().items
+  assert.equal(after.idea, undefined)
+  assert.equal(after.worker.type, 'abstraction')
+  assert.equal(after.worker.description, '预览之后又有写入')
+  assert.equal(cli(['history']).reverts, 4)
+  assert.ok(await action(peer, 'undo').isDisabled())
+  await page.getByRole('button', { name: '恢复上次撤销的内容' }).click()
+  await confirm(page).click()
+  await both(8)
+  assert.ok(read().items.idea)
+  assert.equal(cli(['history']).reverts, 7)
+
   await peer.close()
   assert.deepEqual(errors, [])
-  console.log('同步通过 · 双页面、CLI、视野、草稿、撤销与恢复、回执竞态和丢失、重连与图替换')
+  console.log('同步通过 · 双页面、CLI、视野、草稿、撤销与恢复、回执竞态和丢失、重连与图替换、选择性撤销')
 })

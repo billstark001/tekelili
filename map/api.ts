@@ -14,7 +14,21 @@ export type Check = {
   candidate?: Source
 }
 type Change = { id: string; before: Item | null; after: Item | null }
-export type History = { previous: number | null; author?: string; changes: Change[] }
+export type History = {
+  revision: number
+  previous: number | null
+  reverts?: number
+  author?: string
+  changes: Change[]
+  unchangedReferences: string[]
+}
+export type HistoryRange = {
+  revision: number
+  since: number
+  complete: boolean
+  historyLimit: number
+  entries: History[]
+}
 export type Snapshot = Base & {
   workspace: string
   version: string
@@ -22,6 +36,7 @@ export type Snapshot = Base & {
   items: Items
   checks: Check[]
   history: History
+  historyLimit: number
 }
 export type Operation = { op: 'create' | 'update'; id: string; item: Item } | { op: 'delete'; id: string }
 export type Preview = { revision: number; preview: History }

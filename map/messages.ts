@@ -392,5 +392,25 @@ export const messages = {
     '多个候选位置，请人工核对。',
     '候補が複数あります。手動で確認してください。',
   ],
+  recentEdits: ['Recent edits', '近期修改', '最近の変更'],
+  revisionLabel: ['Revision', '修订', 'リビジョン'],
+  historyGap: ['Earlier edits are unavailable.', '更早的记录不可用。', 'これ以前の記録はありません。'],
+  previewUndo: ['Preview undo', '预览撤销', '取り消しをプレビュー'],
+  revertedEdit: ['Reversed r{{n}}', '撤销了 r{{n}}', 'r{{n}} の取り消し'],
+  selectiveUndo: [
+    'Reverse only r{{n}} on top of r{{base}}. Keep later edits and workspace files.',
+    '在 r{{base}} 上只撤销 r{{n}} 的改动，保留后续修改和工作区文件。',
+    'r{{base}} 上で r{{n}} の変更だけを取り消します。後の変更と作業ファイルは保持します。',
+  ],
+  undo_conflict: [
+    'A later edit touched the same item. Review it before making a new edit.',
+    '同一对象后来又被修改。请先查看后续修改。',
+    '同じ項目が後で変更されました。先に変更内容を確認してください。',
+  ],
+  unchangedReferences: [
+    'Unchanged references to review ({{n}})',
+    '可复查的未改动引用（{{n}}）',
+    '確認候補の未変更の参照（{{n}}）',
+  ],
   error: ['Operation failed.', '操作未完成。', '操作に失敗しました。'],
 } satisfies Record<string, [string, string, string]>
