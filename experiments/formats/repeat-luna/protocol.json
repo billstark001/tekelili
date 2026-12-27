@@ -1,0 +1,31 @@
+{
+  "cli": "codex-cli 0.167.0",
+  "code": {
+    "../formats/graphstore.py": "950bb80430951c461df689e78d7648e60cf8a3f260fbd313059360148b801ac7",
+    "../formats/materials.py": "f957db343901b4ce1e5d16af53e38d0591f713cbcddbab21666bd083bf74651a",
+    "../formats/notes/0.md": "d164e3cb160d222bf293213fd96f5300458b4f76edfff9b9ca3569e232cc9849",
+    "../formats/notes/1.md": "882cea5dc760c6a4176a408b567a4031bbde9a23bc85d190d97f9f71fb8a2e52",
+    "../formats/notes/2.md": "aa4fa511b0b298ba9e432b5607f62619868f3004e59738f5fb81d0d61084a36f",
+    "../formats/notes/3.md": "4f5a9721404e3abab88302545a904713cb8854527c5bf533ef5dd8aa9d36069a",
+    "../formats/paired.py": "3d2aaab1dfb3335023817de6e9fb9d79392bac0bacc4870bfce6486345738228",
+    "../formats/repeat.py": "ef1707aad441a348b63d47e1255d17511bdb39aaccb460923dad71d686b7d85f",
+    "../formats/scenario.py": "05ea7880533d5673f1cbf8aaed726c422cf49cb2530eb7ecf33f474c83b7664a",
+    "../formats/score_formats.py": "bef330149fff6d1e245a1e2d843e74fc4589fc17898f22f4bf33e5a7598824e0",
+    "../transfer/paths.py": "750c0135f184dff963c2eacf756e09d00ec49bc03dd3fd810bfe4d999bc4ae9d",
+    "../transfer/session.py": "68e96be412adb81b9dbf14355aeed0f5d59f13cf2f94aa4f5b778d04348d7dc2",
+    "study.py": "6f833f48ef176691117a41258ae2abcac59241b96942134ff6ce0c872ccd0a1d"
+  },
+  "concurrency": 3,
+  "design": {
+    "metrics": "Compare exact priority wins by pass (96 each) and the 28 unequal positive contests. Report winner plus ticket, CLI reasoning usage and packet scores. Compare X-C and X-D separately. Keep the original and two follow-up passes separate.",
+    "primary_sessions": "f7586f603705d412a0e6ed3e2d8b3cda2c2835d21284aab1b9af62b29ea3c6fb",
+    "selection": "After first pass. Re-read every one of the twelve Luna handoffs in C, D, X twice. No new writers. Each input exactly matches its original hash. Run all 72 jobs in shuffled order."
+  },
+  "effort": "medium",
+  "model": "gpt-6-luna",
+  "panel": "followup",
+  "revision": "0257439396004c4b5025f98eebdcd5ee11bb7146",
+  "seed": 972813,
+  "started_utc": "2026-12-27T23:38:41Z",
+  "time_limit": 240
+}

@@ -1,0 +1,111 @@
+{
+  "distinct": 120,
+  "logical_by_arm": {
+    "r-A": {
+      "all_input_tokens": 240168,
+      "logical_tasks": 12,
+      "non_object": 0,
+      "output_tokens": 3717,
+      "reasoning_tokens": 2662,
+      "shared": 0,
+      "task_tokens": 8972
+    },
+    "r-B": {
+      "all_input_tokens": 247343,
+      "logical_tasks": 12,
+      "non_object": 0,
+      "output_tokens": 3232,
+      "reasoning_tokens": 2081,
+      "shared": 0,
+      "task_tokens": 16163
+    },
+    "r-C": {
+      "all_input_tokens": 244629,
+      "logical_tasks": 12,
+      "non_object": 0,
+      "output_tokens": 3587,
+      "reasoning_tokens": 2436,
+      "shared": 0,
+      "task_tokens": 13437
+    },
+    "r-D": {
+      "all_input_tokens": 246005,
+      "logical_tasks": 12,
+      "non_object": 0,
+      "output_tokens": 3473,
+      "reasoning_tokens": 2322,
+      "shared": 0,
+      "task_tokens": 14819
+    },
+    "r-F": {
+      "all_input_tokens": 246005,
+      "logical_tasks": 12,
+      "non_object": 0,
+      "output_tokens": 3473,
+      "reasoning_tokens": 2322,
+      "shared": 12,
+      "task_tokens": 14819
+    },
+    "r-X": {
+      "all_input_tokens": 244621,
+      "logical_tasks": 12,
+      "non_object": 0,
+      "output_tokens": 3545,
+      "reasoning_tokens": 2394,
+      "shared": 0,
+      "task_tokens": 13437
+    },
+    "w-A": {
+      "all_input_tokens": 238659,
+      "logical_tasks": 12,
+      "non_object": 0,
+      "output_tokens": 2694,
+      "reasoning_tokens": 2175,
+      "shared": 0,
+      "task_tokens": 7477
+    },
+    "w-B": {
+      "all_input_tokens": 245788,
+      "logical_tasks": 12,
+      "non_object": 0,
+      "output_tokens": 2223,
+      "reasoning_tokens": 1704,
+      "shared": 0,
+      "task_tokens": 14608
+    },
+    "w-C": {
+      "all_input_tokens": 243068,
+      "logical_tasks": 12,
+      "non_object": 0,
+      "output_tokens": 2626,
+      "reasoning_tokens": 2107,
+      "shared": 0,
+      "task_tokens": 11882
+    },
+    "w-D": {
+      "all_input_tokens": 244460,
+      "logical_tasks": 12,
+      "non_object": 0,
+      "output_tokens": 2455,
+      "reasoning_tokens": 1936,
+      "shared": 0,
+      "task_tokens": 13264
+    },
+    "w-X": {
+      "all_input_tokens": 243074,
+      "logical_tasks": 12,
+      "non_object": 0,
+      "output_tokens": 2639,
+      "reasoning_tokens": 2120,
+      "shared": 0,
+      "task_tokens": 11882
+    }
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 2196480,
+    "input_tokens": 2437815,
+    "output_tokens": 30191,
+    "reasoning_output_tokens": 21937
+  }
+}

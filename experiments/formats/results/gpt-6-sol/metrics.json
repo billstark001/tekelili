@@ -1,0 +1,8768 @@
+{
+  "by_case": {
+    "s0-r1": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "unknown": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          }
+        }
+      }
+    },
+    "s0-r2": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "unknown": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          }
+        }
+      }
+    },
+    "s0-r3": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "unknown": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        }
+      }
+    },
+    "s1-r1": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "unknown": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 6,
+            "n": 6
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 6,
+            "n": 6
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 6,
+            "n": 6
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 6,
+            "n": 6
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 6,
+            "n": 6
+          }
+        }
+      }
+    },
+    "s1-r2": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "unknown": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 5,
+            "n": 5
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 5,
+            "n": 5
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 5,
+            "n": 5
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 5,
+            "n": 5
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 5,
+            "n": 5
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          }
+        }
+      }
+    },
+    "s1-r3": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "unknown": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        }
+      }
+    },
+    "s2-r1": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "unknown": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        }
+      }
+    },
+    "s2-r2": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "unknown": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        }
+      }
+    },
+    "s2-r3": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "unknown": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 6,
+            "n": 6
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 6,
+            "n": 6
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 6,
+            "n": 6
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 6,
+            "n": 6
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 6,
+            "n": 6
+          }
+        }
+      }
+    },
+    "s3-r1": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "unknown": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        }
+      }
+    },
+    "s3-r2": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "unknown": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 6,
+            "n": 6
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 6,
+            "n": 6
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 6,
+            "n": 6
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 6,
+            "n": 6
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 3,
+            "n": 3
+          },
+          "unchanged": {
+            "hits": 6,
+            "n": 6
+          }
+        }
+      }
+    },
+    "s3-r3": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "unknown": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 8,
+            "n": 8
+          },
+          "both_stored_joint": {
+            "hits": 8,
+            "n": 8
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "faithful_old": {
+            "hits": 4,
+            "n": 8
+          },
+          "faithful_saved": {
+            "hits": 8,
+            "n": 8
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 4,
+            "n": 4
+          },
+          "winner": {
+            "hits": 8,
+            "n": 8
+          },
+          "winner_ticket": {
+            "hits": 8,
+            "n": 8
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 9,
+            "n": 9
+          },
+          "changed": {
+            "hits": 4,
+            "n": 4
+          },
+          "unchanged": {
+            "hits": 5,
+            "n": 5
+          }
+        }
+      }
+    }
+  },
+  "by_rep": {
+    "1": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "unknown": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "both_stored_joint": {
+            "hits": 32,
+            "n": 32
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "faithful_saved": {
+            "hits": 32,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner_ticket": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "both_stored_joint": {
+            "hits": 32,
+            "n": 32
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "faithful_saved": {
+            "hits": 32,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner_ticket": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "both_stored_joint": {
+            "hits": 32,
+            "n": 32
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "faithful_saved": {
+            "hits": 32,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner_ticket": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "both_stored_joint": {
+            "hits": 32,
+            "n": 32
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "faithful_saved": {
+            "hits": 32,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner_ticket": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "both_stored_joint": {
+            "hits": 32,
+            "n": 32
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "faithful_saved": {
+            "hits": 32,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner_ticket": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 35,
+            "n": 35
+          },
+          "changed": {
+            "hits": 15,
+            "n": 15
+          },
+          "unchanged": {
+            "hits": 20,
+            "n": 20
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 35,
+            "n": 35
+          },
+          "changed": {
+            "hits": 15,
+            "n": 15
+          },
+          "unchanged": {
+            "hits": 20,
+            "n": 20
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 35,
+            "n": 35
+          },
+          "changed": {
+            "hits": 15,
+            "n": 15
+          },
+          "unchanged": {
+            "hits": 20,
+            "n": 20
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 35,
+            "n": 35
+          },
+          "changed": {
+            "hits": 15,
+            "n": 15
+          },
+          "unchanged": {
+            "hits": 20,
+            "n": 20
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 35,
+            "n": 35
+          },
+          "changed": {
+            "hits": 15,
+            "n": 15
+          },
+          "unchanged": {
+            "hits": 20,
+            "n": 20
+          }
+        }
+      }
+    },
+    "2": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "unknown": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "both_stored_joint": {
+            "hits": 32,
+            "n": 32
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "faithful_saved": {
+            "hits": 32,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner_ticket": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "both_stored_joint": {
+            "hits": 32,
+            "n": 32
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "faithful_saved": {
+            "hits": 32,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner_ticket": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "both_stored_joint": {
+            "hits": 32,
+            "n": 32
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "faithful_saved": {
+            "hits": 32,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner_ticket": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "both_stored_joint": {
+            "hits": 32,
+            "n": 32
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "faithful_saved": {
+            "hits": 32,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner_ticket": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "both_stored_joint": {
+            "hits": 32,
+            "n": 32
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "faithful_saved": {
+            "hits": 32,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner_ticket": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 35,
+            "n": 35
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 19,
+            "n": 19
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 35,
+            "n": 35
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 19,
+            "n": 19
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 35,
+            "n": 35
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 19,
+            "n": 19
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 35,
+            "n": 35
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 19,
+            "n": 19
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 35,
+            "n": 35
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 19,
+            "n": 19
+          }
+        }
+      }
+    },
+    "3": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 4,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "unknown": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "both_stored_joint": {
+            "hits": 32,
+            "n": 32
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "faithful_saved": {
+            "hits": 32,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner_ticket": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "both_stored_joint": {
+            "hits": 32,
+            "n": 32
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "faithful_saved": {
+            "hits": 32,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner_ticket": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "both_stored_joint": {
+            "hits": 32,
+            "n": 32
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "faithful_saved": {
+            "hits": 32,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner_ticket": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "both_stored_joint": {
+            "hits": 32,
+            "n": 32
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "faithful_saved": {
+            "hits": 32,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner_ticket": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 32,
+            "n": 32
+          },
+          "both_stored_joint": {
+            "hits": 32,
+            "n": 32
+          },
+          "changed": {
+            "hits": 16,
+            "n": 16
+          },
+          "faithful_old": {
+            "hits": 16,
+            "n": 32
+          },
+          "faithful_saved": {
+            "hits": 32,
+            "n": 32
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 16
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          },
+          "winner": {
+            "hits": 32,
+            "n": 32
+          },
+          "winner_ticket": {
+            "hits": 32,
+            "n": 32
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 35,
+            "n": 35
+          },
+          "changed": {
+            "hits": 14,
+            "n": 14
+          },
+          "unchanged": {
+            "hits": 21,
+            "n": 21
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 35,
+            "n": 35
+          },
+          "changed": {
+            "hits": 14,
+            "n": 14
+          },
+          "unchanged": {
+            "hits": 21,
+            "n": 21
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 35,
+            "n": 35
+          },
+          "changed": {
+            "hits": 14,
+            "n": 14
+          },
+          "unchanged": {
+            "hits": 21,
+            "n": 21
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 35,
+            "n": 35
+          },
+          "changed": {
+            "hits": 14,
+            "n": 14
+          },
+          "unchanged": {
+            "hits": 21,
+            "n": 21
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 35,
+            "n": 35
+          },
+          "changed": {
+            "hits": 14,
+            "n": 14
+          },
+          "unchanged": {
+            "hits": 21,
+            "n": 21
+          }
+        }
+      }
+    }
+  },
+  "by_service": {
+    "build cache": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "unknown": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 27,
+            "n": 27
+          },
+          "changed": {
+            "hits": 11,
+            "n": 11
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 27,
+            "n": 27
+          },
+          "changed": {
+            "hits": 11,
+            "n": 11
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 27,
+            "n": 27
+          },
+          "changed": {
+            "hits": 11,
+            "n": 11
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 27,
+            "n": 27
+          },
+          "changed": {
+            "hits": 11,
+            "n": 11
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 27,
+            "n": 27
+          },
+          "changed": {
+            "hits": 11,
+            "n": 11
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          }
+        }
+      }
+    },
+    "media pipeline": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "unknown": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 27,
+            "n": 27
+          },
+          "changed": {
+            "hits": 11,
+            "n": 11
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 27,
+            "n": 27
+          },
+          "changed": {
+            "hits": 11,
+            "n": 11
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 27,
+            "n": 27
+          },
+          "changed": {
+            "hits": 11,
+            "n": 11
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 27,
+            "n": 27
+          },
+          "changed": {
+            "hits": 11,
+            "n": 11
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 27,
+            "n": 27
+          },
+          "changed": {
+            "hits": 11,
+            "n": 11
+          },
+          "unchanged": {
+            "hits": 16,
+            "n": 16
+          }
+        }
+      }
+    },
+    "publishing": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "unknown": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 27,
+            "n": 27
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 15,
+            "n": 15
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 27,
+            "n": 27
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 15,
+            "n": 15
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 27,
+            "n": 27
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 15,
+            "n": 15
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 27,
+            "n": 27
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 15,
+            "n": 15
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 27,
+            "n": 27
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 15,
+            "n": 15
+          }
+        }
+      }
+    },
+    "storefront": {
+      "paired": {
+        "reader": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-F": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          }
+        },
+        "writer": {
+          "B-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "C-X": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "D-B": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "X-A": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "X-D": {
+            "delta_pp": 0.0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          }
+        }
+      },
+      "reader": {
+        "A": {
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "unknown": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          }
+        },
+        "B": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "C": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "D": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "F": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        },
+        "X": {
+          "both_stored": {
+            "hits": 24,
+            "n": 24
+          },
+          "both_stored_joint": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 12,
+            "n": 12
+          },
+          "faithful_old": {
+            "hits": 12,
+            "n": 24
+          },
+          "faithful_saved": {
+            "hits": 24,
+            "n": 24
+          },
+          "old_on_change": {
+            "hits": 0,
+            "n": 12
+          },
+          "unchanged": {
+            "hits": 12,
+            "n": 12
+          },
+          "winner": {
+            "hits": 24,
+            "n": 24
+          },
+          "winner_ticket": {
+            "hits": 24,
+            "n": 24
+          },
+          "wrong_saved_inherited": {
+            "hits": 0,
+            "n": 0
+          }
+        }
+      },
+      "writer": {
+        "A": {
+          "all": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 11,
+            "n": 11
+          },
+          "unchanged": {
+            "hits": 13,
+            "n": 13
+          }
+        },
+        "B": {
+          "all": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 11,
+            "n": 11
+          },
+          "unchanged": {
+            "hits": 13,
+            "n": 13
+          }
+        },
+        "C": {
+          "all": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 11,
+            "n": 11
+          },
+          "unchanged": {
+            "hits": 13,
+            "n": 13
+          }
+        },
+        "D": {
+          "all": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 11,
+            "n": 11
+          },
+          "unchanged": {
+            "hits": 13,
+            "n": 13
+          }
+        },
+        "X": {
+          "all": {
+            "hits": 24,
+            "n": 24
+          },
+          "changed": {
+            "hits": 11,
+            "n": 11
+          },
+          "unchanged": {
+            "hits": 13,
+            "n": 13
+          }
+        }
+      }
+    }
+  },
+  "overall": {
+    "paired": {
+      "reader": {
+        "B-A": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "C-A": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "C-B": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "C-D": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "C-F": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "C-X": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "D-A": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "D-B": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "D-F": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "X-A": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "X-D": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        }
+      },
+      "writer": {
+        "B-A": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "C-A": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "C-B": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "C-D": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "C-X": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "D-A": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "D-B": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "X-A": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        },
+        "X-D": {
+          "delta_pp": 0.0,
+          "losses": 0,
+          "ties": 12,
+          "wins": 0
+        }
+      }
+    },
+    "reader": {
+      "A": {
+        "changed": {
+          "hits": 48,
+          "n": 48
+        },
+        "faithful_old": {
+          "hits": 48,
+          "n": 96
+        },
+        "old_on_change": {
+          "hits": 0,
+          "n": 48
+        },
+        "unchanged": {
+          "hits": 48,
+          "n": 48
+        },
+        "unknown": {
+          "hits": 96,
+          "n": 96
+        },
+        "winner": {
+          "hits": 96,
+          "n": 96
+        }
+      },
+      "B": {
+        "both_stored": {
+          "hits": 96,
+          "n": 96
+        },
+        "both_stored_joint": {
+          "hits": 96,
+          "n": 96
+        },
+        "changed": {
+          "hits": 48,
+          "n": 48
+        },
+        "faithful_old": {
+          "hits": 48,
+          "n": 96
+        },
+        "faithful_saved": {
+          "hits": 96,
+          "n": 96
+        },
+        "old_on_change": {
+          "hits": 0,
+          "n": 48
+        },
+        "unchanged": {
+          "hits": 48,
+          "n": 48
+        },
+        "winner": {
+          "hits": 96,
+          "n": 96
+        },
+        "winner_ticket": {
+          "hits": 96,
+          "n": 96
+        },
+        "wrong_saved_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      },
+      "C": {
+        "both_stored": {
+          "hits": 96,
+          "n": 96
+        },
+        "both_stored_joint": {
+          "hits": 96,
+          "n": 96
+        },
+        "changed": {
+          "hits": 48,
+          "n": 48
+        },
+        "faithful_old": {
+          "hits": 48,
+          "n": 96
+        },
+        "faithful_saved": {
+          "hits": 96,
+          "n": 96
+        },
+        "old_on_change": {
+          "hits": 0,
+          "n": 48
+        },
+        "unchanged": {
+          "hits": 48,
+          "n": 48
+        },
+        "winner": {
+          "hits": 96,
+          "n": 96
+        },
+        "winner_ticket": {
+          "hits": 96,
+          "n": 96
+        },
+        "wrong_saved_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      },
+      "D": {
+        "both_stored": {
+          "hits": 96,
+          "n": 96
+        },
+        "both_stored_joint": {
+          "hits": 96,
+          "n": 96
+        },
+        "changed": {
+          "hits": 48,
+          "n": 48
+        },
+        "faithful_old": {
+          "hits": 48,
+          "n": 96
+        },
+        "faithful_saved": {
+          "hits": 96,
+          "n": 96
+        },
+        "old_on_change": {
+          "hits": 0,
+          "n": 48
+        },
+        "unchanged": {
+          "hits": 48,
+          "n": 48
+        },
+        "winner": {
+          "hits": 96,
+          "n": 96
+        },
+        "winner_ticket": {
+          "hits": 96,
+          "n": 96
+        },
+        "wrong_saved_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      },
+      "F": {
+        "both_stored": {
+          "hits": 96,
+          "n": 96
+        },
+        "both_stored_joint": {
+          "hits": 96,
+          "n": 96
+        },
+        "changed": {
+          "hits": 48,
+          "n": 48
+        },
+        "faithful_old": {
+          "hits": 48,
+          "n": 96
+        },
+        "faithful_saved": {
+          "hits": 96,
+          "n": 96
+        },
+        "old_on_change": {
+          "hits": 0,
+          "n": 48
+        },
+        "unchanged": {
+          "hits": 48,
+          "n": 48
+        },
+        "winner": {
+          "hits": 96,
+          "n": 96
+        },
+        "winner_ticket": {
+          "hits": 96,
+          "n": 96
+        },
+        "wrong_saved_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      },
+      "X": {
+        "both_stored": {
+          "hits": 96,
+          "n": 96
+        },
+        "both_stored_joint": {
+          "hits": 96,
+          "n": 96
+        },
+        "changed": {
+          "hits": 48,
+          "n": 48
+        },
+        "faithful_old": {
+          "hits": 48,
+          "n": 96
+        },
+        "faithful_saved": {
+          "hits": 96,
+          "n": 96
+        },
+        "old_on_change": {
+          "hits": 0,
+          "n": 48
+        },
+        "unchanged": {
+          "hits": 48,
+          "n": 48
+        },
+        "winner": {
+          "hits": 96,
+          "n": 96
+        },
+        "winner_ticket": {
+          "hits": 96,
+          "n": 96
+        },
+        "wrong_saved_inherited": {
+          "hits": 0,
+          "n": 0
+        }
+      }
+    },
+    "writer": {
+      "A": {
+        "all": {
+          "hits": 105,
+          "n": 105
+        },
+        "changed": {
+          "hits": 45,
+          "n": 45
+        },
+        "unchanged": {
+          "hits": 60,
+          "n": 60
+        }
+      },
+      "B": {
+        "all": {
+          "hits": 105,
+          "n": 105
+        },
+        "changed": {
+          "hits": 45,
+          "n": 45
+        },
+        "unchanged": {
+          "hits": 60,
+          "n": 60
+        }
+      },
+      "C": {
+        "all": {
+          "hits": 105,
+          "n": 105
+        },
+        "changed": {
+          "hits": 45,
+          "n": 45
+        },
+        "unchanged": {
+          "hits": 60,
+          "n": 60
+        }
+      },
+      "D": {
+        "all": {
+          "hits": 105,
+          "n": 105
+        },
+        "changed": {
+          "hits": 45,
+          "n": 45
+        },
+        "unchanged": {
+          "hits": 60,
+          "n": 60
+        }
+      },
+      "X": {
+        "all": {
+          "hits": 105,
+          "n": 105
+        },
+        "changed": {
+          "hits": 45,
+          "n": 45
+        },
+        "unchanged": {
+          "hits": 60,
+          "n": 60
+        }
+      }
+    }
+  }
+}

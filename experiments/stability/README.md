@@ -1,6 +1,6 @@
 # Tekelili 交接实验 · 深度、干扰和版本数
 
-[本轮结果](RESULTS.md) · [上轮 Sol 与 Luna](../transfer/REPLICAS.md) · [实验归档提交号对照](../REVISIONS.md)
+[本轮结果](RESULTS.md) · [上轮 Sol 与 Luna](../transfer/REPLICAS.md) · [图与 Markdown 四组补测](../formats/RESULTS.md) · [实验归档提交号对照](../REVISIONS.md)
 
 本轮以 `gpt-6-sol` 为主，`gpt-6-luna` 做独立复核。每个条件用三套固定种子配对，重复时更换标识、排列和任务实例。两个模型使用相同的起点。预先约定，若要称作稳定收益，G 相对 E 应在三次重复中都提升，并在多个难度出现。平局不算提升。同时报告每次剔除一组重复后的差值。共同问题、同构实例、连续版本和共享读者彼此相关，报告采用描述性统计。
 

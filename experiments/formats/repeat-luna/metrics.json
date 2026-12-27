@@ -1,0 +1,728 @@
+{
+  "1": {
+    "C": {
+      "both_unequal": 16,
+      "by_case": {
+        "s0-r1": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 2,
+          "winner_ticket": 2
+        },
+        "s0-r2": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s0-r3": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s1-r1": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s1-r2": {
+          "both_unequal": 3,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s1-r3": {
+          "both_unequal": 3,
+          "positive_reasoning": 0,
+          "winner": 7,
+          "winner_ticket": 7
+        },
+        "s2-r1": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 7,
+          "winner_ticket": 7
+        },
+        "s2-r2": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s2-r3": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s3-r1": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 3,
+          "winner_ticket": 3
+        },
+        "s3-r2": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s3-r3": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 2,
+          "winner_ticket": 2
+        }
+      },
+      "positive_reasoning": 0,
+      "winner": 54,
+      "winner_ticket": 54
+    },
+    "D": {
+      "both_unequal": 18,
+      "by_case": {
+        "s0-r1": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s0-r2": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s0-r3": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s1-r1": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 7,
+          "winner_ticket": 7
+        },
+        "s1-r2": {
+          "both_unequal": 4,
+          "positive_reasoning": 1,
+          "winner": 8,
+          "winner_ticket": 8
+        },
+        "s1-r3": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s2-r1": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 7,
+          "winner_ticket": 7
+        },
+        "s2-r2": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s2-r3": {
+          "both_unequal": 1,
+          "positive_reasoning": 1,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s3-r1": {
+          "both_unequal": 3,
+          "positive_reasoning": 0,
+          "winner": 3,
+          "winner_ticket": 3
+        },
+        "s3-r2": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 3,
+          "winner_ticket": 3
+        },
+        "s3-r3": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 2,
+          "winner_ticket": 2
+        }
+      },
+      "positive_reasoning": 2,
+      "winner": 60,
+      "winner_ticket": 60
+    },
+    "X": {
+      "both_unequal": 18,
+      "by_case": {
+        "s0-r1": {
+          "both_unequal": 1,
+          "positive_reasoning": 1,
+          "winner": 8,
+          "winner_ticket": 8
+        },
+        "s0-r2": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s0-r3": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s1-r1": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s1-r2": {
+          "both_unequal": 4,
+          "positive_reasoning": 0,
+          "winner": 7,
+          "winner_ticket": 7
+        },
+        "s1-r3": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s2-r1": {
+          "both_unequal": 1,
+          "positive_reasoning": 1,
+          "winner": 8,
+          "winner_ticket": 8
+        },
+        "s2-r2": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s2-r3": {
+          "both_unequal": 1,
+          "positive_reasoning": 1,
+          "winner": 8,
+          "winner_ticket": 8
+        },
+        "s3-r1": {
+          "both_unequal": 3,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s3-r2": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s3-r3": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 2,
+          "winner_ticket": 2
+        }
+      },
+      "positive_reasoning": 3,
+      "winner": 67,
+      "winner_ticket": 67
+    }
+  },
+  "2": {
+    "C": {
+      "both_unequal": 18,
+      "by_case": {
+        "s0-r1": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s0-r2": {
+          "both_unequal": 2,
+          "positive_reasoning": 1,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s0-r3": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s1-r1": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s1-r2": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s1-r3": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s2-r1": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 7,
+          "winner_ticket": 7
+        },
+        "s2-r2": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s2-r3": {
+          "both_unequal": 1,
+          "positive_reasoning": 1,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s3-r1": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 3,
+          "winner_ticket": 3
+        },
+        "s3-r2": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 7,
+          "winner_ticket": 7
+        },
+        "s3-r3": {
+          "both_unequal": 5,
+          "positive_reasoning": 1,
+          "winner": 8,
+          "winner_ticket": 8
+        }
+      },
+      "positive_reasoning": 3,
+      "winner": 65,
+      "winner_ticket": 65
+    },
+    "D": {
+      "both_unequal": 17,
+      "by_case": {
+        "s0-r1": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s0-r2": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s0-r3": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s1-r1": {
+          "both_unequal": 1,
+          "positive_reasoning": 1,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s1-r2": {
+          "both_unequal": 3,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s1-r3": {
+          "both_unequal": 2,
+          "positive_reasoning": 1,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s2-r1": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s2-r2": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s2-r3": {
+          "both_unequal": 1,
+          "positive_reasoning": 1,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s3-r1": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 2,
+          "winner_ticket": 2
+        },
+        "s3-r2": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s3-r3": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 2,
+          "winner_ticket": 2
+        }
+      },
+      "positive_reasoning": 3,
+      "winner": 53,
+      "winner_ticket": 53
+    },
+    "X": {
+      "both_unequal": 15,
+      "by_case": {
+        "s0-r1": {
+          "both_unequal": 0,
+          "positive_reasoning": 1,
+          "winner": 7,
+          "winner_ticket": 7
+        },
+        "s0-r2": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s0-r3": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 7,
+          "winner_ticket": 7
+        },
+        "s1-r1": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s1-r2": {
+          "both_unequal": 3,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s1-r3": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s2-r1": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s2-r2": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s2-r3": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s3-r1": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s3-r2": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s3-r3": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 2,
+          "winner_ticket": 1
+        }
+      },
+      "positive_reasoning": 1,
+      "winner": 61,
+      "winner_ticket": 60
+    }
+  },
+  "3": {
+    "C": {
+      "both_unequal": 16,
+      "by_case": {
+        "s0-r1": {
+          "both_unequal": 0,
+          "positive_reasoning": 1,
+          "winner": 7,
+          "winner_ticket": 7
+        },
+        "s0-r2": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s0-r3": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s1-r1": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 3,
+          "winner_ticket": 3
+        },
+        "s1-r2": {
+          "both_unequal": 3,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s1-r3": {
+          "both_unequal": 3,
+          "positive_reasoning": 0,
+          "winner": 7,
+          "winner_ticket": 7
+        },
+        "s2-r1": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s2-r2": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 7,
+          "winner_ticket": 7
+        },
+        "s2-r3": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s3-r1": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 3,
+          "winner_ticket": 3
+        },
+        "s3-r2": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s3-r3": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 2,
+          "winner_ticket": 2
+        }
+      },
+      "positive_reasoning": 1,
+      "winner": 61,
+      "winner_ticket": 61
+    },
+    "D": {
+      "both_unequal": 16,
+      "by_case": {
+        "s0-r1": {
+          "both_unequal": 0,
+          "positive_reasoning": 1,
+          "winner": 7,
+          "winner_ticket": 7
+        },
+        "s0-r2": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s0-r3": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 3,
+          "winner_ticket": 3
+        },
+        "s1-r1": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 2,
+          "winner_ticket": 2
+        },
+        "s1-r2": {
+          "both_unequal": 3,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s1-r3": {
+          "both_unequal": 4,
+          "positive_reasoning": 0,
+          "winner": 8,
+          "winner_ticket": 8
+        },
+        "s2-r1": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 8,
+          "winner_ticket": 8
+        },
+        "s2-r2": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s2-r3": {
+          "both_unequal": 1,
+          "positive_reasoning": 1,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s3-r1": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 2,
+          "winner_ticket": 2
+        },
+        "s3-r2": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s3-r3": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 2,
+          "winner_ticket": 2
+        }
+      },
+      "positive_reasoning": 2,
+      "winner": 58,
+      "winner_ticket": 58
+    },
+    "X": {
+      "both_unequal": 15,
+      "by_case": {
+        "s0-r1": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s0-r2": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s0-r3": {
+          "both_unequal": 1,
+          "positive_reasoning": 1,
+          "winner": 7,
+          "winner_ticket": 7
+        },
+        "s1-r1": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 4,
+          "winner_ticket": 4
+        },
+        "s1-r2": {
+          "both_unequal": 3,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s1-r3": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s2-r1": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 7,
+          "winner_ticket": 7
+        },
+        "s2-r2": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 6,
+          "winner_ticket": 6
+        },
+        "s2-r3": {
+          "both_unequal": 1,
+          "positive_reasoning": 1,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s3-r1": {
+          "both_unequal": 2,
+          "positive_reasoning": 0,
+          "winner": 3,
+          "winner_ticket": 3
+        },
+        "s3-r2": {
+          "both_unequal": 1,
+          "positive_reasoning": 0,
+          "winner": 5,
+          "winner_ticket": 5
+        },
+        "s3-r3": {
+          "both_unequal": 0,
+          "positive_reasoning": 0,
+          "winner": 2,
+          "winner_ticket": 2
+        }
+      },
+      "positive_reasoning": 2,
+      "winner": 60,
+      "winner_ticket": 60
+    }
+  }
+}

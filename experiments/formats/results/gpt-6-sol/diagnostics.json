@@ -1,0 +1,348 @@
+{
+  "leave_one_service_out": {
+    "build cache": {
+      "cases": 9,
+      "delta_pp": {
+        "C-A": 0.0,
+        "C-B": 0.0,
+        "C-D": 0.0,
+        "C-X": 0.0,
+        "X-D": 0.0
+      },
+      "hits": {
+        "A": 72,
+        "B": 72,
+        "C": 72,
+        "D": 72,
+        "F": 72,
+        "X": 72
+      },
+      "n": 72
+    },
+    "media pipeline": {
+      "cases": 9,
+      "delta_pp": {
+        "C-A": 0.0,
+        "C-B": 0.0,
+        "C-D": 0.0,
+        "C-X": 0.0,
+        "X-D": 0.0
+      },
+      "hits": {
+        "A": 72,
+        "B": 72,
+        "C": 72,
+        "D": 72,
+        "F": 72,
+        "X": 72
+      },
+      "n": 72
+    },
+    "publishing": {
+      "cases": 9,
+      "delta_pp": {
+        "C-A": 0.0,
+        "C-B": 0.0,
+        "C-D": 0.0,
+        "C-X": 0.0,
+        "X-D": 0.0
+      },
+      "hits": {
+        "A": 72,
+        "B": 72,
+        "C": 72,
+        "D": 72,
+        "F": 72,
+        "X": 72
+      },
+      "n": 72
+    },
+    "storefront": {
+      "cases": 9,
+      "delta_pp": {
+        "C-A": 0.0,
+        "C-B": 0.0,
+        "C-D": 0.0,
+        "C-X": 0.0,
+        "X-D": 0.0
+      },
+      "hits": {
+        "A": 72,
+        "B": 72,
+        "C": 72,
+        "D": 72,
+        "F": 72,
+        "X": 72
+      },
+      "n": 72
+    }
+  },
+  "old_value_on_change": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "X": 0
+  },
+  "reader": {
+    "all": {
+      "A": {
+        "hits": 96,
+        "n": 96
+      },
+      "B": {
+        "hits": 96,
+        "n": 96
+      },
+      "C": {
+        "hits": 96,
+        "n": 96
+      },
+      "D": {
+        "hits": 96,
+        "n": 96
+      },
+      "F": {
+        "hits": 96,
+        "n": 96
+      },
+      "X": {
+        "hits": 96,
+        "n": 96
+      },
+      "reachable_left": {
+        "hits": 80,
+        "n": 96
+      }
+    },
+    "both_equal": {
+      "A": {
+        "hits": 18,
+        "n": 18
+      },
+      "B": {
+        "hits": 18,
+        "n": 18
+      },
+      "C": {
+        "hits": 18,
+        "n": 18
+      },
+      "D": {
+        "hits": 18,
+        "n": 18
+      },
+      "F": {
+        "hits": 18,
+        "n": 18
+      },
+      "X": {
+        "hits": 18,
+        "n": 18
+      },
+      "reachable_left": {
+        "hits": 18,
+        "n": 18
+      }
+    },
+    "both_unequal": {
+      "A": {
+        "hits": 28,
+        "n": 28
+      },
+      "B": {
+        "hits": 28,
+        "n": 28
+      },
+      "C": {
+        "hits": 28,
+        "n": 28
+      },
+      "D": {
+        "hits": 28,
+        "n": 28
+      },
+      "F": {
+        "hits": 28,
+        "n": 28
+      },
+      "X": {
+        "hits": 28,
+        "n": 28
+      },
+      "reachable_left": {
+        "hits": 12,
+        "n": 28
+      }
+    },
+    "one_reachable": {
+      "A": {
+        "hits": 50,
+        "n": 50
+      },
+      "B": {
+        "hits": 50,
+        "n": 50
+      },
+      "C": {
+        "hits": 50,
+        "n": 50
+      },
+      "D": {
+        "hits": 50,
+        "n": 50
+      },
+      "F": {
+        "hits": 50,
+        "n": 50
+      },
+      "X": {
+        "hits": 50,
+        "n": 50
+      },
+      "reachable_left": {
+        "hits": 50,
+        "n": 50
+      }
+    }
+  },
+  "unreachable": {
+    "A": {
+      "actual_zero": 39,
+      "answered_zero": 39,
+      "false_zero": 0
+    },
+    "B": {
+      "actual_zero": 39,
+      "answered_zero": 39,
+      "false_zero": 0
+    },
+    "C": {
+      "actual_zero": 39,
+      "answered_zero": 39,
+      "false_zero": 0
+    },
+    "D": {
+      "actual_zero": 39,
+      "answered_zero": 39,
+      "false_zero": 0
+    },
+    "X": {
+      "actual_zero": 39,
+      "answered_zero": 39,
+      "false_zero": 0
+    }
+  },
+  "writer": {
+    "all": {
+      "A": {
+        "hits": 105,
+        "n": 105
+      },
+      "B": {
+        "hits": 105,
+        "n": 105
+      },
+      "C": {
+        "hits": 105,
+        "n": 105
+      },
+      "D": {
+        "hits": 105,
+        "n": 105
+      },
+      "X": {
+        "hits": 105,
+        "n": 105
+      }
+    },
+    "changed_positive": {
+      "A": {
+        "hits": 10,
+        "n": 10
+      },
+      "B": {
+        "hits": 10,
+        "n": 10
+      },
+      "C": {
+        "hits": 10,
+        "n": 10
+      },
+      "D": {
+        "hits": 10,
+        "n": 10
+      },
+      "X": {
+        "hits": 10,
+        "n": 10
+      }
+    },
+    "newly_reachable": {
+      "A": {
+        "hits": 16,
+        "n": 16
+      },
+      "B": {
+        "hits": 16,
+        "n": 16
+      },
+      "C": {
+        "hits": 16,
+        "n": 16
+      },
+      "D": {
+        "hits": 16,
+        "n": 16
+      },
+      "X": {
+        "hits": 16,
+        "n": 16
+      }
+    },
+    "newly_unreachable": {
+      "A": {
+        "hits": 19,
+        "n": 19
+      },
+      "B": {
+        "hits": 19,
+        "n": 19
+      },
+      "C": {
+        "hits": 19,
+        "n": 19
+      },
+      "D": {
+        "hits": 19,
+        "n": 19
+      },
+      "X": {
+        "hits": 19,
+        "n": 19
+      }
+    },
+    "unchanged": {
+      "A": {
+        "hits": 60,
+        "n": 60
+      },
+      "B": {
+        "hits": 60,
+        "n": 60
+      },
+      "C": {
+        "hits": 60,
+        "n": 60
+      },
+      "D": {
+        "hits": 60,
+        "n": 60
+      },
+      "X": {
+        "hits": 60,
+        "n": 60
+      }
+    }
+  }
+}
