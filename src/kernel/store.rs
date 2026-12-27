@@ -10,6 +10,10 @@ use std::{
 };
 use tempfile::NamedTempFile;
 
+mod journal;
+use journal::Journal;
+pub use journal::{HistoryRange, Undo};
+
 #[derive(Debug, Serialize, Deserialize, Default, PartialEq)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Store {
@@ -18,6 +22,8 @@ pub(super) struct Store {
     previous: Option<Graph>,
     #[serde(default)]
     author: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    journal: Option<Journal>,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -45,25 +51,30 @@ pub struct Commit {
 }
 
 #[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Preview {
     pub revision: u64,
+    pub history_limit: u8,
     pub preview: History,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Change {
     pub id: String,
     pub before: Option<Item>,
     pub after: Option<Item>,
 }
 
-#[derive(Debug, Serialize)]
-#[serde(rename_all = "camelCase")]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct History {
     pub revision: u64,
     pub previous: Option<u64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub author: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reverts: Option<u64>,
     pub changes: Vec<Change>,
     pub unchanged_references: Vec<String>,
 }
@@ -78,6 +89,9 @@ pub(super) fn read(path: &Path) -> Result<Store> {
     if let Some(previous) = &data.previous {
         previous.validate()?;
     }
+    if let Some(journal) = &data.journal {
+        journal.validate(&data)?;
+    }
     Ok(data)
 }
 
@@ -87,6 +101,7 @@ impl Store {
             revision: self.current.revision,
             previous: self.previous.as_ref().map(|g| g.revision),
             author: self.previous.as_ref().map(|_| self.author.clone()),
+            reverts: self.journal.as_ref().and_then(|j| j.reverts),
             changes: Vec::new(),
             unchanged_references: Vec::new(),
         };
@@ -173,7 +188,7 @@ fn edit(data: &Store, batch: Batch) -> Result<(Graph, Vec<Source>)> {
         }
         next.items.insert(id, item);
     }
-    // A no-op would discard the only undo snapshot.
+    // A no-op would displace the last undo point.
     ensure!(next.items != data.current.items, "batch makes no changes");
     Ok((next, checks))
 }
@@ -266,12 +281,20 @@ fn lock(workspace: &Workspace) -> Result<File> {
     Ok(file)
 }
 
-pub(super) fn init(workspace: &Workspace) -> Result<()> {
+pub(super) fn init(workspace: &Workspace, history_limit: u8) -> Result<()> {
+    let journal = Journal::new(history_limit)?;
     let path = workspace.graph_path();
     fs::create_dir_all(path.parent().unwrap())?;
     let _lock = lock(workspace)?;
     ensure!(!path.try_exists()?, "graph already exists");
-    publish(workspace, &Store::default(), &[])
+    publish(
+        workspace,
+        &Store {
+            journal,
+            ..Store::default()
+        },
+        &[],
+    )
 }
 
 // A preview and a commit always prepare independently. Neither can reuse
@@ -288,6 +311,7 @@ impl<'a> Transaction<'a> {
         workspace: &'a Workspace,
         expected: Option<&Store>,
         batch: Batch,
+        history_limit: Option<u8>,
     ) -> Result<Self> {
         ensure!(!batch.author.trim().is_empty(), "missing author");
         Self::begin(
@@ -295,26 +319,28 @@ impl<'a> Transaction<'a> {
             expected,
             batch.base_revision,
             batch.author.clone(),
+            history_limit,
+            None,
             |data| edit(data, batch),
         )
     }
 
-    pub fn restore(workspace: &'a Workspace, expected: Option<&Store>, base: u64) -> Result<Self> {
-        Self::begin(workspace, expected, base, "undo".into(), |data| {
-            let mut back = data
-                .previous
-                .take()
-                .ok_or_else(|| Error::Invalid("no previous revision".into()))?;
-            back.retired.extend(
-                data.current
-                    .items
-                    .keys()
-                    .chain(data.current.retired.iter())
-                    .filter(|id| !back.items.contains_key(*id))
-                    .cloned(),
-            );
-            Ok((back, vec![]))
-        })
+    pub fn restore(workspace: &'a Workspace, expected: Option<&Store>, undo: Undo) -> Result<Self> {
+        let target = undo.revision.unwrap_or(undo.base_revision);
+        let author = undo.author.unwrap_or_else(|| "undo".into());
+        ensure!(!author.trim().is_empty(), "missing author");
+        Self::begin(
+            workspace,
+            expected,
+            undo.base_revision,
+            author,
+            None,
+            Some(target),
+            |data| {
+                let back = data.revert(target)?;
+                Ok((back, vec![]))
+            },
+        )
     }
 
     fn begin(
@@ -322,7 +348,9 @@ impl<'a> Transaction<'a> {
         expected: Option<&Store>,
         base: u64,
         author: String,
-        transform: impl FnOnce(&mut Store) -> Result<(Graph, Vec<Source>)>,
+        history_limit: Option<u8>,
+        reverts: Option<u64>,
+        transform: impl FnOnce(&Store) -> Result<(Graph, Vec<Source>)>,
     ) -> Result<Self> {
         let lock = lock(workspace)?;
         let mut data = read(workspace.graph_path())?;
@@ -335,20 +363,28 @@ impl<'a> Transaction<'a> {
         if expected.is_some_and(|observed| observed != &data) {
             return Err(Error::Replaced(base));
         }
-        let (mut current, inputs) = transform(&mut data)?;
+        let (mut current, inputs) = transform(&data)?;
         current.revision = base
             .checked_add(1)
             .ok_or_else(|| Error::Invalid("revision overflow".into()))?;
         current.validate()?;
+        let journal = data.advance_history(history_limit, reverts)?;
+        let next = Store {
+            current,
+            author,
+            previous: Some(data.current),
+            journal,
+        };
+        // An older graph may have been assembled by hand. Never publish an
+        // extended history that the next reader would reject.
+        if let Some(journal) = &next.journal {
+            journal.validate(&next)?;
+        }
         Ok(Self {
             workspace,
             _lock: lock,
             inputs,
-            next: Store {
-                current,
-                author,
-                previous: Some(data.current),
-            },
+            next,
         })
     }
 
@@ -356,6 +392,7 @@ impl<'a> Transaction<'a> {
         check_inputs(self.workspace, &self.inputs)?;
         Ok(Preview {
             revision: self.next.current.revision - 1,
+            history_limit: self.next.history_limit(),
             preview: self.next.history(),
         })
     }

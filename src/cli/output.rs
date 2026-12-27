@@ -2,7 +2,7 @@ use anyhow::Result;
 use serde::Serialize;
 use serde_json::Value;
 use std::collections::BTreeMap;
-use tekelili::{Body::*, Check, History, Item, Selection, Snapshot};
+use tekelili::{Body::*, Check, History, Item, Preview, Selection, Snapshot};
 
 pub(super) fn json(value: &impl Serialize) -> Result<()> {
     println!("{}", serde_json::to_string_pretty(value)?);
@@ -30,6 +30,15 @@ pub(super) fn history(history: &History, full_digests: bool) -> Result<Value> {
         }
     }
     Ok(value)
+}
+
+pub(super) fn preview(snapshot: &Snapshot, result: Preview, full: bool) -> Result<()> {
+    json(&serde_json::json!({
+        "revision": result.revision,
+        "baseToken": snapshot.token()?,
+        "historyLimit": result.history_limit,
+        "preview": history(&result.preview, full)?,
+    }))
 }
 
 fn summary(items: &BTreeMap<String, Item>, id: &str, item: &Item) -> String {

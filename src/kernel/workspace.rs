@@ -1,8 +1,9 @@
 use super::{
-    Batch, Commit, Error, Item, Preview, Source,
+    Batch, Commit, Error, HistoryRange, Item, Preview, Source, Undo,
     error::Result,
     store::{self, History, Store, Transaction},
 };
+use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeMap,
     fs, io,
@@ -16,7 +17,7 @@ pub struct Workspace {
     graph: PathBuf,
 }
 
-/// A consistent read of the current graph and its single undo point. Source
+/// A consistent read of the current graph and its retained history. Source
 /// files remain external inputs, checked afresh when requested or committed.
 #[derive(Debug)]
 pub struct Snapshot {
@@ -55,7 +56,11 @@ impl Workspace {
     }
 
     pub fn init(&self) -> Result<()> {
-        store::init(self)
+        self.init_with_history(1)
+    }
+
+    pub fn init_with_history(&self, limit: u8) -> Result<()> {
+        store::init(self, limit)
     }
 
     pub fn snapshot(&self) -> Result<Snapshot> {
@@ -86,15 +91,15 @@ impl Workspace {
     }
 
     pub fn preview(&self, batch: Batch) -> Result<Preview> {
-        Transaction::prepare(self, None, batch)?.preview()
+        Transaction::prepare(self, None, batch, None)?.preview()
     }
 
     pub fn apply(&self, batch: Batch) -> Result<Commit> {
-        Transaction::prepare(self, None, batch)?.commit()
+        Transaction::prepare(self, None, batch, None)?.commit()
     }
 
     pub fn undo(&self, base_revision: u64) -> Result<Commit> {
-        Transaction::restore(self, None, base_revision)?.commit()
+        Transaction::restore(self, None, Undo::latest(base_revision))?.commit()
     }
 }
 
@@ -115,6 +120,29 @@ impl Snapshot {
         self.data.history()
     }
 
+    pub fn history_since(&self, since: u64) -> Result<HistoryRange> {
+        self.data.history_since(since)
+    }
+
+    pub fn history_limit(&self) -> u8 {
+        self.data.history_limit()
+    }
+
+    /// Stable across independent CLI invocations and insensitive to JSON
+    /// whitespace. Includes the previous graph, retired IDs and older edits.
+    pub fn token(&self) -> Result<String> {
+        let mut digest = Sha256::new();
+        serde_json::to_writer(&mut digest, &self.data)?;
+        Ok(format!("{:x}", digest.finalize()))
+    }
+
+    pub fn check_token(&self, token: &str) -> Result<()> {
+        if token != self.token()? {
+            return Err(Error::Replaced(self.revision()));
+        }
+        Ok(())
+    }
+
     /// The contents can differ even at the same revision, e.g. a branch switch.
     pub fn same_graph(&self, other: &Snapshot) -> bool {
         self.data == other.data
@@ -123,18 +151,35 @@ impl Snapshot {
     // Snapshot-bound edits additionally compare the observed graph under the
     // same lock as the revision check, including the exact undo point.
     pub fn preview(&self, batch: Batch) -> Result<Preview> {
+        self.preview_with_history(batch, None)
+    }
+
+    pub fn preview_with_history(&self, batch: Batch, limit: Option<u8>) -> Result<Preview> {
         self.check_base(batch.base_revision)?;
-        Transaction::prepare(&self.workspace, Some(&self.data), batch)?.preview()
+        Transaction::prepare(&self.workspace, Some(&self.data), batch, limit)?.preview()
     }
 
     pub fn apply(&self, batch: Batch) -> Result<Commit> {
+        self.apply_with_history(batch, None)
+    }
+
+    pub fn apply_with_history(&self, batch: Batch, limit: Option<u8>) -> Result<Commit> {
         self.check_base(batch.base_revision)?;
-        Transaction::prepare(&self.workspace, Some(&self.data), batch)?.commit()
+        Transaction::prepare(&self.workspace, Some(&self.data), batch, limit)?.commit()
     }
 
     pub fn undo(&self, base_revision: u64) -> Result<Commit> {
-        self.check_base(base_revision)?;
-        Transaction::restore(&self.workspace, Some(&self.data), base_revision)?.commit()
+        self.undo_revision(Undo::latest(base_revision))
+    }
+
+    pub fn preview_undo(&self, undo: Undo) -> Result<Preview> {
+        self.check_base(undo.base_revision)?;
+        Transaction::restore(&self.workspace, Some(&self.data), undo)?.preview()
+    }
+
+    pub fn undo_revision(&self, undo: Undo) -> Result<Commit> {
+        self.check_base(undo.base_revision)?;
+        Transaction::restore(&self.workspace, Some(&self.data), undo)?.commit()
     }
 
     fn check_base(&self, expected: u64) -> Result<()> {

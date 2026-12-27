@@ -27,7 +27,11 @@ pub(super) struct Cli {
 #[derive(Subcommand)]
 pub(super) enum Command {
     /// Create an empty graph.
-    Init,
+    Init {
+        /// Retain 1..64 edits. More than one opts into the extended graph format.
+        #[arg(long, default_value_t = 1)]
+        history_limit: u8,
+    },
     /// Open this workspace in a local browser and watch the graph for changes.
     Serve {
         /// Listen on this loopback port. Zero selects an available port.
@@ -83,12 +87,31 @@ pub(super) enum Command {
     Apply {
         #[arg(long)]
         preview: bool,
+        /// Require the exact graph observed in a prior show or preview.
+        #[arg(long)]
+        base_token: Option<String>,
+        /// Change retention with this edit (1..64). Reducing it discards older history.
+        #[arg(long)]
+        history_limit: Option<u8>,
     },
-    /// Restore the preceding graph as a new revision.
+    /// Reverse the last or a specific retained edit as a new revision.
     Undo {
         #[arg(long)]
         base_revision: u64,
+        #[arg(long)]
+        base_token: Option<String>,
+        /// Reverse this edit only. Reject if a later edit changed the same IDs.
+        #[arg(long)]
+        revision: Option<u64>,
+        #[arg(long)]
+        author: Option<String>,
+        #[arg(long)]
+        preview: bool,
     },
-    /// Display the last edit and list changed IDs.
-    History,
+    /// Display the last edit or all retained edits after a revision.
+    History {
+        /// Exclusive lower bound. Check complete before relying on the range.
+        #[arg(long)]
+        since: Option<u64>,
+    },
 }
