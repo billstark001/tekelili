@@ -5,6 +5,17 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Undo and redo up to 64 local layout gestures. Discarding a draft remains a separate action.
+- Opt into bounded history across CLI and browser writes. Inspect retained changes, preview and reverse an independent edit while preserving later work. The default graph stays compatible with 0.0.3. Extended history requires an updated client.
+- Use a graph token from a CLI query or preview to detect replacements at the same revision.
+- Extend the agent skill with design review checkpoints, counterexample searches and an exercise on debt that applies to one occurrence.
+
+### Fixed
+
+- Reconnect after a closed or malformed event stream, reject outdated reads and prevent repeating a conflicting write before the next notification arrives.
+
 ## [0.0.3] - 2026-12-20
 
 [Installation and upgrade guide](https://github.com/billstark001/tekelili/blob/v0.0.3/README.md#install-a-release) · [中文安装说明](https://github.com/billstark001/tekelili/blob/v0.0.3/README.zh-CN.md#安装发行版)

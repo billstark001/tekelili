@@ -170,7 +170,24 @@ By default `tkll` uses the current directory. `--root DIR` sets the root for sou
 
 **Edits and conflicts.** `apply` accepts a JSON batch. Use `create`, `update` with a complete replacement of the same type, or `delete` without an item. Include additional evidence in `inputs`. Preview and submission both verify the graph revision, explicit inputs and new or replaced references. Editing the claim rechecks all its sources. A source-only repair can retain other stale references. The graph lock coordinates graph writers. Source files can still change, so inspect conflicts before preparing a new batch.
 
-Deleted IDs remain reserved. Resolve dangling references in the same batch. A concept with placements must have exactly one primary placement. `tkll undo --base-revision N` restores the previous graph as a new revision. Only one previous snapshot is retained. Verify the last author and diff first.
+Deleted IDs remain reserved. Resolve dangling references in the same batch. A concept with placements must have exactly one primary placement. `tkll undo --base-revision N` restores the previous graph as a new revision. By default only one previous snapshot is retained. Verify the last author and diff first.
+
+### Sharing a local graph (development builds)
+
+Use a distinct `author` for each writer. Labels help readers distinguish edits but cannot authenticate the writer. On a build from this checkout, `tkll history --since 12` returns retained edits **after** r12, oldest first. When `complete` is false, check the current objects and their sources for gaps. Verify the graph lineage separately after switching branches.
+
+The default format remains compatible with 0.0.3. For a new graph use `tkll init --history-limit 16`. For an existing graph add `--history-limit 16` to both preview and commit of the next real edit. The graph retains the setting. The limit is 1–64 edits including the last one. Older diffs share a 4 MiB budget measured as compact JSON, so retention may be shorter. **0.0.3 cannot read extended history.** Update all writers and readers first. Lowering the limit to 1 discards older diffs and restores the previous file format. Review retained notes and source references before sharing a graph.
+
+For example, at r15, review the reversal of r13 while preserving unrelated changes from r14 and r15.
+
+```sh
+tkll history --since 12
+tkll undo --base-revision 15 --revision 13 --author reviewer --preview
+```
+
+Inspect the inverse and `unchangedReferences`. To publish r16, replace `--preview` with `--base-token TOKEN`, substituting the returned `baseToken`. To redo, reverse r16. The entire reversal fails if another edit touched the same IDs, even if their values were restored, or the resulting graph would be invalid. Recheck restored evidence with `tkll status`. Workspace files are unaffected.
+
+For ordinary edits, pass the `baseToken` from `tkll --json show ID` as `--base-token TOKEN` to both `apply --preview` and `apply`. It detects graph replacements even at the same revision. It covers the stored graph and history. Continue to supply `inputs` and `sources` for file checks. See the [design review discussion](artifacts/design-review.md) for proposed integrations, debt notes and reusable selections.
 
 ## Evidence and verification
 
