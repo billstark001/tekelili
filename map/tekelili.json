@@ -1,6 +1,6 @@
 {
   "current": {
-    "revision": 23,
+    "revision": 24,
     "items": {
       "abstraction": {
         "sources": [
@@ -462,11 +462,11 @@
             "file_sha256": "410e7041530e8f141ab0b73f591f57f51213c9bc7bb0c4384dc8c333b5440664"
           },
           {
-            "path": ".agents/skills/tekelili/SKILL.md",
-            "start": 15,
-            "end": 25,
-            "sha256": "5b41cbd450ef33792d9a01b846f0f4f95b1b4a123b60a1debe8f0b5f96dcfcdc",
-            "file_sha256": "6b3b4b271ffab5e145ce1344e406f5d4de90cfdf538814139e943870646b7ac8"
+            "path": ".agents/skills/tekelili/references/review.md",
+            "start": 9,
+            "end": 20,
+            "sha256": "51895a1eb65f197607197053bb03c03a0e39b57e299b69fd5d1f42709553b63a",
+            "file_sha256": "a45a34cec615348ed102330c42b601b10c95386dc9a6a3af26a7128c1fa664ca"
           }
         ],
         "type": "annotation",
@@ -818,12 +818,11 @@
       "limits": {
         "sources": [
           {
-            "path": ".agents/skills/tekelili/SKILL.md",
-            "start": 32,
-            "end": 33,
-            "sha256": "214ea6730a875b58672fcb215528a8eccba2a67e0bcd7cc8b28259c9510eb0e1",
-            "file_sha256": "6b3b4b271ffab5e145ce1344e406f5d4de90cfdf538814139e943870646b7ac8",
-            "context_sha256": "aaf2db38cc68aae1980d6e0a53c4ae1d9b57478f2e25108e14e5176e818afe20"
+            "path": ".agents/skills/tekelili/references/investigate.md",
+            "start": 17,
+            "end": 21,
+            "sha256": "158241cac6e7df7862b368c29aab881ca64c4606f8e7b251c7f82dfe60233b0b",
+            "file_sha256": "3a7888f43c40508e7efd5f407c8ec4a5ce2cdd912955a2351ab5385df99550dd"
           }
         ],
         "type": "annotation",
@@ -2918,9 +2917,9 @@
         "sources": [
           {
             "path": "README.md",
-            "start": 171,
+            "start": 179,
             "sha256": "d55c2c5e92debb2e9027acd8a882e79e152d2eea59397becbb7dd8baaeb5c334",
-            "file_sha256": "97b5ecc2190d6a849cbaed103f01656ff1664ec556d8e0a01aa740242781ca47"
+            "file_sha256": "ebb23bc09a24d5e011942d5b4b10425cc542d551126b75fe842ab8ab987be62b"
           }
         ],
         "type": "annotation",
@@ -3068,12 +3067,11 @@
             "file_sha256": "d38c4015e3c7aabc08108879d3df4d275f29107a25fc58a82fed36b756961bd9"
           },
           {
-            "path": ".agents/skills/tekelili/SKILL.md",
-            "start": 78,
-            "end": 80,
-            "sha256": "563f50da3face1e31525a547ab90724c3b7548cacf4bb9001a71c94ebdfde152",
-            "file_sha256": "6b3b4b271ffab5e145ce1344e406f5d4de90cfdf538814139e943870646b7ac8",
-            "context_sha256": "53fccdb81d1d81ab7bfa0b1eb4c323dba5f3537e14d591b722e51bbe869f594d"
+            "path": ".agents/skills/tekelili/references/maintain.md",
+            "start": 17,
+            "end": 21,
+            "sha256": "d26faa42d02209e50b38991bbf3ace9b7aa399575a8399fabd4a6fc6bb10a7fc",
+            "file_sha256": "9ef934c4c2ab3a37a7e7bfa0759dae9a888739ad4935915873138ddc5e4a74ff"
           }
         ],
         "type": "annotation",
@@ -3173,7 +3171,7 @@
             "path": "README.md",
             "start": 26,
             "sha256": "b8c2094632541a2c9b8edb1c3a79e5514ccdcbf31c5cda676ec3899552bf61bb",
-            "file_sha256": "97b5ecc2190d6a849cbaed103f01656ff1664ec556d8e0a01aa740242781ca47",
+            "file_sha256": "ebb23bc09a24d5e011942d5b4b10425cc542d551126b75fe842ab8ab987be62b",
             "context_sha256": "edf42d8f2735af28c46a6b3e13b55841e4e9d13bf2f7f6d25d530d27dad208eb"
           },
           {
@@ -3187,15 +3185,15 @@
           {
             "path": "README.md",
             "start": 148,
-            "sha256": "62aade1e6337d3ffc268ec3a5d4fc87c797791987b5f6fba0b590e8a6ea1d7d2",
-            "file_sha256": "97b5ecc2190d6a849cbaed103f01656ff1664ec556d8e0a01aa740242781ca47"
+            "sha256": "a7f8e86f26ed6b36d622f5239af8bf5aa14ffc32acdaa5ac5572458486c5f502",
+            "file_sha256": "ebb23bc09a24d5e011942d5b4b10425cc542d551126b75fe842ab8ab987be62b"
           },
           {
             "path": ".agents/skills/tekelili/SKILL.md",
-            "start": 42,
-            "end": 64,
-            "sha256": "42877c0cf5055da26ba7fe4ff78bf0044569a03f4b40b4e3d15730391a0e2fce",
-            "file_sha256": "6b3b4b271ffab5e145ce1344e406f5d4de90cfdf538814139e943870646b7ac8"
+            "start": 38,
+            "end": 61,
+            "sha256": "d917a9e0305935fd29b92b66dd33992f54cdd6bd588f0a6b32e295347c272f85",
+            "file_sha256": "4bb9861bd7dc5fc99597f47b8eabb07d6369dfefe156f27534d763ff3907fcd5"
           },
           {
             "path": "artifacts/tekelili_spec.md",
@@ -3331,6 +3329,50 @@
         "predicate": "缩放",
         "to": "map-zoom",
         "description": "平移和缩放只更新视口，进入更细层级可以查看同一区域的内部概念。"
+      },
+      "skill-policy": {
+        "sources": [
+          {
+            "path": ".agents/skills/tekelili/SKILL.md",
+            "start": 10,
+            "end": 17,
+            "sha256": "0f85289a74450747300bd69540903ab0a1eea1051e295cebc314fc8117542006",
+            "file_sha256": "4bb9861bd7dc5fc99597f47b8eabb07d6369dfefe156f27534d763ff3907fcd5",
+            "context_sha256": "6d3f16a7da77d41774b551f0eeffc27efc3b622039f801ce6711efbd52eb5452"
+          },
+          {
+            "path": ".agents/skills/tekelili/SKILL.md",
+            "start": 19,
+            "end": 28,
+            "sha256": "bc6cf0b1cb4007b85a8c436d7bc7321be90e892a67a868d7e788f26dcc4efe1a",
+            "file_sha256": "4bb9861bd7dc5fc99597f47b8eabb07d6369dfefe156f27534d763ff3907fcd5"
+          },
+          {
+            "path": ".agents/skills/tekelili/SKILL.md",
+            "start": 30,
+            "end": 36,
+            "sha256": "47a429833c2d6f4ef5c319a288af30f7c33935d0520d5e82fe6f14e68ffe089c",
+            "file_sha256": "4bb9861bd7dc5fc99597f47b8eabb07d6369dfefe156f27534d763ff3907fcd5"
+          },
+          {
+            "path": "README.md",
+            "start": 150,
+            "end": 156,
+            "sha256": "b6f703182344a74ed05da26697a5121bc12661508a291ea69d4d067b2f3174dd",
+            "file_sha256": "ebb23bc09a24d5e011942d5b4b10425cc542d551126b75fe842ab8ab987be62b"
+          },
+          {
+            "path": ".agents/skills/tekelili/references/collaborate.md",
+            "start": 5,
+            "end": 15,
+            "sha256": "b3f35d525b7e926d9265f2bc7b87411496d34bc74013d2718ae2dfc558ce1989",
+            "file_sha256": "5e19604ae16bb6770dfb551ca6bf525afc7b4e54dfd78f1b6546b05f499cd529"
+          }
+        ],
+        "type": "annotation",
+        "target": "cli",
+        "content": "Skill 只在任务相关时按需查图。优先使用用户指定的图，其次是项目约定的路径，最后才是源码根目录的 .tekelili/graph.json。指定图缺失或损坏时报告缺口，不改用其他图。普通任务没有图也没有使用约定时跳过。写回须有任务授权或适用的项目维护约定，评审保持只读。并行修改后先复核受影响的判断与新修订。",
+        "origin": "开发版 Skill · 项目策略与协作"
       },
       "snapshots": {
         "type": "relation",
