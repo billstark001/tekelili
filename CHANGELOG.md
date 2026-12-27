@@ -11,6 +11,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - Opt into bounded history across CLI and browser writes. Inspect retained changes, preview and reverse an independent edit while preserving later work. The default graph stays compatible with 0.0.3. Extended history requires an updated client.
 - Use a graph token from a CLI query or preview to detect replacements at the same revision.
 - Extend the agent skill with design review checkpoints, counterexample searches and an exercise on debt that applies to one occurrence.
+- Load investigation, review, maintenance and collaboration guides on demand. Use project instructions to select a map and define which updates belong in an implementation task.
 
 ### Fixed
 
