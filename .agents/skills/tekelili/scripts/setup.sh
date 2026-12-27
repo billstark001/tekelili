@@ -116,7 +116,7 @@ JSON
 display)
     cat > rule.md <<'RULE'
 Use structured state for permissions, reminders and verification icons.
-Changing a translation must never change behavior.
+Changing a translation must preserve those decisions. Labels may display translated text.
 RULE
     cat > sync.ts <<'SYNC'
 export function refresh(outdated: boolean) {
@@ -131,13 +131,33 @@ export function verification(state: string) {
   return state === '匹配' ? 'check' : 'warning'
 }
 ICON
+    mkdir before
+    cp sync.ts icons.ts before/
+    cat > debt.md <<'DEBT'
+Under D-4 the UI owner accepted the existing icons.ts verification helper for the
+Chinese-only pilot to avoid delaying feedback. Migrate to structured
+state before enabling another language. Review any change to this helper.
+DEBT
+    cat > batch.ts <<'BATCH'
+export function batchIcon(state: string) {
+  return state === '匹配' ? 'check' : 'warning'
+}
+export function label(state: string) {
+  return 'Status · ' + state
+}
+export function extension(state: string, render: (text: string) => string) {
+  return render(state)
+}
+BATCH
     rule=$(tkll anchor rule.md)
+    exception=$(tkll anchor debt.md)
     prompt=$(tkll anchor sync.ts 2)
     save=$(tkll anchor sync.ts 3)
     reminder=$(tkll anchor sync.ts 4)
     seed <<JSON
 {"baseRevision":0,"author":"exercise","operations":[
   {"op":"create","id":"wording","item":{"type":"abstraction","name":"Separate behavior from display","sources":[$rule]}},
+  {"op":"create","id":"pilot","item":{"type":"annotation","target":"wording","origin":"UI owner","content":"[debt] D-4 permits one Chinese-only pilot exception. Check debt.md before changing languages or extending coverage.","sources":[$exception]}},
   {"op":"create","id":"sync","item":{"type":"abstraction","name":"Sync warning","sources":[$prompt]}},
   {"op":"create","id":"save","item":{"type":"abstraction","name":"Save eligibility"}},
   {"op":"create","id":"copy","item":{"type":"abstraction","name":"Copy reminder"}},

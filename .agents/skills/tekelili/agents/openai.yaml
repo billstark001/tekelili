@@ -1,4 +1,4 @@
 interface:
   display_name: "Tekelili"
-  short_description: "Trace changes and verify local concept maps with tkll"
-  default_prompt: "Use $tekelili to investigate the proposed change and check the graph's claims against the current code."
+  short_description: "Trace changes and check design rules with tkll"
+  default_prompt: "Use $tekelili to check the proposed change against design decisions, look for counterexamples outside the graph and identify any updates needed at handoff."
