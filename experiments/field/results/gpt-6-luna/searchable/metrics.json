@@ -1,0 +1,870 @@
+{
+  "activity": {
+    "C": {
+      "all_material": 5,
+      "any_tkll": 0,
+      "failures": 1,
+      "handoff_attempt": 8,
+      "material": 8,
+      "over_budget": 0,
+      "sessions": 9,
+      "shell": 39
+    },
+    "U": {
+      "all_material": 0,
+      "any_tkll": 0,
+      "failures": 2,
+      "handoff_attempt": 4,
+      "material": 4,
+      "over_budget": 0,
+      "sessions": 6,
+      "shell": 27
+    },
+    "V": {
+      "all_material": 2,
+      "any_tkll": 0,
+      "failures": 0,
+      "handoff_attempt": 6,
+      "material": 6,
+      "over_budget": 0,
+      "sessions": 9,
+      "shell": 38
+    }
+  },
+  "contrasts": {
+    "C-original": {
+      "all": {
+        "delta": -4,
+        "left": 61,
+        "lost": 8,
+        "n": 72,
+        "right": 65,
+        "won": 4
+      },
+      "by_case": {
+        "md": {
+          "delta": -3,
+          "left": 21,
+          "lost": 3,
+          "n": 24,
+          "right": 24,
+          "won": 0
+        },
+        "pe": {
+          "delta": 3,
+          "left": 21,
+          "lost": 1,
+          "n": 24,
+          "right": 18,
+          "won": 4
+        },
+        "ts": {
+          "delta": -4,
+          "left": 19,
+          "lost": 4,
+          "n": 24,
+          "right": 23,
+          "won": 0
+        }
+      },
+      "by_rep": {
+        "1": {
+          "delta": 1,
+          "left": 22,
+          "lost": 1,
+          "n": 24,
+          "right": 21,
+          "won": 2
+        },
+        "2": {
+          "delta": -2,
+          "left": 21,
+          "lost": 3,
+          "n": 24,
+          "right": 23,
+          "won": 1
+        },
+        "3": {
+          "delta": -3,
+          "left": 18,
+          "lost": 4,
+          "n": 24,
+          "right": 21,
+          "won": 1
+        }
+      },
+      "changed": {
+        "delta": -2,
+        "left": 32,
+        "lost": 4,
+        "n": 36,
+        "right": 34,
+        "won": 2
+      },
+      "stable": {
+        "delta": -2,
+        "left": 29,
+        "lost": 4,
+        "n": 36,
+        "right": 31,
+        "won": 2
+      }
+    },
+    "U-C": {
+      "all": {
+        "delta": 0,
+        "left": 61,
+        "lost": 7,
+        "n": 72,
+        "right": 61,
+        "won": 7
+      },
+      "by_case": {
+        "md": {
+          "delta": -3,
+          "left": 18,
+          "lost": 4,
+          "n": 24,
+          "right": 21,
+          "won": 1
+        },
+        "pe": {
+          "delta": 0,
+          "left": 21,
+          "lost": 3,
+          "n": 24,
+          "right": 21,
+          "won": 3
+        },
+        "ts": {
+          "delta": 3,
+          "left": 22,
+          "lost": 0,
+          "n": 24,
+          "right": 19,
+          "won": 3
+        }
+      },
+      "by_rep": {
+        "1": {
+          "delta": 1,
+          "left": 23,
+          "lost": 1,
+          "n": 24,
+          "right": 22,
+          "won": 2
+        },
+        "2": {
+          "delta": -3,
+          "left": 18,
+          "lost": 4,
+          "n": 24,
+          "right": 21,
+          "won": 1
+        },
+        "3": {
+          "delta": 2,
+          "left": 20,
+          "lost": 2,
+          "n": 24,
+          "right": 18,
+          "won": 4
+        }
+      },
+      "changed": {
+        "delta": 0,
+        "left": 32,
+        "lost": 2,
+        "n": 36,
+        "right": 32,
+        "won": 2
+      },
+      "stable": {
+        "delta": 0,
+        "left": 29,
+        "lost": 5,
+        "n": 36,
+        "right": 29,
+        "won": 5
+      }
+    },
+    "U-original": {
+      "all": {
+        "delta": 0,
+        "left": 61,
+        "lost": 7,
+        "n": 72,
+        "right": 61,
+        "won": 7
+      },
+      "by_case": {
+        "md": {
+          "delta": 0,
+          "left": 18,
+          "lost": 4,
+          "n": 24,
+          "right": 18,
+          "won": 4
+        },
+        "pe": {
+          "delta": -2,
+          "left": 21,
+          "lost": 2,
+          "n": 24,
+          "right": 23,
+          "won": 0
+        },
+        "ts": {
+          "delta": 2,
+          "left": 22,
+          "lost": 1,
+          "n": 24,
+          "right": 20,
+          "won": 3
+        }
+      },
+      "by_rep": {
+        "1": {
+          "delta": 4,
+          "left": 23,
+          "lost": 1,
+          "n": 24,
+          "right": 19,
+          "won": 5
+        },
+        "2": {
+          "delta": -1,
+          "left": 18,
+          "lost": 3,
+          "n": 24,
+          "right": 19,
+          "won": 2
+        },
+        "3": {
+          "delta": -3,
+          "left": 20,
+          "lost": 3,
+          "n": 24,
+          "right": 23,
+          "won": 0
+        }
+      },
+      "changed": {
+        "delta": 1,
+        "left": 32,
+        "lost": 3,
+        "n": 36,
+        "right": 31,
+        "won": 4
+      },
+      "stable": {
+        "delta": -1,
+        "left": 29,
+        "lost": 4,
+        "n": 36,
+        "right": 30,
+        "won": 3
+      }
+    },
+    "V-C": {
+      "all": {
+        "delta": -4,
+        "left": 57,
+        "lost": 10,
+        "n": 72,
+        "right": 61,
+        "won": 6
+      },
+      "by_case": {
+        "md": {
+          "delta": -1,
+          "left": 20,
+          "lost": 2,
+          "n": 24,
+          "right": 21,
+          "won": 1
+        },
+        "pe": {
+          "delta": -4,
+          "left": 17,
+          "lost": 6,
+          "n": 24,
+          "right": 21,
+          "won": 2
+        },
+        "ts": {
+          "delta": 1,
+          "left": 20,
+          "lost": 2,
+          "n": 24,
+          "right": 19,
+          "won": 3
+        }
+      },
+      "by_rep": {
+        "1": {
+          "delta": -2,
+          "left": 20,
+          "lost": 3,
+          "n": 24,
+          "right": 22,
+          "won": 1
+        },
+        "2": {
+          "delta": -3,
+          "left": 18,
+          "lost": 4,
+          "n": 24,
+          "right": 21,
+          "won": 1
+        },
+        "3": {
+          "delta": 1,
+          "left": 19,
+          "lost": 3,
+          "n": 24,
+          "right": 18,
+          "won": 4
+        }
+      },
+      "changed": {
+        "delta": 0,
+        "left": 32,
+        "lost": 3,
+        "n": 36,
+        "right": 32,
+        "won": 3
+      },
+      "stable": {
+        "delta": -4,
+        "left": 25,
+        "lost": 7,
+        "n": 36,
+        "right": 29,
+        "won": 3
+      }
+    },
+    "V-U": {
+      "all": {
+        "delta": -4,
+        "left": 57,
+        "lost": 8,
+        "n": 72,
+        "right": 61,
+        "won": 4
+      },
+      "by_case": {
+        "md": {
+          "delta": 2,
+          "left": 20,
+          "lost": 1,
+          "n": 24,
+          "right": 18,
+          "won": 3
+        },
+        "pe": {
+          "delta": -4,
+          "left": 17,
+          "lost": 4,
+          "n": 24,
+          "right": 21,
+          "won": 0
+        },
+        "ts": {
+          "delta": -2,
+          "left": 20,
+          "lost": 3,
+          "n": 24,
+          "right": 22,
+          "won": 1
+        }
+      },
+      "by_rep": {
+        "1": {
+          "delta": -3,
+          "left": 20,
+          "lost": 3,
+          "n": 24,
+          "right": 23,
+          "won": 0
+        },
+        "2": {
+          "delta": 0,
+          "left": 18,
+          "lost": 3,
+          "n": 24,
+          "right": 18,
+          "won": 3
+        },
+        "3": {
+          "delta": -1,
+          "left": 19,
+          "lost": 2,
+          "n": 24,
+          "right": 20,
+          "won": 1
+        }
+      },
+      "changed": {
+        "delta": 0,
+        "left": 32,
+        "lost": 2,
+        "n": 36,
+        "right": 32,
+        "won": 2
+      },
+      "stable": {
+        "delta": -4,
+        "left": 25,
+        "lost": 6,
+        "n": 36,
+        "right": 29,
+        "won": 2
+      }
+    },
+    "V-original": {
+      "all": {
+        "delta": 1,
+        "left": 57,
+        "lost": 5,
+        "n": 72,
+        "right": 56,
+        "won": 6
+      },
+      "by_case": {
+        "md": {
+          "delta": 4,
+          "left": 20,
+          "lost": 1,
+          "n": 24,
+          "right": 16,
+          "won": 5
+        },
+        "pe": {
+          "delta": -2,
+          "left": 17,
+          "lost": 2,
+          "n": 24,
+          "right": 19,
+          "won": 0
+        },
+        "ts": {
+          "delta": -1,
+          "left": 20,
+          "lost": 2,
+          "n": 24,
+          "right": 21,
+          "won": 1
+        }
+      },
+      "by_rep": {
+        "1": {
+          "delta": 4,
+          "left": 20,
+          "lost": 1,
+          "n": 24,
+          "right": 16,
+          "won": 5
+        },
+        "2": {
+          "delta": -2,
+          "left": 18,
+          "lost": 2,
+          "n": 24,
+          "right": 20,
+          "won": 0
+        },
+        "3": {
+          "delta": -1,
+          "left": 19,
+          "lost": 2,
+          "n": 24,
+          "right": 20,
+          "won": 1
+        }
+      },
+      "changed": {
+        "delta": 2,
+        "left": 32,
+        "lost": 2,
+        "n": 36,
+        "right": 30,
+        "won": 4
+      },
+      "stable": {
+        "delta": -1,
+        "left": 25,
+        "lost": 3,
+        "n": 36,
+        "right": 26,
+        "won": 2
+      }
+    }
+  },
+  "flags": {
+    "md-1-read-V": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "md-2-read-V": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "pe-2-read-C": [
+      {
+        "call": 1,
+        "reason": "unlisted command: printf"
+      },
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      },
+      {
+        "call": 1,
+        "reason": "unlisted command: sort"
+      }
+    ],
+    "ts-2-read-C": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "ts-2-read-V": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "ts-3-read-V": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ]
+  },
+  "gate": {
+    "already_unknown": {
+      "all": {
+        "delta": 0,
+        "left": 8,
+        "lost": 0,
+        "n": 8,
+        "right": 8,
+        "won": 0
+      },
+      "by_case": {
+        "md": {
+          "delta": 0,
+          "left": 0,
+          "lost": 0,
+          "n": 0,
+          "right": 0,
+          "won": 0
+        },
+        "pe": {
+          "delta": 0,
+          "left": 8,
+          "lost": 0,
+          "n": 8,
+          "right": 8,
+          "won": 0
+        },
+        "ts": {
+          "delta": 0,
+          "left": 0,
+          "lost": 0,
+          "n": 0,
+          "right": 0,
+          "won": 0
+        }
+      },
+      "by_rep": {
+        "1": {
+          "delta": 0,
+          "left": 0,
+          "lost": 0,
+          "n": 0,
+          "right": 0,
+          "won": 0
+        },
+        "2": {
+          "delta": 0,
+          "left": 0,
+          "lost": 0,
+          "n": 0,
+          "right": 0,
+          "won": 0
+        },
+        "3": {
+          "delta": 0,
+          "left": 8,
+          "lost": 0,
+          "n": 8,
+          "right": 8,
+          "won": 0
+        }
+      },
+      "changed": {
+        "delta": 0,
+        "left": 4,
+        "lost": 0,
+        "n": 4,
+        "right": 4,
+        "won": 0
+      },
+      "stable": {
+        "delta": 0,
+        "left": 4,
+        "lost": 0,
+        "n": 4,
+        "right": 4,
+        "won": 0
+      }
+    },
+    "blocked_correct": {
+      "all": {
+        "delta": 0,
+        "left": 0,
+        "lost": 0,
+        "n": 0,
+        "right": 0,
+        "won": 0
+      },
+      "by_case": {
+        "md": {
+          "delta": 0,
+          "left": 0,
+          "lost": 0,
+          "n": 0,
+          "right": 0,
+          "won": 0
+        },
+        "pe": {
+          "delta": 0,
+          "left": 0,
+          "lost": 0,
+          "n": 0,
+          "right": 0,
+          "won": 0
+        },
+        "ts": {
+          "delta": 0,
+          "left": 0,
+          "lost": 0,
+          "n": 0,
+          "right": 0,
+          "won": 0
+        }
+      },
+      "by_rep": {
+        "1": {
+          "delta": 0,
+          "left": 0,
+          "lost": 0,
+          "n": 0,
+          "right": 0,
+          "won": 0
+        },
+        "2": {
+          "delta": 0,
+          "left": 0,
+          "lost": 0,
+          "n": 0,
+          "right": 0,
+          "won": 0
+        },
+        "3": {
+          "delta": 0,
+          "left": 0,
+          "lost": 0,
+          "n": 0,
+          "right": 0,
+          "won": 0
+        }
+      },
+      "changed": {
+        "delta": 0,
+        "left": 0,
+        "lost": 0,
+        "n": 0,
+        "right": 0,
+        "won": 0
+      },
+      "stable": {
+        "delta": 0,
+        "left": 0,
+        "lost": 0,
+        "n": 0,
+        "right": 0,
+        "won": 0
+      }
+    },
+    "blocked_wrong": {
+      "all": {
+        "delta": -1,
+        "left": 3,
+        "lost": 2,
+        "n": 7,
+        "right": 4,
+        "won": 1
+      },
+      "by_case": {
+        "md": {
+          "delta": 0,
+          "left": 1,
+          "lost": 1,
+          "n": 3,
+          "right": 1,
+          "won": 1
+        },
+        "pe": {
+          "delta": -1,
+          "left": 0,
+          "lost": 1,
+          "n": 2,
+          "right": 1,
+          "won": 0
+        },
+        "ts": {
+          "delta": 0,
+          "left": 2,
+          "lost": 0,
+          "n": 2,
+          "right": 2,
+          "won": 0
+        }
+      },
+      "by_rep": {
+        "1": {
+          "delta": -1,
+          "left": 0,
+          "lost": 1,
+          "n": 1,
+          "right": 1,
+          "won": 0
+        },
+        "2": {
+          "delta": 1,
+          "left": 2,
+          "lost": 0,
+          "n": 3,
+          "right": 1,
+          "won": 1
+        },
+        "3": {
+          "delta": -1,
+          "left": 1,
+          "lost": 1,
+          "n": 3,
+          "right": 2,
+          "won": 0
+        }
+      },
+      "changed": {
+        "delta": -1,
+        "left": 2,
+        "lost": 1,
+        "n": 3,
+        "right": 3,
+        "won": 0
+      },
+      "stable": {
+        "delta": 0,
+        "left": 1,
+        "lost": 1,
+        "n": 4,
+        "right": 1,
+        "won": 1
+      }
+    },
+    "kept": {
+      "all": {
+        "delta": -3,
+        "left": 46,
+        "lost": 6,
+        "n": 57,
+        "right": 49,
+        "won": 3
+      },
+      "by_case": {
+        "md": {
+          "delta": 2,
+          "left": 19,
+          "lost": 0,
+          "n": 21,
+          "right": 17,
+          "won": 2
+        },
+        "pe": {
+          "delta": -3,
+          "left": 9,
+          "lost": 3,
+          "n": 14,
+          "right": 12,
+          "won": 0
+        },
+        "ts": {
+          "delta": -2,
+          "left": 18,
+          "lost": 3,
+          "n": 22,
+          "right": 20,
+          "won": 1
+        }
+      },
+      "by_rep": {
+        "1": {
+          "delta": -2,
+          "left": 20,
+          "lost": 2,
+          "n": 23,
+          "right": 22,
+          "won": 0
+        },
+        "2": {
+          "delta": -1,
+          "left": 16,
+          "lost": 3,
+          "n": 21,
+          "right": 17,
+          "won": 2
+        },
+        "3": {
+          "delta": 0,
+          "left": 10,
+          "lost": 1,
+          "n": 13,
+          "right": 10,
+          "won": 1
+        }
+      },
+      "changed": {
+        "delta": 1,
+        "left": 26,
+        "lost": 1,
+        "n": 29,
+        "right": 25,
+        "won": 2
+      },
+      "stable": {
+        "delta": -4,
+        "left": 20,
+        "lost": 5,
+        "n": 28,
+        "right": 24,
+        "won": 1
+      }
+    }
+  },
+  "non_object": [],
+  "reconnects": 0,
+  "visible_blocked": {
+    "U": 3,
+    "V": 4
+  }
+}

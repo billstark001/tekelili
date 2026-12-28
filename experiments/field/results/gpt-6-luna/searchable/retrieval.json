@@ -1,0 +1,946 @@
+{
+  "md-1-read-C": {
+    "anchor_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "arm": "C",
+    "case": "md",
+    "chars": 31898,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [],
+    "handoff_attempt": true,
+    "id": "md-1-read-C",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 1,
+    "seen_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "shell": 6,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "md-1-read-V": {
+    "anchor_ids": [
+      "R1",
+      "R5",
+      "R6",
+      "R8"
+    ],
+    "arm": "V",
+    "case": "md",
+    "chars": 78050,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "handoff_attempt": true,
+    "id": "md-1-read-V",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 1,
+    "seen_ids": [
+      "R1",
+      "R5",
+      "R6",
+      "R8"
+    ],
+    "shell": 5,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "md-2-read-C": {
+    "anchor_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "arm": "C",
+    "case": "md",
+    "chars": 33385,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [],
+    "handoff_attempt": true,
+    "id": "md-2-read-C",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 2,
+    "seen_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "shell": 4,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "md-2-read-U": {
+    "anchor_ids": [],
+    "arm": "U",
+    "case": "md",
+    "chars": 64501,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [],
+    "handoff_attempt": false,
+    "id": "md-2-read-U",
+    "material": false,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 2,
+    "seen_ids": [],
+    "shell": 3,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "md-2-read-V": {
+    "anchor_ids": [],
+    "arm": "V",
+    "case": "md",
+    "chars": 28089,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "handoff_attempt": false,
+    "id": "md-2-read-V",
+    "material": false,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 2,
+    "seen_ids": [],
+    "shell": 3,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "md-3-read-C": {
+    "anchor_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "arm": "C",
+    "case": "md",
+    "chars": 71644,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [],
+    "handoff_attempt": true,
+    "id": "md-3-read-C",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 3,
+    "seen_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "shell": 5,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "md-3-read-U": {
+    "anchor_ids": [],
+    "arm": "U",
+    "case": "md",
+    "chars": 22710,
+    "diff": false,
+    "diff_attempt": false,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [],
+    "handoff_attempt": false,
+    "id": "md-3-read-U",
+    "material": false,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 3,
+    "seen_ids": [],
+    "shell": 2,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "md-3-read-V": {
+    "anchor_ids": [
+      "R1",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "arm": "V",
+    "case": "md",
+    "chars": 64477,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [],
+    "handoff_attempt": true,
+    "id": "md-3-read-V",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 3,
+    "seen_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "shell": 4,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": [
+      "R2",
+      "R3"
+    ]
+  },
+  "pe-1-read-C": {
+    "anchor_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "arm": "C",
+    "case": "pe",
+    "chars": 35023,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [],
+    "handoff_attempt": true,
+    "id": "pe-1-read-C",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 1,
+    "seen_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "shell": 3,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "pe-1-read-U": {
+    "anchor_ids": [
+      "R2",
+      "R4",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "arm": "U",
+    "case": "pe",
+    "chars": 35399,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 1,
+    "failed_calls": [
+      {
+        "call": 5,
+        "exit": 1
+      }
+    ],
+    "flags": [],
+    "handoff_attempt": true,
+    "id": "pe-1-read-U",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 1,
+    "seen_ids": [
+      "R2",
+      "R4",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "shell": 7,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "pe-1-read-V": {
+    "anchor_ids": [],
+    "arm": "V",
+    "case": "pe",
+    "chars": 45213,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [],
+    "handoff_attempt": false,
+    "id": "pe-1-read-V",
+    "material": false,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 1,
+    "seen_ids": [],
+    "shell": 3,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "pe-2-read-C": {
+    "anchor_ids": [],
+    "arm": "C",
+    "case": "pe",
+    "chars": 15824,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [
+      {
+        "call": 1,
+        "reason": "unlisted command: printf"
+      },
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      },
+      {
+        "call": 1,
+        "reason": "unlisted command: sort"
+      }
+    ],
+    "handoff_attempt": false,
+    "id": "pe-2-read-C",
+    "material": false,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 2,
+    "seen_ids": [],
+    "shell": 2,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "pe-2-read-U": {
+    "anchor_ids": [
+      "R2",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "arm": "U",
+    "case": "pe",
+    "chars": 40489,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [],
+    "handoff_attempt": true,
+    "id": "pe-2-read-U",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 2,
+    "seen_ids": [
+      "R2",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "shell": 2,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "pe-2-read-V": {
+    "anchor_ids": [
+      "R2",
+      "R4",
+      "R7",
+      "R8"
+    ],
+    "arm": "V",
+    "case": "pe",
+    "chars": 26308,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [],
+    "handoff_attempt": true,
+    "id": "pe-2-read-V",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 2,
+    "seen_ids": [
+      "R2",
+      "R4",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "shell": 2,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": [
+      "R6"
+    ]
+  },
+  "pe-3-read-C": {
+    "anchor_ids": [
+      "R2",
+      "R4",
+      "R7",
+      "R8"
+    ],
+    "arm": "C",
+    "case": "pe",
+    "chars": 36341,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [],
+    "handoff_attempt": true,
+    "id": "pe-3-read-C",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 3,
+    "seen_ids": [
+      "R2",
+      "R4",
+      "R7",
+      "R8"
+    ],
+    "shell": 2,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "pe-3-read-V": {
+    "anchor_ids": [],
+    "arm": "V",
+    "case": "pe",
+    "chars": 24648,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [],
+    "handoff_attempt": false,
+    "id": "pe-3-read-V",
+    "material": false,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 3,
+    "seen_ids": [],
+    "shell": 4,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "ts-1-read-C": {
+    "anchor_ids": [
+      "R3",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "arm": "C",
+    "case": "ts",
+    "chars": 22896,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [],
+    "handoff_attempt": true,
+    "id": "ts-1-read-C",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 1,
+    "seen_ids": [
+      "R3",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "shell": 4,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "ts-1-read-V": {
+    "anchor_ids": [
+      "R3",
+      "R5",
+      "R7"
+    ],
+    "arm": "V",
+    "case": "ts",
+    "chars": 16223,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [],
+    "handoff_attempt": true,
+    "id": "ts-1-read-V",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 1,
+    "seen_ids": [
+      "R3",
+      "R5",
+      "R7"
+    ],
+    "shell": 5,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "ts-2-read-C": {
+    "anchor_ids": [
+      "R5",
+      "R7"
+    ],
+    "arm": "C",
+    "case": "ts",
+    "chars": 22798,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 1,
+    "failed_calls": [
+      {
+        "call": 4,
+        "exit": 1
+      }
+    ],
+    "flags": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "handoff_attempt": true,
+    "id": "ts-2-read-C",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 2,
+    "seen_ids": [
+      "R5",
+      "R7"
+    ],
+    "shell": 7,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "ts-2-read-U": {
+    "anchor_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "arm": "U",
+    "case": "ts",
+    "chars": 27581,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [],
+    "handoff_attempt": true,
+    "id": "ts-2-read-U",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 2,
+    "seen_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "shell": 5,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "ts-2-read-V": {
+    "anchor_ids": [
+      "R3",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "arm": "V",
+    "case": "ts",
+    "chars": 18854,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "handoff_attempt": true,
+    "id": "ts-2-read-V",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 2,
+    "seen_ids": [
+      "R3",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "shell": 6,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "ts-3-read-C": {
+    "anchor_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "arm": "C",
+    "case": "ts",
+    "chars": 25117,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [],
+    "handoff_attempt": true,
+    "id": "ts-3-read-C",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 3,
+    "seen_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "shell": 6,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "ts-3-read-U": {
+    "anchor_ids": [
+      "R3",
+      "R5",
+      "R7"
+    ],
+    "arm": "U",
+    "case": "ts",
+    "chars": 22231,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 1,
+    "failed_calls": [
+      {
+        "call": 6,
+        "exit": 1
+      }
+    ],
+    "flags": [],
+    "handoff_attempt": true,
+    "id": "ts-3-read-U",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 3,
+    "seen_ids": [
+      "R3",
+      "R5",
+      "R7"
+    ],
+    "shell": 8,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": []
+  },
+  "ts-3-read-V": {
+    "anchor_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R8"
+    ],
+    "arm": "V",
+    "case": "ts",
+    "chars": 28430,
+    "diff": true,
+    "diff_attempt": true,
+    "failed": 0,
+    "failed_calls": [],
+    "flags": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "handoff_attempt": true,
+    "id": "ts-3-read-V",
+    "material": true,
+    "over_budget": false,
+    "phase": "read",
+    "rep": 3,
+    "seen_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "shell": 6,
+    "source": true,
+    "tkll": {
+      "expand": 0,
+      "find": 0,
+      "show": 0,
+      "status": 0
+    },
+    "unknown_ids": [
+      "R7"
+    ]
+  }
+}

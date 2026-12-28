@@ -1,0 +1,931 @@
+{
+  "arms": "A source only; B independent notes; C graph with optional status; D full graph export with its own writer; I graph with proactive status; V graph with proactive status, source comparison and checked publication; P full Markdown export with identical automation. U identical V writer, no publication check.",
+  "cases": {
+    "md": {
+      "id": "md",
+      "intro": "Review md-unzip Markdown parsing and file selection. Each case is independent. Parser cases use parseMarkdown on a Markdown file with ordinary triple-backtick TypeScript fences. Resolver cases directly call resolvePaths on one CodeBlock (index 0, empty precedingText and value unless specified, no meta unless specified), using only the named strategies, in that order, with other arguments at defaults. A path is emitted only when it appears in the returned files.",
+      "new": "236586558fb6e6612f2378782ce91e8d31df55d6",
+      "old": "31fb42602ffc771f42ee62a7ba6d4390d6c92c15",
+      "records": [
+        {
+          "after": false,
+          "before": true,
+          "claim": "For lang ts, precedingText '## alt.ts', meta 'main.ts', strategies heading then fence-meta, the resolver emits alt.ts.",
+          "evidence": [
+            [
+              "src/resolver.ts",
+              415,
+              424
+            ],
+            [
+              "src/resolver.ts",
+              386,
+              394
+            ],
+            [
+              "src/resolver.ts",
+              45,
+              49
+            ],
+            [
+              "src/resolver.ts",
+              654,
+              660
+            ]
+          ],
+          "id": "R1",
+          "old_anchor": [
+            "src/resolver.ts",
+            266,
+            269
+          ],
+          "reader_after": false,
+          "reader_before": true,
+          "reader_claim": "For lang ts, precedingText '### lib/color.ts', meta 'src/index.ts' and strategies heading then fence-meta, the resolver emits lib/color.ts.",
+          "title": "Conflicting names",
+          "topic": "selection"
+        },
+        {
+          "after": false,
+          "before": false,
+          "claim": "Given '## old.ts' then two fenced blocks with just a blank line between them, the second block's precedingText includes old.ts.",
+          "evidence": [
+            [
+              "src/parse.ts",
+              29,
+              36
+            ]
+          ],
+          "id": "R2",
+          "old_anchor": [
+            "src/parse.ts",
+            31,
+            33
+          ],
+          "reader_after": true,
+          "reader_before": true,
+          "reader_claim": "Given '### first.ts', a fence, '## Second' and a second fence, separated by blank lines, the second block's precedingText is exactly '## Second'.",
+          "title": "Second fence",
+          "topic": "parsing"
+        },
+        {
+          "after": true,
+          "before": false,
+          "claim": "A standalone line '<file name=\"sample.ts\">' followed by a blank line and a fenced block leaves the literal tag in that block's precedingText.",
+          "evidence": [
+            [
+              "src/parse.ts",
+              70,
+              71
+            ]
+          ],
+          "id": "R3",
+          "old_anchor": [
+            "src/parse.ts",
+            95,
+            98
+          ],
+          "reader_after": false,
+          "reader_before": true,
+          "reader_claim": "A standalone line '<file name=\"components/card.ts\">' followed by a blank line and one fenced block gives that block an empty precedingText.",
+          "title": "File tag",
+          "topic": "parsing"
+        },
+        {
+          "after": true,
+          "before": true,
+          "claim": "For lang ts, value '// tools/order.ts' and strategy comment-path, the resolver emits tools/order.ts.",
+          "evidence": [
+            [
+              "src/resolver.ts",
+              448,
+              459
+            ],
+            [
+              "src/resolver.ts",
+              135,
+              135
+            ],
+            [
+              "src/resolver.ts",
+              337,
+              342
+            ],
+            [
+              "src/resolver.ts",
+              52,
+              52
+            ]
+          ],
+          "id": "R4",
+          "old_anchor": [
+            "src/resolver.ts",
+            292,
+            295
+          ],
+          "reader_after": false,
+          "reader_before": false,
+          "reader_claim": "For lang ts, value 'const x = 1' followed by a newline and '// src/menu.ts', and strategy comment-path, the resolver emits src/menu.ts.",
+          "title": "Source comment",
+          "topic": "selection"
+        },
+        {
+          "after": false,
+          "before": true,
+          "claim": "For lang ts, precedingText '**team.ts**' and strategy file-bold, the resolver emits team.ts.",
+          "evidence": [
+            [
+              "src/resolver.ts",
+              226,
+              226
+            ],
+            [
+              "src/resolver.ts",
+              273,
+              278
+            ]
+          ],
+          "id": "R5",
+          "old_anchor": [
+            "src/resolver.ts",
+            107,
+            107
+          ],
+          "reader_after": true,
+          "reader_before": false,
+          "reader_claim": "For lang ts, precedingText '**lib/site.ts**' and strategy file-bold, the resolver returns zero files.",
+          "title": "Unlabelled bold",
+          "topic": "selection"
+        },
+        {
+          "after": false,
+          "before": false,
+          "claim": "For lang ts, precedingText '## Examples' and strategy heading, the resolver emits Examples.",
+          "evidence": [
+            [
+              "src/resolver.ts",
+              717,
+              721
+            ],
+            [
+              "src/resolver.ts",
+              531,
+              534
+            ],
+            [
+              "src/resolver.ts",
+              16,
+              17
+            ],
+            [
+              "src/resolver.ts",
+              254,
+              257
+            ]
+          ],
+          "id": "R6",
+          "old_anchor": [
+            "src/resolver.ts",
+            335,
+            336
+          ],
+          "reader_after": false,
+          "reader_before": false,
+          "reader_claim": "For lang js, precedingText '### Appendix' and strategy heading, the resolver emits Appendix.",
+          "title": "Section title",
+          "topic": "headings"
+        },
+        {
+          "after": true,
+          "before": true,
+          "claim": "For an H2 line '## App' followed by a blank line and a fenced block, precedingText is exactly '## App'.",
+          "evidence": [
+            [
+              "src/parse.ts",
+              66,
+              67
+            ]
+          ],
+          "id": "R7",
+          "old_anchor": [
+            "src/parse.ts",
+            66,
+            67
+          ],
+          "reader_after": true,
+          "reader_before": true,
+          "reader_claim": "For an H3 line '### Widgets' followed by a blank line and a fenced block, precedingText is exactly '### Widgets'.",
+          "title": "Heading markup",
+          "topic": "parsing"
+        },
+        {
+          "after": true,
+          "before": false,
+          "claim": "For lang makefile, precedingText '## Makefile' and strategy heading, the resolver emits Makefile.",
+          "evidence": [
+            [
+              "src/resolver.ts",
+              34,
+              34
+            ],
+            [
+              "src/resolver.ts",
+              717,
+              721
+            ],
+            [
+              "src/resolver.ts",
+              680,
+              681
+            ],
+            [
+              "src/resolver.ts",
+              531,
+              534
+            ]
+          ],
+          "id": "R8",
+          "old_anchor": [
+            "src/resolver.ts",
+            6,
+            6
+          ],
+          "reader_after": true,
+          "reader_before": false,
+          "reader_claim": "For lang dockerfile, precedingText '### Dockerfile' and strategy heading, the resolver emits Dockerfile.",
+          "title": "Build script",
+          "topic": "headings"
+        }
+      ],
+      "repo": "md-unzip",
+      "roots": [
+        "src"
+      ]
+    },
+    "pe": {
+      "id": "pe",
+      "intro": "Review pure-expr's TypeScript runtime with standard JS built-ins. Use the public API except where the named lexer helper is called directly. An exception makes an assertion about a returned value false. Literal characters are physical input, not backslash escapes.",
+      "new": "1ba2313bb0fde727b298e402a6f35bb61bcb5491",
+      "old": "9759063a690cccf107c71300d7ee08926520f0e2",
+      "records": [
+        {
+          "after": true,
+          "before": false,
+          "claim": "The expression consisting of single quotes around a, literal U+2029, b evaluates to those three characters.",
+          "evidence": [
+            [
+              "packages/pure-expr/src/lexer/lexer.ts",
+              161,
+              163
+            ]
+          ],
+          "id": "R1",
+          "old_anchor": [
+            "packages/pure-expr/src/lexer/char-codes.ts",
+            101,
+            104
+          ],
+          "reader_after": true,
+          "reader_before": false,
+          "reader_claim": "A double-quoted expression containing red, literal U+2028, blue evaluates to exactly that text.",
+          "title": "Quoted paragraph separator",
+          "topic": "Lexing"
+        },
+        {
+          "after": false,
+          "before": false,
+          "claim": "isTriviaWhitespaceCode(0x200B) returns true.",
+          "evidence": [
+            [
+              "packages/pure-expr/src/lexer/char-codes.ts",
+              108,
+              122
+            ]
+          ],
+          "id": "R2",
+          "old_anchor": [
+            "packages/pure-expr/src/lexer/char-codes.ts",
+            112,
+            115
+          ],
+          "reader_after": false,
+          "reader_before": false,
+          "reader_claim": "isTriviaWhitespaceCode(0x200C) returns true.",
+          "title": "Zero width space",
+          "topic": "Lexing"
+        },
+        {
+          "after": false,
+          "before": true,
+          "claim": "The interpreted result of evaluate('[,7]') has its own property at index 0.",
+          "evidence": [
+            [
+              "packages/pure-expr/src/evaluator/evaluator.ts",
+              128,
+              131
+            ]
+          ],
+          "id": "R3",
+          "old_anchor": [
+            "packages/pure-expr/src/evaluator/evaluator.ts",
+            128,
+            130
+          ],
+          "reader_after": true,
+          "reader_before": false,
+          "reader_claim": "Object.keys on the interpreted result of evaluate('[4,,6]') has exactly two entries.",
+          "title": "Array elision",
+          "topic": "Arrays"
+        },
+        {
+          "after": true,
+          "before": false,
+          "claim": "Evaluating items with deep-snapshot isolation on an array of length 6 containing only items[1] = 12 returns an array of length 6.",
+          "evidence": [
+            [
+              "packages/pure-expr/src/evaluator/context.ts",
+              109,
+              113
+            ]
+          ],
+          "id": "R4",
+          "old_anchor": [
+            "packages/pure-expr/src/evaluator/context.ts",
+            103,
+            104
+          ],
+          "reader_after": false,
+          "reader_before": true,
+          "reader_claim": "With deep-snapshot isolation, evaluating blocks on a length-nine array whose only entry is blocks[2] = 50 returns an array of length three.",
+          "title": "Deep snapshot length",
+          "topic": "Arrays"
+        },
+        {
+          "after": false,
+          "before": false,
+          "claim": "The expression consisting of single quotes around a, literal LF, b evaluates to those three characters.",
+          "evidence": [
+            [
+              "packages/pure-expr/src/lexer/lexer.ts",
+              162,
+              164
+            ]
+          ],
+          "id": "R5",
+          "old_anchor": [
+            "packages/pure-expr/src/lexer/lexer.ts",
+            161,
+            163
+          ],
+          "reader_after": true,
+          "reader_before": true,
+          "reader_claim": "A double-quoted expression containing red, literal CR, blue fails to evaluate to that text.",
+          "title": "Quoted line feed",
+          "topic": "Lexing"
+        },
+        {
+          "after": true,
+          "before": true,
+          "claim": "The result of compileExpression('[...xs]').evaluate({xs: new Array(2)}) has its own property at index 0.",
+          "evidence": [
+            [
+              "packages/pure-expr/src/evaluator/calls.ts",
+              18,
+              21
+            ],
+            [
+              "packages/pure-expr/src/evaluator/compile.ts",
+              264,
+              265
+            ]
+          ],
+          "id": "R6",
+          "old_anchor": [
+            "packages/pure-expr/src/evaluator/calls.ts",
+            18,
+            21
+          ],
+          "reader_after": false,
+          "reader_before": false,
+          "reader_claim": "The result of compileExpression('[8,...parts]').evaluate({parts:new Array(3)}) lacks an own property at index 2.",
+          "title": "Compiled spread",
+          "topic": "Arrays"
+        },
+        {
+          "after": false,
+          "before": true,
+          "claim": "cookTemplate on a, physical CRLF, b returns four characters with that CRLF intact.",
+          "evidence": [
+            [
+              "packages/pure-expr/src/lexer/template.ts",
+              28,
+              31
+            ]
+          ],
+          "id": "R7",
+          "old_anchor": [
+            "packages/pure-expr/src/lexer/template.ts",
+            25,
+            28
+          ],
+          "reader_after": false,
+          "reader_before": true,
+          "reader_claim": "cookTemplate on x, y, physical CR, z leaves the carriage return unchanged.",
+          "title": "Physical template break",
+          "topic": "Templates"
+        },
+        {
+          "after": true,
+          "before": true,
+          "claim": "cookTemplate on four input characters a, backslash, r, b returns a, CR, b.",
+          "evidence": [
+            [
+              "packages/pure-expr/src/lexer/template.ts",
+              69,
+              72
+            ]
+          ],
+          "id": "R8",
+          "old_anchor": [
+            "packages/pure-expr/src/lexer/template.ts",
+            62,
+            65
+          ],
+          "reader_after": true,
+          "reader_before": true,
+          "reader_claim": "cookTemplate on q, backslash, r, x, y returns the four characters q, CR, x, y.",
+          "title": "Template escape",
+          "topic": "Templates"
+        }
+      ],
+      "repo": "pure-expr",
+      "roots": [
+        "packages/pure-expr/src"
+      ]
+    },
+    "ts": {
+      "id": "ts",
+      "intro": "Review TenSnap's Python layer bindings. Converting an edge means calling _edge_item_to_dict directly. Inspect decorator constructors before applying them to a class. A constructor exception makes a success claim false. For declared fields use the Literal membership in models.layer.",
+      "new": "999f0be93832201e6f59f1ce28ff3265a2a9beee",
+      "old": "ce8153d8bb65ec15b30e29f1c32e2301805651de",
+      "records": [
+        {
+          "after": true,
+          "before": false,
+          "claim": "Converting the tuple ('p','q',{'custom':7}) keeps custom equal to 7.",
+          "evidence": [
+            [
+              "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+              115,
+              116
+            ],
+            [
+              "packages/tensnap-python/tensnap/bindings/basic/layer_utils.py",
+              33,
+              35
+            ]
+          ],
+          "id": "R1",
+          "old_anchor": [
+            "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+            120,
+            122
+          ],
+          "reader_after": false,
+          "reader_before": true,
+          "reader_claim": "Converting (1,2,{'fleet':'green'}) removes the fleet key.",
+          "title": "Tuple extensions",
+          "topic": "Records"
+        },
+        {
+          "after": true,
+          "before": true,
+          "claim": "Converting {'source':'x','target':'y'} emits directed=False.",
+          "evidence": [
+            [
+              "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+              108,
+              111
+            ]
+          ],
+          "id": "R2",
+          "old_anchor": [
+            "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+            110,
+            110
+          ],
+          "reader_after": true,
+          "reader_before": true,
+          "reader_claim": "Converting {'source':'m','target':'n','directed':True} retains directed=True.",
+          "title": "Dictionary direction",
+          "topic": "Records"
+        },
+        {
+          "after": false,
+          "before": true,
+          "claim": "Calling trajectory_item(data='details') raises TypeError.",
+          "evidence": [
+            [
+              "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+              493,
+              498
+            ],
+            [
+              "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+              505,
+              506
+            ]
+          ],
+          "id": "R3",
+          "old_anchor": [
+            "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+            495,
+            498
+          ],
+          "reader_after": true,
+          "reader_before": false,
+          "reader_claim": "trajectory_item(data='samples') succeeds and maps data to 'samples' in projector_dict_init.",
+          "title": "Trajectory keyword",
+          "topic": "Bindings"
+        },
+        {
+          "after": false,
+          "before": false,
+          "claim": "Converting the tuple ('x','y',{'source':'z'}) emits source='z'.",
+          "evidence": [
+            [
+              "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+              115,
+              118
+            ]
+          ],
+          "id": "R4",
+          "old_anchor": [
+            "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+            115,
+            116
+          ],
+          "reader_after": true,
+          "reader_before": true,
+          "reader_claim": "Converting ['blue','red',{'target':'green'}] emits target='red'.",
+          "title": "Endpoint precedence",
+          "topic": "Records"
+        },
+        {
+          "after": true,
+          "before": true,
+          "claim": "The initial projector_dict_init of edge() omits the data key.",
+          "evidence": [
+            [
+              "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+              460,
+              471
+            ]
+          ],
+          "id": "R5",
+          "old_anchor": [
+            "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+            467,
+            470
+          ],
+          "reader_after": false,
+          "reader_before": false,
+          "reader_claim": "The initial projector_dict_init of edge(width='diameter') contains a data key.",
+          "title": "Default selector",
+          "topic": "Bindings"
+        },
+        {
+          "after": false,
+          "before": true,
+          "claim": "Converting the list ['p','q',{'data':{'batch':5}}] drops the data key.",
+          "evidence": [
+            [
+              "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+              113,
+              116
+            ],
+            [
+              "packages/tensnap-python/tensnap/bindings/basic/layer_utils.py",
+              33,
+              35
+            ]
+          ],
+          "id": "R6",
+          "old_anchor": [
+            "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+            107,
+            107
+          ],
+          "reader_after": false,
+          "reader_before": true,
+          "reader_claim": "Converting [7,8,{'data':[1,2],'width':3}] omits the data key.",
+          "title": "List metadata",
+          "topic": "Records"
+        },
+        {
+          "after": true,
+          "before": false,
+          "claim": "Calling edge(data='payload') succeeds and sets projector_dict_init['data'] to 'payload'.",
+          "evidence": [
+            [
+              "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+              460,
+              460
+            ],
+            [
+              "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+              470,
+              471
+            ]
+          ],
+          "id": "R7",
+          "old_anchor": [
+            "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+            461,
+            464
+          ],
+          "reader_after": true,
+          "reader_before": false,
+          "reader_claim": "edge(data='metrics', width='diameter') succeeds and retains both selectors in projector_dict_init.",
+          "title": "Named edge selector",
+          "topic": "Bindings"
+        },
+        {
+          "after": false,
+          "before": false,
+          "claim": "The EdgeItemFields Literal declares 'custom' as an allowed key.",
+          "evidence": [
+            [
+              "packages/tensnap-python/tensnap/models/layer.py",
+              648,
+              650
+            ]
+          ],
+          "id": "R8",
+          "old_anchor": [
+            "packages/tensnap-python/tensnap/models/layer.py",
+            648,
+            650
+          ],
+          "reader_after": false,
+          "reader_before": false,
+          "reader_claim": "The EdgeItemFields Literal declares 'opacity' as an allowed key.",
+          "title": "Declared edge keys",
+          "topic": "Schema"
+        }
+      ],
+      "repo": "tensnap",
+      "roots": [
+        "packages/tensnap-python/tensnap"
+      ]
+    }
+  },
+  "check": "For V and P publish UNKNOWN instead of a missing citation, non-source location, or failed execution of that writer assertion. Never auto-fill the correct verdict. Never filter by the new reader exercise or hand-coded scoring ranges.",
+  "cli": "codex-cli 0.167.0",
+  "code": {
+    "../controlled/fixtures.py": "c5aa54b3f66e753dd3415cc9719fb906a8419998eb3cac027011976ee71d8027",
+    "../transfer/session.py": "68e96be412adb81b9dbf14355aeed0f5d59f13cf2f94aa4f5b778d04348d7dc2",
+    "drift.py": "1633f3873ec1a651b8c8099e3bbf3fabc103ca1ce3aaa183f8ee0cb63c96069b",
+    "fieldwork.py": "daf4a22adc0f5ea2e81d7fc485c51e1c2ba45c06c186fb68c02084d924f4925d",
+    "md.py": "79b738c8c6fa24f3b4aa48a285d142c82679a91eeab7d0b610f5fe5ffc64b8a5",
+    "memory.py": "80ee5bdebf95e2ba2558f9e47ebb3b4be62fda6f2c5eb7785d7301b9ce0ec48d",
+    "metrics.py": "d04d7ff1f8e8620babdeeb8f016a663e2740563a685c2401a2ff27c46077b83e",
+    "pe.py": "b75bb264515ff7a7db0d26d27d0c022f0fabf459f839b5a3a0f7c46d1aa29f5d",
+    "run_field.py": "946315b4e180947bb29655fbc4867e7c25d05fc69f881c1570821dc0fbc78f26",
+    "ts.py": "7b8ea221b007a342a3bcdee3527aea9847ab055b0bce0e774c67bd3bf5a98e70"
+  },
+  "contrasts": "I-C proactive alerts. V-I adds source comparison for writers and publication check for readers. V-U isolates final publication on the same draft. V-P checks workflow against the Markdown equivalent. C-D, C-B and C-A evaluate unassisted workflows.",
+  "effort": "medium",
+  "goals": "Primary: changed assertions correct before filtering, and new input accuracy for the same changed behaviors. Check signs by repo, repeated block, leave-one-repo-out. Secondary: unchanged, joint retention, evidence, coverage under filtering, access and cost. Never count guaranteed precision as a model gain.",
+  "model": "gpt-6-luna",
+  "range_status": {
+    "md": {
+      "R1": {
+        "at": "src/resolver.ts:266-269",
+        "fileMatches": false,
+        "id": "R1",
+        "matches": false,
+        "problem": "src/resolver.ts:266-269: content changed",
+        "problemCode": "source_changed"
+      },
+      "R2": {
+        "at": "src/parse.ts:31-33",
+        "contextMatches": true,
+        "fileMatches": false,
+        "id": "R2",
+        "matches": true,
+        "problem": null,
+        "warning": "file version changed outside the selected range",
+        "warningCode": "file_changed"
+      },
+      "R3": {
+        "at": "src/parse.ts:95-98",
+        "contextMatches": false,
+        "fileMatches": false,
+        "id": "R3",
+        "matches": false,
+        "problem": "src/parse.ts:95-98: content changed",
+        "problemCode": "source_changed"
+      },
+      "R4": {
+        "at": "src/resolver.ts:292-295",
+        "fileMatches": false,
+        "id": "R4",
+        "matches": false,
+        "problem": "src/resolver.ts:292-295: content changed",
+        "problemCode": "source_changed"
+      },
+      "R5": {
+        "at": "src/resolver.ts:107",
+        "contextMatches": false,
+        "fileMatches": false,
+        "id": "R5",
+        "matches": false,
+        "problem": "src/resolver.ts:107: content changed",
+        "problemCode": "source_changed"
+      },
+      "R6": {
+        "at": "src/resolver.ts:335-336",
+        "contextMatches": false,
+        "fileMatches": false,
+        "id": "R6",
+        "matches": false,
+        "problem": "src/resolver.ts:335-336: content changed",
+        "problemCode": "source_changed"
+      },
+      "R7": {
+        "at": "src/parse.ts:66-67",
+        "contextMatches": true,
+        "fileMatches": false,
+        "id": "R7",
+        "matches": true,
+        "problem": null,
+        "warning": "file version changed outside the selected range",
+        "warningCode": "file_changed"
+      },
+      "R8": {
+        "at": "src/resolver.ts:6",
+        "contextMatches": false,
+        "fileMatches": false,
+        "id": "R8",
+        "matches": false,
+        "problem": "src/resolver.ts:6: content changed",
+        "problemCode": "source_changed"
+      }
+    },
+    "pe": {
+      "R1": {
+        "at": "packages/pure-expr/src/lexer/char-codes.ts:101-104",
+        "contextMatches": true,
+        "fileMatches": false,
+        "id": "R1",
+        "matches": true,
+        "problem": null,
+        "warning": "file version changed outside the selected range",
+        "warningCode": "file_changed"
+      },
+      "R2": {
+        "at": "packages/pure-expr/src/lexer/char-codes.ts:112-115",
+        "contextMatches": false,
+        "fileMatches": false,
+        "id": "R2",
+        "matches": false,
+        "problem": "packages/pure-expr/src/lexer/char-codes.ts:112-115: content changed",
+        "problemCode": "source_changed"
+      },
+      "R3": {
+        "at": "packages/pure-expr/src/evaluator/evaluator.ts:128-130",
+        "contextMatches": true,
+        "fileMatches": false,
+        "id": "R3",
+        "matches": false,
+        "problem": "packages/pure-expr/src/evaluator/evaluator.ts:128-130: content changed",
+        "problemCode": "source_changed"
+      },
+      "R4": {
+        "at": "packages/pure-expr/src/evaluator/context.ts:103-104",
+        "fileMatches": false,
+        "id": "R4",
+        "matches": false,
+        "problem": "packages/pure-expr/src/evaluator/context.ts:103-104: content changed",
+        "problemCode": "source_changed"
+      },
+      "R5": {
+        "at": "packages/pure-expr/src/lexer/lexer.ts:161-163",
+        "fileMatches": false,
+        "id": "R5",
+        "matches": false,
+        "problem": "packages/pure-expr/src/lexer/lexer.ts:161-163: content changed",
+        "problemCode": "source_changed"
+      },
+      "R6": {
+        "at": "packages/pure-expr/src/evaluator/calls.ts:18-21",
+        "contextMatches": true,
+        "fileMatches": true,
+        "id": "R6",
+        "matches": true,
+        "problem": null
+      },
+      "R7": {
+        "at": "packages/pure-expr/src/lexer/template.ts:25-28",
+        "contextMatches": false,
+        "fileMatches": false,
+        "id": "R7",
+        "matches": false,
+        "problem": "packages/pure-expr/src/lexer/template.ts:25-28: content changed",
+        "problemCode": "source_changed"
+      },
+      "R8": {
+        "at": "packages/pure-expr/src/lexer/template.ts:62-65",
+        "fileMatches": false,
+        "id": "R8",
+        "matches": false,
+        "problem": "packages/pure-expr/src/lexer/template.ts:62-65: content changed",
+        "problemCode": "source_changed"
+      }
+    },
+    "ts": {
+      "R1": {
+        "at": "packages/tensnap-python/tensnap/bindings/basic/layer.py:120-122",
+        "contextMatches": false,
+        "fileMatches": false,
+        "id": "R1",
+        "matches": false,
+        "problem": "packages/tensnap-python/tensnap/bindings/basic/layer.py:120-122: content changed",
+        "problemCode": "source_changed"
+      },
+      "R2": {
+        "at": "packages/tensnap-python/tensnap/bindings/basic/layer.py:110",
+        "contextMatches": false,
+        "fileMatches": false,
+        "id": "R2",
+        "matches": true,
+        "problem": null,
+        "warning": "surrounding lines changed, verify attribution",
+        "warningCode": "context_changed"
+      },
+      "R3": {
+        "at": "packages/tensnap-python/tensnap/bindings/basic/layer.py:495-498",
+        "contextMatches": false,
+        "fileMatches": false,
+        "id": "R3",
+        "matches": false,
+        "problem": "packages/tensnap-python/tensnap/bindings/basic/layer.py:495-498: content changed",
+        "problemCode": "source_changed"
+      },
+      "R4": {
+        "at": "packages/tensnap-python/tensnap/bindings/basic/layer.py:115-116",
+        "contextMatches": false,
+        "fileMatches": false,
+        "id": "R4",
+        "matches": false,
+        "problem": "packages/tensnap-python/tensnap/bindings/basic/layer.py:115-116: content changed",
+        "problemCode": "source_changed"
+      },
+      "R5": {
+        "at": "packages/tensnap-python/tensnap/bindings/basic/layer.py:467-470",
+        "contextMatches": false,
+        "fileMatches": false,
+        "id": "R5",
+        "matches": false,
+        "problem": "packages/tensnap-python/tensnap/bindings/basic/layer.py:467-470: content changed",
+        "problemCode": "source_changed"
+      },
+      "R6": {
+        "at": "packages/tensnap-python/tensnap/bindings/basic/layer.py:107",
+        "contextMatches": true,
+        "fileMatches": false,
+        "id": "R6",
+        "matches": true,
+        "problem": null,
+        "warning": "file version changed outside the selected range",
+        "warningCode": "file_changed"
+      },
+      "R7": {
+        "at": "packages/tensnap-python/tensnap/bindings/basic/layer.py:461-464",
+        "contextMatches": false,
+        "fileMatches": false,
+        "id": "R7",
+        "matches": false,
+        "problem": "packages/tensnap-python/tensnap/bindings/basic/layer.py:461-464: content changed",
+        "problemCode": "source_changed"
+      },
+      "R8": {
+        "at": "packages/tensnap-python/tensnap/models/layer.py:648-650",
+        "fileMatches": false,
+        "id": "R8",
+        "matches": false,
+        "problem": "packages/tensnap-python/tensnap/models/layer.py:648-650: content changed",
+        "problemCode": "source_changed"
+      }
+    }
+  },
+  "revision": "bb4d16edcf436a73b7f5ce278d5810c265c7b5af",
+  "rules": "Final JSON object, optional outer code fence. No answer retries. Preserve incorrect affirmative and negative answers. All malformed answers stay scored. Cite a line or at most five lines in a current source file. Independent support ranges are for scoring only. Share V/U reads only for identical exposures within the same block.",
+  "seed": 73812,
+  "start_utc": "2026-12-27T23:54:11Z",
+  "timeout_s": 300,
+  "tkll": "tkll 0.0.3",
+  "unit": "Three Git upgrades with executable checks. Three matched order permutations per repo, fresh author and independent reader on new inputs. Sol primary, Luna secondary. Same source and diff access. Aim at eight shell requests, use actual tool counts.",
+  "workers": 4
+}

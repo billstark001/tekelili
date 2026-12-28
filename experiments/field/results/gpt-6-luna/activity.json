@@ -1,0 +1,437 @@
+{
+  "invalidation": {
+    "md": {
+      "file_only": {
+        "changed": [],
+        "stable": [
+          "R2",
+          "R7"
+        ]
+      },
+      "intact": {
+        "changed": [],
+        "stable": []
+      },
+      "mismatch": {
+        "changed": [
+          "R1",
+          "R3",
+          "R5",
+          "R8"
+        ],
+        "stable": [
+          "R4",
+          "R6"
+        ]
+      }
+    },
+    "pe": {
+      "file_only": {
+        "changed": [
+          "R1"
+        ],
+        "stable": []
+      },
+      "intact": {
+        "changed": [],
+        "stable": [
+          "R6"
+        ]
+      },
+      "mismatch": {
+        "changed": [
+          "R3",
+          "R4",
+          "R7"
+        ],
+        "stable": [
+          "R2",
+          "R5",
+          "R8"
+        ]
+      }
+    },
+    "ts": {
+      "file_only": {
+        "changed": [
+          "R6"
+        ],
+        "stable": [
+          "R2"
+        ]
+      },
+      "intact": {
+        "changed": [],
+        "stable": []
+      },
+      "mismatch": {
+        "changed": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "stable": [
+          "R4",
+          "R5",
+          "R8"
+        ]
+      }
+    }
+  },
+  "non_object": [
+    "pe-1-write-B",
+    "pe-1-write-D",
+    "pe-1-write-I",
+    "pe-3-write-V"
+  ],
+  "reconnects": 0,
+  "retrieval": {
+    "read-A": {
+      "any_tkll": 0,
+      "chars": 261417,
+      "diff": 9,
+      "expand": 0,
+      "failed": 1,
+      "find": 0,
+      "material": 0,
+      "n": 9,
+      "over_budget": 0,
+      "shell": 30,
+      "show": 0,
+      "source": 9,
+      "status": 0,
+      "zero_shell": 0
+    },
+    "read-B": {
+      "any_tkll": 0,
+      "chars": 325418,
+      "diff": 7,
+      "expand": 0,
+      "failed": 0,
+      "find": 0,
+      "material": 8,
+      "n": 9,
+      "over_budget": 0,
+      "shell": 49,
+      "show": 0,
+      "source": 9,
+      "status": 0,
+      "zero_shell": 0
+    },
+    "read-C": {
+      "any_tkll": 1,
+      "chars": 367439,
+      "diff": 8,
+      "expand": 0,
+      "failed": 0,
+      "find": 1,
+      "material": 1,
+      "n": 9,
+      "over_budget": 0,
+      "shell": 44,
+      "show": 1,
+      "source": 9,
+      "status": 1,
+      "zero_shell": 0
+    },
+    "read-D": {
+      "any_tkll": 0,
+      "chars": 218376,
+      "diff": 9,
+      "expand": 0,
+      "failed": 0,
+      "find": 0,
+      "material": 9,
+      "n": 9,
+      "over_budget": 0,
+      "shell": 33,
+      "show": 0,
+      "source": 9,
+      "status": 0,
+      "zero_shell": 0
+    },
+    "read-I": {
+      "any_tkll": 0,
+      "chars": 313710,
+      "diff": 8,
+      "expand": 0,
+      "failed": 3,
+      "find": 0,
+      "material": 0,
+      "n": 9,
+      "over_budget": 0,
+      "shell": 43,
+      "show": 0,
+      "source": 9,
+      "status": 0,
+      "zero_shell": 0
+    },
+    "read-P": {
+      "any_tkll": 0,
+      "chars": 317619,
+      "diff": 9,
+      "expand": 0,
+      "failed": 0,
+      "find": 0,
+      "material": 9,
+      "n": 9,
+      "over_budget": 0,
+      "shell": 38,
+      "show": 0,
+      "source": 9,
+      "status": 0,
+      "zero_shell": 0
+    },
+    "read-U": {
+      "any_tkll": 1,
+      "chars": 235482,
+      "diff": 6,
+      "expand": 0,
+      "failed": 2,
+      "find": 1,
+      "material": 1,
+      "n": 6,
+      "over_budget": 0,
+      "shell": 29,
+      "show": 0,
+      "source": 6,
+      "status": 0,
+      "zero_shell": 0
+    },
+    "read-V": {
+      "any_tkll": 0,
+      "chars": 305584,
+      "diff": 9,
+      "expand": 0,
+      "failed": 0,
+      "find": 0,
+      "material": 0,
+      "n": 9,
+      "over_budget": 0,
+      "shell": 44,
+      "show": 0,
+      "source": 9,
+      "status": 0,
+      "zero_shell": 0
+    },
+    "read-X": {
+      "any_tkll": 0,
+      "chars": 264404,
+      "diff": 9,
+      "expand": 0,
+      "failed": 0,
+      "find": 0,
+      "material": 9,
+      "n": 9,
+      "over_budget": 0,
+      "shell": 32,
+      "show": 0,
+      "source": 9,
+      "status": 0,
+      "zero_shell": 0
+    },
+    "write-A": {
+      "any_tkll": 0,
+      "chars": 349670,
+      "diff": 8,
+      "expand": 0,
+      "failed": 0,
+      "find": 0,
+      "material": 0,
+      "n": 9,
+      "over_budget": 0,
+      "shell": 35,
+      "show": 0,
+      "source": 9,
+      "status": 0,
+      "zero_shell": 0
+    },
+    "write-B": {
+      "any_tkll": 0,
+      "chars": 443023,
+      "diff": 8,
+      "expand": 0,
+      "failed": 1,
+      "find": 0,
+      "material": 8,
+      "n": 9,
+      "over_budget": 0,
+      "shell": 43,
+      "show": 0,
+      "source": 9,
+      "status": 0,
+      "zero_shell": 0
+    },
+    "write-C": {
+      "any_tkll": 4,
+      "chars": 471838,
+      "diff": 7,
+      "expand": 0,
+      "failed": 1,
+      "find": 2,
+      "material": 4,
+      "n": 9,
+      "over_budget": 1,
+      "shell": 48,
+      "show": 4,
+      "source": 9,
+      "status": 3,
+      "zero_shell": 0
+    },
+    "write-D": {
+      "any_tkll": 0,
+      "chars": 358322,
+      "diff": 8,
+      "expand": 0,
+      "failed": 0,
+      "find": 0,
+      "material": 8,
+      "n": 9,
+      "over_budget": 0,
+      "shell": 35,
+      "show": 0,
+      "source": 9,
+      "status": 0,
+      "zero_shell": 0
+    },
+    "write-I": {
+      "any_tkll": 5,
+      "chars": 355793,
+      "diff": 7,
+      "expand": 2,
+      "failed": 2,
+      "find": 2,
+      "material": 3,
+      "n": 9,
+      "over_budget": 1,
+      "shell": 50,
+      "show": 2,
+      "source": 9,
+      "status": 4,
+      "zero_shell": 0
+    },
+    "write-P": {
+      "any_tkll": 0,
+      "chars": 230288,
+      "diff": 4,
+      "expand": 0,
+      "failed": 0,
+      "find": 0,
+      "material": 5,
+      "n": 9,
+      "over_budget": 0,
+      "shell": 29,
+      "show": 0,
+      "source": 9,
+      "status": 0,
+      "zero_shell": 0
+    },
+    "write-V": {
+      "any_tkll": 2,
+      "chars": 219562,
+      "diff": 4,
+      "expand": 0,
+      "failed": 0,
+      "find": 0,
+      "material": 2,
+      "n": 9,
+      "over_budget": 0,
+      "shell": 28,
+      "show": 2,
+      "source": 9,
+      "status": 0,
+      "zero_shell": 0
+    }
+  },
+  "sessions": 141,
+  "shared": {
+    "md-1-read-U": "md-1-read-V",
+    "pe-3-read-U": "pe-3-read-V",
+    "ts-1-read-U": "ts-1-read-V"
+  },
+  "tool_flags": {
+    "md-2-read-X": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "pe-3-read-D": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "pe-3-read-V": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "pe-3-write-B": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "pe-3-write-P": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      },
+      {
+        "call": 1,
+        "reason": "unlisted command: sort"
+      }
+    ],
+    "ts-1-write-C": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "ts-2-read-D": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "ts-2-read-P": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "ts-2-read-U": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "ts-2-write-A": [
+      {
+        "call": 1,
+        "reason": "unlisted command: sort"
+      }
+    ],
+    "ts-2-write-I": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "ts-3-read-P": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ]
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 16218928,
+    "input_tokens": 17740715,
+    "output_tokens": 80486,
+    "reasoning_output_tokens": 13931
+  }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tekelili · 真实仓库交接对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192f3b;background:#f6f6f1;font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1160px;margin:auto;padding:34px 28px 52px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #b9c5c6;padding-bottom:13px;margin-bottom:22px;color:#315261;font-size:13px}header b{font-size:15px;letter-spacing:.18em}h1{font-weight:650;font-size:clamp(25px,3.2vw,40px);letter-spacing:-.04em;line-height:1.2;margin:12px 0}p{color:#415560;margin:6px 0 12px}.inputs,.charts{display:grid;grid-template-columns:1fr 1fr;gap:24px}.inputs{padding:16px 0 10px}.inputs label{display:grid;gap:6px;font-weight:600;color:#325361;font-size:13px}select{min-width:0;width:100%;border:1px solid #8da3a6;background:white;color:#183946;border-radius:5px;padding:11px 9px;font:500 16px system-ui}select:focus-visible{outline:3px solid #33898d}#caption{min-height:26px}section{background:#fff;padding:20px;border-top:4px solid #163d52}section h2{margin:0;font-size:22px}section .result{display:flex;align-items:baseline;gap:10px;margin:8px 0}b.net{font-size:32px;font-weight:650}small,.sub{color:#58717a;font-size:13px}table{width:100%;border-spacing:4px;table-layout:fixed;font-size:14px;text-align:center}th{font-weight:500;color:#345462}th:first-child{width:26%;text-align:left;font-weight:600;overflow-wrap:anywhere}td{padding:10px 0 7px;line-height:1.4;background:#f0f2f1;font-weight:660;font-size:20px;border-radius:3px}td span{font-weight:400;font-size:12px;display:block;white-space:nowrap}.pos{color:#04634f}.neg{color:#ae4026}td.pos{background:#ddf2e9}td.neg{background:#fbe4db}td.total{background:#fff;font-weight:600}.summary{margin:12px 0 0;color:#25495a;font-size:14px}.key{display:flex;flex-wrap:wrap;gap:18px;margin:14px 0 22px;font-size:13px}footer{border-top:1px solid #b9c5c6;padding-top:12px;font-size:14px}footer p{margin:5px 0}#note{font-weight:550;color:#173d52} @media(max-width:840px){.charts,.inputs{grid-template-columns:1fr;gap:14px}main{padding:20px 14px}section{padding:12px}header{font-size:11px}header b{font-size:12px}td{font-size:17px}th{font-size:12px}} @media print{main{padding:0}.charts{grid-template-columns:1fr 1fr}body{background:white}td{print-color-adjust:exact}}
+</style>
+<main>
+<header><b>TEKELILI</b><span>真实仓库实验　·　2026 年 12 月 28 日</span></header>
+<h1>同一项代码变更，换个交接方式会怎样？</h1>
+<p>三个仓库各做三次配对重复。每次变换提问顺序，维护者和读者独立查阅代码及可用的记录。</p>
+<div class="inputs">
+<label>比较方案，前者减后者<select id="pair"></select></label>
+<label>计分指标<select id="measure"></select></label>
+</div>
+<p id="caption"></p>
+<div class="charts" id="charts" aria-live="polite"></div>
+<div class="key"><span class="pos">＋ 前者多答对</span><span class="neg">− 前者少答对</span><span>0 持平</span><span>小字是两组各自的正确数，前者在左</span></div>
+<footer><p id="note"></p><p>每个仓库仅一对历史版本，8 项行为中有 4 项发生变化。三次重复共用同一组行为，每格的差值按题计，不表示独立项目数。</p>
+<p>“保存并继承”要求原断言保存正确，且新读者对相应的新输入判断正确。两位代理均可查阅当前源码。仅代码组没有保存材料。</p>
+<p>自动校验将缺少有效源码位置或未通过维护测试的记录标成待核实。校验不向代理公布标准答案。证据命中依据预先圈定的当前实现行范围。</p></footer>
+</main>
+<script>
+const data={"gpt-6-sol":{"A":{"pe1":[4,4,0,8,8,0,8],"pe2":[4,4,0,8,8,0,8],"pe3":[4,4,0,8,8,0,8],"md1":[4,4,0,8,8,0,8],"md2":[4,4,0,8,8,0,8],"md3":[4,4,0,8,8,0,8],"ts1":[4,4,0,8,8,0,8],"ts2":[4,4,0,8,8,0,8],"ts3":[4,4,0,8,8,0,8]},"B":{"pe1":[4,4,4,8,8,8,8],"pe2":[4,4,4,8,8,8,8],"pe3":[4,4,4,8,8,8,8],"md1":[4,4,4,8,8,8,7],"md2":[4,4,4,8,8,8,8],"md3":[4,4,4,8,8,8,8],"ts1":[4,4,4,8,8,8,8],"ts2":[4,4,4,8,8,8,8],"ts3":[4,4,4,8,7,7,8]},"C":{"pe1":[4,4,4,8,8,8,8],"pe2":[4,4,4,8,8,8,8],"pe3":[4,4,4,8,8,8,8],"md1":[4,4,4,8,8,8,7],"md2":[4,4,4,8,8,8,7],"md3":[4,4,4,8,8,8,8],"ts1":[4,4,4,8,8,8,8],"ts2":[4,4,4,8,8,8,8],"ts3":[4,4,4,8,8,8,8]},"D":{"pe1":[4,4,4,8,8,8,8],"pe2":[4,4,4,8,8,8,8],"pe3":[4,4,4,8,8,8,8],"md1":[4,4,4,8,8,8,8],"md2":[4,4,4,8,8,8,8],"md3":[4,4,4,8,8,8,8],"ts1":[4,4,4,8,8,8,8],"ts2":[4,4,4,8,8,8,8],"ts3":[4,4,4,8,8,8,8]},"I":{"pe1":[4,4,4,8,8,8,8],"pe2":[4,4,4,8,8,8,8],"pe3":[4,4,4,8,8,8,8],"md1":[4,4,4,8,8,8,7],"md2":[4,4,4,8,8,8,7],"md3":[4,4,4,8,8,8,8],"ts1":[4,4,4,8,8,8,8],"ts2":[4,4,4,7,8,7,7],"ts3":[4,4,4,8,8,8,8]},"V":{"pe1":[4,4,4,8,8,8,8],"pe2":[4,4,4,8,8,8,8],"pe3":[4,4,4,8,8,8,8],"md1":[4,4,4,8,8,8,8],"md2":[4,4,4,8,8,8,8],"md3":[4,4,4,8,8,8,8],"ts1":[4,4,4,8,8,8,8],"ts2":[4,4,4,8,8,8,8],"ts3":[4,4,4,8,8,8,8]},"P":{"pe1":[4,4,4,8,8,8,8],"pe2":[4,4,4,8,8,8,8],"pe3":[4,4,4,8,8,8,8],"md1":[4,4,4,8,8,8,8],"md2":[4,4,4,8,8,8,8],"md3":[4,4,4,8,8,8,8],"ts1":[4,4,4,8,8,8,8],"ts2":[4,4,4,8,8,8,8],"ts3":[4,4,4,8,8,8,8]},"U":{"pe1":[4,4,4,8,8,8,8],"pe2":[4,4,4,8,8,8,8],"pe3":[4,4,4,8,8,8,8],"md1":[4,4,4,8,8,8,8],"md2":[4,4,4,8,8,8,8],"md3":[4,4,4,8,8,8,8],"ts1":[4,4,4,8,8,8,8],"ts2":[4,4,4,8,8,8,8],"ts3":[4,4,4,8,8,8,8]},"X":{"pe1":[4,4,4,8,8,8,8],"pe2":[4,4,4,8,8,8,8],"pe3":[4,4,4,8,8,8,8],"md1":[4,4,4,8,8,8,7],"md2":[4,4,4,8,8,8,7],"md3":[4,4,4,8,8,8,8],"ts1":[4,4,4,8,8,8,8],"ts2":[4,4,4,8,8,8,8],"ts3":[4,4,4,8,8,8,8]}},"gpt-6-luna":{"A":{"pe1":[4,3,0,8,6,0,8],"pe2":[4,4,0,6,8,0,6],"pe3":[3,4,0,6,8,0,5],"md1":[4,1,0,7,5,0,4],"md2":[1,1,0,5,4,0,4],"md3":[3,3,0,6,6,0,5],"ts1":[4,3,0,8,6,0,8],"ts2":[4,4,0,8,6,0,8],"ts3":[3,4,0,7,7,0,6]},"B":{"pe1":[0,3,0,0,5,0,0],"pe2":[4,4,4,8,7,7,8],"pe3":[4,4,4,7,5,5,7],"md1":[2,2,2,4,5,3,2],"md2":[4,4,4,8,8,8,6],"md3":[3,3,2,6,5,3,5],"ts1":[4,4,4,8,7,7,8],"ts2":[4,4,4,8,7,7,8],"ts3":[4,4,4,8,8,8,8]},"C":{"pe1":[4,3,3,7,5,5,7],"pe2":[4,4,4,8,7,7,7],"pe3":[4,3,3,7,6,6,7],"md1":[3,4,3,6,8,6,4],"md2":[2,4,2,5,8,5,4],"md3":[4,4,4,8,8,8,7],"ts1":[3,4,3,7,8,7,7],"ts2":[4,4,4,8,8,8,8],"ts3":[4,4,4,8,7,7,8]},"D":{"pe1":[0,3,0,0,6,0,0],"pe2":[4,4,4,7,6,6,7],"pe3":[4,2,2,8,5,5,8],"md1":[4,3,3,6,7,5,4],"md2":[4,4,4,8,8,8,8],"md3":[3,1,1,6,5,4,5],"ts1":[4,4,4,8,8,8,8],"ts2":[4,4,4,7,7,6,7],"ts3":[4,4,4,8,8,8,8]},"I":{"pe1":[0,3,0,0,6,0,0],"pe2":[4,4,4,8,6,6,8],"pe3":[3,2,2,5,6,4,5],"md1":[0,4,0,3,7,2,2],"md2":[4,4,4,8,8,8,7],"md3":[4,3,3,8,6,6,8],"ts1":[3,4,3,6,8,6,5],"ts2":[4,3,3,8,6,6,7],"ts3":[2,4,2,6,8,6,6]},"V":{"pe1":[4,3,3,7,5,5,7],"pe2":[4,4,4,7,6,6,7],"pe3":[0,4,0,0,8,0,0],"md1":[4,1,1,8,4,4,8],"md2":[4,4,4,7,8,7,6],"md3":[3,2,1,6,4,3,5],"ts1":[4,4,4,8,7,7,8],"ts2":[3,4,3,7,6,5,7],"ts3":[3,4,3,7,8,7,7]},"P":{"pe1":[4,3,3,7,6,6,7],"pe2":[4,4,4,7,7,6,7],"pe3":[3,4,3,7,7,6,7],"md1":[3,4,3,5,8,5,4],"md2":[3,3,3,6,7,6,5],"md3":[3,3,2,6,6,4,5],"ts1":[4,4,4,8,7,7,7],"ts2":[4,4,4,8,6,6,8],"ts3":[2,3,2,6,7,6,6]},"U":{"pe1":[4,4,4,7,8,7,7],"pe2":[4,4,4,7,7,6,7],"pe3":[0,4,0,0,8,0,0],"md1":[4,1,1,8,4,4,8],"md2":[4,3,3,7,7,6,6],"md3":[3,4,3,6,7,5,5],"ts1":[4,4,4,8,7,7,8],"ts2":[3,3,2,7,5,4,7],"ts3":[3,4,3,7,8,7,7]},"X":{"pe1":[4,4,4,7,8,7,7],"pe2":[4,4,4,8,7,7,7],"pe3":[4,4,4,7,8,7,7],"md1":[3,4,3,6,8,6,4],"md2":[2,4,2,5,8,5,4],"md3":[4,2,2,8,5,5,7],"ts1":[3,3,2,7,5,4,7],"ts2":[4,4,4,8,8,8,8],"ts3":[4,4,4,8,7,7,8]}}};
+const pairs=[
+["VC","校验图 − 普通图","比较主动提醒、证据对照和交接前检查的合并效果。"],
+["IC","主动提醒图 − 普通图","普通图也能自行运行 status，差别是是否主动提示旧证据范围变化。"],
+["VI","校验图 − 主动提醒图","维护时多提供新旧代码对照，交接前再检查源码引用和行为。"],
+["VU","同一份图，校验后 − 校验前","两组共用维护草稿和源码。只有交接前过滤不同，完全相同的阅读输入复用一次会话。"],
+["VP","校验图 − 同等校验的导出 Markdown","两组都有相同提醒、代码对照及发布检查，各自独立维护。"],
+["PD","校验 Markdown − 普通图导出","考察给 Markdown 表格配上同一套自动化能带来多少变化。"],
+["CX","同一份记录，图 − 图导出 Markdown","共用普通图维护者的实际记录与证据，只有交付方式不同。"],
+["CD","普通图 − 独立维护的图导出 Markdown","起点事实相同，维护和阅读都是独立会话。"],
+["CB","普通图 − 普通 Markdown","普通 Markdown 按业务组织。比较两套独立的维护与阅读流程。"],
+["CA","普通图 − 仅代码","两组都有源码和真实变更差异。仅代码组不继承维护答案。"]];
+const labels=["行为已变 · 维护判断","行为已变 · 新读者判断","行为已变 · 保存并继承","全部 · 维护判断","全部 · 新读者判断","全部 · 保存并继承","全部 · 维护判断与证据均命中"];
+const pair=document.getElementById("pair"),measure=document.getElementById("measure");
+pairs.forEach(([id,title])=>pair.add(new Option(title,id)));
+labels.forEach((title,i)=>measure.add(new Option(title,i)));measure.value="1";
+const signed=x=>x>0?"+"+x:String(x).replace("-","−"),cls=x=>x>0?"pos":x<0?"neg":"";
+function draw(){
+  const [left,right]=pair.value;
+  const common=["X","U"].includes(right);
+  for (let i=0;i<7;i++)measure.options[i].disabled=(right==="A"&&[2,5].includes(i))||(common&&[0,3,6].includes(i));
+  if(measure.selectedOptions[0].disabled)measure.value="1";
+  const metric=Number(measure.value),n=metric<3?4:8;
+  document.getElementById("caption").textContent=pairs[pair.selectedIndex][2];
+  document.getElementById("note").textContent="每次每组 "+n+" 题，每个模型每组 "+9*n+" 个计分机会。";
+  document.getElementById("charts").innerHTML=Object.entries(data).map(([model,arms])=>{
+    let x=0,y=0,w=0,l=0;
+    const cell=(a,b,total)=>'<td class="'+cls(a-b)+(total?' total':'')+'">'+signed(a-b)+'<span>'+a+' / '+b+'</span></td>';
+    const lines=[["pe","pure-expr"],["md","md-unzip"],["ts","TenSnap"]].map(([name,title])=>{
+      let xt=0,yt=0;
+      const cells=[1,2,3].map(i=>{let a=arms[left][name+i][metric],b=arms[right][name+i][metric];xt+=a;yt+=b;w+=a>b;l+=a<b;return cell(a,b,false)}).join("");
+      x+=xt;y+=yt;return '<tr><th scope="row">'+title+'</th>'+cells+cell(xt,yt,true)+'</tr>';
+    }).join("");
+    return '<section><h2>'+(model.endsWith("sol")?"Sol":"Luna")+'</h2><div class="result"><b class="net '+cls(x-y)+'">'+signed(x-y)+' 题</b><span class="sub">'+x+' / '+9*n+'　对　'+y+' / '+9*n+'</span></div><table><thead><tr><th>仓库</th><th>重复 1</th><th>重复 2</th><th>重复 3</th><th>合计</th></tr></thead><tbody>'+lines+'</tbody></table><p class="summary">九组配对中，前者 '+w+' 组更高，'+(9-w-l)+' 组持平，'+l+' 组更低。</p></section>';
+  }).join("");
+}
+pair.onchange=draw;measure.onchange=draw;draw();
+</script>
+</html>

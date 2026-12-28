@@ -1,0 +1,12 @@
+{
+  "code": "ca90be3f7ea426ec73c1872bcb49384be491326abb4261c96787659d9bdc2cc4",
+  "comparisons": "Report records actually returned, all and changed new-question accuracy, paired by repository. V-U within this access mode isolates publication. V-C is the workflow contrast. Compare each arm against its original graph-only read. Never pool with primary sessions.",
+  "design": "All 9 C, 9 V and 6 distinct U readers. Same Luna drafts, graph, source, question order, and CLI settings. Also provide a searchable export of exactly that graph. No instructions to retrieve it. Reuse the 3 V=U reads as in the primary experiment.",
+  "hint": " The same records are also exported to handoff.md. You may open or search this synchronized Markdown view.",
+  "model": "gpt-6-luna",
+  "parent": {
+    "digest": "50e68f0f35fbf0f1cc89c5d3d08e89f73747b9d083797fa5f2187b7ce63f5da9",
+    "n": 132
+  },
+  "status": "Post-hoc access diagnostic after main answers. No Sol effect estimated: its V and U are identical."
+}
