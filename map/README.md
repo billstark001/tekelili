@@ -45,7 +45,7 @@ Start in **Full map**. Point at `图内核` (graph kernel) and zoom in, or selec
 3. Enter serialized writes and search for `dispatch`. Use **From 命令入口** to inspect an edge from outside the viewport. Locate the source, return and inspect `commit` from the frame to atomic publication. The two steps remain separate.
 4. Zoom around the shared segment between the command and kernel regions. Clicking the shared section lists every relation that uses it. A branch or a label selects that branch. Lines crossing the view with both endpoints outside usually fade until a search or a traced path highlights them.
 
-The **Relations** list counts each original relation ID once. It includes internal relations and those whose region remains unresolved. The [projection test](tests/projection.test.ts) checks that all 52 original relations in the sample remain accounted for at each level.
+The **Relations** list counts each original relation ID once. It includes internal relations and those whose region remains unresolved. The [projection test](tests/projection.test.ts) checks that all 57 original relations in the sample remain accounted for at each level.
 
 ## Investigate without changing the graph
 
@@ -54,6 +54,7 @@ The **Relations** list counts each original relation ID once. It includes intern
 **Switch between views.** Local shows the neighborhood of the selected concept. For a summary it starts at the source region. Only regions opened in that neighborhood appear. Switching modes while choosing a path endpoint cancels the pending choice. It never selects an endpoint for you.
 
 - Press **⌘/Ctrl+K** and type `原子发布`. At the outer level, the matching detail lies in the graph kernel. Follow the hit counts through serialized writes to the matching card. Clearing the search keeps the viewport and layout.
+- Search for `cli-refresh-path` to follow a CLI write from the graph file to the browser. The `map-events` card explains the revision notification. The `map-state` card shows how the page fetches the updated content. Search for `placement-size` to see how a card's dimensions change with zoom.
 - Select `展示与行为分离` (`display-policy`) above `概念地图` on the opening screen. The note explains how a translation once changed behavior. Select `约束 ×3` to inspect the constraints on refresh, submission and undo. To trace the rule from code, run `tkll --graph map/tekelili.json find --source map/sync.ts:50` in the checkout. Check other consumers separately, including the verification icons.
 - Search for `撤销` (undo). Follow the `启动` relation from the command entry to the map. Inspect how each calls the kernel. Open `前端撤销与恢复` for the browser's checks before undo and its refresh afterward. Search for `keepundo` to find the note and run `tkll history` against the same graph to verify the latest change.
 - Find `快照取样`, choose **Trace path**, then select `原子发布`. Read `digest ← check ← publish` to inspect the pre-publication checks. Paths use the shortest connection in either direction. Arrows retain each original direction. Verify execution order and conditions in code.
@@ -71,10 +72,14 @@ Adjacent levels use a factor of four. The world center is `center / 4 ** level`.
 
 ## Edit and recover
 
+The repository sample contains only the current snapshot. The revisions mentioned in `demo-b` belong to the original demonstration workspace. Your copy starts recording history with your first edit.
+
 - Dashed cards are temporary query results. Drag one or choose **Place** to add it to a layout draft. Use **Placement** to change the level, size or primary placement, add another copy or remove one. All placements share the name and notes. Removing the last placement leaves the concept in the index.
 - **Save layout** previews the changes. Confirm to write them. Save or discard a layout draft before editing a concept or note. Use the [CLI](../README.md#query-and-maintain-the-graph) to create relations and capture or repair references.
 - With another tab or the CLI writing, a browsing page refreshes while keeping the view and any still-valid traced path. Editing and dragging pin the starting revision. If the draft goes stale, copy what you need before closing it, review the latest state, then start the edit again. No automatic merge occurs.
-- **Discard layout draft** affects unsaved edits on this page. **Undo my change** requires a successful receipt for the latest revision on this page. Redo is available only until another write intervenes. For someone else's change, open **Latest change**, inspect the author, revision and diff, then choose **Undo this revision**.
+- **Undo layout step** and **Redo layout step** in the canvas toolbar affect one gesture at a time. Use Ctrl/⌘+Z, Ctrl/⌘+Shift+Z or Ctrl+Y outside text fields and dialogs. The last 64 gestures can be reversed. Earlier changes remain in the layout draft. Making a new edit clears redo. A new snapshot clears both stacks.
+- **Discard layout draft** affects all unsaved layout edits on this page. **Undo my change** requires a successful receipt for the latest revision on this page. Direct redo is available only until another write intervenes. For someone else's latest change, open **Latest change**, inspect the author, revision and diff, then choose **Undo this revision**.
+- With [extended history](../README.md#sharing-a-local-graph-development-builds), open **Latest change → Recent edits** to inspect retained revisions. Select an older edit, choose **Preview undo**, review the inverse including unchanged references, then confirm. Another write invalidates the preview. Reversing a change to an object edited again later is rejected. The server also checks for dangling references and other graph constraints. After undo, verify restored evidence against current files.
 - If a write result is unknown, reload and inspect the latest change or run `tkll history` before attempting a new edit. The page never resends an uncertain write automatically. A failed graph lock returns an explicit rejection and leaves the preview open for review. Review the graph again after a server restart, replacement, rollback or unreadable file.
 
 ### Verify the evidence
@@ -88,6 +93,8 @@ The local viewer accepts regular UTF-8 files up to 2 MiB, excludes graph storage
 The Rust server and CLI share a synchronous kernel, graph lock and revision checks. Server-sent events signal changes. The browser fetches a snapshot on initial connection, reconnection or an external change as needed. Each check indexes the original reference in that snapshot via `items[id].sources[sourceIndex]`. The candidate, if any, travels with the check. The CLI's `--json status ID --candidates` includes both references for independent repair.
 
 Requests that rely on a graph snapshot carry the server instance and graph generation. A restarted server rejects writes based on an old instance even if it reuses the port and revision. The preferences endpoint accepts only the two settings above. It compares the expected value for the individual key under a separate lock. A missing key and a stored default are distinct.
+
+The live snapshot includes the last diff and the history limit. Earlier edits load on demand. POST `{revision, since}` to `/api/history` at the displayed revision. Check `complete` for missing earlier edits. POST `{baseRevision, revision, author}` to `/api/undo/preview` and, after review, to `/api/undo`. The optional `revision` selects the edit to reverse. Omit it to reverse the latest edit. The optional author label is supplied by the writer. A conflict on a later change to the same ID returns `undo_conflict` with the ID and intervening revision.
 
 Preact components and Signals manage the controls and view state. The renderer owns the HTML and SVG inside `#world` and `#outside`, including camera updates during gestures. It measures translated labels and controls without changing card positions or routes. i18next formats local messages from structured state and error codes. esbuild packages the interface and dictionaries for offline use.
 

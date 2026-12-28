@@ -147,7 +147,15 @@ npx skills add billstark001/tekelili@v0.0.3 --skill tekelili -a codex
 npx --yes skills@1.11.0 add billstark001/tekelili@v0.0.3 --skill tekelili -a codex -g --yes --copy
 ```
 
-可以请 Agent 追查一项改动并核对依据。五个[独立用例](.agents/skills/tekelili/references/)覆盖字段迁移、约定替换、局部修复引用、会话状态和翻译引发的行为变化。从已安装的 Skill 目录运行，使用 POSIX shell（Windows 可用 Git Bash）和同版本的 `tkll`。[修复用例](.agents/skills/tekelili/references/repair.md)演示只修复一处已核实的引用，同时保留另一处待调查的引用。
+可以请 Agent 追查一项改动并核对依据。五个[独立用例](.agents/skills/tekelili/SKILL.md#optional-exercises)覆盖字段迁移、约定替换、局部修复引用、会话状态和翻译引发的行为变化。从已安装的 Skill 目录运行，使用 POSIX shell（Windows 可用 Git Bash）和同版本的 `tkll`。[修复用例](.agents/skills/tekelili/references/repair.md)演示只修复一处已核实的引用，同时保留另一处待调查的引用。
+
+### 开发版 Skill 的项目策略
+
+入口按任务指向调查、评审、维护和协作四份指南。即使全局安装了 Skill，普通任务遇到没有图也没有使用约定的项目仍会跳过。已有图时按需查阅。希望 Agent 在实现功能时同步维护图，可以在项目的 `AGENTS.md` 中声明路径和范围。例如，一个服务项目可以采用下面的约定。
+
+> 使用项目根目录的 `.tekelili/graph.json`。修改请求处理逻辑前查阅 API 决定。实现接口变更时更新受影响的关系和引用。评审保持只读。实现与已批准要求冲突时报告偏离。
+
+本仓库的 [AGENTS.md](AGENTS.md) 指定维护 `map/tekelili.json` 自举图。解压后的发行示例使用默认路径。[Agent 检查用例](experiments/skill/README.md)在临时项目中验证选图和写回范围。
 
 ## 查询与维护
 
@@ -172,7 +180,24 @@ npx --yes skills@1.11.0 add billstark001/tekelili@v0.0.3 --skill tekelili -a cod
 
 **编辑与冲突。** `apply` 接收 JSON 批次。`create` 新建对象，`update` 用同类对象完整替换，`delete` 删除时省略 `item`。把其他依据放进 `inputs`。预览和提交都核对图修订、显式输入及新增或更换的引用。修改判断时复核全部来源。只修复来源时可按原样保留其他失配引用。图写锁只协调写图者，源码仍可能变化，遇到冲突须重新调查。
 
-已删除的 ID 保留，同一批次要解决所有悬空引用。已有位置的抽象须恰有一个主位置。`tkll undo --base-revision N` 将上一版图恢复为新修订。只保留一份上一版快照，撤销前先核对最近的作者和差异。
+已删除的 ID 保留，同一批次要解决所有悬空引用。已有位置的抽象须恰有一个主位置。`tkll undo --base-revision N` 将上一版图恢复为新修订。默认只留上一版快照，撤销前先核对最近的作者和差异。
+
+### 多人和 Agent 交接（开发版）
+
+以下功能需从当前源码构建。使用同一份本地工作图，每个写入者在批次中填写便于辨认的 `author`。署名只用于协作。接手时运行 `tkll history --since 12` 查看 r12 **之后**保留的修改。`complete: false` 表示缺少部分历史，须回查当前对象与原文。切换分支后先确认图的来源，不能仅凭修订号判断两份图有共同历史。
+
+默认沿用 0.0.3 工作图格式。新图可用 `tkll init --history-limit 16` 保留近期修改。已有图可在下一次实际编辑的预览和提交中都加 `--history-limit 16`。设置随图保存，范围 1–64，包含最近一次。更早差异按紧凑 JSON 总计最多 4 MiB，可能提前截断。**启用多步历史后 0.0.3 无法读取该图**，协作者应先更新。降到 1 会丢弃额外历史并恢复旧格式。分享图前注意历史中仍可能有已删除的原文引用和备注。
+
+假设现在是 r15，需要撤销 r13，同时保留 r14、r15 的无关改动。先查看历史，再运行以下预览。
+
+```sh
+tkll history --since 12
+tkll undo --base-revision 15 --revision 13 --author reviewer --preview
+```
+
+核对反向差异和 `unchangedReferences` 后，将 `--preview` 换成 `--base-token TOKEN`，其中 TOKEN 取自此次预览的 `baseToken`。撤销生成 r16，恢复时可反向撤销 r16。若后来有人动过同一对象，即使值已改回，或撤销会破坏图约束，整次操作都会被拒绝。撤销只改图，用 `tkll status` 复核恢复的来源。
+
+普通编辑也可从 `tkll --json show ID` 取得 `baseToken` 并在 `apply` 预览与提交时都传入。这能识别同修订换图。令牌只核对所读图及历史，原文仍须另用 `inputs` 和 `sources` 核对。关于检查工具、技术债务和保存评审选区的取舍，见[设计评审讨论稿](artifacts/design-review.md)。
 
 ## 实验与验证
 

@@ -76,7 +76,7 @@ impl IntoResponse for Failure {
 impl From<tekelili::Error> for Failure {
     fn from(error: tekelili::Error) -> Self {
         let status = match error.code() {
-            "revision_conflict" | "input_changed" => StatusCode::CONFLICT,
+            "revision_conflict" | "input_changed" | "undo_conflict" => StatusCode::CONFLICT,
             "storage" => StatusCode::INTERNAL_SERVER_ERROR,
             _ => StatusCode::UNPROCESSABLE_ENTITY,
         };
@@ -86,6 +86,9 @@ impl From<tekelili::Error> for Failure {
                 failure.with_params(json!({ "expected": expected, "current": current }))
             }
             tekelili::Error::InputChanged { at, .. } => failure.with_params(json!({ "at": at })),
+            tekelili::Error::UndoConflict { id, revision } => {
+                failure.with_params(json!({ "id": id, "revision": revision }))
+            }
             _ => failure,
         }
     }
@@ -105,6 +108,8 @@ pub fn serve(workspace: Workspace, port: u16, no_open: bool) -> Result<()> {
             .route("/api/source", post(api::source))
             .route("/api/preview", post(api::preview))
             .route("/api/apply", post(api::apply))
+            .route("/api/history", post(api::history))
+            .route("/api/undo/preview", post(api::preview_undo))
             .route("/api/undo", post(api::undo))
             .route("/api/preferences", post(api::preferences))
             .fallback(get(assets::get))

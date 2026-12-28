@@ -205,6 +205,58 @@ class MapTest(unittest.TestCase):
         self.stop()
         self.assertEqual(self.cli("undo", "--base-revision", "2")["revision"], 3)
 
+    def test_catch_up_and_reverse_one_edit_among_other_writers(self):
+        self.cli("apply", "--history-limit", "4", data=json.dumps(self.batch).encode())
+        self.assertEqual(self.request("/api/state")["historyLimit"], 4)
+
+        def append(revision, name):
+            op = {"op": "create", "id": name, "item": {"type": "abstraction", "name": name}}
+            return {"baseRevision": revision, "author": name, "operations": [op]}
+
+        self.request("/api/apply", append(1, "browser"))
+        self.cli("apply", data=json.dumps(append(2, "agent")).encode())
+        body = {"revision": 3, "since": 0}
+        edits = self.request("/api/history", body)
+        expected = self.cli("--full-digests", "history", "--since", "0")
+        self.assertEqual(edits | {"baseToken": expected["baseToken"]}, expected)
+        self.assertTrue(edits["complete"])
+        self.assertEqual([e["author"] for e in edits["entries"]], ["map test", "browser", "agent"])
+        undo = {"baseRevision": 3, "revision": 1, "author": "reviewer"}
+        original = self.graph.read_bytes()
+        first = self.request("/api/undo/preview", undo)
+        self.assertEqual([c["id"] for c in first["preview"]["changes"]], ["--root"])
+        self.assertEqual(self.graph.read_bytes(), original)
+        self.cli("apply", data=json.dumps(append(3, "peer")).encode())
+        for route, payload in [("history", body), ("undo/preview", undo), ("undo", undo)]:
+            error = self.request("/api/" + route, payload, 409)
+            self.assertEqual(error["code"], "revision_conflict")
+        undo["baseRevision"] = 4
+        diff = self.request("/api/undo/preview", undo)["preview"]
+        self.assertEqual(self.request("/api/undo", undo)["revision"], 5)
+        state = self.request("/api/state")
+        self.assertEqual(state["history"], diff)
+        self.assertEqual(diff["reverts"], 1)
+        self.assertEqual(set(state["items"]), {"browser", "agent", "peer"})
+        tail = self.request("/api/history", {"revision": 5, "since": 0})
+        self.assertFalse(tail["complete"])
+        self.assertEqual([e["revision"] for e in tail["entries"]], [2, 3, 4, 5])
+
+    def test_history_conflicts_are_read_only(self):
+        self.cli("apply", "--history-limit", "4", data=json.dumps(self.batch).encode())
+        change = {"op": "update", "id": "--root", "item": {"type": "abstraction", "name": "new"}}
+        self.request("/api/apply", {"baseRevision": 1, "author": "peer", "operations": [change]})
+        before = self.graph.read_bytes()
+        undo = {"baseRevision": 2, "revision": 1}
+        for route in ("/api/undo/preview", "/api/undo"):
+            failure = self.request(route, undo, 409)
+            self.assertEqual(failure["code"], "undo_conflict")
+            self.assertEqual(failure["params"], {"id": "--root", "revision": 2})
+        for route, payload in [("/api/history", {"revision": 2, "since": 0}), ("/api/undo/preview", undo)]:
+            self.request(route, payload | {"unknown": True}, 400)
+            self.request(route, payload, 409, self.headers | {"X-Tkll-Instance": "another"})
+            self.request(route, payload, 409, self.headers | {"X-Tkll-Generation": "1"})
+        self.assertEqual(self.graph.read_bytes(), before)
+
     def test_restart_same_port_rejects_the_old_instance(self):
         old = self.headers
         port = self.host.split(":")[1]

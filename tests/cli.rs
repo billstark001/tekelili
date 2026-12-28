@@ -888,3 +888,221 @@ fn compact_queries_keep_positions_and_checks_but_only_full_sources_can_be_submit
             .contains(first["sha256"].as_str().unwrap())
     );
 }
+
+fn journaled_workspace() -> Workspace {
+    let ws = Workspace(tempdir().unwrap());
+    ws.ok(&["init", "--history-limit", "4"], None);
+    ws
+}
+
+#[test]
+fn existing_graph_can_opt_in_and_trim_history_without_silently_losing_coverage() {
+    let ws = Workspace::init();
+    ws.ok(&["apply"], Some(batch(0, vec![node("A")])));
+    fs::write(ws.0.path().join("source"), "before\nvalue\nafter\n").unwrap();
+    let source = ws.ok(&["anchor", "source", "2"], None);
+    let mut create = node("B");
+    create["item"]["sources"] = json!([source]);
+    let second = batch(1, vec![create]);
+    for limit in ["0", "65"] {
+        ws.rejected(
+            &["apply", "--history-limit", limit],
+            Some(second.clone()),
+            "history limit",
+        );
+    }
+    let before = ws.snapshot();
+    let preview = ws.ok(
+        &["apply", "--preview", "--history-limit", "3"],
+        Some(second.clone()),
+    );
+    assert_eq!(preview["historyLimit"], 3);
+    assert_eq!(ws.snapshot(), before);
+    ws.ok(&["apply", "--history-limit", "3"], Some(second));
+    let all = ws.ok(&["history", "--since", "0"], None);
+    assert_eq!(all["complete"], true);
+    assert_eq!(all["entries"][0]["revision"], 1);
+
+    ws.ok(
+        &["apply"],
+        Some(batch(2, vec![json!({"op":"delete","id":"B"})])),
+    );
+    ws.ok(&["apply"], Some(batch(3, vec![node("C")])));
+    let partial = ws.ok(&["history", "--since", "0"], None);
+    assert_eq!(partial["historyLimit"], 3);
+    assert_eq!(partial["complete"], false);
+    let full = ws.ok(&["history", "--since", "1", "--full-digests"], None);
+    assert_eq!(full["complete"], true);
+    assert_eq!(full["baseToken"], partial["baseToken"]);
+    for (i, side) in [(0, "after"), (1, "before")] {
+        assert_eq!(
+            partial["entries"][i]["changes"][0][side]["sources"],
+            json!([{"path":"source","start":2}])
+        );
+        assert_eq!(
+            full["entries"][i]["changes"][0][side]["sources"],
+            json!([source])
+        );
+    }
+    assert_eq!(partial["entries"][2], ws.ok(&["history"], None));
+    let current = ws.ok(&["history", "--since", "4"], None);
+    assert_eq!(current["complete"], true);
+    assert_eq!(current["entries"], json!([]));
+    ws.rejected(&["history", "--since", "5"], None, "ahead of current");
+    ws.rejected(
+        &["undo", "--base-revision", "4", "--revision", "1"],
+        None,
+        "not in retained history",
+    );
+
+    ws.ok(
+        &["apply", "--history-limit", "1"],
+        Some(batch(4, vec![node("D")])),
+    );
+    let latest = ws.ok(&["history", "--since", "3"], None);
+    assert_eq!(latest["complete"], false);
+    assert_eq!(latest["entries"], json!([ws.ok(&["history"], None)]));
+    let stored: Value = serde_json::from_slice(&ws.snapshot()).unwrap();
+    assert!(stored.get("journal").is_none());
+}
+
+#[test]
+fn selective_undo_and_restore_preserve_other_writers_and_retire_removed_ids() {
+    let ws = journaled_workspace();
+    ws.ok(&["apply"], Some(batch(0, vec![node("old")])));
+    ws.ok(
+        &["apply"],
+        Some(batch(
+            1,
+            vec![json!({"op":"delete","id":"old"}), node("new")],
+        )),
+    );
+    let mut other = batch(2, vec![node("other")]);
+    other["author"] = json!("agent-b");
+    ws.ok(&["apply"], Some(other));
+    let before = ws.ok(&["find"], None);
+    let disk = ws.snapshot();
+    let args = [
+        "undo",
+        "--base-revision",
+        "3",
+        "--revision",
+        "2",
+        "--author",
+        "owner",
+    ];
+    let preview = ws.ok(&[&args[..], &["--preview"]].concat(), None);
+    assert_eq!(ws.snapshot(), disk);
+    assert_eq!(preview["revision"], 3);
+    assert_eq!(preview["preview"]["reverts"], 2);
+    let token = preview["baseToken"].as_str().unwrap();
+    let receipt = ws.ok(&[&args[..], &["--base-token", token]].concat(), None);
+    assert_eq!(receipt, json!({"revision":4,"author":"owner"}));
+    assert_eq!(ws.ok(&["history"], None), preview["preview"]);
+    assert_eq!(ws.ok(&["find"], None)["matches"], json!(["old", "other"]));
+    ws.rejected(&["apply"], Some(batch(4, vec![node("new")])), "retired");
+
+    ws.ok(&["apply"], Some(batch(4, vec![node("later")])));
+    ws.ok(&["undo", "--base-revision", "5", "--revision", "4"], None);
+    let restored = ws.ok(&["find"], None);
+    assert_eq!(restored["revision"], 6);
+    assert_eq!(restored["matches"], json!(["later", "new", "other"]));
+    assert_eq!(restored["items"]["new"], before["items"]["new"]);
+    assert_eq!(ws.ok(&["history"], None)["reverts"], 4);
+    ws.rejected(&["apply"], Some(batch(6, vec![node("old")])), "retired");
+}
+
+#[test]
+fn undo_checks_intervening_edits_even_when_the_value_was_restored() {
+    let ws = journaled_workspace();
+    ws.ok(&["apply"], Some(batch(0, vec![node("A")])));
+    for (rev, name) in [(1, "renamed"), (2, "A")] {
+        let op = json!({"op":"update","id":"A","item":{"type":"abstraction","name":name}});
+        ws.ok(&["apply"], Some(batch(rev, vec![op])));
+    }
+    ws.ok(&["apply"], Some(batch(3, vec![node("B")])));
+    ws.rejected(
+        &["undo", "--base-revision", "4", "--revision", "1"],
+        None,
+        "A was also modified at revision 3",
+    );
+}
+
+#[test]
+fn undo_cannot_orphan_a_later_reference() {
+    let ws = journaled_workspace();
+    ws.ok(&["apply"], Some(batch(0, vec![node("A"), node("B")])));
+    ws.ok(
+        &["apply"],
+        Some(batch(1, vec![link("ab", "A", "uses", "B")])),
+    );
+    let args = ["undo", "--base-revision", "2", "--revision", "1"];
+    ws.rejected(
+        &[&args[..], &["--preview"]].concat(),
+        None,
+        "unknown endpoint",
+    );
+    ws.rejected(&args, None, "unknown endpoint");
+}
+
+#[test]
+fn token_detects_same_revision_replacement_even_when_only_history_changes() {
+    let ws = journaled_workspace();
+    ws.ok(&["apply"], Some(batch(0, vec![node("A")])));
+    ws.ok(&["apply"], Some(batch(1, vec![node("B")])));
+    let edit = batch(2, vec![node("C")]);
+    let preview = ws.ok(&["apply", "--preview"], Some(edit.clone()));
+    let token = preview["baseToken"].as_str().unwrap();
+    assert_eq!(ws.ok(&["show", "A"], None)["baseToken"], token);
+    let path = ws.0.path().join(".tekelili/graph.json");
+    let mut stored: Value = serde_json::from_slice(&ws.snapshot()).unwrap();
+    fs::write(&path, stored.to_string()).unwrap();
+    assert_eq!(
+        ws.ok(&["history", "--since", "0"], None)["baseToken"],
+        token
+    );
+    stored["journal"]["earlier"][0]["author"] = json!("another-writer");
+    fs::write(&path, stored.to_string()).unwrap();
+    ws.rejected(
+        &["apply", "--base-token", token],
+        Some(edit.clone()),
+        "graph replaced",
+    );
+    ws.rejected(
+        &["undo", "--base-revision", "2", "--base-token", token],
+        None,
+        "graph replaced",
+    );
+    let current = ws.ok(&["show", "A"], None);
+    assert_ne!(current["baseToken"], token);
+    ws.ok(
+        &[
+            "apply",
+            "--base-token",
+            current["baseToken"].as_str().unwrap(),
+        ],
+        Some(edit),
+    );
+}
+
+#[test]
+fn inconsistent_retained_history_blocks_writes() {
+    let ws = journaled_workspace();
+    for (rev, id) in [(0, "A"), (1, "B"), (2, "C")] {
+        ws.ok(&["apply"], Some(batch(rev, vec![node(id)])));
+    }
+    let path = ws.0.path().join(".tekelili/graph.json");
+    let mut stored: Value = serde_json::from_slice(&ws.snapshot()).unwrap();
+    stored["journal"]["earlier"][1]["changes"][0]["after"]["name"] = json!("tampered");
+    fs::write(&path, stored.to_string()).unwrap();
+    ws.rejected(
+        &["apply"],
+        Some(batch(3, vec![node("D")])),
+        "inconsistent history",
+    );
+    ws.rejected(
+        &["undo", "--base-revision", "3"],
+        None,
+        "inconsistent history",
+    );
+}

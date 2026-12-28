@@ -10,7 +10,7 @@ use axum::{
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
 use std::{borrow::Cow, collections::BTreeMap, sync::Arc};
-use tekelili::{Batch, History, Item, Snapshot};
+use tekelili::{Batch, History, Item, Snapshot, Undo};
 
 type Answer = Reply<Json<Value>>;
 
@@ -86,6 +86,8 @@ struct StateBody<'a> {
     items: &'a BTreeMap<String, Item>,
     checks: Vec<Value>,
     history: History,
+    #[serde(rename = "historyLimit")]
+    history_limit: u8,
 }
 
 pub(super) async fn state(State(app): State<App>, body: Bytes) -> Reply<Response> {
@@ -110,6 +112,7 @@ pub(super) async fn state(State(app): State<App>, body: Bytes) -> Reply<Response
             items: snapshot.items(),
             checks: snapshot.checks().into_iter().map(map_check).collect(),
             history: snapshot.history(),
+            history_limit: snapshot.history_limit(),
         };
         Ok(Json(state).into_response())
     })
@@ -154,14 +157,42 @@ pub(super) async fn apply(State(app): State<App>, headers: HeaderMap, body: Byte
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
-struct Undo {
-    base_revision: u64,
+struct HistoryRequest {
+    revision: u64,
+    since: u64,
+}
+
+pub(super) async fn history(State(app): State<App>, headers: HeaderMap, body: Bytes) -> Answer {
+    let request: HistoryRequest = parse(&body)?;
+    execute(app.graphs, headers, move |_, snapshot| {
+        if snapshot.revision() != request.revision {
+            return Err(tekelili::Error::RevisionConflict {
+                expected: request.revision,
+                current: snapshot.revision(),
+            }
+            .into());
+        }
+        Ok(json!(snapshot.history_since(request.since)?))
+    })
+    .await
+}
+
+pub(super) async fn preview_undo(
+    State(app): State<App>,
+    headers: HeaderMap,
+    body: Bytes,
+) -> Answer {
+    let undo: Undo = parse(&body)?;
+    execute(app.graphs, headers, move |_, snapshot| {
+        Ok(json!(snapshot.preview_undo(undo)?))
+    })
+    .await
 }
 
 pub(super) async fn undo(State(app): State<App>, headers: HeaderMap, body: Bytes) -> Answer {
     let undo: Undo = parse(&body)?;
     execute(app.graphs, headers, move |graphs, snapshot| {
-        let receipt = snapshot.undo(undo.base_revision)?;
+        let receipt = snapshot.undo_revision(undo)?;
         let _ = graphs.current(None);
         Ok(json!(receipt))
     })

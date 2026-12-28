@@ -7,6 +7,7 @@ import {
   type Excerpt,
   type Operation,
   type History,
+  type HistoryRange,
   type Preview,
   type Snapshot,
 } from './api.js'
@@ -30,7 +31,8 @@ type EditBatch = { baseRevision: number; author: string; operations: Operation[]
 type Modal =
   | Draft
   | { kind: 'preview'; base: Base; batch: EditBatch; diff: History; after?: string }
-  | { kind: 'history'; base: Snapshot; inspect: boolean; redo: boolean }
+  | { kind: 'history'; base: Snapshot; inspect: boolean; redo: boolean; range?: HistoryRange; entry: History }
+  | { kind: 'revert'; base: Snapshot; entry: History; diff: History }
   | { kind: 'source'; base: Snapshot; check: Check; excerpt?: Excerpt }
   | { kind: 'position'; id: string }
   | { kind: 'review' | 'discard' | 'undoLayout' | 'checking' }
@@ -65,6 +67,7 @@ export const canSubmit = computed(() => {
       return live.canCommit(current.base) && (current.inspect || !!live.ownEdit.value)
     case 'edit':
     case 'preview':
+    case 'revert':
       return live.canCommit(current.base)
     case 'undoLayout':
     case 'position':
@@ -112,7 +115,27 @@ export function manage() {
 export function history(inspect: boolean) {
   const base = live.displayed.value
   if (!base || base.history.previous == null || layoutBase.value || (!inspect && !live.ownEdit.value)) return
-  open({ kind: 'history', base, inspect, redo: live.ownEdit.value === 'undo' })
+  open({ kind: 'history', base, inspect, redo: live.ownEdit.value === 'undo', entry: base.history })
+}
+// An author label helps distinguish pages in a shared history. Only a local
+// write receipt can confer direct undo, even if author strings coincide.
+const pageAuthor = uid('Tekelili')
+export function earlierEdits() {
+  const d = modal.value
+  if (d?.kind !== 'history' || !d.inspect || !canSubmit.value) return
+  const base = d.base
+  return perform(async () => {
+    const range = await api<HistoryRange>('history', { revision: base.revision, since: 0 }, base)
+    if (!live.canCommit(base) || range.revision !== base.revision) throw new Failure('revision_conflict')
+    open({ ...d, range })
+  })
+}
+function undoBody(base: Snapshot, entry: History) {
+  return {
+    baseRevision: base.revision,
+    revision: entry.revision,
+    author: base.historyLimit > 1 ? pageAuthor : undefined,
+  }
 }
 export async function source(check: Check) {
   const base = live.displayed.value
@@ -133,7 +156,7 @@ export async function source(check: Check) {
 }
 async function preview(base: Base, operations: Operation[], after?: string) {
   if (!live.canCommit(base)) throw new Failure('revision_conflict')
-  const batch = { baseRevision: base.revision, author: 'Tekelili', operations }
+  const batch = { baseRevision: base.revision, author: pageAuthor, operations }
   const result = await api<Preview>('preview', batch, base)
   if (!live.canCommit(base) || result.revision !== base.revision) throw new Failure('revision_conflict')
   open({ kind: 'preview', base, batch, diff: result.preview, after })
@@ -158,8 +181,17 @@ async function submitAction(d: Modal, form: Fields) {
       return submitText(d, form)
     case 'preview':
       return live.commit(d.base, 'apply', d.batch, d.after)
-    case 'history':
-      return live.commit(d.base, d.redo ? 'restore' : 'undo', { baseRevision: d.base.revision })
+    case 'history': {
+      const body = undoBody(d.base, d.entry)
+      if (d.entry.revision === d.base.revision)
+        return live.commit(d.base, d.redo ? 'restore' : 'undo', body)
+      const result = await api<Preview>('undo/preview', body, d.base)
+      if (!live.canCommit(d.base) || result.revision !== d.base.revision)
+        throw new Failure('revision_conflict')
+      return open({ kind: 'revert', base: d.base, entry: d.entry, diff: result.preview })
+    }
+    case 'revert':
+      return live.commit(d.base, 'undo', undoBody(d.base, d.entry))
     case 'discard':
       return live.reload(true)
     case 'undoLayout':

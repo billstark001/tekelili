@@ -201,8 +201,8 @@ await run(async (page, url) => {
     }
     assert.deepEqual(readFileSync(graph), before)
     console.log(input, {
-      '0→1': compare(scenes[0], scenes[1], c4 ? 30 : 26, []),
-      '1→2': compare(scenes[1], scenes[2], c4 ? 57 : 35, c4 ? [] : noGap),
+      '0→1': compare(scenes[0], scenes[1], c4 ? 30 : 28, []),
+      '1→2': compare(scenes[1], scenes[2], c4 ? 57 : 40, c4 ? [] : noGap),
     })
   }
 })

@@ -32,6 +32,7 @@ export function diagnostic(code: string) {
 export function problem(error: unknown) {
   if (!(error instanceof Failure)) return t('error') + ' ' + String(error)
   const message = diagnostic(error.code)
+  if (error.code === 'undo_conflict') return message + ' · ' + error.params.id + ' · r' + error.params.revision
   const { at, expected, current } = error.params
   if (typeof at === 'string') return message + ' · ' + at
   if (typeof expected === 'number' && typeof current === 'number')

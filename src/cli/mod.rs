@@ -4,14 +4,14 @@ mod output;
 use anyhow::{Context, Result};
 use args::{Cli, Command::*};
 use clap::Parser;
-use tekelili::{Batch, Direction, Workspace};
+use tekelili::{Batch, Direction, Undo as UndoRequest, Workspace};
 
 pub(super) fn run() -> Result<()> {
     let cli = Cli::parse();
     let workspace = Workspace::open(&cli.root, cli.graph).context("workspace")?;
     match cli.command {
-        Init => {
-            workspace.init()?;
+        Init { history_limit } => {
+            workspace.init_with_history(history_limit)?;
             output::json(&serde_json::json!({"revision":0,"graph":workspace.graph_path()}))
         }
         Serve { port, no_open } => crate::server::serve(workspace, port, no_open),
@@ -30,25 +30,68 @@ pub(super) fn run() -> Result<()> {
             }
             output::json(&captured)
         }
-        Apply { preview } => {
+        Apply {
+            preview,
+            base_token,
+            history_limit,
+        } => {
             // Parse before entering the kernel, so a slow pipe cannot block other writers.
             let batch: Batch =
                 serde_json::from_reader(std::io::stdin().lock()).context("invalid batch")?;
+            if !preview && base_token.is_none() && history_limit.is_none() {
+                return output::json(&workspace.apply(batch)?);
+            }
+            let snapshot = workspace.snapshot()?;
+            if let Some(token) = base_token {
+                snapshot.check_token(&token)?;
+            }
             if preview {
-                let result = workspace.preview(batch)?;
-                output::json(&serde_json::json!({
-                    "revision": result.revision,
-                    "preview": output::history(&result.preview, cli.full_digests)?,
-                }))
+                let result = snapshot.preview_with_history(batch, history_limit)?;
+                output::preview(&snapshot, result, cli.full_digests)
             } else {
-                output::json(&workspace.apply(batch)?)
+                output::json(&snapshot.apply_with_history(batch, history_limit)?)
             }
         }
-        Undo { base_revision } => output::json(&workspace.undo(base_revision)?),
-        History => output::json(&output::history(
-            &workspace.snapshot()?.history(),
-            cli.full_digests,
-        )?),
+        Undo {
+            base_revision,
+            base_token,
+            revision,
+            author,
+            preview,
+        } => {
+            let snapshot = workspace.snapshot()?;
+            if let Some(token) = base_token {
+                snapshot.check_token(&token)?;
+            }
+            let undo = UndoRequest {
+                base_revision,
+                revision,
+                author,
+            };
+            if preview {
+                output::preview(&snapshot, snapshot.preview_undo(undo)?, cli.full_digests)
+            } else {
+                output::json(&snapshot.undo_revision(undo)?)
+            }
+        }
+        History { since } => {
+            let snapshot = workspace.snapshot()?;
+            if let Some(since) = since {
+                let range = snapshot.history_since(since)?;
+                let entries = range
+                    .entries
+                    .iter()
+                    .map(|h| output::history(h, cli.full_digests))
+                    .collect::<Result<Vec<_>>>()?;
+                output::json(&serde_json::json!({
+                    "revision": range.revision, "since": range.since,
+                    "historyLimit": range.history_limit, "complete": range.complete,
+                    "baseToken": snapshot.token()?, "entries": entries,
+                }))
+            } else {
+                output::json(&output::history(&snapshot.history(), cli.full_digests)?)
+            }
+        }
         Status { id, candidates } => {
             let snapshot = workspace.snapshot()?;
             let checks = snapshot.status(id.as_deref(), candidates)?;
@@ -71,6 +114,11 @@ pub(super) fn run() -> Result<()> {
         }
         Show { id } => {
             let snapshot = workspace.snapshot()?;
+            if cli.json {
+                let mut result = serde_json::to_value(snapshot.show(&id)?)?;
+                result["baseToken"] = snapshot.token()?.into();
+                return output::json(&result);
+            }
             output::selection(&snapshot, snapshot.show(&id)?, cli.json, true)
         }
         Expand {

@@ -22,5 +22,5 @@ pub use model::{Body, Item};
 pub use predicate::{BuiltinPredicate, Predicate};
 pub use query::{Check, Direction, Selection};
 pub use source::{Evidence, Relocation, Source};
-pub use store::{Batch, Change, Commit, History, Operation, Preview};
+pub use store::{Batch, Change, Commit, History, HistoryRange, Operation, Preview, Undo};
 pub use workspace::{Snapshot, Workspace};
