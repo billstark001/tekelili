@@ -1,0 +1,8244 @@
+{
+  "arms": {
+    "A": {
+      "all": {
+        "citation": 144,
+        "n": 144,
+        "old_value": 13,
+        "overlap": 59,
+        "pass": 85,
+        "unknown": 0,
+        "writer": 85
+      },
+      "changed": {
+        "citation": 54,
+        "n": 54,
+        "old_value": 13,
+        "overlap": 26,
+        "pass": 33,
+        "unknown": 0,
+        "writer": 33
+      },
+      "final": {
+        "citation": 54,
+        "n": 54,
+        "old_value": 8,
+        "overlap": 25,
+        "pass": 30,
+        "reader": 30,
+        "unknown": 0,
+        "writer": 30
+      },
+      "first_change": {
+        "citation": 18,
+        "n": 18,
+        "old_value": 1,
+        "overlap": 10,
+        "pass": 14,
+        "unknown": 0,
+        "writer": 14
+      },
+      "indirect": {
+        "citation": 45,
+        "n": 45,
+        "old_value": 9,
+        "overlap": 21,
+        "pass": 28,
+        "unknown": 0,
+        "writer": 28
+      },
+      "last_change": {
+        "citation": 24,
+        "n": 24,
+        "old_value": 8,
+        "overlap": 10,
+        "pass": 11,
+        "reader": 16,
+        "unknown": 0,
+        "writer": 11
+      },
+      "later_change": {
+        "citation": 36,
+        "n": 36,
+        "old_value": 12,
+        "overlap": 16,
+        "pass": 19,
+        "unknown": 0,
+        "writer": 19
+      },
+      "stable_with_bad_or_missing_prior": {
+        "citation": 0,
+        "n": 0,
+        "old_value": 0,
+        "overlap": 0,
+        "pass": 0,
+        "unknown": 0,
+        "writer": 0
+      },
+      "stable_with_correct_prior": {
+        "citation": 0,
+        "n": 0,
+        "old_value": 0,
+        "overlap": 0,
+        "pass": 0,
+        "unknown": 0,
+        "writer": 0
+      },
+      "stable_with_wrong_prior": {
+        "citation": 0,
+        "n": 0,
+        "old_value": 0,
+        "overlap": 0,
+        "pass": 0,
+        "unknown": 0,
+        "writer": 0
+      }
+    },
+    "B": {
+      "all": {
+        "citation": 144,
+        "n": 144,
+        "old_value": 6,
+        "overlap": 90,
+        "pass": 112,
+        "saved": 112,
+        "saved_overlap": 90,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 112,
+        "wrong_saved": 32
+      },
+      "changed": {
+        "citation": 54,
+        "n": 54,
+        "old_value": 6,
+        "overlap": 37,
+        "pass": 41,
+        "saved": 41,
+        "saved_overlap": 37,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 41,
+        "wrong_saved": 13
+      },
+      "final": {
+        "citation": 54,
+        "joint": 34,
+        "n": 54,
+        "old_value": 5,
+        "overlap": 36,
+        "pass": 43,
+        "reader": 39,
+        "saved": 43,
+        "saved_overlap": 36,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 43,
+        "wrong_saved": 11
+      },
+      "first_change": {
+        "citation": 18,
+        "n": 18,
+        "old_value": 1,
+        "overlap": 13,
+        "pass": 14,
+        "saved": 14,
+        "saved_overlap": 13,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 14,
+        "wrong_saved": 4
+      },
+      "indirect": {
+        "citation": 45,
+        "n": 45,
+        "old_value": 3,
+        "overlap": 31,
+        "pass": 35,
+        "saved": 35,
+        "saved_overlap": 31,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 35,
+        "wrong_saved": 10
+      },
+      "last_change": {
+        "citation": 24,
+        "joint": 14,
+        "n": 24,
+        "old_value": 5,
+        "overlap": 15,
+        "pass": 17,
+        "reader": 17,
+        "saved": 17,
+        "saved_overlap": 15,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 17,
+        "wrong_saved": 7
+      },
+      "later_change": {
+        "citation": 36,
+        "n": 36,
+        "old_value": 5,
+        "overlap": 24,
+        "pass": 27,
+        "saved": 27,
+        "saved_overlap": 24,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 27,
+        "wrong_saved": 9
+      },
+      "stable_with_bad_or_missing_prior": {
+        "citation": 10,
+        "n": 10,
+        "old_value": 0,
+        "overlap": 6,
+        "pass": 6,
+        "saved": 6,
+        "saved_overlap": 6,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 6,
+        "wrong_saved": 4
+      },
+      "stable_with_correct_prior": {
+        "citation": 80,
+        "n": 80,
+        "old_value": 0,
+        "overlap": 47,
+        "pass": 65,
+        "saved": 65,
+        "saved_overlap": 47,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 65,
+        "wrong_saved": 15
+      },
+      "stable_with_wrong_prior": {
+        "citation": 10,
+        "n": 10,
+        "old_value": 0,
+        "overlap": 6,
+        "pass": 6,
+        "saved": 6,
+        "saved_overlap": 6,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 6,
+        "wrong_saved": 4
+      }
+    },
+    "C": {
+      "all": {
+        "citation": 140,
+        "n": 144,
+        "old_value": 6,
+        "overlap": 70,
+        "pass": 89,
+        "saved": 91,
+        "saved_overlap": 70,
+        "unknown": 2,
+        "unresolved": 2,
+        "writer": 91,
+        "wrong_saved": 51
+      },
+      "changed": {
+        "citation": 52,
+        "n": 54,
+        "old_value": 6,
+        "overlap": 32,
+        "pass": 38,
+        "saved": 38,
+        "saved_overlap": 32,
+        "unknown": 2,
+        "unresolved": 2,
+        "writer": 38,
+        "wrong_saved": 14
+      },
+      "final": {
+        "citation": 52,
+        "export": 41,
+        "joint": 29,
+        "n": 54,
+        "old_value": 1,
+        "overlap": 30,
+        "pass": 38,
+        "reader": 39,
+        "saved": 38,
+        "saved_overlap": 30,
+        "unknown": 2,
+        "unresolved": 2,
+        "writer": 38,
+        "wrong_saved": 14
+      },
+      "first_change": {
+        "citation": 18,
+        "n": 18,
+        "old_value": 3,
+        "overlap": 9,
+        "pass": 11,
+        "saved": 11,
+        "saved_overlap": 9,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 11,
+        "wrong_saved": 7
+      },
+      "indirect": {
+        "citation": 45,
+        "n": 45,
+        "old_value": 6,
+        "overlap": 25,
+        "pass": 31,
+        "saved": 31,
+        "saved_overlap": 25,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 31,
+        "wrong_saved": 14
+      },
+      "last_change": {
+        "citation": 22,
+        "export": 17,
+        "joint": 15,
+        "n": 24,
+        "old_value": 1,
+        "overlap": 15,
+        "pass": 18,
+        "reader": 21,
+        "saved": 18,
+        "saved_overlap": 15,
+        "unknown": 2,
+        "unresolved": 2,
+        "writer": 18,
+        "wrong_saved": 4
+      },
+      "later_change": {
+        "citation": 34,
+        "n": 36,
+        "old_value": 3,
+        "overlap": 23,
+        "pass": 27,
+        "saved": 27,
+        "saved_overlap": 23,
+        "unknown": 2,
+        "unresolved": 2,
+        "writer": 27,
+        "wrong_saved": 7
+      },
+      "stable_with_bad_or_missing_prior": {
+        "citation": 23,
+        "n": 23,
+        "old_value": 0,
+        "overlap": 6,
+        "pass": 9,
+        "saved": 9,
+        "saved_overlap": 6,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 9,
+        "wrong_saved": 14
+      },
+      "stable_with_correct_prior": {
+        "citation": 65,
+        "n": 67,
+        "old_value": 0,
+        "overlap": 32,
+        "pass": 42,
+        "saved": 44,
+        "saved_overlap": 32,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 44,
+        "wrong_saved": 23
+      },
+      "stable_with_wrong_prior": {
+        "citation": 23,
+        "n": 23,
+        "old_value": 0,
+        "overlap": 6,
+        "pass": 9,
+        "saved": 9,
+        "saved_overlap": 6,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 9,
+        "wrong_saved": 14
+      }
+    },
+    "D": {
+      "all": {
+        "citation": 144,
+        "n": 144,
+        "old_value": 8,
+        "overlap": 88,
+        "pass": 108,
+        "saved": 108,
+        "saved_overlap": 88,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 108,
+        "wrong_saved": 36
+      },
+      "changed": {
+        "citation": 54,
+        "n": 54,
+        "old_value": 8,
+        "overlap": 31,
+        "pass": 41,
+        "saved": 41,
+        "saved_overlap": 31,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 41,
+        "wrong_saved": 13
+      },
+      "final": {
+        "citation": 54,
+        "joint": 34,
+        "n": 54,
+        "old_value": 5,
+        "overlap": 38,
+        "pass": 43,
+        "reader": 40,
+        "saved": 43,
+        "saved_overlap": 38,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 43,
+        "wrong_saved": 11
+      },
+      "first_change": {
+        "citation": 18,
+        "n": 18,
+        "old_value": 1,
+        "overlap": 9,
+        "pass": 15,
+        "saved": 15,
+        "saved_overlap": 9,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 15,
+        "wrong_saved": 3
+      },
+      "indirect": {
+        "citation": 45,
+        "n": 45,
+        "old_value": 4,
+        "overlap": 27,
+        "pass": 37,
+        "saved": 37,
+        "saved_overlap": 27,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 37,
+        "wrong_saved": 8
+      },
+      "last_change": {
+        "citation": 24,
+        "joint": 15,
+        "n": 24,
+        "old_value": 5,
+        "overlap": 16,
+        "pass": 17,
+        "reader": 20,
+        "saved": 17,
+        "saved_overlap": 16,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 17,
+        "wrong_saved": 7
+      },
+      "later_change": {
+        "citation": 36,
+        "n": 36,
+        "old_value": 7,
+        "overlap": 22,
+        "pass": 26,
+        "saved": 26,
+        "saved_overlap": 22,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 26,
+        "wrong_saved": 10
+      },
+      "stable_with_bad_or_missing_prior": {
+        "citation": 12,
+        "n": 12,
+        "old_value": 0,
+        "overlap": 10,
+        "pass": 10,
+        "saved": 10,
+        "saved_overlap": 10,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 10,
+        "wrong_saved": 2
+      },
+      "stable_with_correct_prior": {
+        "citation": 78,
+        "n": 78,
+        "old_value": 0,
+        "overlap": 47,
+        "pass": 57,
+        "saved": 57,
+        "saved_overlap": 47,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 57,
+        "wrong_saved": 21
+      },
+      "stable_with_wrong_prior": {
+        "citation": 12,
+        "n": 12,
+        "old_value": 0,
+        "overlap": 10,
+        "pass": 10,
+        "saved": 10,
+        "saved_overlap": 10,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 10,
+        "wrong_saved": 2
+      }
+    },
+    "G": {
+      "all": {
+        "citation": 138,
+        "n": 144,
+        "old_value": 4,
+        "overlap": 95,
+        "pass": 108,
+        "saved": 127,
+        "saved_overlap": 109,
+        "unknown": 6,
+        "unresolved": 17,
+        "writer": 108,
+        "wrong_saved": 0
+      },
+      "changed": {
+        "citation": 52,
+        "n": 54,
+        "old_value": 4,
+        "overlap": 40,
+        "pass": 41,
+        "saved": 47,
+        "saved_overlap": 43,
+        "unknown": 2,
+        "unresolved": 7,
+        "writer": 41,
+        "wrong_saved": 0
+      },
+      "final": {
+        "citation": 54,
+        "joint": 36,
+        "n": 54,
+        "old_value": 1,
+        "overlap": 45,
+        "pass": 48,
+        "reader": 37,
+        "saved": 50,
+        "saved_overlap": 46,
+        "unknown": 0,
+        "unresolved": 4,
+        "writer": 48,
+        "wrong_saved": 0
+      },
+      "first_change": {
+        "citation": 16,
+        "n": 18,
+        "old_value": 3,
+        "overlap": 9,
+        "pass": 10,
+        "saved": 14,
+        "saved_overlap": 11,
+        "unknown": 2,
+        "unresolved": 4,
+        "writer": 10,
+        "wrong_saved": 0
+      },
+      "indirect": {
+        "citation": 43,
+        "n": 45,
+        "old_value": 4,
+        "overlap": 32,
+        "pass": 33,
+        "saved": 39,
+        "saved_overlap": 35,
+        "unknown": 2,
+        "unresolved": 6,
+        "writer": 33,
+        "wrong_saved": 0
+      },
+      "last_change": {
+        "citation": 24,
+        "joint": 17,
+        "n": 24,
+        "old_value": 1,
+        "overlap": 20,
+        "pass": 20,
+        "reader": 18,
+        "saved": 21,
+        "saved_overlap": 20,
+        "unknown": 0,
+        "unresolved": 3,
+        "writer": 20,
+        "wrong_saved": 0
+      },
+      "later_change": {
+        "citation": 36,
+        "n": 36,
+        "old_value": 1,
+        "overlap": 31,
+        "pass": 31,
+        "saved": 33,
+        "saved_overlap": 32,
+        "unknown": 0,
+        "unresolved": 3,
+        "writer": 31,
+        "wrong_saved": 0
+      },
+      "stable_with_bad_or_missing_prior": {
+        "citation": 4,
+        "n": 4,
+        "old_value": 0,
+        "overlap": 2,
+        "pass": 2,
+        "saved": 3,
+        "saved_overlap": 2,
+        "unknown": 0,
+        "unresolved": 1,
+        "writer": 2,
+        "wrong_saved": 0
+      },
+      "stable_with_correct_prior": {
+        "citation": 82,
+        "n": 86,
+        "old_value": 0,
+        "overlap": 53,
+        "pass": 65,
+        "saved": 77,
+        "saved_overlap": 64,
+        "unknown": 4,
+        "unresolved": 9,
+        "writer": 65,
+        "wrong_saved": 0
+      },
+      "stable_with_wrong_prior": {
+        "citation": 0,
+        "n": 0,
+        "old_value": 0,
+        "overlap": 0,
+        "pass": 0,
+        "saved": 0,
+        "saved_overlap": 0,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 0,
+        "wrong_saved": 0
+      }
+    },
+    "L": {
+      "all": {
+        "citation": 144,
+        "n": 144,
+        "old_value": 7,
+        "overlap": 78,
+        "pass": 107,
+        "saved": 125,
+        "saved_overlap": 92,
+        "unknown": 0,
+        "unresolved": 19,
+        "writer": 107,
+        "wrong_saved": 0
+      },
+      "changed": {
+        "citation": 54,
+        "n": 54,
+        "old_value": 7,
+        "overlap": 26,
+        "pass": 39,
+        "saved": 42,
+        "saved_overlap": 28,
+        "unknown": 0,
+        "unresolved": 12,
+        "writer": 39,
+        "wrong_saved": 0
+      },
+      "final": {
+        "citation": 54,
+        "joint": 30,
+        "n": 54,
+        "old_value": 7,
+        "overlap": 33,
+        "pass": 41,
+        "reader": 35,
+        "saved": 45,
+        "saved_overlap": 35,
+        "unknown": 0,
+        "unresolved": 9,
+        "writer": 41,
+        "wrong_saved": 0
+      },
+      "first_change": {
+        "citation": 18,
+        "n": 18,
+        "old_value": 0,
+        "overlap": 10,
+        "pass": 15,
+        "saved": 16,
+        "saved_overlap": 11,
+        "unknown": 0,
+        "unresolved": 2,
+        "writer": 15,
+        "wrong_saved": 0
+      },
+      "indirect": {
+        "citation": 45,
+        "n": 45,
+        "old_value": 0,
+        "overlap": 24,
+        "pass": 37,
+        "saved": 39,
+        "saved_overlap": 26,
+        "unknown": 0,
+        "unresolved": 6,
+        "writer": 37,
+        "wrong_saved": 0
+      },
+      "last_change": {
+        "citation": 24,
+        "joint": 12,
+        "n": 24,
+        "old_value": 7,
+        "overlap": 10,
+        "pass": 14,
+        "reader": 17,
+        "saved": 16,
+        "saved_overlap": 11,
+        "unknown": 0,
+        "unresolved": 8,
+        "writer": 14,
+        "wrong_saved": 0
+      },
+      "later_change": {
+        "citation": 36,
+        "n": 36,
+        "old_value": 7,
+        "overlap": 16,
+        "pass": 24,
+        "saved": 26,
+        "saved_overlap": 17,
+        "unknown": 0,
+        "unresolved": 10,
+        "writer": 24,
+        "wrong_saved": 0
+      },
+      "stable_with_bad_or_missing_prior": {
+        "citation": 4,
+        "n": 4,
+        "old_value": 0,
+        "overlap": 3,
+        "pass": 4,
+        "saved": 4,
+        "saved_overlap": 3,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 4,
+        "wrong_saved": 0
+      },
+      "stable_with_correct_prior": {
+        "citation": 86,
+        "n": 86,
+        "old_value": 0,
+        "overlap": 49,
+        "pass": 64,
+        "saved": 79,
+        "saved_overlap": 61,
+        "unknown": 0,
+        "unresolved": 7,
+        "writer": 64,
+        "wrong_saved": 0
+      },
+      "stable_with_wrong_prior": {
+        "citation": 0,
+        "n": 0,
+        "old_value": 0,
+        "overlap": 0,
+        "pass": 0,
+        "saved": 0,
+        "saved_overlap": 0,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 0,
+        "wrong_saved": 0
+      }
+    },
+    "P": {
+      "all": {
+        "citation": 144,
+        "n": 144,
+        "old_value": 3,
+        "overlap": 101,
+        "pass": 115,
+        "saved": 129,
+        "saved_overlap": 113,
+        "unknown": 0,
+        "unresolved": 15,
+        "writer": 115,
+        "wrong_saved": 0
+      },
+      "changed": {
+        "citation": 54,
+        "n": 54,
+        "old_value": 3,
+        "overlap": 39,
+        "pass": 44,
+        "saved": 47,
+        "saved_overlap": 41,
+        "unknown": 0,
+        "unresolved": 7,
+        "writer": 44,
+        "wrong_saved": 0
+      },
+      "final": {
+        "citation": 54,
+        "joint": 43,
+        "n": 54,
+        "old_value": 2,
+        "overlap": 40,
+        "pass": 43,
+        "reader": 43,
+        "saved": 51,
+        "saved_overlap": 46,
+        "unknown": 0,
+        "unresolved": 3,
+        "writer": 43,
+        "wrong_saved": 0
+      },
+      "first_change": {
+        "citation": 18,
+        "n": 18,
+        "old_value": 0,
+        "overlap": 13,
+        "pass": 15,
+        "saved": 15,
+        "saved_overlap": 13,
+        "unknown": 0,
+        "unresolved": 3,
+        "writer": 15,
+        "wrong_saved": 0
+      },
+      "indirect": {
+        "citation": 45,
+        "n": 45,
+        "old_value": 2,
+        "overlap": 33,
+        "pass": 37,
+        "saved": 40,
+        "saved_overlap": 35,
+        "unknown": 0,
+        "unresolved": 5,
+        "writer": 37,
+        "wrong_saved": 0
+      },
+      "last_change": {
+        "citation": 24,
+        "joint": 16,
+        "n": 24,
+        "old_value": 2,
+        "overlap": 17,
+        "pass": 18,
+        "reader": 16,
+        "saved": 21,
+        "saved_overlap": 19,
+        "unknown": 0,
+        "unresolved": 3,
+        "writer": 18,
+        "wrong_saved": 0
+      },
+      "later_change": {
+        "citation": 36,
+        "n": 36,
+        "old_value": 3,
+        "overlap": 26,
+        "pass": 29,
+        "saved": 32,
+        "saved_overlap": 28,
+        "unknown": 0,
+        "unresolved": 4,
+        "writer": 29,
+        "wrong_saved": 0
+      },
+      "stable_with_bad_or_missing_prior": {
+        "citation": 4,
+        "n": 4,
+        "old_value": 0,
+        "overlap": 4,
+        "pass": 4,
+        "saved": 4,
+        "saved_overlap": 4,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 4,
+        "wrong_saved": 0
+      },
+      "stable_with_correct_prior": {
+        "citation": 86,
+        "n": 86,
+        "old_value": 0,
+        "overlap": 58,
+        "pass": 67,
+        "saved": 78,
+        "saved_overlap": 68,
+        "unknown": 0,
+        "unresolved": 8,
+        "writer": 67,
+        "wrong_saved": 0
+      },
+      "stable_with_wrong_prior": {
+        "citation": 0,
+        "n": 0,
+        "old_value": 0,
+        "overlap": 0,
+        "pass": 0,
+        "saved": 0,
+        "saved_overlap": 0,
+        "unknown": 0,
+        "unresolved": 0,
+        "writer": 0,
+        "wrong_saved": 0
+      }
+    }
+  },
+  "by_rep": {
+    "1": {
+      "A": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 6,
+          "overlap": 19,
+          "pass": 23,
+          "unknown": 0,
+          "writer": 23
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 6,
+          "overlap": 7,
+          "pass": 8,
+          "unknown": 0,
+          "writer": 8
+        },
+        "final": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 4,
+          "overlap": 6,
+          "pass": 7,
+          "reader": 9,
+          "unknown": 0,
+          "writer": 7
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 5,
+          "pass": 5,
+          "unknown": 0,
+          "writer": 5
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 3,
+          "overlap": 7,
+          "pass": 8,
+          "unknown": 0,
+          "writer": 8
+        },
+        "last_change": {
+          "citation": 8,
+          "n": 8,
+          "old_value": 4,
+          "overlap": 1,
+          "pass": 1,
+          "reader": 6,
+          "unknown": 0,
+          "writer": 1
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 6,
+          "overlap": 2,
+          "pass": 3,
+          "unknown": 0,
+          "writer": 3
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        }
+      },
+      "B": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 1,
+          "overlap": 27,
+          "pass": 34,
+          "saved": 34,
+          "saved_overlap": 27,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 34,
+          "wrong_saved": 14
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 13,
+          "pass": 14,
+          "saved": 14,
+          "saved_overlap": 13,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 14,
+          "wrong_saved": 4
+        },
+        "final": {
+          "citation": 18,
+          "joint": 11,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 12,
+          "pass": 15,
+          "reader": 13,
+          "saved": 15,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 15,
+          "wrong_saved": 3
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 3,
+          "pass": 3,
+          "saved": 3,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 3,
+          "wrong_saved": 3
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 1,
+          "overlap": 10,
+          "pass": 11,
+          "saved": 11,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 11,
+          "wrong_saved": 4
+        },
+        "last_change": {
+          "citation": 8,
+          "joint": 5,
+          "n": 8,
+          "old_value": 0,
+          "overlap": 7,
+          "pass": 8,
+          "reader": 5,
+          "saved": 8,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 8,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 0,
+          "overlap": 10,
+          "pass": 11,
+          "saved": 11,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 11,
+          "wrong_saved": 1
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 5,
+          "n": 5,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 3
+        },
+        "stable_with_correct_prior": {
+          "citation": 25,
+          "n": 25,
+          "old_value": 0,
+          "overlap": 12,
+          "pass": 18,
+          "saved": 18,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 18,
+          "wrong_saved": 7
+        },
+        "stable_with_wrong_prior": {
+          "citation": 5,
+          "n": 5,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 3
+        }
+      },
+      "C": {
+        "all": {
+          "citation": 46,
+          "n": 48,
+          "old_value": 3,
+          "overlap": 20,
+          "pass": 26,
+          "saved": 26,
+          "saved_overlap": 20,
+          "unknown": 2,
+          "unresolved": 2,
+          "writer": 26,
+          "wrong_saved": 20
+        },
+        "changed": {
+          "citation": 16,
+          "n": 18,
+          "old_value": 3,
+          "overlap": 8,
+          "pass": 11,
+          "saved": 11,
+          "saved_overlap": 8,
+          "unknown": 2,
+          "unresolved": 2,
+          "writer": 11,
+          "wrong_saved": 5
+        },
+        "final": {
+          "citation": 16,
+          "export": 14,
+          "joint": 11,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 11,
+          "pass": 13,
+          "reader": 15,
+          "saved": 13,
+          "saved_overlap": 11,
+          "unknown": 2,
+          "unresolved": 2,
+          "writer": 13,
+          "wrong_saved": 3
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 2,
+          "overlap": 2,
+          "pass": 3,
+          "saved": 3,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 3,
+          "wrong_saved": 3
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 3,
+          "overlap": 7,
+          "pass": 10,
+          "saved": 10,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 10,
+          "wrong_saved": 5
+        },
+        "last_change": {
+          "citation": 6,
+          "export": 7,
+          "joint": 5,
+          "n": 8,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 5,
+          "reader": 8,
+          "saved": 5,
+          "saved_overlap": 4,
+          "unknown": 2,
+          "unresolved": 2,
+          "writer": 5,
+          "wrong_saved": 1
+        },
+        "later_change": {
+          "citation": 10,
+          "n": 12,
+          "old_value": 1,
+          "overlap": 6,
+          "pass": 8,
+          "saved": 8,
+          "saved_overlap": 6,
+          "unknown": 2,
+          "unresolved": 2,
+          "writer": 8,
+          "wrong_saved": 2
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 10,
+          "n": 10,
+          "old_value": 0,
+          "overlap": 3,
+          "pass": 5,
+          "saved": 5,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 5,
+          "wrong_saved": 5
+        },
+        "stable_with_correct_prior": {
+          "citation": 20,
+          "n": 20,
+          "old_value": 0,
+          "overlap": 9,
+          "pass": 10,
+          "saved": 10,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 10,
+          "wrong_saved": 10
+        },
+        "stable_with_wrong_prior": {
+          "citation": 10,
+          "n": 10,
+          "old_value": 0,
+          "overlap": 3,
+          "pass": 5,
+          "saved": 5,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 5,
+          "wrong_saved": 5
+        }
+      },
+      "D": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 0,
+          "overlap": 30,
+          "pass": 36,
+          "saved": 36,
+          "saved_overlap": 30,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 36,
+          "wrong_saved": 12
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 13,
+          "pass": 16,
+          "saved": 16,
+          "saved_overlap": 13,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 16,
+          "wrong_saved": 2
+        },
+        "final": {
+          "citation": 18,
+          "joint": 13,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 14,
+          "pass": 16,
+          "reader": 14,
+          "saved": 16,
+          "saved_overlap": 14,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 16,
+          "wrong_saved": 2
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 3,
+          "pass": 5,
+          "saved": 5,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 5,
+          "wrong_saved": 1
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 0,
+          "overlap": 10,
+          "pass": 13,
+          "saved": 13,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 13,
+          "wrong_saved": 2
+        },
+        "last_change": {
+          "citation": 8,
+          "joint": 8,
+          "n": 8,
+          "old_value": 0,
+          "overlap": 8,
+          "pass": 8,
+          "reader": 8,
+          "saved": 8,
+          "saved_overlap": 8,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 8,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 0,
+          "overlap": 10,
+          "pass": 11,
+          "saved": 11,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 11,
+          "wrong_saved": 1
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 4,
+          "n": 4,
+          "old_value": 0,
+          "overlap": 3,
+          "pass": 3,
+          "saved": 3,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 3,
+          "wrong_saved": 1
+        },
+        "stable_with_correct_prior": {
+          "citation": 26,
+          "n": 26,
+          "old_value": 0,
+          "overlap": 14,
+          "pass": 17,
+          "saved": 17,
+          "saved_overlap": 14,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 17,
+          "wrong_saved": 9
+        },
+        "stable_with_wrong_prior": {
+          "citation": 4,
+          "n": 4,
+          "old_value": 0,
+          "overlap": 3,
+          "pass": 3,
+          "saved": 3,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 3,
+          "wrong_saved": 1
+        }
+      },
+      "G": {
+        "all": {
+          "citation": 42,
+          "n": 48,
+          "old_value": 1,
+          "overlap": 27,
+          "pass": 34,
+          "saved": 39,
+          "saved_overlap": 31,
+          "unknown": 6,
+          "unresolved": 9,
+          "writer": 34,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 16,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 12,
+          "pass": 13,
+          "saved": 16,
+          "saved_overlap": 14,
+          "unknown": 2,
+          "unresolved": 2,
+          "writer": 13,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 11,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 17,
+          "pass": 18,
+          "reader": 11,
+          "saved": 18,
+          "saved_overlap": 17,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 18,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 4,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 1,
+          "pass": 2,
+          "saved": 4,
+          "saved_overlap": 2,
+          "unknown": 2,
+          "unresolved": 2,
+          "writer": 2,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 13,
+          "n": 15,
+          "old_value": 1,
+          "overlap": 9,
+          "pass": 10,
+          "saved": 13,
+          "saved_overlap": 11,
+          "unknown": 2,
+          "unresolved": 2,
+          "writer": 10,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 8,
+          "joint": 5,
+          "n": 8,
+          "old_value": 0,
+          "overlap": 8,
+          "pass": 8,
+          "reader": 5,
+          "saved": 8,
+          "saved_overlap": 8,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 8,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 0,
+          "overlap": 11,
+          "pass": 11,
+          "saved": 12,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 11,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 3,
+          "n": 3,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 2,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 23,
+          "n": 27,
+          "old_value": 0,
+          "overlap": 13,
+          "pass": 19,
+          "saved": 21,
+          "saved_overlap": 15,
+          "unknown": 4,
+          "unresolved": 6,
+          "writer": 19,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      },
+      "L": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 1,
+          "overlap": 28,
+          "pass": 38,
+          "saved": 44,
+          "saved_overlap": 32,
+          "unknown": 0,
+          "unresolved": 4,
+          "writer": 38,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 11,
+          "pass": 16,
+          "saved": 16,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 16,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 11,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 13,
+          "pass": 15,
+          "reader": 11,
+          "saved": 17,
+          "saved_overlap": 14,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 15,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 5,
+          "saved": 5,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 5,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 0,
+          "overlap": 9,
+          "pass": 14,
+          "saved": 14,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 14,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 8,
+          "joint": 5,
+          "n": 8,
+          "old_value": 1,
+          "overlap": 5,
+          "pass": 7,
+          "reader": 5,
+          "saved": 7,
+          "saved_overlap": 5,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 7,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 1,
+          "overlap": 7,
+          "pass": 11,
+          "saved": 11,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 11,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 2,
+          "n": 2,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 28,
+          "n": 28,
+          "old_value": 0,
+          "overlap": 15,
+          "pass": 20,
+          "saved": 26,
+          "saved_overlap": 19,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 20,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      },
+      "P": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 0,
+          "overlap": 37,
+          "pass": 39,
+          "saved": 42,
+          "saved_overlap": 40,
+          "unknown": 0,
+          "unresolved": 6,
+          "writer": 39,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 15,
+          "pass": 15,
+          "saved": 16,
+          "saved_overlap": 16,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 15,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 14,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 15,
+          "pass": 16,
+          "reader": 14,
+          "saved": 18,
+          "saved_overlap": 17,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 16,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 4,
+          "saved": 4,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 4,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 0,
+          "overlap": 12,
+          "pass": 12,
+          "saved": 13,
+          "saved_overlap": 13,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 12,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 8,
+          "joint": 5,
+          "n": 8,
+          "old_value": 0,
+          "overlap": 7,
+          "pass": 7,
+          "reader": 5,
+          "saved": 8,
+          "saved_overlap": 8,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 7,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 0,
+          "overlap": 11,
+          "pass": 11,
+          "saved": 12,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 11,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 3,
+          "n": 3,
+          "old_value": 0,
+          "overlap": 3,
+          "pass": 3,
+          "saved": 3,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 3,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 27,
+          "n": 27,
+          "old_value": 0,
+          "overlap": 19,
+          "pass": 21,
+          "saved": 23,
+          "saved_overlap": 21,
+          "unknown": 0,
+          "unresolved": 4,
+          "writer": 21,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      }
+    },
+    "2": {
+      "A": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 4,
+          "overlap": 19,
+          "pass": 26,
+          "unknown": 0,
+          "writer": 26
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 4,
+          "overlap": 10,
+          "pass": 11,
+          "unknown": 0,
+          "writer": 11
+        },
+        "final": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 2,
+          "overlap": 10,
+          "pass": 10,
+          "reader": 12,
+          "unknown": 0,
+          "writer": 10
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 3,
+          "pass": 4,
+          "unknown": 0,
+          "writer": 4
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 3,
+          "overlap": 8,
+          "pass": 9,
+          "unknown": 0,
+          "writer": 9
+        },
+        "last_change": {
+          "citation": 8,
+          "n": 8,
+          "old_value": 2,
+          "overlap": 4,
+          "pass": 4,
+          "reader": 5,
+          "unknown": 0,
+          "writer": 4
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 3,
+          "overlap": 7,
+          "pass": 7,
+          "unknown": 0,
+          "writer": 7
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        }
+      },
+      "B": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 4,
+          "overlap": 26,
+          "pass": 36,
+          "saved": 36,
+          "saved_overlap": 26,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 36,
+          "wrong_saved": 12
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 4,
+          "overlap": 10,
+          "pass": 12,
+          "saved": 12,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 12,
+          "wrong_saved": 6
+        },
+        "final": {
+          "citation": 18,
+          "joint": 9,
+          "n": 18,
+          "old_value": 4,
+          "overlap": 10,
+          "pass": 12,
+          "reader": 11,
+          "saved": 12,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 12,
+          "wrong_saved": 6
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 5,
+          "pass": 6,
+          "saved": 6,
+          "saved_overlap": 5,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 6,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 1,
+          "overlap": 10,
+          "pass": 12,
+          "saved": 12,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 12,
+          "wrong_saved": 3
+        },
+        "last_change": {
+          "citation": 8,
+          "joint": 3,
+          "n": 8,
+          "old_value": 4,
+          "overlap": 3,
+          "pass": 3,
+          "reader": 5,
+          "saved": 3,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 3,
+          "wrong_saved": 5
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 4,
+          "overlap": 5,
+          "pass": 6,
+          "saved": 6,
+          "saved_overlap": 5,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 6,
+          "wrong_saved": 6
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 3,
+          "n": 3,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 1
+        },
+        "stable_with_correct_prior": {
+          "citation": 27,
+          "n": 27,
+          "old_value": 0,
+          "overlap": 14,
+          "pass": 22,
+          "saved": 22,
+          "saved_overlap": 14,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 22,
+          "wrong_saved": 5
+        },
+        "stable_with_wrong_prior": {
+          "citation": 3,
+          "n": 3,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 1
+        }
+      },
+      "C": {
+        "all": {
+          "citation": 46,
+          "n": 48,
+          "old_value": 2,
+          "overlap": 25,
+          "pass": 31,
+          "saved": 33,
+          "saved_overlap": 25,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 33,
+          "wrong_saved": 15
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 2,
+          "overlap": 12,
+          "pass": 14,
+          "saved": 14,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 14,
+          "wrong_saved": 4
+        },
+        "final": {
+          "citation": 18,
+          "export": 12,
+          "joint": 9,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 10,
+          "pass": 13,
+          "reader": 10,
+          "saved": 13,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 13,
+          "wrong_saved": 5
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 4,
+          "pass": 4,
+          "saved": 4,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 4,
+          "wrong_saved": 2
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 2,
+          "overlap": 9,
+          "pass": 11,
+          "saved": 11,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 11,
+          "wrong_saved": 4
+        },
+        "last_change": {
+          "citation": 8,
+          "export": 4,
+          "joint": 7,
+          "n": 8,
+          "old_value": 0,
+          "overlap": 6,
+          "pass": 8,
+          "reader": 7,
+          "saved": 8,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 8,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 1,
+          "overlap": 8,
+          "pass": 10,
+          "saved": 10,
+          "saved_overlap": 8,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 10,
+          "wrong_saved": 2
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 7,
+          "n": 7,
+          "old_value": 0,
+          "overlap": 1,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 1,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 5
+        },
+        "stable_with_correct_prior": {
+          "citation": 21,
+          "n": 23,
+          "old_value": 0,
+          "overlap": 12,
+          "pass": 15,
+          "saved": 17,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 17,
+          "wrong_saved": 6
+        },
+        "stable_with_wrong_prior": {
+          "citation": 7,
+          "n": 7,
+          "old_value": 0,
+          "overlap": 1,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 1,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 5
+        }
+      },
+      "D": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 3,
+          "overlap": 31,
+          "pass": 38,
+          "saved": 38,
+          "saved_overlap": 31,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 38,
+          "wrong_saved": 10
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 3,
+          "overlap": 9,
+          "pass": 14,
+          "saved": 14,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 14,
+          "wrong_saved": 4
+        },
+        "final": {
+          "citation": 18,
+          "joint": 10,
+          "n": 18,
+          "old_value": 3,
+          "overlap": 11,
+          "pass": 12,
+          "reader": 13,
+          "saved": 12,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 12,
+          "wrong_saved": 6
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 3,
+          "pass": 6,
+          "saved": 6,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 6,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 1,
+          "overlap": 8,
+          "pass": 13,
+          "saved": 13,
+          "saved_overlap": 8,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 13,
+          "wrong_saved": 2
+        },
+        "last_change": {
+          "citation": 8,
+          "joint": 3,
+          "n": 8,
+          "old_value": 3,
+          "overlap": 3,
+          "pass": 4,
+          "reader": 6,
+          "saved": 4,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 4,
+          "wrong_saved": 4
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 3,
+          "overlap": 6,
+          "pass": 8,
+          "saved": 8,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 8,
+          "wrong_saved": 4
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 1,
+          "n": 1,
+          "old_value": 0,
+          "overlap": 1,
+          "pass": 1,
+          "saved": 1,
+          "saved_overlap": 1,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 1,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 29,
+          "n": 29,
+          "old_value": 0,
+          "overlap": 21,
+          "pass": 23,
+          "saved": 23,
+          "saved_overlap": 21,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 23,
+          "wrong_saved": 6
+        },
+        "stable_with_wrong_prior": {
+          "citation": 1,
+          "n": 1,
+          "old_value": 0,
+          "overlap": 1,
+          "pass": 1,
+          "saved": 1,
+          "saved_overlap": 1,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 1,
+          "wrong_saved": 0
+        }
+      },
+      "G": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 2,
+          "overlap": 30,
+          "pass": 33,
+          "saved": 42,
+          "saved_overlap": 37,
+          "unknown": 0,
+          "unresolved": 6,
+          "writer": 33,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 2,
+          "overlap": 13,
+          "pass": 13,
+          "saved": 14,
+          "saved_overlap": 14,
+          "unknown": 0,
+          "unresolved": 4,
+          "writer": 13,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 14,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 15,
+          "pass": 15,
+          "reader": 15,
+          "saved": 15,
+          "saved_overlap": 15,
+          "unknown": 0,
+          "unresolved": 3,
+          "writer": 15,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 2,
+          "overlap": 3,
+          "pass": 3,
+          "saved": 4,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 3,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 2,
+          "overlap": 11,
+          "pass": 11,
+          "saved": 12,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 3,
+          "writer": 11,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 8,
+          "joint": 6,
+          "n": 8,
+          "old_value": 0,
+          "overlap": 6,
+          "pass": 6,
+          "reader": 7,
+          "saved": 6,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 6,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 0,
+          "overlap": 10,
+          "pass": 10,
+          "saved": 10,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 10,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 1,
+          "n": 1,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 1,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 29,
+          "n": 29,
+          "old_value": 0,
+          "overlap": 17,
+          "pass": 20,
+          "saved": 27,
+          "saved_overlap": 23,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 20,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      },
+      "L": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 3,
+          "overlap": 27,
+          "pass": 39,
+          "saved": 44,
+          "saved_overlap": 31,
+          "unknown": 0,
+          "unresolved": 4,
+          "writer": 39,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 3,
+          "overlap": 9,
+          "pass": 14,
+          "saved": 15,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 3,
+          "writer": 14,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 11,
+          "n": 18,
+          "old_value": 3,
+          "overlap": 11,
+          "pass": 14,
+          "reader": 12,
+          "saved": 15,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 3,
+          "writer": 14,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 6,
+          "saved": 6,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 6,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 0,
+          "overlap": 9,
+          "pass": 14,
+          "saved": 15,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 14,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 8,
+          "joint": 4,
+          "n": 8,
+          "old_value": 3,
+          "overlap": 3,
+          "pass": 4,
+          "reader": 5,
+          "saved": 5,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 3,
+          "writer": 4,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 3,
+          "overlap": 5,
+          "pass": 8,
+          "saved": 9,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 3,
+          "writer": 8,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 30,
+          "n": 30,
+          "old_value": 0,
+          "overlap": 18,
+          "pass": 25,
+          "saved": 29,
+          "saved_overlap": 21,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 25,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      },
+      "P": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 1,
+          "overlap": 30,
+          "pass": 38,
+          "saved": 43,
+          "saved_overlap": 34,
+          "unknown": 0,
+          "unresolved": 5,
+          "writer": 38,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 11,
+          "pass": 15,
+          "saved": 16,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 15,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 14,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 12,
+          "pass": 14,
+          "reader": 14,
+          "saved": 17,
+          "saved_overlap": 14,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 14,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 5,
+          "pass": 6,
+          "saved": 6,
+          "saved_overlap": 5,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 6,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 1,
+          "overlap": 9,
+          "pass": 12,
+          "saved": 13,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 12,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 8,
+          "joint": 6,
+          "n": 8,
+          "old_value": 0,
+          "overlap": 5,
+          "pass": 6,
+          "reader": 6,
+          "saved": 7,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 6,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 1,
+          "overlap": 6,
+          "pass": 9,
+          "saved": 10,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 9,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 1,
+          "n": 1,
+          "old_value": 0,
+          "overlap": 1,
+          "pass": 1,
+          "saved": 1,
+          "saved_overlap": 1,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 1,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 29,
+          "n": 29,
+          "old_value": 0,
+          "overlap": 18,
+          "pass": 22,
+          "saved": 26,
+          "saved_overlap": 21,
+          "unknown": 0,
+          "unresolved": 3,
+          "writer": 22,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      }
+    },
+    "3": {
+      "A": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 3,
+          "overlap": 21,
+          "pass": 36,
+          "unknown": 0,
+          "writer": 36
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 3,
+          "overlap": 9,
+          "pass": 14,
+          "unknown": 0,
+          "writer": 14
+        },
+        "final": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 2,
+          "overlap": 9,
+          "pass": 13,
+          "reader": 9,
+          "unknown": 0,
+          "writer": 13
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 5,
+          "unknown": 0,
+          "writer": 5
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 3,
+          "overlap": 6,
+          "pass": 11,
+          "unknown": 0,
+          "writer": 11
+        },
+        "last_change": {
+          "citation": 8,
+          "n": 8,
+          "old_value": 2,
+          "overlap": 5,
+          "pass": 6,
+          "reader": 5,
+          "unknown": 0,
+          "writer": 6
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 3,
+          "overlap": 7,
+          "pass": 9,
+          "unknown": 0,
+          "writer": 9
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        }
+      },
+      "B": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 1,
+          "overlap": 37,
+          "pass": 42,
+          "saved": 42,
+          "saved_overlap": 37,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 42,
+          "wrong_saved": 6
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 14,
+          "pass": 15,
+          "saved": 15,
+          "saved_overlap": 14,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 15,
+          "wrong_saved": 3
+        },
+        "final": {
+          "citation": 18,
+          "joint": 14,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 14,
+          "pass": 16,
+          "reader": 15,
+          "saved": 16,
+          "saved_overlap": 14,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 16,
+          "wrong_saved": 2
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 5,
+          "pass": 5,
+          "saved": 5,
+          "saved_overlap": 5,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 5,
+          "wrong_saved": 1
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 1,
+          "overlap": 11,
+          "pass": 12,
+          "saved": 12,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 12,
+          "wrong_saved": 3
+        },
+        "last_change": {
+          "citation": 8,
+          "joint": 6,
+          "n": 8,
+          "old_value": 1,
+          "overlap": 5,
+          "pass": 6,
+          "reader": 7,
+          "saved": 6,
+          "saved_overlap": 5,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 6,
+          "wrong_saved": 2
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 1,
+          "overlap": 9,
+          "pass": 10,
+          "saved": 10,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 10,
+          "wrong_saved": 2
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 2,
+          "n": 2,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 28,
+          "n": 28,
+          "old_value": 0,
+          "overlap": 21,
+          "pass": 25,
+          "saved": 25,
+          "saved_overlap": 21,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 25,
+          "wrong_saved": 3
+        },
+        "stable_with_wrong_prior": {
+          "citation": 2,
+          "n": 2,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 0
+        }
+      },
+      "C": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 1,
+          "overlap": 25,
+          "pass": 32,
+          "saved": 32,
+          "saved_overlap": 25,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 32,
+          "wrong_saved": 16
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 12,
+          "pass": 13,
+          "saved": 13,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 13,
+          "wrong_saved": 5
+        },
+        "final": {
+          "citation": 18,
+          "export": 15,
+          "joint": 9,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 9,
+          "pass": 12,
+          "reader": 14,
+          "saved": 12,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 12,
+          "wrong_saved": 6
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 3,
+          "pass": 4,
+          "saved": 4,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 4,
+          "wrong_saved": 2
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 1,
+          "overlap": 9,
+          "pass": 10,
+          "saved": 10,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 10,
+          "wrong_saved": 5
+        },
+        "last_change": {
+          "citation": 8,
+          "export": 6,
+          "joint": 3,
+          "n": 8,
+          "old_value": 1,
+          "overlap": 5,
+          "pass": 5,
+          "reader": 6,
+          "saved": 5,
+          "saved_overlap": 5,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 5,
+          "wrong_saved": 3
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 1,
+          "overlap": 9,
+          "pass": 9,
+          "saved": 9,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 9,
+          "wrong_saved": 3
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 4
+        },
+        "stable_with_correct_prior": {
+          "citation": 24,
+          "n": 24,
+          "old_value": 0,
+          "overlap": 11,
+          "pass": 17,
+          "saved": 17,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 17,
+          "wrong_saved": 7
+        },
+        "stable_with_wrong_prior": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 4
+        }
+      },
+      "D": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 5,
+          "overlap": 27,
+          "pass": 34,
+          "saved": 34,
+          "saved_overlap": 27,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 34,
+          "wrong_saved": 14
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 5,
+          "overlap": 9,
+          "pass": 11,
+          "saved": 11,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 11,
+          "wrong_saved": 7
+        },
+        "final": {
+          "citation": 18,
+          "joint": 11,
+          "n": 18,
+          "old_value": 2,
+          "overlap": 13,
+          "pass": 15,
+          "reader": 13,
+          "saved": 15,
+          "saved_overlap": 13,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 15,
+          "wrong_saved": 3
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 3,
+          "pass": 4,
+          "saved": 4,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 4,
+          "wrong_saved": 2
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 3,
+          "overlap": 9,
+          "pass": 11,
+          "saved": 11,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 11,
+          "wrong_saved": 4
+        },
+        "last_change": {
+          "citation": 8,
+          "joint": 4,
+          "n": 8,
+          "old_value": 2,
+          "overlap": 5,
+          "pass": 5,
+          "reader": 6,
+          "saved": 5,
+          "saved_overlap": 5,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 5,
+          "wrong_saved": 3
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 4,
+          "overlap": 6,
+          "pass": 7,
+          "saved": 7,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 7,
+          "wrong_saved": 5
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 7,
+          "n": 7,
+          "old_value": 0,
+          "overlap": 6,
+          "pass": 6,
+          "saved": 6,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 6,
+          "wrong_saved": 1
+        },
+        "stable_with_correct_prior": {
+          "citation": 23,
+          "n": 23,
+          "old_value": 0,
+          "overlap": 12,
+          "pass": 17,
+          "saved": 17,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 17,
+          "wrong_saved": 6
+        },
+        "stable_with_wrong_prior": {
+          "citation": 7,
+          "n": 7,
+          "old_value": 0,
+          "overlap": 6,
+          "pass": 6,
+          "saved": 6,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 6,
+          "wrong_saved": 1
+        }
+      },
+      "G": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 1,
+          "overlap": 38,
+          "pass": 41,
+          "saved": 46,
+          "saved_overlap": 41,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 41,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 15,
+          "pass": 15,
+          "saved": 17,
+          "saved_overlap": 15,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 15,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 11,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 13,
+          "pass": 15,
+          "reader": 11,
+          "saved": 17,
+          "saved_overlap": 14,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 15,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 5,
+          "pass": 5,
+          "saved": 6,
+          "saved_overlap": 5,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 5,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 1,
+          "overlap": 12,
+          "pass": 12,
+          "saved": 14,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 12,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 8,
+          "joint": 6,
+          "n": 8,
+          "old_value": 1,
+          "overlap": 6,
+          "pass": 6,
+          "reader": 6,
+          "saved": 7,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 6,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 1,
+          "overlap": 10,
+          "pass": 10,
+          "saved": 11,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 10,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 30,
+          "n": 30,
+          "old_value": 0,
+          "overlap": 23,
+          "pass": 26,
+          "saved": 29,
+          "saved_overlap": 26,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 26,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      },
+      "L": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 3,
+          "overlap": 23,
+          "pass": 30,
+          "saved": 37,
+          "saved_overlap": 29,
+          "unknown": 0,
+          "unresolved": 11,
+          "writer": 30,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 3,
+          "overlap": 6,
+          "pass": 9,
+          "saved": 11,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 7,
+          "writer": 9,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 8,
+          "n": 18,
+          "old_value": 3,
+          "overlap": 9,
+          "pass": 12,
+          "reader": 12,
+          "saved": 13,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 5,
+          "writer": 12,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 4,
+          "saved": 5,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 4,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 0,
+          "overlap": 6,
+          "pass": 9,
+          "saved": 10,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 5,
+          "writer": 9,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 8,
+          "joint": 3,
+          "n": 8,
+          "old_value": 3,
+          "overlap": 2,
+          "pass": 3,
+          "reader": 7,
+          "saved": 4,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 4,
+          "writer": 3,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 3,
+          "overlap": 4,
+          "pass": 5,
+          "saved": 6,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 6,
+          "writer": 5,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 2,
+          "n": 2,
+          "old_value": 0,
+          "overlap": 1,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 1,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 28,
+          "n": 28,
+          "old_value": 0,
+          "overlap": 16,
+          "pass": 19,
+          "saved": 24,
+          "saved_overlap": 21,
+          "unknown": 0,
+          "unresolved": 4,
+          "writer": 19,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      },
+      "P": {
+        "all": {
+          "citation": 48,
+          "n": 48,
+          "old_value": 2,
+          "overlap": 34,
+          "pass": 38,
+          "saved": 44,
+          "saved_overlap": 39,
+          "unknown": 0,
+          "unresolved": 4,
+          "writer": 38,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 2,
+          "overlap": 13,
+          "pass": 14,
+          "saved": 15,
+          "saved_overlap": 13,
+          "unknown": 0,
+          "unresolved": 3,
+          "writer": 14,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 15,
+          "n": 18,
+          "old_value": 2,
+          "overlap": 13,
+          "pass": 13,
+          "reader": 15,
+          "saved": 16,
+          "saved_overlap": 15,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 13,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 5,
+          "saved": 5,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 5,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 15,
+          "n": 15,
+          "old_value": 1,
+          "overlap": 12,
+          "pass": 13,
+          "saved": 14,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 13,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 8,
+          "joint": 5,
+          "n": 8,
+          "old_value": 2,
+          "overlap": 5,
+          "pass": 5,
+          "reader": 5,
+          "saved": 6,
+          "saved_overlap": 5,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 5,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 2,
+          "overlap": 9,
+          "pass": 9,
+          "saved": 10,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 9,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 30,
+          "n": 30,
+          "old_value": 0,
+          "overlap": 21,
+          "pass": 24,
+          "saved": 29,
+          "saved_overlap": 26,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 24,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      }
+    }
+  },
+  "by_repo": {
+    "md": {
+      "A": {
+        "all": {
+          "citation": 36,
+          "n": 36,
+          "old_value": 5,
+          "overlap": 18,
+          "pass": 25,
+          "unknown": 0,
+          "writer": 25
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 5,
+          "overlap": 9,
+          "pass": 12,
+          "unknown": 0,
+          "writer": 12
+        },
+        "final": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 4,
+          "overlap": 10,
+          "pass": 12,
+          "reader": 12,
+          "unknown": 0,
+          "writer": 12
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 3,
+          "pass": 5,
+          "unknown": 0,
+          "writer": 5
+        },
+        "indirect": {
+          "citation": 9,
+          "n": 9,
+          "old_value": 1,
+          "overlap": 4,
+          "pass": 7,
+          "unknown": 0,
+          "writer": 7
+        },
+        "last_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 4,
+          "overlap": 6,
+          "pass": 7,
+          "reader": 8,
+          "unknown": 0,
+          "writer": 7
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 4,
+          "overlap": 6,
+          "pass": 7,
+          "unknown": 0,
+          "writer": 7
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        }
+      },
+      "B": {
+        "all": {
+          "citation": 36,
+          "n": 36,
+          "old_value": 4,
+          "overlap": 24,
+          "pass": 30,
+          "saved": 30,
+          "saved_overlap": 24,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 30,
+          "wrong_saved": 6
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 4,
+          "overlap": 12,
+          "pass": 14,
+          "saved": 14,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 14,
+          "wrong_saved": 4
+        },
+        "final": {
+          "citation": 18,
+          "joint": 11,
+          "n": 18,
+          "old_value": 3,
+          "overlap": 11,
+          "pass": 14,
+          "reader": 11,
+          "saved": 14,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 14,
+          "wrong_saved": 4
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 5,
+          "pass": 5,
+          "saved": 5,
+          "saved_overlap": 5,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 5,
+          "wrong_saved": 1
+        },
+        "indirect": {
+          "citation": 9,
+          "n": 9,
+          "old_value": 1,
+          "overlap": 6,
+          "pass": 8,
+          "saved": 8,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 8,
+          "wrong_saved": 1
+        },
+        "last_change": {
+          "citation": 12,
+          "joint": 7,
+          "n": 12,
+          "old_value": 3,
+          "overlap": 7,
+          "pass": 9,
+          "reader": 7,
+          "saved": 9,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 9,
+          "wrong_saved": 3
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 3,
+          "overlap": 7,
+          "pass": 9,
+          "saved": 9,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 9,
+          "wrong_saved": 3
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 12,
+          "pass": 16,
+          "saved": 16,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 16,
+          "wrong_saved": 2
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      },
+      "C": {
+        "all": {
+          "citation": 34,
+          "n": 36,
+          "old_value": 1,
+          "overlap": 24,
+          "pass": 29,
+          "saved": 29,
+          "saved_overlap": 24,
+          "unknown": 2,
+          "unresolved": 2,
+          "writer": 29,
+          "wrong_saved": 5
+        },
+        "changed": {
+          "citation": 16,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 14,
+          "pass": 15,
+          "saved": 15,
+          "saved_overlap": 14,
+          "unknown": 2,
+          "unresolved": 2,
+          "writer": 15,
+          "wrong_saved": 1
+        },
+        "final": {
+          "citation": 16,
+          "export": 15,
+          "joint": 12,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 12,
+          "pass": 15,
+          "reader": 14,
+          "saved": 15,
+          "saved_overlap": 12,
+          "unknown": 2,
+          "unresolved": 2,
+          "writer": 15,
+          "wrong_saved": 1
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 5,
+          "pass": 5,
+          "saved": 5,
+          "saved_overlap": 5,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 5,
+          "wrong_saved": 1
+        },
+        "indirect": {
+          "citation": 9,
+          "n": 9,
+          "old_value": 1,
+          "overlap": 7,
+          "pass": 8,
+          "saved": 8,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 8,
+          "wrong_saved": 1
+        },
+        "last_change": {
+          "citation": 10,
+          "export": 9,
+          "joint": 8,
+          "n": 12,
+          "old_value": 0,
+          "overlap": 9,
+          "pass": 10,
+          "reader": 10,
+          "saved": 10,
+          "saved_overlap": 9,
+          "unknown": 2,
+          "unresolved": 2,
+          "writer": 10,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 10,
+          "n": 12,
+          "old_value": 0,
+          "overlap": 9,
+          "pass": 10,
+          "saved": 10,
+          "saved_overlap": 9,
+          "unknown": 2,
+          "unresolved": 2,
+          "writer": 10,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 1,
+          "n": 1,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 1,
+          "saved": 1,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 1,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 17,
+          "n": 17,
+          "old_value": 0,
+          "overlap": 10,
+          "pass": 13,
+          "saved": 13,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 13,
+          "wrong_saved": 4
+        },
+        "stable_with_wrong_prior": {
+          "citation": 1,
+          "n": 1,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 1,
+          "saved": 1,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 1,
+          "wrong_saved": 0
+        }
+      },
+      "D": {
+        "all": {
+          "citation": 36,
+          "n": 36,
+          "old_value": 5,
+          "overlap": 23,
+          "pass": 26,
+          "saved": 26,
+          "saved_overlap": 23,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 26,
+          "wrong_saved": 10
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 5,
+          "overlap": 12,
+          "pass": 12,
+          "saved": 12,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 12,
+          "wrong_saved": 6
+        },
+        "final": {
+          "citation": 18,
+          "joint": 12,
+          "n": 18,
+          "old_value": 4,
+          "overlap": 11,
+          "pass": 13,
+          "reader": 16,
+          "saved": 13,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 13,
+          "wrong_saved": 5
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 5,
+          "pass": 5,
+          "saved": 5,
+          "saved_overlap": 5,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 5,
+          "wrong_saved": 1
+        },
+        "indirect": {
+          "citation": 9,
+          "n": 9,
+          "old_value": 1,
+          "overlap": 8,
+          "pass": 8,
+          "saved": 8,
+          "saved_overlap": 8,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 8,
+          "wrong_saved": 1
+        },
+        "last_change": {
+          "citation": 12,
+          "joint": 7,
+          "n": 12,
+          "old_value": 4,
+          "overlap": 7,
+          "pass": 7,
+          "reader": 11,
+          "saved": 7,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 7,
+          "wrong_saved": 5
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 4,
+          "overlap": 7,
+          "pass": 7,
+          "saved": 7,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 7,
+          "wrong_saved": 5
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 11,
+          "pass": 14,
+          "saved": 14,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 14,
+          "wrong_saved": 4
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      },
+      "G": {
+        "all": {
+          "citation": 36,
+          "n": 36,
+          "old_value": 2,
+          "overlap": 23,
+          "pass": 26,
+          "saved": 30,
+          "saved_overlap": 25,
+          "unknown": 0,
+          "unresolved": 6,
+          "writer": 26,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 2,
+          "overlap": 14,
+          "pass": 14,
+          "saved": 16,
+          "saved_overlap": 15,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 14,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 13,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 15,
+          "pass": 16,
+          "reader": 13,
+          "saved": 16,
+          "saved_overlap": 15,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 16,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 2,
+          "overlap": 3,
+          "pass": 3,
+          "saved": 5,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 3,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 9,
+          "n": 9,
+          "old_value": 2,
+          "overlap": 6,
+          "pass": 6,
+          "saved": 8,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 6,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 12,
+          "joint": 9,
+          "n": 12,
+          "old_value": 0,
+          "overlap": 11,
+          "pass": 11,
+          "reader": 9,
+          "saved": 11,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 11,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 0,
+          "overlap": 11,
+          "pass": 11,
+          "saved": 11,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 11,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 9,
+          "pass": 12,
+          "saved": 14,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 4,
+          "writer": 12,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      },
+      "L": {
+        "all": {
+          "citation": 36,
+          "n": 36,
+          "old_value": 7,
+          "overlap": 16,
+          "pass": 25,
+          "saved": 29,
+          "saved_overlap": 18,
+          "unknown": 0,
+          "unresolved": 7,
+          "writer": 25,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 7,
+          "overlap": 7,
+          "pass": 9,
+          "saved": 11,
+          "saved_overlap": 8,
+          "unknown": 0,
+          "unresolved": 7,
+          "writer": 9,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 7,
+          "n": 18,
+          "old_value": 7,
+          "overlap": 6,
+          "pass": 8,
+          "reader": 11,
+          "saved": 11,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 7,
+          "writer": 8,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 6,
+          "saved": 6,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 6,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 9,
+          "n": 9,
+          "old_value": 0,
+          "overlap": 5,
+          "pass": 7,
+          "saved": 8,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 7,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 12,
+          "joint": 4,
+          "n": 12,
+          "old_value": 7,
+          "overlap": 3,
+          "pass": 3,
+          "reader": 8,
+          "saved": 5,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 7,
+          "writer": 3,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 7,
+          "overlap": 3,
+          "pass": 3,
+          "saved": 5,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 7,
+          "writer": 3,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 9,
+          "pass": 16,
+          "saved": 18,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 16,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      },
+      "P": {
+        "all": {
+          "citation": 36,
+          "n": 36,
+          "old_value": 1,
+          "overlap": 26,
+          "pass": 30,
+          "saved": 30,
+          "saved_overlap": 26,
+          "unknown": 0,
+          "unresolved": 6,
+          "writer": 30,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 15,
+          "pass": 16,
+          "saved": 16,
+          "saved_overlap": 15,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 16,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 12,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 13,
+          "pass": 16,
+          "reader": 12,
+          "saved": 16,
+          "saved_overlap": 13,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 16,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 6,
+          "pass": 6,
+          "saved": 6,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 6,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 9,
+          "n": 9,
+          "old_value": 0,
+          "overlap": 9,
+          "pass": 9,
+          "saved": 9,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 9,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 12,
+          "joint": 7,
+          "n": 12,
+          "old_value": 1,
+          "overlap": 9,
+          "pass": 10,
+          "reader": 7,
+          "saved": 10,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 10,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 1,
+          "overlap": 9,
+          "pass": 10,
+          "saved": 10,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 10,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 11,
+          "pass": 14,
+          "saved": 14,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 4,
+          "writer": 14,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      }
+    },
+    "pe": {
+      "A": {
+        "all": {
+          "citation": 54,
+          "n": 54,
+          "old_value": 2,
+          "overlap": 20,
+          "pass": 34,
+          "unknown": 0,
+          "writer": 34
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 2,
+          "overlap": 9,
+          "pass": 13,
+          "unknown": 0,
+          "writer": 13
+        },
+        "final": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 9,
+          "pass": 10,
+          "reader": 12,
+          "unknown": 0,
+          "writer": 10
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 3,
+          "pass": 5,
+          "unknown": 0,
+          "writer": 5
+        },
+        "indirect": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 2,
+          "overlap": 9,
+          "pass": 13,
+          "unknown": 0,
+          "writer": 13
+        },
+        "last_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 3,
+          "pass": 3,
+          "reader": 6,
+          "unknown": 0,
+          "writer": 3
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 2,
+          "overlap": 6,
+          "pass": 8,
+          "unknown": 0,
+          "writer": 8
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        }
+      },
+      "B": {
+        "all": {
+          "citation": 54,
+          "n": 54,
+          "old_value": 0,
+          "overlap": 32,
+          "pass": 42,
+          "saved": 42,
+          "saved_overlap": 32,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 42,
+          "wrong_saved": 12
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 14,
+          "pass": 15,
+          "saved": 15,
+          "saved_overlap": 14,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 15,
+          "wrong_saved": 3
+        },
+        "final": {
+          "citation": 18,
+          "joint": 12,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 15,
+          "pass": 15,
+          "reader": 14,
+          "saved": 15,
+          "saved_overlap": 15,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 15,
+          "wrong_saved": 3
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 5,
+          "saved": 5,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 5,
+          "wrong_saved": 1
+        },
+        "indirect": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 14,
+          "pass": 15,
+          "saved": 15,
+          "saved_overlap": 14,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 15,
+          "wrong_saved": 3
+        },
+        "last_change": {
+          "citation": 6,
+          "joint": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 6,
+          "pass": 6,
+          "reader": 6,
+          "saved": 6,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 6,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 0,
+          "overlap": 10,
+          "pass": 10,
+          "saved": 10,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 10,
+          "wrong_saved": 2
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 5,
+          "n": 5,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 3
+        },
+        "stable_with_correct_prior": {
+          "citation": 31,
+          "n": 31,
+          "old_value": 0,
+          "overlap": 16,
+          "pass": 25,
+          "saved": 25,
+          "saved_overlap": 16,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 25,
+          "wrong_saved": 6
+        },
+        "stable_with_wrong_prior": {
+          "citation": 5,
+          "n": 5,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 3
+        }
+      },
+      "C": {
+        "all": {
+          "citation": 52,
+          "n": 54,
+          "old_value": 1,
+          "overlap": 19,
+          "pass": 28,
+          "saved": 30,
+          "saved_overlap": 19,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 30,
+          "wrong_saved": 24
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 11,
+          "pass": 12,
+          "saved": 12,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 12,
+          "wrong_saved": 6
+        },
+        "final": {
+          "citation": 18,
+          "export": 17,
+          "joint": 8,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 8,
+          "pass": 11,
+          "reader": 13,
+          "saved": 11,
+          "saved_overlap": 8,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 11,
+          "wrong_saved": 7
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 3,
+          "pass": 3,
+          "saved": 3,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 3,
+          "wrong_saved": 3
+        },
+        "indirect": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 11,
+          "pass": 12,
+          "saved": 12,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 12,
+          "wrong_saved": 6
+        },
+        "last_change": {
+          "citation": 6,
+          "export": 6,
+          "joint": 4,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 4,
+          "reader": 6,
+          "saved": 4,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 4,
+          "wrong_saved": 2
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 0,
+          "overlap": 8,
+          "pass": 9,
+          "saved": 9,
+          "saved_overlap": 8,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 9,
+          "wrong_saved": 3
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 13,
+          "n": 13,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 6,
+          "saved": 6,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 6,
+          "wrong_saved": 7
+        },
+        "stable_with_correct_prior": {
+          "citation": 21,
+          "n": 23,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 10,
+          "saved": 12,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 12,
+          "wrong_saved": 11
+        },
+        "stable_with_wrong_prior": {
+          "citation": 13,
+          "n": 13,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 6,
+          "saved": 6,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 6,
+          "wrong_saved": 7
+        }
+      },
+      "D": {
+        "all": {
+          "citation": 54,
+          "n": 54,
+          "old_value": 0,
+          "overlap": 30,
+          "pass": 41,
+          "saved": 41,
+          "saved_overlap": 30,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 41,
+          "wrong_saved": 13
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 10,
+          "pass": 15,
+          "saved": 15,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 15,
+          "wrong_saved": 3
+        },
+        "final": {
+          "citation": 18,
+          "joint": 11,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 12,
+          "pass": 14,
+          "reader": 12,
+          "saved": 14,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 14,
+          "wrong_saved": 4
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 5,
+          "saved": 5,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 5,
+          "wrong_saved": 1
+        },
+        "indirect": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 10,
+          "pass": 15,
+          "saved": 15,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 15,
+          "wrong_saved": 3
+        },
+        "last_change": {
+          "citation": 6,
+          "joint": 5,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 5,
+          "pass": 5,
+          "reader": 6,
+          "saved": 5,
+          "saved_overlap": 5,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 5,
+          "wrong_saved": 1
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 0,
+          "overlap": 8,
+          "pass": 10,
+          "saved": 10,
+          "saved_overlap": 8,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 10,
+          "wrong_saved": 2
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 5,
+          "n": 5,
+          "old_value": 0,
+          "overlap": 3,
+          "pass": 3,
+          "saved": 3,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 3,
+          "wrong_saved": 2
+        },
+        "stable_with_correct_prior": {
+          "citation": 31,
+          "n": 31,
+          "old_value": 0,
+          "overlap": 17,
+          "pass": 23,
+          "saved": 23,
+          "saved_overlap": 17,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 23,
+          "wrong_saved": 8
+        },
+        "stable_with_wrong_prior": {
+          "citation": 5,
+          "n": 5,
+          "old_value": 0,
+          "overlap": 3,
+          "pass": 3,
+          "saved": 3,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 3,
+          "wrong_saved": 2
+        }
+      },
+      "G": {
+        "all": {
+          "citation": 54,
+          "n": 54,
+          "old_value": 1,
+          "overlap": 34,
+          "pass": 43,
+          "saved": 51,
+          "saved_overlap": 40,
+          "unknown": 0,
+          "unresolved": 3,
+          "writer": 43,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 14,
+          "pass": 15,
+          "saved": 17,
+          "saved_overlap": 15,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 15,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 14,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 17,
+          "pass": 18,
+          "reader": 14,
+          "saved": 18,
+          "saved_overlap": 17,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 18,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 3,
+          "pass": 4,
+          "saved": 5,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 4,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 14,
+          "pass": 15,
+          "saved": 17,
+          "saved_overlap": 15,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 15,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 6,
+          "joint": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 6,
+          "pass": 6,
+          "reader": 6,
+          "saved": 6,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 6,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 0,
+          "overlap": 11,
+          "pass": 11,
+          "saved": 12,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 11,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 1,
+          "n": 1,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 1,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 35,
+          "n": 35,
+          "old_value": 0,
+          "overlap": 20,
+          "pass": 28,
+          "saved": 33,
+          "saved_overlap": 25,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 28,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      },
+      "L": {
+        "all": {
+          "citation": 54,
+          "n": 54,
+          "old_value": 0,
+          "overlap": 27,
+          "pass": 41,
+          "saved": 52,
+          "saved_overlap": 36,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 41,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 10,
+          "pass": 16,
+          "saved": 17,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 16,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 15,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 16,
+          "pass": 18,
+          "reader": 15,
+          "saved": 18,
+          "saved_overlap": 16,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 18,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 5,
+          "saved": 6,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 5,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 10,
+          "pass": 16,
+          "saved": 17,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 16,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 6,
+          "joint": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 6,
+          "pass": 6,
+          "reader": 6,
+          "saved": 6,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 6,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 0,
+          "overlap": 8,
+          "pass": 11,
+          "saved": 11,
+          "saved_overlap": 8,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 11,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 1,
+          "n": 1,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 1,
+          "saved": 1,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 1,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 35,
+          "n": 35,
+          "old_value": 0,
+          "overlap": 17,
+          "pass": 24,
+          "saved": 34,
+          "saved_overlap": 25,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 24,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      },
+      "P": {
+        "all": {
+          "citation": 54,
+          "n": 54,
+          "old_value": 0,
+          "overlap": 33,
+          "pass": 42,
+          "saved": 49,
+          "saved_overlap": 39,
+          "unknown": 0,
+          "unresolved": 5,
+          "writer": 42,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 12,
+          "pass": 15,
+          "saved": 17,
+          "saved_overlap": 14,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 15,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 13,
+          "pass": 13,
+          "reader": 18,
+          "saved": 18,
+          "saved_overlap": 17,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 13,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 3,
+          "pass": 5,
+          "saved": 5,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 5,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 12,
+          "pass": 15,
+          "saved": 17,
+          "saved_overlap": 14,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 15,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 6,
+          "joint": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 4,
+          "reader": 6,
+          "saved": 6,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 4,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 0,
+          "overlap": 9,
+          "pass": 10,
+          "saved": 12,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 10,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 3,
+          "n": 3,
+          "old_value": 0,
+          "overlap": 3,
+          "pass": 3,
+          "saved": 3,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 3,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 33,
+          "n": 33,
+          "old_value": 0,
+          "overlap": 18,
+          "pass": 24,
+          "saved": 29,
+          "saved_overlap": 22,
+          "unknown": 0,
+          "unresolved": 4,
+          "writer": 24,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      }
+    },
+    "ts": {
+      "A": {
+        "all": {
+          "citation": 54,
+          "n": 54,
+          "old_value": 6,
+          "overlap": 21,
+          "pass": 26,
+          "unknown": 0,
+          "writer": 26
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 6,
+          "overlap": 8,
+          "pass": 8,
+          "unknown": 0,
+          "writer": 8
+        },
+        "final": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 3,
+          "overlap": 6,
+          "pass": 8,
+          "reader": 6,
+          "unknown": 0,
+          "writer": 8
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 4,
+          "unknown": 0,
+          "writer": 4
+        },
+        "indirect": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 6,
+          "overlap": 8,
+          "pass": 8,
+          "unknown": 0,
+          "writer": 8
+        },
+        "last_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 3,
+          "overlap": 1,
+          "pass": 1,
+          "reader": 2,
+          "unknown": 0,
+          "writer": 1
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 6,
+          "overlap": 4,
+          "pass": 4,
+          "unknown": 0,
+          "writer": 4
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "unknown": 0,
+          "writer": 0
+        }
+      },
+      "B": {
+        "all": {
+          "citation": 54,
+          "n": 54,
+          "old_value": 2,
+          "overlap": 34,
+          "pass": 40,
+          "saved": 40,
+          "saved_overlap": 34,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 40,
+          "wrong_saved": 14
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 2,
+          "overlap": 11,
+          "pass": 12,
+          "saved": 12,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 12,
+          "wrong_saved": 6
+        },
+        "final": {
+          "citation": 18,
+          "joint": 11,
+          "n": 18,
+          "old_value": 2,
+          "overlap": 10,
+          "pass": 14,
+          "reader": 14,
+          "saved": 14,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 14,
+          "wrong_saved": 4
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 4,
+          "saved": 4,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 4,
+          "wrong_saved": 2
+        },
+        "indirect": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 2,
+          "overlap": 11,
+          "pass": 12,
+          "saved": 12,
+          "saved_overlap": 11,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 12,
+          "wrong_saved": 6
+        },
+        "last_change": {
+          "citation": 6,
+          "joint": 1,
+          "n": 6,
+          "old_value": 2,
+          "overlap": 2,
+          "pass": 2,
+          "reader": 4,
+          "saved": 2,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 4
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 2,
+          "overlap": 7,
+          "pass": 8,
+          "saved": 8,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 8,
+          "wrong_saved": 4
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 5,
+          "n": 5,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 4,
+          "saved": 4,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 4,
+          "wrong_saved": 1
+        },
+        "stable_with_correct_prior": {
+          "citation": 31,
+          "n": 31,
+          "old_value": 0,
+          "overlap": 19,
+          "pass": 24,
+          "saved": 24,
+          "saved_overlap": 19,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 24,
+          "wrong_saved": 7
+        },
+        "stable_with_wrong_prior": {
+          "citation": 5,
+          "n": 5,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 4,
+          "saved": 4,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 4,
+          "wrong_saved": 1
+        }
+      },
+      "C": {
+        "all": {
+          "citation": 54,
+          "n": 54,
+          "old_value": 4,
+          "overlap": 27,
+          "pass": 32,
+          "saved": 32,
+          "saved_overlap": 27,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 32,
+          "wrong_saved": 22
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 4,
+          "overlap": 7,
+          "pass": 11,
+          "saved": 11,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 11,
+          "wrong_saved": 7
+        },
+        "final": {
+          "citation": 18,
+          "export": 9,
+          "joint": 9,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 10,
+          "pass": 12,
+          "reader": 12,
+          "saved": 12,
+          "saved_overlap": 10,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 12,
+          "wrong_saved": 6
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 1,
+          "pass": 3,
+          "saved": 3,
+          "saved_overlap": 1,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 3,
+          "wrong_saved": 3
+        },
+        "indirect": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 4,
+          "overlap": 7,
+          "pass": 11,
+          "saved": 11,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 11,
+          "wrong_saved": 7
+        },
+        "last_change": {
+          "citation": 6,
+          "export": 2,
+          "joint": 3,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 2,
+          "pass": 4,
+          "reader": 5,
+          "saved": 4,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 4,
+          "wrong_saved": 2
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 3,
+          "overlap": 6,
+          "pass": 8,
+          "saved": 8,
+          "saved_overlap": 6,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 8,
+          "wrong_saved": 4
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 9,
+          "n": 9,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 7
+        },
+        "stable_with_correct_prior": {
+          "citation": 27,
+          "n": 27,
+          "old_value": 0,
+          "overlap": 18,
+          "pass": 19,
+          "saved": 19,
+          "saved_overlap": 18,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 19,
+          "wrong_saved": 8
+        },
+        "stable_with_wrong_prior": {
+          "citation": 9,
+          "n": 9,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 2,
+          "wrong_saved": 7
+        }
+      },
+      "D": {
+        "all": {
+          "citation": 54,
+          "n": 54,
+          "old_value": 3,
+          "overlap": 35,
+          "pass": 41,
+          "saved": 41,
+          "saved_overlap": 35,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 41,
+          "wrong_saved": 13
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 3,
+          "overlap": 9,
+          "pass": 14,
+          "saved": 14,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 14,
+          "wrong_saved": 4
+        },
+        "final": {
+          "citation": 18,
+          "joint": 11,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 15,
+          "pass": 16,
+          "reader": 12,
+          "saved": 16,
+          "saved_overlap": 15,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 16,
+          "wrong_saved": 2
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 5,
+          "saved": 5,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 5,
+          "wrong_saved": 1
+        },
+        "indirect": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 3,
+          "overlap": 9,
+          "pass": 14,
+          "saved": 14,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 14,
+          "wrong_saved": 4
+        },
+        "last_change": {
+          "citation": 6,
+          "joint": 3,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 4,
+          "pass": 5,
+          "reader": 3,
+          "saved": 5,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 5,
+          "wrong_saved": 1
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 3,
+          "overlap": 7,
+          "pass": 9,
+          "saved": 9,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 9,
+          "wrong_saved": 3
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 7,
+          "n": 7,
+          "old_value": 0,
+          "overlap": 7,
+          "pass": 7,
+          "saved": 7,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 7,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 29,
+          "n": 29,
+          "old_value": 0,
+          "overlap": 19,
+          "pass": 20,
+          "saved": 20,
+          "saved_overlap": 19,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 20,
+          "wrong_saved": 9
+        },
+        "stable_with_wrong_prior": {
+          "citation": 7,
+          "n": 7,
+          "old_value": 0,
+          "overlap": 7,
+          "pass": 7,
+          "saved": 7,
+          "saved_overlap": 7,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 7,
+          "wrong_saved": 0
+        }
+      },
+      "G": {
+        "all": {
+          "citation": 48,
+          "n": 54,
+          "old_value": 1,
+          "overlap": 38,
+          "pass": 39,
+          "saved": 46,
+          "saved_overlap": 44,
+          "unknown": 6,
+          "unresolved": 8,
+          "writer": 39,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 16,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 12,
+          "pass": 12,
+          "saved": 14,
+          "saved_overlap": 13,
+          "unknown": 2,
+          "unresolved": 4,
+          "writer": 12,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 9,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 13,
+          "pass": 14,
+          "reader": 10,
+          "saved": 16,
+          "saved_overlap": 14,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 14,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 4,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 3,
+          "pass": 3,
+          "saved": 4,
+          "saved_overlap": 4,
+          "unknown": 2,
+          "unresolved": 2,
+          "writer": 3,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 16,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 12,
+          "pass": 12,
+          "saved": 14,
+          "saved_overlap": 13,
+          "unknown": 2,
+          "unresolved": 4,
+          "writer": 12,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 6,
+          "joint": 2,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 3,
+          "pass": 3,
+          "reader": 3,
+          "saved": 4,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 3,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 1,
+          "overlap": 9,
+          "pass": 9,
+          "saved": 10,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 9,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 3,
+          "n": 3,
+          "old_value": 0,
+          "overlap": 2,
+          "pass": 2,
+          "saved": 2,
+          "saved_overlap": 2,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 2,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 29,
+          "n": 33,
+          "old_value": 0,
+          "overlap": 24,
+          "pass": 25,
+          "saved": 30,
+          "saved_overlap": 29,
+          "unknown": 4,
+          "unresolved": 3,
+          "writer": 25,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      },
+      "L": {
+        "all": {
+          "citation": 54,
+          "n": 54,
+          "old_value": 0,
+          "overlap": 35,
+          "pass": 41,
+          "saved": 44,
+          "saved_overlap": 38,
+          "unknown": 0,
+          "unresolved": 10,
+          "writer": 41,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 9,
+          "pass": 14,
+          "saved": 14,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 4,
+          "writer": 14,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 8,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 11,
+          "pass": 15,
+          "reader": 9,
+          "saved": 16,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 15,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 4,
+          "saved": 4,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 4,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 0,
+          "overlap": 9,
+          "pass": 14,
+          "saved": 14,
+          "saved_overlap": 9,
+          "unknown": 0,
+          "unresolved": 4,
+          "writer": 14,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 6,
+          "joint": 2,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 1,
+          "pass": 5,
+          "reader": 3,
+          "saved": 5,
+          "saved_overlap": 1,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 5,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 0,
+          "overlap": 5,
+          "pass": 10,
+          "saved": 10,
+          "saved_overlap": 5,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 10,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 3,
+          "n": 3,
+          "old_value": 0,
+          "overlap": 3,
+          "pass": 3,
+          "saved": 3,
+          "saved_overlap": 3,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 3,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 33,
+          "n": 33,
+          "old_value": 0,
+          "overlap": 23,
+          "pass": 24,
+          "saved": 27,
+          "saved_overlap": 26,
+          "unknown": 0,
+          "unresolved": 6,
+          "writer": 24,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      },
+      "P": {
+        "all": {
+          "citation": 54,
+          "n": 54,
+          "old_value": 2,
+          "overlap": 42,
+          "pass": 43,
+          "saved": 50,
+          "saved_overlap": 48,
+          "unknown": 0,
+          "unresolved": 4,
+          "writer": 43,
+          "wrong_saved": 0
+        },
+        "changed": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 2,
+          "overlap": 12,
+          "pass": 13,
+          "saved": 14,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 4,
+          "writer": 13,
+          "wrong_saved": 0
+        },
+        "final": {
+          "citation": 18,
+          "joint": 13,
+          "n": 18,
+          "old_value": 1,
+          "overlap": 14,
+          "pass": 14,
+          "reader": 13,
+          "saved": 17,
+          "saved_overlap": 16,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 14,
+          "wrong_saved": 0
+        },
+        "first_change": {
+          "citation": 6,
+          "n": 6,
+          "old_value": 0,
+          "overlap": 4,
+          "pass": 4,
+          "saved": 4,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 4,
+          "wrong_saved": 0
+        },
+        "indirect": {
+          "citation": 18,
+          "n": 18,
+          "old_value": 2,
+          "overlap": 12,
+          "pass": 13,
+          "saved": 14,
+          "saved_overlap": 12,
+          "unknown": 0,
+          "unresolved": 4,
+          "writer": 13,
+          "wrong_saved": 0
+        },
+        "last_change": {
+          "citation": 6,
+          "joint": 3,
+          "n": 6,
+          "old_value": 1,
+          "overlap": 4,
+          "pass": 4,
+          "reader": 3,
+          "saved": 5,
+          "saved_overlap": 4,
+          "unknown": 0,
+          "unresolved": 1,
+          "writer": 4,
+          "wrong_saved": 0
+        },
+        "later_change": {
+          "citation": 12,
+          "n": 12,
+          "old_value": 2,
+          "overlap": 8,
+          "pass": 9,
+          "saved": 10,
+          "saved_overlap": 8,
+          "unknown": 0,
+          "unresolved": 2,
+          "writer": 9,
+          "wrong_saved": 0
+        },
+        "stable_with_bad_or_missing_prior": {
+          "citation": 1,
+          "n": 1,
+          "old_value": 0,
+          "overlap": 1,
+          "pass": 1,
+          "saved": 1,
+          "saved_overlap": 1,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 1,
+          "wrong_saved": 0
+        },
+        "stable_with_correct_prior": {
+          "citation": 35,
+          "n": 35,
+          "old_value": 0,
+          "overlap": 29,
+          "pass": 29,
+          "saved": 35,
+          "saved_overlap": 35,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 29,
+          "wrong_saved": 0
+        },
+        "stable_with_wrong_prior": {
+          "citation": 0,
+          "n": 0,
+          "old_value": 0,
+          "overlap": 0,
+          "pass": 0,
+          "saved": 0,
+          "saved_overlap": 0,
+          "unknown": 0,
+          "unresolved": 0,
+          "writer": 0,
+          "wrong_saved": 0
+        }
+      }
+    }
+  },
+  "pairs": {
+    "C-A": {
+      "all_reader": {
+        "by_rep": {
+          "1": 6,
+          "2": -2,
+          "3": 5
+        },
+        "by_repo": {
+          "md": 2,
+          "pe": 1,
+          "ts": 6
+        },
+        "cells": [
+          6,
+          1,
+          2
+        ],
+        "left": 39,
+        "n": 54,
+        "right": 30
+      },
+      "all_writer": {
+        "by_rep": {
+          "1": 3,
+          "2": 7,
+          "3": -4
+        },
+        "by_repo": {
+          "md": 4,
+          "pe": -4,
+          "ts": 6
+        },
+        "cells": [
+          4,
+          2,
+          3
+        ],
+        "left": 91,
+        "n": 144,
+        "right": 85
+      },
+      "changed_reader": {
+        "by_rep": {
+          "1": 2,
+          "2": 2,
+          "3": 1
+        },
+        "by_repo": {
+          "md": 2,
+          "pe": 0,
+          "ts": 3
+        },
+        "cells": [
+          3,
+          6,
+          0
+        ],
+        "left": 21,
+        "n": 24,
+        "right": 16
+      },
+      "changed_writer": {
+        "by_rep": {
+          "1": 3,
+          "2": 3,
+          "3": -1
+        },
+        "by_repo": {
+          "md": 3,
+          "pe": -1,
+          "ts": 3
+        },
+        "cells": [
+          5,
+          2,
+          2
+        ],
+        "left": 38,
+        "n": 54,
+        "right": 33
+      }
+    },
+    "C-B": {
+      "all_joint": {
+        "by_rep": {
+          "1": 0,
+          "2": 0,
+          "3": -5
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": -4,
+          "ts": -2
+        },
+        "cells": [
+          2,
+          1,
+          6
+        ],
+        "left": 29,
+        "n": 54,
+        "right": 34
+      },
+      "all_reader": {
+        "by_rep": {
+          "1": 2,
+          "2": -1,
+          "3": -1
+        },
+        "by_repo": {
+          "md": 3,
+          "pe": -1,
+          "ts": -2
+        },
+        "cells": [
+          3,
+          3,
+          3
+        ],
+        "left": 39,
+        "n": 54,
+        "right": 39
+      },
+      "all_saved": {
+        "by_rep": {
+          "1": -8,
+          "2": -3,
+          "3": -10
+        },
+        "by_repo": {
+          "md": -1,
+          "pe": -12,
+          "ts": -8
+        },
+        "cells": [
+          1,
+          2,
+          6
+        ],
+        "left": 91,
+        "n": 144,
+        "right": 112
+      },
+      "all_writer": {
+        "by_rep": {
+          "1": -8,
+          "2": -3,
+          "3": -10
+        },
+        "by_repo": {
+          "md": -1,
+          "pe": -12,
+          "ts": -8
+        },
+        "cells": [
+          1,
+          2,
+          6
+        ],
+        "left": 91,
+        "n": 144,
+        "right": 112
+      },
+      "changed_joint": {
+        "by_rep": {
+          "1": 0,
+          "2": 4,
+          "3": -3
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": -2,
+          "ts": 2
+        },
+        "cells": [
+          3,
+          3,
+          3
+        ],
+        "left": 15,
+        "n": 24,
+        "right": 14
+      },
+      "changed_reader": {
+        "by_rep": {
+          "1": 3,
+          "2": 2,
+          "3": -1
+        },
+        "by_repo": {
+          "md": 3,
+          "pe": 0,
+          "ts": 1
+        },
+        "cells": [
+          4,
+          3,
+          2
+        ],
+        "left": 21,
+        "n": 24,
+        "right": 17
+      },
+      "changed_saved": {
+        "by_rep": {
+          "1": -3,
+          "2": 2,
+          "3": -2
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": -3,
+          "ts": -1
+        },
+        "cells": [
+          1,
+          4,
+          4
+        ],
+        "left": 38,
+        "n": 54,
+        "right": 41
+      },
+      "changed_writer": {
+        "by_rep": {
+          "1": -3,
+          "2": 2,
+          "3": -2
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": -3,
+          "ts": -1
+        },
+        "cells": [
+          1,
+          4,
+          4
+        ],
+        "left": 38,
+        "n": 54,
+        "right": 41
+      }
+    },
+    "C-D": {
+      "all_joint": {
+        "by_rep": {
+          "1": -2,
+          "2": -1,
+          "3": -2
+        },
+        "by_repo": {
+          "md": 0,
+          "pe": -3,
+          "ts": -2
+        },
+        "cells": [
+          3,
+          0,
+          6
+        ],
+        "left": 29,
+        "n": 54,
+        "right": 34
+      },
+      "all_reader": {
+        "by_rep": {
+          "1": 1,
+          "2": -3,
+          "3": 1
+        },
+        "by_repo": {
+          "md": -2,
+          "pe": 1,
+          "ts": 0
+        },
+        "cells": [
+          3,
+          2,
+          4
+        ],
+        "left": 39,
+        "n": 54,
+        "right": 40
+      },
+      "all_saved": {
+        "by_rep": {
+          "1": -10,
+          "2": -5,
+          "3": -2
+        },
+        "by_repo": {
+          "md": 3,
+          "pe": -11,
+          "ts": -9
+        },
+        "cells": [
+          2,
+          0,
+          7
+        ],
+        "left": 91,
+        "n": 144,
+        "right": 108
+      },
+      "all_writer": {
+        "by_rep": {
+          "1": -10,
+          "2": -5,
+          "3": -2
+        },
+        "by_repo": {
+          "md": 3,
+          "pe": -11,
+          "ts": -9
+        },
+        "cells": [
+          2,
+          0,
+          7
+        ],
+        "left": 91,
+        "n": 144,
+        "right": 108
+      },
+      "changed_joint": {
+        "by_rep": {
+          "1": -3,
+          "2": 4,
+          "3": -1
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": -1,
+          "ts": 0
+        },
+        "cells": [
+          4,
+          1,
+          4
+        ],
+        "left": 15,
+        "n": 24,
+        "right": 15
+      },
+      "changed_reader": {
+        "by_rep": {
+          "1": 0,
+          "2": 1,
+          "3": 0
+        },
+        "by_repo": {
+          "md": -1,
+          "pe": 0,
+          "ts": 2
+        },
+        "cells": [
+          2,
+          6,
+          1
+        ],
+        "left": 21,
+        "n": 24,
+        "right": 20
+      },
+      "changed_saved": {
+        "by_rep": {
+          "1": -5,
+          "2": 0,
+          "3": 2
+        },
+        "by_repo": {
+          "md": 3,
+          "pe": -3,
+          "ts": -3
+        },
+        "cells": [
+          2,
+          0,
+          7
+        ],
+        "left": 38,
+        "n": 54,
+        "right": 41
+      },
+      "changed_writer": {
+        "by_rep": {
+          "1": -5,
+          "2": 0,
+          "3": 2
+        },
+        "by_repo": {
+          "md": 3,
+          "pe": -3,
+          "ts": -3
+        },
+        "cells": [
+          2,
+          0,
+          7
+        ],
+        "left": 38,
+        "n": 54,
+        "right": 41
+      }
+    },
+    "C-export": {
+      "by_rep": {
+        "1": 1,
+        "2": -2,
+        "3": -1
+      },
+      "by_repo": {
+        "md": -1,
+        "pe": -4,
+        "ts": 3
+      },
+      "cells": [
+        3,
+        1,
+        5
+      ],
+      "left": 39,
+      "n": 54,
+      "right": 41
+    },
+    "G-A": {
+      "all_reader": {
+        "by_rep": {
+          "1": 2,
+          "2": 3,
+          "3": 2
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": 2,
+          "ts": 4
+        },
+        "cells": [
+          5,
+          2,
+          2
+        ],
+        "left": 37,
+        "n": 54,
+        "right": 30
+      },
+      "all_writer": {
+        "by_rep": {
+          "1": 11,
+          "2": 7,
+          "3": 5
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": 9,
+          "ts": 13
+        },
+        "cells": [
+          6,
+          1,
+          2
+        ],
+        "left": 108,
+        "n": 144,
+        "right": 85
+      },
+      "changed_reader": {
+        "by_rep": {
+          "1": -1,
+          "2": 2,
+          "3": 1
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": 0,
+          "ts": 1
+        },
+        "cells": [
+          4,
+          3,
+          2
+        ],
+        "left": 18,
+        "n": 24,
+        "right": 16
+      },
+      "changed_writer": {
+        "by_rep": {
+          "1": 5,
+          "2": 2,
+          "3": 1
+        },
+        "by_repo": {
+          "md": 2,
+          "pe": 2,
+          "ts": 4
+        },
+        "cells": [
+          5,
+          4,
+          0
+        ],
+        "left": 41,
+        "n": 54,
+        "right": 33
+      }
+    },
+    "G-B": {
+      "all_joint": {
+        "by_rep": {
+          "1": 0,
+          "2": 5,
+          "3": -3
+        },
+        "by_repo": {
+          "md": 2,
+          "pe": 2,
+          "ts": -2
+        },
+        "cells": [
+          5,
+          0,
+          4
+        ],
+        "left": 36,
+        "n": 54,
+        "right": 34
+      },
+      "all_reader": {
+        "by_rep": {
+          "1": -2,
+          "2": 4,
+          "3": -4
+        },
+        "by_repo": {
+          "md": 2,
+          "pe": 0,
+          "ts": -4
+        },
+        "cells": [
+          4,
+          1,
+          4
+        ],
+        "left": 37,
+        "n": 54,
+        "right": 39
+      },
+      "all_saved": {
+        "by_rep": {
+          "1": 5,
+          "2": 6,
+          "3": 4
+        },
+        "by_repo": {
+          "md": 0,
+          "pe": 9,
+          "ts": 6
+        },
+        "cells": [
+          5,
+          1,
+          3
+        ],
+        "left": 127,
+        "n": 144,
+        "right": 112
+      },
+      "all_writer": {
+        "by_rep": {
+          "1": 0,
+          "2": -3,
+          "3": -1
+        },
+        "by_repo": {
+          "md": -4,
+          "pe": 1,
+          "ts": -1
+        },
+        "cells": [
+          2,
+          1,
+          6
+        ],
+        "left": 108,
+        "n": 144,
+        "right": 112
+      },
+      "changed_joint": {
+        "by_rep": {
+          "1": 0,
+          "2": 3,
+          "3": 0
+        },
+        "by_repo": {
+          "md": 2,
+          "pe": 0,
+          "ts": 1
+        },
+        "cells": [
+          2,
+          7,
+          0
+        ],
+        "left": 17,
+        "n": 24,
+        "right": 14
+      },
+      "changed_reader": {
+        "by_rep": {
+          "1": 0,
+          "2": 2,
+          "3": -1
+        },
+        "by_repo": {
+          "md": 2,
+          "pe": 0,
+          "ts": -1
+        },
+        "cells": [
+          1,
+          7,
+          1
+        ],
+        "left": 18,
+        "n": 24,
+        "right": 17
+      },
+      "changed_saved": {
+        "by_rep": {
+          "1": 2,
+          "2": 2,
+          "3": 2
+        },
+        "by_repo": {
+          "md": 2,
+          "pe": 2,
+          "ts": 2
+        },
+        "cells": [
+          3,
+          6,
+          0
+        ],
+        "left": 47,
+        "n": 54,
+        "right": 41
+      },
+      "changed_writer": {
+        "by_rep": {
+          "1": -1,
+          "2": 1,
+          "3": 0
+        },
+        "by_repo": {
+          "md": 0,
+          "pe": 0,
+          "ts": 0
+        },
+        "cells": [
+          3,
+          3,
+          3
+        ],
+        "left": 41,
+        "n": 54,
+        "right": 41
+      }
+    },
+    "G-C": {
+      "all_joint": {
+        "by_rep": {
+          "1": 0,
+          "2": 5,
+          "3": 2
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": 6,
+          "ts": 0
+        },
+        "cells": [
+          5,
+          1,
+          3
+        ],
+        "left": 36,
+        "n": 54,
+        "right": 29
+      },
+      "all_reader": {
+        "by_rep": {
+          "1": -4,
+          "2": 5,
+          "3": -3
+        },
+        "by_repo": {
+          "md": -1,
+          "pe": 1,
+          "ts": -2
+        },
+        "cells": [
+          3,
+          1,
+          5
+        ],
+        "left": 37,
+        "n": 54,
+        "right": 39
+      },
+      "all_saved": {
+        "by_rep": {
+          "1": 13,
+          "2": 9,
+          "3": 14
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": 21,
+          "ts": 14
+        },
+        "cells": [
+          7,
+          1,
+          1
+        ],
+        "left": 127,
+        "n": 144,
+        "right": 91
+      },
+      "all_writer": {
+        "by_rep": {
+          "1": 8,
+          "2": 0,
+          "3": 9
+        },
+        "by_repo": {
+          "md": -3,
+          "pe": 13,
+          "ts": 7
+        },
+        "cells": [
+          5,
+          2,
+          2
+        ],
+        "left": 108,
+        "n": 144,
+        "right": 91
+      },
+      "changed_joint": {
+        "by_rep": {
+          "1": 0,
+          "2": -1,
+          "3": 3
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": 2,
+          "ts": -1
+        },
+        "cells": [
+          3,
+          4,
+          2
+        ],
+        "left": 17,
+        "n": 24,
+        "right": 15
+      },
+      "changed_reader": {
+        "by_rep": {
+          "1": -3,
+          "2": 0,
+          "3": 0
+        },
+        "by_repo": {
+          "md": -1,
+          "pe": 0,
+          "ts": -2
+        },
+        "cells": [
+          2,
+          3,
+          4
+        ],
+        "left": 18,
+        "n": 24,
+        "right": 21
+      },
+      "changed_saved": {
+        "by_rep": {
+          "1": 5,
+          "2": 0,
+          "3": 4
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": 5,
+          "ts": 3
+        },
+        "cells": [
+          6,
+          2,
+          1
+        ],
+        "left": 47,
+        "n": 54,
+        "right": 38
+      },
+      "changed_writer": {
+        "by_rep": {
+          "1": 2,
+          "2": -1,
+          "3": 2
+        },
+        "by_repo": {
+          "md": -1,
+          "pe": 3,
+          "ts": 1
+        },
+        "cells": [
+          5,
+          3,
+          1
+        ],
+        "left": 41,
+        "n": 54,
+        "right": 38
+      }
+    },
+    "G-D": {
+      "all_joint": {
+        "by_rep": {
+          "1": -2,
+          "2": 4,
+          "3": 0
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": 3,
+          "ts": -2
+        },
+        "cells": [
+          4,
+          2,
+          3
+        ],
+        "left": 36,
+        "n": 54,
+        "right": 34
+      },
+      "all_reader": {
+        "by_rep": {
+          "1": -3,
+          "2": 2,
+          "3": -2
+        },
+        "by_repo": {
+          "md": -3,
+          "pe": 2,
+          "ts": -2
+        },
+        "cells": [
+          4,
+          1,
+          4
+        ],
+        "left": 37,
+        "n": 54,
+        "right": 40
+      },
+      "all_saved": {
+        "by_rep": {
+          "1": 3,
+          "2": 4,
+          "3": 12
+        },
+        "by_repo": {
+          "md": 4,
+          "pe": 10,
+          "ts": 5
+        },
+        "cells": [
+          7,
+          1,
+          1
+        ],
+        "left": 127,
+        "n": 144,
+        "right": 108
+      },
+      "all_writer": {
+        "by_rep": {
+          "1": -2,
+          "2": -5,
+          "3": 7
+        },
+        "by_repo": {
+          "md": 0,
+          "pe": 2,
+          "ts": -2
+        },
+        "cells": [
+          4,
+          0,
+          5
+        ],
+        "left": 108,
+        "n": 144,
+        "right": 108
+      },
+      "changed_joint": {
+        "by_rep": {
+          "1": -3,
+          "2": 3,
+          "3": 2
+        },
+        "by_repo": {
+          "md": 2,
+          "pe": 1,
+          "ts": -1
+        },
+        "cells": [
+          4,
+          2,
+          3
+        ],
+        "left": 17,
+        "n": 24,
+        "right": 15
+      },
+      "changed_reader": {
+        "by_rep": {
+          "1": -3,
+          "2": 1,
+          "3": 0
+        },
+        "by_repo": {
+          "md": -2,
+          "pe": 0,
+          "ts": 0
+        },
+        "cells": [
+          2,
+          3,
+          4
+        ],
+        "left": 18,
+        "n": 24,
+        "right": 20
+      },
+      "changed_saved": {
+        "by_rep": {
+          "1": 0,
+          "2": 0,
+          "3": 6
+        },
+        "by_repo": {
+          "md": 4,
+          "pe": 2,
+          "ts": 0
+        },
+        "cells": [
+          5,
+          2,
+          2
+        ],
+        "left": 47,
+        "n": 54,
+        "right": 41
+      },
+      "changed_writer": {
+        "by_rep": {
+          "1": -3,
+          "2": -1,
+          "3": 4
+        },
+        "by_repo": {
+          "md": 2,
+          "pe": 0,
+          "ts": -2
+        },
+        "cells": [
+          1,
+          5,
+          3
+        ],
+        "left": 41,
+        "n": 54,
+        "right": 41
+      }
+    },
+    "G-L": {
+      "all_joint": {
+        "by_rep": {
+          "1": 0,
+          "2": 3,
+          "3": 3
+        },
+        "by_repo": {
+          "md": 6,
+          "pe": -1,
+          "ts": 1
+        },
+        "cells": [
+          3,
+          4,
+          2
+        ],
+        "left": 36,
+        "n": 54,
+        "right": 30
+      },
+      "all_reader": {
+        "by_rep": {
+          "1": 0,
+          "2": 3,
+          "3": -1
+        },
+        "by_repo": {
+          "md": 2,
+          "pe": -1,
+          "ts": 1
+        },
+        "cells": [
+          3,
+          4,
+          2
+        ],
+        "left": 37,
+        "n": 54,
+        "right": 35
+      },
+      "all_saved": {
+        "by_rep": {
+          "1": -5,
+          "2": -2,
+          "3": 9
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": -1,
+          "ts": 2
+        },
+        "cells": [
+          4,
+          0,
+          5
+        ],
+        "left": 127,
+        "n": 144,
+        "right": 125
+      },
+      "all_writer": {
+        "by_rep": {
+          "1": -4,
+          "2": -6,
+          "3": 11
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": 2,
+          "ts": -2
+        },
+        "cells": [
+          3,
+          1,
+          5
+        ],
+        "left": 108,
+        "n": 144,
+        "right": 107
+      },
+      "changed_joint": {
+        "by_rep": {
+          "1": 0,
+          "2": 2,
+          "3": 3
+        },
+        "by_repo": {
+          "md": 5,
+          "pe": 0,
+          "ts": 0
+        },
+        "cells": [
+          2,
+          7,
+          0
+        ],
+        "left": 17,
+        "n": 24,
+        "right": 12
+      },
+      "changed_reader": {
+        "by_rep": {
+          "1": 0,
+          "2": 2,
+          "3": -1
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": 0,
+          "ts": 0
+        },
+        "cells": [
+          2,
+          6,
+          1
+        ],
+        "left": 18,
+        "n": 24,
+        "right": 17
+      },
+      "changed_saved": {
+        "by_rep": {
+          "1": 0,
+          "2": -1,
+          "3": 6
+        },
+        "by_repo": {
+          "md": 5,
+          "pe": 0,
+          "ts": 0
+        },
+        "cells": [
+          4,
+          3,
+          2
+        ],
+        "left": 47,
+        "n": 54,
+        "right": 42
+      },
+      "changed_writer": {
+        "by_rep": {
+          "1": -3,
+          "2": -1,
+          "3": 6
+        },
+        "by_repo": {
+          "md": 5,
+          "pe": -1,
+          "ts": -2
+        },
+        "cells": [
+          4,
+          0,
+          5
+        ],
+        "left": 41,
+        "n": 54,
+        "right": 39
+      }
+    },
+    "G-P": {
+      "all_joint": {
+        "by_rep": {
+          "1": -3,
+          "2": 0,
+          "3": -4
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": -4,
+          "ts": -4
+        },
+        "cells": [
+          2,
+          0,
+          7
+        ],
+        "left": 36,
+        "n": 54,
+        "right": 43
+      },
+      "all_reader": {
+        "by_rep": {
+          "1": -3,
+          "2": 1,
+          "3": -4
+        },
+        "by_repo": {
+          "md": 1,
+          "pe": -4,
+          "ts": -3
+        },
+        "cells": [
+          2,
+          0,
+          7
+        ],
+        "left": 37,
+        "n": 54,
+        "right": 43
+      },
+      "all_saved": {
+        "by_rep": {
+          "1": -3,
+          "2": -1,
+          "3": 2
+        },
+        "by_repo": {
+          "md": 0,
+          "pe": 2,
+          "ts": -4
+        },
+        "cells": [
+          4,
+          2,
+          3
+        ],
+        "left": 127,
+        "n": 144,
+        "right": 129
+      },
+      "all_writer": {
+        "by_rep": {
+          "1": -5,
+          "2": -5,
+          "3": 3
+        },
+        "by_repo": {
+          "md": -4,
+          "pe": 1,
+          "ts": -4
+        },
+        "cells": [
+          3,
+          0,
+          6
+        ],
+        "left": 108,
+        "n": 144,
+        "right": 115
+      },
+      "changed_joint": {
+        "by_rep": {
+          "1": 0,
+          "2": 0,
+          "3": 1
+        },
+        "by_repo": {
+          "md": 2,
+          "pe": 0,
+          "ts": -1
+        },
+        "cells": [
+          2,
+          5,
+          2
+        ],
+        "left": 17,
+        "n": 24,
+        "right": 16
+      },
+      "changed_reader": {
+        "by_rep": {
+          "1": 0,
+          "2": 1,
+          "3": 1
+        },
+        "by_repo": {
+          "md": 2,
+          "pe": 0,
+          "ts": 0
+        },
+        "cells": [
+          2,
+          5,
+          2
+        ],
+        "left": 18,
+        "n": 24,
+        "right": 16
+      },
+      "changed_saved": {
+        "by_rep": {
+          "1": 0,
+          "2": -2,
+          "3": 2
+        },
+        "by_repo": {
+          "md": 0,
+          "pe": 0,
+          "ts": 0
+        },
+        "cells": [
+          2,
+          4,
+          3
+        ],
+        "left": 47,
+        "n": 54,
+        "right": 47
+      },
+      "changed_writer": {
+        "by_rep": {
+          "1": -2,
+          "2": -2,
+          "3": 1
+        },
+        "by_repo": {
+          "md": -2,
+          "pe": 0,
+          "ts": -1
+        },
+        "cells": [
+          2,
+          3,
+          4
+        ],
+        "left": 41,
+        "n": 54,
+        "right": 44
+      }
+    },
+    "P-D": {
+      "all_joint": {
+        "by_rep": {
+          "1": 1,
+          "2": 4,
+          "3": 4
+        },
+        "by_repo": {
+          "md": 0,
+          "pe": 7,
+          "ts": 2
+        },
+        "cells": [
+          5,
+          3,
+          1
+        ],
+        "left": 43,
+        "n": 54,
+        "right": 34
+      },
+      "all_reader": {
+        "by_rep": {
+          "1": 0,
+          "2": 1,
+          "3": 2
+        },
+        "by_repo": {
+          "md": -4,
+          "pe": 6,
+          "ts": 1
+        },
+        "cells": [
+          4,
+          1,
+          4
+        ],
+        "left": 43,
+        "n": 54,
+        "right": 40
+      },
+      "all_saved": {
+        "by_rep": {
+          "1": 6,
+          "2": 5,
+          "3": 10
+        },
+        "by_repo": {
+          "md": 4,
+          "pe": 8,
+          "ts": 9
+        },
+        "cells": [
+          9,
+          0,
+          0
+        ],
+        "left": 129,
+        "n": 144,
+        "right": 108
+      },
+      "all_writer": {
+        "by_rep": {
+          "1": 3,
+          "2": 0,
+          "3": 4
+        },
+        "by_repo": {
+          "md": 4,
+          "pe": 1,
+          "ts": 2
+        },
+        "cells": [
+          5,
+          1,
+          3
+        ],
+        "left": 115,
+        "n": 144,
+        "right": 108
+      },
+      "changed_joint": {
+        "by_rep": {
+          "1": -3,
+          "2": 3,
+          "3": 1
+        },
+        "by_repo": {
+          "md": 0,
+          "pe": 1,
+          "ts": 0
+        },
+        "cells": [
+          3,
+          4,
+          2
+        ],
+        "left": 16,
+        "n": 24,
+        "right": 15
+      },
+      "changed_reader": {
+        "by_rep": {
+          "1": -3,
+          "2": 0,
+          "3": -1
+        },
+        "by_repo": {
+          "md": -4,
+          "pe": 0,
+          "ts": 0
+        },
+        "cells": [
+          1,
+          5,
+          3
+        ],
+        "left": 16,
+        "n": 24,
+        "right": 20
+      },
+      "changed_saved": {
+        "by_rep": {
+          "1": 0,
+          "2": 2,
+          "3": 4
+        },
+        "by_repo": {
+          "md": 4,
+          "pe": 2,
+          "ts": 0
+        },
+        "cells": [
+          5,
+          3,
+          1
+        ],
+        "left": 47,
+        "n": 54,
+        "right": 41
+      },
+      "changed_writer": {
+        "by_rep": {
+          "1": -1,
+          "2": 1,
+          "3": 3
+        },
+        "by_repo": {
+          "md": 4,
+          "pe": 0,
+          "ts": -1
+        },
+        "cells": [
+          3,
+          4,
+          2
+        ],
+        "left": 44,
+        "n": 54,
+        "right": 41
+      }
+    }
+  },
+  "repair": {
+    "G": {
+      "all": {
+        "blind": 14,
+        "correct": 19,
+        "n": 36,
+        "overlap": 14,
+        "saved": 19
+      },
+      "by_rep": {
+        "1": {
+          "blind": 9,
+          "correct": 5,
+          "n": 14,
+          "overlap": 4,
+          "saved": 5
+        },
+        "2": {
+          "blind": 5,
+          "correct": 9,
+          "n": 15,
+          "overlap": 7,
+          "saved": 9
+        },
+        "3": {
+          "blind": 0,
+          "correct": 5,
+          "n": 7,
+          "overlap": 3,
+          "saved": 5
+        }
+      },
+      "by_repo": {
+        "md": {
+          "blind": 6,
+          "correct": 4,
+          "n": 10,
+          "overlap": 2,
+          "saved": 4
+        },
+        "pe": {
+          "blind": 5,
+          "correct": 8,
+          "n": 11,
+          "overlap": 6,
+          "saved": 8
+        },
+        "ts": {
+          "blind": 3,
+          "correct": 7,
+          "n": 15,
+          "overlap": 6,
+          "saved": 7
+        }
+      },
+      "changed": {
+        "blind": 6,
+        "correct": 6,
+        "n": 13,
+        "overlap": 3,
+        "saved": 6
+      },
+      "episodes": 13,
+      "missing": {
+        "blind": 3,
+        "correct": 2,
+        "n": 6,
+        "overlap": 2,
+        "saved": 2
+      },
+      "reference_only": {
+        "blind": 0,
+        "correct": 0,
+        "n": 0,
+        "overlap": 0,
+        "saved": 0
+      },
+      "wrong": {
+        "blind": 11,
+        "correct": 17,
+        "n": 30,
+        "overlap": 12,
+        "saved": 17
+      }
+    },
+    "G_readers": {
+      "all": {
+        "by_rep": {
+          "1": -1,
+          "2": 3,
+          "3": -3
+        },
+        "by_repo": {
+          "md": 0,
+          "pe": 1,
+          "ts": -2
+        },
+        "cells": [
+          3,
+          1,
+          4
+        ],
+        "left": 29,
+        "n": 48,
+        "right": 30
+      },
+      "blind_control": {
+        "by_rep": {
+          "1": -4,
+          "2": 4,
+          "3": 5
+        },
+        "by_repo": {
+          "md": -2,
+          "pe": 3,
+          "ts": 4
+        },
+        "cells": [
+          4,
+          2,
+          3
+        ],
+        "left": 19,
+        "n": 36,
+        "right": 14
+      },
+      "blind_lost_passes": 10,
+      "changed_and_repaired": {
+        "by_rep": {
+          "1": 0,
+          "2": 0,
+          "3": -2
+        },
+        "by_repo": {
+          "md": 0,
+          "pe": 0,
+          "ts": -2
+        },
+        "cells": [
+          1,
+          2,
+          3
+        ],
+        "left": 2,
+        "n": 6,
+        "right": 4
+      },
+      "directly_repaired": {
+        "by_rep": {
+          "1": 1,
+          "2": 1,
+          "3": -2
+        },
+        "by_repo": {
+          "md": 0,
+          "pe": 2,
+          "ts": -2
+        },
+        "cells": [
+          2,
+          3,
+          3
+        ],
+        "left": 10,
+        "n": 19,
+        "right": 10
+      },
+      "episodes": 8,
+      "not_modified": {
+        "by_rep": {
+          "1": -2,
+          "2": 2,
+          "3": -1
+        },
+        "by_repo": {
+          "md": 0,
+          "pe": -1,
+          "ts": 0
+        },
+        "cells": [
+          2,
+          2,
+          4
+        ],
+        "left": 19,
+        "n": 29,
+        "right": 20
+      }
+    },
+    "L": {
+      "all": {
+        "blind": null,
+        "correct": 18,
+        "n": 37,
+        "overlap": 14,
+        "saved": 18
+      },
+      "by_rep": {
+        "1": {
+          "blind": null,
+          "correct": 6,
+          "n": 10,
+          "overlap": 4,
+          "saved": 6
+        },
+        "2": {
+          "blind": null,
+          "correct": 5,
+          "n": 9,
+          "overlap": 4,
+          "saved": 5
+        },
+        "3": {
+          "blind": null,
+          "correct": 7,
+          "n": 18,
+          "overlap": 6,
+          "saved": 7
+        }
+      },
+      "by_repo": {
+        "md": {
+          "blind": null,
+          "correct": 4,
+          "n": 11,
+          "overlap": 2,
+          "saved": 4
+        },
+        "pe": {
+          "blind": null,
+          "correct": 11,
+          "n": 13,
+          "overlap": 9,
+          "saved": 11
+        },
+        "ts": {
+          "blind": null,
+          "correct": 3,
+          "n": 13,
+          "overlap": 3,
+          "saved": 3
+        }
+      },
+      "changed": {
+        "blind": null,
+        "correct": 3,
+        "n": 15,
+        "overlap": 2,
+        "saved": 3
+      },
+      "episodes": 17,
+      "missing": {
+        "blind": null,
+        "correct": 0,
+        "n": 0,
+        "overlap": 0,
+        "saved": 0
+      },
+      "reference_only": {
+        "blind": null,
+        "correct": 0,
+        "n": 0,
+        "overlap": 0,
+        "saved": 0
+      },
+      "wrong": {
+        "blind": null,
+        "correct": 18,
+        "n": 37,
+        "overlap": 14,
+        "saved": 18
+      }
+    },
+    "P": {
+      "all": {
+        "blind": null,
+        "correct": 14,
+        "n": 29,
+        "overlap": 12,
+        "saved": 14
+      },
+      "by_rep": {
+        "1": {
+          "blind": null,
+          "correct": 3,
+          "n": 9,
+          "overlap": 3,
+          "saved": 3
+        },
+        "2": {
+          "blind": null,
+          "correct": 5,
+          "n": 10,
+          "overlap": 4,
+          "saved": 5
+        },
+        "3": {
+          "blind": null,
+          "correct": 6,
+          "n": 10,
+          "overlap": 5,
+          "saved": 6
+        }
+      },
+      "by_repo": {
+        "md": {
+          "blind": null,
+          "correct": 0,
+          "n": 6,
+          "overlap": 0,
+          "saved": 0
+        },
+        "pe": {
+          "blind": null,
+          "correct": 7,
+          "n": 12,
+          "overlap": 6,
+          "saved": 7
+        },
+        "ts": {
+          "blind": null,
+          "correct": 7,
+          "n": 11,
+          "overlap": 6,
+          "saved": 7
+        }
+      },
+      "changed": {
+        "blind": null,
+        "correct": 3,
+        "n": 10,
+        "overlap": 2,
+        "saved": 3
+      },
+      "episodes": 16,
+      "missing": {
+        "blind": null,
+        "correct": 0,
+        "n": 0,
+        "overlap": 0,
+        "saved": 0
+      },
+      "reference_only": {
+        "blind": null,
+        "correct": 0,
+        "n": 0,
+        "overlap": 0,
+        "saved": 0
+      },
+      "wrong": {
+        "blind": null,
+        "correct": 14,
+        "n": 29,
+        "overlap": 12,
+        "saved": 14
+      }
+    }
+  }
+}

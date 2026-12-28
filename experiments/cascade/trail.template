@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>连续升级中的维护与交接 · Tekelili</title>
+<style>
+:root{--ink:#172f39;--paper:#f4f6f3;--line:#d8e1df;--muted:#516972;--teal:#007568;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:15px/1.5 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1300px;padding:30px clamp(16px,3vw,40px);margin:auto}
+p,h1,h2{margin:0}h1{font-size:clamp(24px,2.4vw,33px);letter-spacing:-.035em}
+h2{font-size:19px}small,label,footer,summary{color:var(--muted);font-size:13px}
+code,.brand{font:13px var(--mono);overflow-wrap:anywhere}
+.brand{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--teal);margin-bottom:8px}
+a{color:var(--teal);font-weight:600}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+header p{max-width:550px;font-size:14px;color:var(--muted)}
+nav{display:grid;grid-template-columns:1fr 1.3fr 2fr 1fr;gap:14px;margin-bottom:22px}
+label{display:grid;gap:6px;min-width:0}
+select,button{background:white;cursor:pointer;color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit}
+select{font-size:15px;width:100%;padding:10px}
+button:hover,select:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #3372af;outline-offset:2px}
+.wrap{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
+section,article{background:white;border:1px solid var(--line);border-radius:10px;padding:17px;min-width:0}
+.sectionTitle{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+.grid{display:grid;gap:6px;align-items:stretch}
+.grid small{font-size:12px}.head{text-align:center;padding:4px 0 6px;align-self:end}
+.row{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;overflow-wrap:anywhere;padding:3px}.row small{color:var(--teal);font-weight:600}
+.grid button{border-color:transparent;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:7px 2px;gap:2px;min-height:60px}
+.grid button:hover{border-color:var(--teal)}
+.grid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.grid button b{font:600 15px var(--mono)}
+.grid button small{color:inherit}
+.ok{color:#006357;background:#e1f2ec}.miss{color:#a6322b;background:#feeae7}.unknown{color:#8b5106;background:#fff0d8}
+.changed{font-weight:700}
+.key{border-top:1px solid var(--line);margin-top:17px;padding-top:12px;color:var(--muted);font-size:13px}
+article p{margin:8px 0;font-size:14px;overflow-wrap:anywhere}
+article h2{padding-bottom:6px}article small{display:block}
+.detail{background:var(--paper);padding:12px;border-radius:6px;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:108px minmax(0,1fr);gap:8px;margin:16px 0;font-size:14px}
+dd{margin:0;overflow-wrap:anywhere}dt{color:var(--muted)}
+summary{cursor:pointer}details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+footer{margin:16px 0}
+@media(max-width:920px){.wrap{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr}}
+@media(max-width:590px){main{padding:18px 10px}section,article{padding:10px}nav{gap:8px}select{font-size:13px;padding:8px 2px}.grid{font-size:12px;gap:3px}.grid button small,.grid small{font-size:10px}.grid button b{font-size:12px}.row{font-size:11px}.head code{font-size:10px}nav label:nth-child(3){grid-column:1/-1}nav label:nth-child(4){grid-column:1/-1}}
+</style>
+<main>
+<div class="brand">TEKELILI · CASCADE</div>
+<header><h1>一条结论如何传到下一版</h1><p>选中表格中的任一题次，查看维护判断、校验后的修订与新读者回答。每个视图对应一条独立的实验轨迹。</p></header>
+<nav>
+<label>模型<select id="model"><option value="luna">Luna</option><option value="sol">Sol</option></select></label>
+<label>仓库<select id="repo"></select></label>
+<label>交接方式<select id="arm"></select></label>
+<label>重复<select id="rep"><option>1</option><option>2</option><option>3</option></select></label>
+</nav>
+<div class="wrap">
+<section><div class="sectionTitle"><h2>从维护到接手</h2><small id="count"></small></div><div class="grid" id="grid"></div>
+<p class="key">更新列显示初稿选项。箭头指向实际保存的选项，问号表示待核。末列使用另一道题的选项。仅代码组每次从头判断。</p></section>
+<article id="story" aria-live="polite"></article>
+</div>
+<footer>判定依据是实际运行的行为用例。检索到记录只表示工具返回了该行。点击<a href="paths.html">失效传播图</a>可查看预警所依据的旧版代码路径。</footer>
+</main>
+<script>
+const catalog=__TRAILS__,id=x=>document.getElementById(x);
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const letter=x=>x==='UNKNOWN'?'?':x;
+const state=(x,y)=>x===y?'ok':x==='UNKNOWN'?'unknown':'miss';
+const status=(x,y)=>x===y?'正确':x==='UNKNOWN'?'待核':'错误';
+const src=ref=>ref?esc(ref[0])+':'+ref[1]+(ref[1]===ref[2]?'':'–'+ref[2]):'没有有效位置';
+const td=(a,b)=>'<dt>'+a+'</dt><dd>'+b+'</dd>';
+for(const [k,val] of Object.entries(catalog.cases))id('repo').add(new Option(val.name,k));
+for(const [k,val] of Object.entries(catalog.names))id('arm').add(new Option(k+' · '+val,k));
+id('repo').value='md';id('arm').value='G';
+let selected=[0,0];
+function refresh(){
+  const key=id('repo').value, arm=id('arm').value,p=catalog.cases[key],v=p.versions;
+  const frames=catalog.results[id('model').value][[key,arm,id('rep').value].join('-')];
+  const last=frames.length, end=frames[last-1], g=id('grid');
+  let right=0,cells=['<small class="row">行为记录</small>'];
+  for(let i=1;i<=last;i++)cells.push('<small class="head">更新 '+i+'<br><code>'+v[i].rev+'</code></small>');
+  cells.push('<small class="head">末版<br>新读者</small>');
+  const button=(i,j,css,text,sub)=>'<button aria-pressed="'+(selected[0]===i&&selected[1]===j)+'" data-pos="'+i+','+j+'" class="'+css+'"><b>'+text+'</b><small>'+sub+'</small></button>';
+  p.records.forEach((rec,i)=>{
+    const k=rec.id;
+    cells.push('<span class="row"><small>'+k+'</small>'+esc(rec.label)+'</span>');
+    frames.forEach((h,j)=>{
+      const a=h[k], answer=v[j+1].answers[k], x=a.saved??a.draft, different=v[j].answers[k]!==answer;
+      let tag=status(x,answer);
+      if('fix' in a)tag=x===answer?'已修复':'待核';
+      cells.push(button(i,j,state(x,answer),letter(a.draft)+('fix' in a?' → '+letter(x):''),(different?'变 · ':'')+tag));
+    });
+    const x=end[k].read.choice,y=v[last].reader[k];right+=x===y;
+    cells.push(button(i,last,state(x,y),letter(x),status(x,y)));
+  });
+  g.style.gridTemplateColumns='minmax(0,1.3fr) repeat('+(last+1)+',minmax(0,1fr))';g.innerHTML=cells.join('');
+  id('count').textContent='末版新题答对 '+right+' / 6';
+  const [i,j]=selected,rec=p.records[i],k=rec.id,reading=j===last,t=reading?last:j+1;
+  const row=frames[t-1][k],depth=p.depth[t-1][k],truth=v[t].answers[k],prior=v[t-1].answers[k];
+  const view=reading?row.read.choice:row.draft;
+  let body='<small>'+k+' · '+(reading?'末版新题':v[t-1].rev+' → '+v[t].rev)+'</small><h2>'+esc(rec.label)+'</h2>';
+  body+='<p class="detail">'+esc(reading?rec.reader_claim:rec.claim)+'</p><dl>';
+  if(reading){
+    body+=td('实测选项',v[t].reader[k])+td('新读者',letter(view)+' · '+status(view,v[t].reader[k]))+td('返回该记录',row.read.returned?'有':'未观察到');
+    if(row.before)body+=td('只过滤的读者',letter(row.before.choice)+' · '+status(row.before.choice,v[t].reader[k]));
+    if(row.export)body+=td('同稿导出读者',letter(row.export.choice)+' · '+status(row.export.choice,v[t].reader[k]));
+    body+=td('原题保存情况',row.saved?status(row.saved,truth):'仅代码，无保存');
+  }else{
+    const sent=arm==='G'||arm==='P'||(arm==='L'&&depth===0);
+    body+=td('实测变化',prior+' → '+truth+' · '+(prior===truth?'保持':'变化'));
+    body+=td('主动提醒',sent&&depth!==null?(depth?depth+' 跳依赖':'入口失配'):'无');
+    body+=td('返回该记录',row.returned?'有':'未观察到')+td('初稿',letter(view)+' · '+status(view,truth))+td('初稿引用','<code>'+src(row.ref)+'</code>');
+    if('fix' in row)body+=td('退回原因',view==='UNKNOWN'?'缺答或格式无效':view!==truth?'未通过行为检查':'源码位置无效')+td('修订',letter(row.fix)+' · '+status(row.fix,truth))+td('修订引用','<code>'+src(row.ref2)+'</code>');
+    if(row.blind)body+=td('盲复核选项',letter(row.blind)+' · '+status(row.blind,truth));
+    body+=td('最终保存',row.saved?letter(row.saved)+' · '+status(row.saved,truth):'仅代码，无保存');
+    if(row.before)body+=td('配对新题',status(row.before.choice,v[t].reader[k])+'（只过滤） → '+status(row.read.choice,v[t].reader[k])+'（修订后）');
+  }
+  id('story').innerHTML=body+'</dl><details><summary>查看该仓库的题目约定</summary><p>'+esc(p.intro)+'</p></details>';
+}
+id('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;selected=b.dataset.pos.split(',').map(Number);refresh();id('grid').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+document.querySelectorAll('select').forEach(s=>s.onchange=()=>{selected=[0,0];refresh()});refresh()
+</script></html>

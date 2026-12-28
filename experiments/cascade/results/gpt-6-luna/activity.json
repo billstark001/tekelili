@@ -1,0 +1,606 @@
+{
+  "flags": {
+    "md2-2-write-G": [
+      {
+        "call": 9,
+        "reason": "unparsed shell"
+      }
+    ],
+    "pe1-2-write-P": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "pe1-3-before-G": [
+      {
+        "call": 4,
+        "reason": "unparsed shell"
+      }
+    ],
+    "pe1-3-read-G": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "pe1-3-write-L": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "pe2-1-before-G": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "pe2-2-write-C": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "pe2-2-write-G": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "pe2-3-write-C": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "pe2-3-write-D": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "pe3-1-read-L": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "pe3-3-export-C": [
+      {
+        "call": 1,
+        "reason": "possible external path"
+      },
+      {
+        "call": 1,
+        "reason": "redirection or subshell"
+      },
+      {
+        "call": 1,
+        "reason": "unlisted command: /dev/null"
+      },
+      {
+        "call": 1,
+        "reason": "unlisted command: printf"
+      }
+    ],
+    "pe3-3-read-D": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "ts1-2-fix-P": [
+      {
+        "call": 2,
+        "reason": "possible external path"
+      },
+      {
+        "call": 2,
+        "reason": "redirection or subshell"
+      },
+      {
+        "call": 2,
+        "reason": "unlisted command: /dev/null"
+      }
+    ],
+    "ts1-2-write-G": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "ts2-2-write-D": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "ts3-1-read-A": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "ts3-2-read-P": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ],
+    "ts3-2-write-L": [
+      {
+        "call": 1,
+        "reason": "unlisted command: pwd"
+      }
+    ]
+  },
+  "groups": {
+    "before-G": {
+      "all_six": 3,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 1065675,
+      "chars": 389183,
+      "diff": 7,
+      "failed": 3,
+      "input_tokens": 1163917,
+      "material": 3,
+      "md_named": 4,
+      "non_object": 0,
+      "output_tokens": 4852,
+      "over_budget": 0,
+      "reasoning_output_tokens": 569,
+      "reconnects": 0,
+      "returned_edge": 2,
+      "seconds_x100": 18049,
+      "sessions": 8,
+      "shell": 38,
+      "source": 8,
+      "tkll": 0
+    },
+    "export-C": {
+      "all_six": 6,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 995366,
+      "chars": 426311,
+      "diff": 5,
+      "failed": 0,
+      "input_tokens": 1112347,
+      "material": 9,
+      "md_named": 9,
+      "non_object": 0,
+      "output_tokens": 6226,
+      "over_budget": 0,
+      "reasoning_output_tokens": 1185,
+      "reconnects": 0,
+      "returned_edge": 4,
+      "seconds_x100": 21117,
+      "sessions": 9,
+      "shell": 38,
+      "source": 9,
+      "tkll": 0
+    },
+    "fix-G": {
+      "all_six": 4,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 1233451,
+      "chars": 429261,
+      "diff": 8,
+      "failed": 0,
+      "input_tokens": 1358053,
+      "material": 4,
+      "md_named": 4,
+      "non_object": 0,
+      "output_tokens": 7865,
+      "over_budget": 0,
+      "reasoning_output_tokens": 2147,
+      "reconnects": 0,
+      "returned_edge": 3,
+      "seconds_x100": 27007,
+      "sessions": 13,
+      "shell": 42,
+      "source": 13,
+      "tkll": 0
+    },
+    "fix-L": {
+      "all_six": 6,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 1767930,
+      "chars": 628878,
+      "diff": 9,
+      "failed": 1,
+      "input_tokens": 1933531,
+      "material": 7,
+      "md_named": 9,
+      "non_object": 0,
+      "output_tokens": 13757,
+      "over_budget": 1,
+      "reasoning_output_tokens": 5062,
+      "reconnects": 0,
+      "returned_edge": 2,
+      "seconds_x100": 43188,
+      "sessions": 17,
+      "shell": 60,
+      "source": 17,
+      "tkll": 0
+    },
+    "fix-P": {
+      "all_six": 9,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 1547616,
+      "chars": 844182,
+      "diff": 8,
+      "failed": 0,
+      "input_tokens": 1725039,
+      "material": 9,
+      "md_named": 9,
+      "non_object": 0,
+      "output_tokens": 12246,
+      "over_budget": 0,
+      "reasoning_output_tokens": 4363,
+      "reconnects": 0,
+      "returned_edge": 9,
+      "seconds_x100": 38909,
+      "sessions": 16,
+      "shell": 53,
+      "source": 16,
+      "tkll": 0
+    },
+    "read-A": {
+      "all_six": 0,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 1278880,
+      "chars": 704866,
+      "diff": 8,
+      "failed": 0,
+      "input_tokens": 1427234,
+      "material": 0,
+      "md_named": 0,
+      "non_object": 0,
+      "output_tokens": 4721,
+      "over_budget": 0,
+      "reasoning_output_tokens": 388,
+      "reconnects": 0,
+      "returned_edge": 0,
+      "seconds_x100": 19503,
+      "sessions": 9,
+      "shell": 48,
+      "source": 9,
+      "tkll": 0
+    },
+    "read-B": {
+      "all_six": 9,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 1638815,
+      "chars": 596438,
+      "diff": 6,
+      "failed": 1,
+      "input_tokens": 1779519,
+      "material": 9,
+      "md_named": 9,
+      "non_object": 0,
+      "output_tokens": 6893,
+      "over_budget": 3,
+      "reasoning_output_tokens": 1558,
+      "reconnects": 0,
+      "returned_edge": 0,
+      "seconds_x100": 24174,
+      "sessions": 9,
+      "shell": 73,
+      "source": 9,
+      "tkll": 0
+    },
+    "read-C": {
+      "all_six": 0,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 1458715,
+      "chars": 630542,
+      "diff": 8,
+      "failed": 1,
+      "input_tokens": 1609585,
+      "material": 0,
+      "md_named": 0,
+      "non_object": 0,
+      "output_tokens": 6284,
+      "over_budget": 1,
+      "reasoning_output_tokens": 1513,
+      "reconnects": 0,
+      "returned_edge": 0,
+      "seconds_x100": 22349,
+      "sessions": 9,
+      "shell": 53,
+      "source": 9,
+      "tkll": 0
+    },
+    "read-D": {
+      "all_six": 8,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 997303,
+      "chars": 345049,
+      "diff": 7,
+      "failed": 1,
+      "input_tokens": 1095302,
+      "material": 8,
+      "md_named": 9,
+      "non_object": 0,
+      "output_tokens": 5233,
+      "over_budget": 0,
+      "reasoning_output_tokens": 1320,
+      "reconnects": 0,
+      "returned_edge": 8,
+      "seconds_x100": 19362,
+      "sessions": 9,
+      "shell": 42,
+      "source": 9,
+      "tkll": 0
+    },
+    "read-G": {
+      "all_six": 7,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 2211977,
+      "chars": 764828,
+      "diff": 15,
+      "failed": 2,
+      "input_tokens": 2422786,
+      "material": 9,
+      "md_named": 10,
+      "non_object": 0,
+      "output_tokens": 9766,
+      "over_budget": 0,
+      "reasoning_output_tokens": 1550,
+      "reconnects": 0,
+      "returned_edge": 4,
+      "seconds_x100": 35901,
+      "sessions": 16,
+      "shell": 83,
+      "source": 16,
+      "tkll": 0
+    },
+    "read-L": {
+      "all_six": 6,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 1263521,
+      "chars": 395005,
+      "diff": 7,
+      "failed": 1,
+      "input_tokens": 1376973,
+      "material": 7,
+      "md_named": 7,
+      "non_object": 0,
+      "output_tokens": 6098,
+      "over_budget": 1,
+      "reasoning_output_tokens": 1160,
+      "reconnects": 0,
+      "returned_edge": 4,
+      "seconds_x100": 21833,
+      "sessions": 9,
+      "shell": 48,
+      "source": 9,
+      "tkll": 0
+    },
+    "read-P": {
+      "all_six": 8,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 851140,
+      "chars": 379032,
+      "diff": 4,
+      "failed": 1,
+      "input_tokens": 956265,
+      "material": 9,
+      "md_named": 9,
+      "non_object": 0,
+      "output_tokens": 4604,
+      "over_budget": 0,
+      "reasoning_output_tokens": 1121,
+      "reconnects": 0,
+      "returned_edge": 5,
+      "seconds_x100": 17583,
+      "sessions": 9,
+      "shell": 34,
+      "source": 9,
+      "tkll": 0
+    },
+    "review-G": {
+      "all_six": 0,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 1341607,
+      "chars": 514004,
+      "diff": 7,
+      "failed": 0,
+      "input_tokens": 1509386,
+      "material": 1,
+      "md_named": 3,
+      "non_object": 1,
+      "output_tokens": 8712,
+      "over_budget": 0,
+      "reasoning_output_tokens": 1200,
+      "reconnects": 0,
+      "returned_edge": 0,
+      "seconds_x100": 29307,
+      "sessions": 13,
+      "shell": 49,
+      "source": 13,
+      "tkll": 0
+    },
+    "write-A": {
+      "all_six": 0,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 3411688,
+      "chars": 1550941,
+      "diff": 18,
+      "failed": 4,
+      "input_tokens": 3821070,
+      "material": 0,
+      "md_named": 0,
+      "non_object": 0,
+      "output_tokens": 18211,
+      "over_budget": 0,
+      "reasoning_output_tokens": 2132,
+      "reconnects": 0,
+      "returned_edge": 0,
+      "seconds_x100": 63203,
+      "sessions": 24,
+      "shell": 114,
+      "source": 24,
+      "tkll": 0
+    },
+    "write-B": {
+      "all_six": 21,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 3550715,
+      "chars": 1324364,
+      "diff": 18,
+      "failed": 1,
+      "input_tokens": 3908304,
+      "material": 23,
+      "md_named": 23,
+      "non_object": 0,
+      "output_tokens": 20181,
+      "over_budget": 2,
+      "reasoning_output_tokens": 4464,
+      "reconnects": 0,
+      "returned_edge": 0,
+      "seconds_x100": 67525,
+      "sessions": 24,
+      "shell": 118,
+      "source": 24,
+      "tkll": 0
+    },
+    "write-C": {
+      "all_six": 0,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 3376369,
+      "chars": 2081668,
+      "diff": 18,
+      "failed": 1,
+      "input_tokens": 3784700,
+      "material": 0,
+      "md_named": 0,
+      "non_object": 0,
+      "output_tokens": 20479,
+      "over_budget": 1,
+      "reasoning_output_tokens": 4939,
+      "reconnects": 0,
+      "returned_edge": 0,
+      "seconds_x100": 67801,
+      "sessions": 24,
+      "shell": 114,
+      "source": 24,
+      "tkll": 0
+    },
+    "write-D": {
+      "all_six": 23,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 3192684,
+      "chars": 1444538,
+      "diff": 19,
+      "failed": 2,
+      "input_tokens": 3547772,
+      "material": 24,
+      "md_named": 24,
+      "non_object": 0,
+      "output_tokens": 19660,
+      "over_budget": 0,
+      "reasoning_output_tokens": 4268,
+      "reconnects": 0,
+      "returned_edge": 21,
+      "seconds_x100": 64020,
+      "sessions": 24,
+      "shell": 115,
+      "source": 24,
+      "tkll": 0
+    },
+    "write-G": {
+      "all_six": 15,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 3491018,
+      "chars": 1504186,
+      "diff": 18,
+      "failed": 3,
+      "input_tokens": 3841640,
+      "material": 18,
+      "md_named": 19,
+      "non_object": 1,
+      "output_tokens": 19835,
+      "over_budget": 3,
+      "reasoning_output_tokens": 4809,
+      "reconnects": 0,
+      "returned_edge": 14,
+      "seconds_x100": 67088,
+      "sessions": 24,
+      "shell": 137,
+      "source": 24,
+      "tkll": 0
+    },
+    "write-L": {
+      "all_six": 18,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 3400875,
+      "chars": 1256181,
+      "diff": 13,
+      "failed": 0,
+      "input_tokens": 3764538,
+      "material": 21,
+      "md_named": 21,
+      "non_object": 0,
+      "output_tokens": 19344,
+      "over_budget": 2,
+      "reasoning_output_tokens": 4091,
+      "reconnects": 0,
+      "returned_edge": 14,
+      "seconds_x100": 66060,
+      "sessions": 24,
+      "shell": 122,
+      "source": 24,
+      "tkll": 0
+    },
+    "write-P": {
+      "all_six": 23,
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 2886893,
+      "chars": 1920866,
+      "diff": 18,
+      "failed": 0,
+      "input_tokens": 3227888,
+      "material": 24,
+      "md_named": 24,
+      "non_object": 0,
+      "output_tokens": 18388,
+      "over_budget": 0,
+      "reasoning_output_tokens": 5355,
+      "reconnects": 0,
+      "returned_edge": 23,
+      "seconds_x100": 59975,
+      "sessions": 24,
+      "shell": 102,
+      "source": 24,
+      "tkll": 0
+    }
+  },
+  "non_object": [
+    "ts1-1-write-G",
+    "ts1-2-review-G"
+  ],
+  "overall": {
+    "all_six": 166,
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 40962238,
+    "chars": 18130323,
+    "diff": 221,
+    "failed": 22,
+    "input_tokens": 45365849,
+    "material": 185,
+    "md_named": 193,
+    "non_object": 2,
+    "output_tokens": 233355,
+    "over_budget": 14,
+    "reasoning_output_tokens": 53194,
+    "reconnects": 0,
+    "returned_edge": 113,
+    "seconds_x100": 793954,
+    "sessions": 314,
+    "shell": 1483,
+    "source": 314,
+    "tkll": 0
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "G_L_inputs": {
+    "different_changes": 28,
+    "different_draft_G": 28,
+    "different_draft_L": 28,
+    "different_handoffs": 11,
+    "different_saved_G": 28,
+    "different_saved_L": 28,
+    "equal_changes": 26,
+    "equal_draft_G": 26,
+    "equal_draft_L": 25,
+    "equal_handoffs": 13,
+    "equal_saved_G": 26,
+    "equal_saved_L": 26,
+    "first_changes": 18,
+    "first_draft_G": 18,
+    "first_draft_L": 17,
+    "first_handoffs": 9,
+    "first_saved_G": 18,
+    "first_saved_L": 18,
+    "subsequent_changes": 36,
+    "subsequent_draft_G": 36,
+    "subsequent_draft_L": 36,
+    "subsequent_handoffs": 15,
+    "subsequent_saved_G": 36,
+    "subsequent_saved_L": 36
+  },
+  "G_repaired": [],
+  "actions": {
+    "attempted": 0,
+    "available": 102,
+    "fix_extra": 0,
+    "graph_only": 33,
+    "ignored_keys": 0,
+    "returned": 0
+  },
+  "alerts": {
+    "A": {
+      "direct_change": {
+        "n": 9,
+        "old_value": 0,
+        "saved": 0,
+        "trigger": 0,
+        "writer": 9
+      },
+      "direct_stable": {
+        "n": 3,
+        "old_value": 0,
+        "saved": 0,
+        "trigger": 0,
+        "writer": 2
+      },
+      "indirect_change": {
+        "n": 45,
+        "old_value": 0,
+        "saved": 0,
+        "trigger": 0,
+        "writer": 44
+      },
+      "indirect_stable": {
+        "n": 18,
+        "old_value": 0,
+        "saved": 0,
+        "trigger": 0,
+        "writer": 18
+      },
+      "unflagged_stable": {
+        "n": 69,
+        "old_value": 0,
+        "saved": 0,
+        "trigger": 0,
+        "writer": 69
+      }
+    },
+    "B": {
+      "direct_change": {
+        "n": 9,
+        "old_value": 0,
+        "saved": 9,
+        "trigger": 0,
+        "writer": 9
+      },
+      "direct_stable": {
+        "n": 3,
+        "old_value": 0,
+        "saved": 3,
+        "trigger": 0,
+        "writer": 3
+      },
+      "indirect_change": {
+        "n": 45,
+        "old_value": 0,
+        "saved": 44,
+        "trigger": 0,
+        "writer": 44
+      },
+      "indirect_stable": {
+        "n": 18,
+        "old_value": 0,
+        "saved": 18,
+        "trigger": 0,
+        "writer": 18
+      },
+      "unflagged_stable": {
+        "n": 69,
+        "old_value": 0,
+        "saved": 69,
+        "trigger": 0,
+        "writer": 69
+      }
+    },
+    "C": {
+      "direct_change": {
+        "n": 9,
+        "old_value": 0,
+        "saved": 9,
+        "trigger": 0,
+        "writer": 9
+      },
+      "direct_stable": {
+        "n": 3,
+        "old_value": 0,
+        "saved": 3,
+        "trigger": 0,
+        "writer": 3
+      },
+      "indirect_change": {
+        "n": 45,
+        "old_value": 0,
+        "saved": 44,
+        "trigger": 0,
+        "writer": 44
+      },
+      "indirect_stable": {
+        "n": 18,
+        "old_value": 0,
+        "saved": 16,
+        "trigger": 0,
+        "writer": 16
+      },
+      "unflagged_stable": {
+        "n": 69,
+        "old_value": 0,
+        "saved": 69,
+        "trigger": 0,
+        "writer": 69
+      }
+    },
+    "D": {
+      "direct_change": {
+        "n": 9,
+        "old_value": 0,
+        "saved": 9,
+        "trigger": 0,
+        "writer": 9
+      },
+      "direct_stable": {
+        "n": 3,
+        "old_value": 0,
+        "saved": 3,
+        "trigger": 0,
+        "writer": 3
+      },
+      "indirect_change": {
+        "n": 45,
+        "old_value": 0,
+        "saved": 45,
+        "trigger": 0,
+        "writer": 45
+      },
+      "indirect_stable": {
+        "n": 18,
+        "old_value": 0,
+        "saved": 18,
+        "trigger": 0,
+        "writer": 18
+      },
+      "unflagged_stable": {
+        "n": 69,
+        "old_value": 0,
+        "saved": 69,
+        "trigger": 0,
+        "writer": 69
+      }
+    },
+    "G": {
+      "direct_change": {
+        "n": 9,
+        "old_value": 0,
+        "saved": 9,
+        "trigger": 0,
+        "writer": 9
+      },
+      "direct_stable": {
+        "n": 3,
+        "old_value": 0,
+        "saved": 2,
+        "trigger": 1,
+        "writer": 2
+      },
+      "indirect_change": {
+        "n": 45,
+        "old_value": 0,
+        "saved": 45,
+        "trigger": 0,
+        "writer": 45
+      },
+      "indirect_stable": {
+        "n": 18,
+        "old_value": 0,
+        "saved": 18,
+        "trigger": 0,
+        "writer": 18
+      },
+      "unflagged_stable": {
+        "n": 69,
+        "old_value": 0,
+        "saved": 69,
+        "trigger": 0,
+        "writer": 69
+      }
+    },
+    "L": {
+      "direct_change": {
+        "n": 9,
+        "old_value": 0,
+        "saved": 9,
+        "trigger": 0,
+        "writer": 9
+      },
+      "direct_stable": {
+        "n": 3,
+        "old_value": 0,
+        "saved": 3,
+        "trigger": 0,
+        "writer": 3
+      },
+      "indirect_change": {
+        "n": 45,
+        "old_value": 0,
+        "saved": 45,
+        "trigger": 1,
+        "writer": 44
+      },
+      "indirect_stable": {
+        "n": 18,
+        "old_value": 0,
+        "saved": 18,
+        "trigger": 0,
+        "writer": 18
+      },
+      "unflagged_stable": {
+        "n": 69,
+        "old_value": 0,
+        "saved": 69,
+        "trigger": 0,
+        "writer": 69
+      }
+    },
+    "P": {
+      "direct_change": {
+        "n": 9,
+        "old_value": 0,
+        "saved": 9,
+        "trigger": 0,
+        "writer": 9
+      },
+      "direct_stable": {
+        "n": 3,
+        "old_value": 0,
+        "saved": 2,
+        "trigger": 1,
+        "writer": 2
+      },
+      "indirect_change": {
+        "n": 45,
+        "old_value": 0,
+        "saved": 45,
+        "trigger": 0,
+        "writer": 45
+      },
+      "indirect_stable": {
+        "n": 18,
+        "old_value": 0,
+        "saved": 18,
+        "trigger": 0,
+        "writer": 18
+      },
+      "unflagged_stable": {
+        "n": 69,
+        "old_value": 0,
+        "saved": 69,
+        "trigger": 0,
+        "writer": 69
+      }
+    }
+  },
+  "blind_intersection": {
+    "fix0_blind1": 1
+  },
+  "next_update": {},
+  "repair_all": {
+    "G": {
+      "different_wrong": 1
+    },
+    "L": {
+      "fixed": 1
+    },
+    "P": {
+      "different_wrong": 1
+    }
+  },
+  "repair_initial_wrong": {
+    "G": {
+      "different_wrong": 1
+    },
+    "L": {
+      "fixed": 1
+    },
+    "P": {
+      "different_wrong": 1
+    }
+  }
+}

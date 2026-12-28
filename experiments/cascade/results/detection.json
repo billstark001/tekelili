@@ -1,0 +1,1002 @@
+{
+  "by_repo": {
+    "md": {
+      "all": {
+        "fn": 0,
+        "fp": 4,
+        "tn": 2,
+        "tp": 6
+      },
+      "depth1": {
+        "fn": 2,
+        "fp": 2,
+        "tn": 4,
+        "tp": 4
+      },
+      "depth2": {
+        "fn": 2,
+        "fp": 2,
+        "tn": 4,
+        "tp": 4
+      },
+      "depth3": {
+        "fn": 1,
+        "fp": 3,
+        "tn": 3,
+        "tp": 5
+      },
+      "direct": {
+        "fn": 3,
+        "fp": 1,
+        "tn": 5,
+        "tp": 3
+      },
+      "file": {
+        "fn": 1,
+        "fp": 3,
+        "tn": 3,
+        "tp": 5
+      },
+      "fixed": {
+        "fn": 2,
+        "fp": 2,
+        "tn": 4,
+        "tp": 4
+      },
+      "reachable_file": {
+        "fn": 0,
+        "fp": 4,
+        "tn": 2,
+        "tp": 6
+      }
+    },
+    "pe": {
+      "all": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 12,
+        "tp": 6
+      },
+      "depth1": {
+        "fn": 4,
+        "fp": 0,
+        "tn": 12,
+        "tp": 2
+      },
+      "depth2": {
+        "fn": 2,
+        "fp": 0,
+        "tn": 12,
+        "tp": 4
+      },
+      "depth3": {
+        "fn": 1,
+        "fp": 0,
+        "tn": 12,
+        "tp": 5
+      },
+      "direct": {
+        "fn": 6,
+        "fp": 0,
+        "tn": 12,
+        "tp": 0
+      },
+      "file": {
+        "fn": 4,
+        "fp": 1,
+        "tn": 11,
+        "tp": 2
+      },
+      "fixed": {
+        "fn": 6,
+        "fp": 0,
+        "tn": 12,
+        "tp": 0
+      },
+      "reachable_file": {
+        "fn": 0,
+        "fp": 3,
+        "tn": 9,
+        "tp": 6
+      }
+    },
+    "ts": {
+      "all": {
+        "fn": 0,
+        "fp": 3,
+        "tn": 9,
+        "tp": 6
+      },
+      "depth1": {
+        "fn": 4,
+        "fp": 1,
+        "tn": 11,
+        "tp": 2
+      },
+      "depth2": {
+        "fn": 3,
+        "fp": 2,
+        "tn": 10,
+        "tp": 3
+      },
+      "depth3": {
+        "fn": 2,
+        "fp": 2,
+        "tn": 10,
+        "tp": 4
+      },
+      "direct": {
+        "fn": 6,
+        "fp": 0,
+        "tn": 12,
+        "tp": 0
+      },
+      "file": {
+        "fn": 2,
+        "fp": 2,
+        "tn": 10,
+        "tp": 4
+      },
+      "fixed": {
+        "fn": 4,
+        "fp": 1,
+        "tn": 11,
+        "tp": 2
+      },
+      "reachable_file": {
+        "fn": 0,
+        "fp": 3,
+        "tn": 9,
+        "tp": 6
+      }
+    }
+  },
+  "depth": {
+    "0": {
+      "changed": 3,
+      "stable": 1
+    },
+    "1": {
+      "changed": 5,
+      "stable": 2
+    },
+    "2": {
+      "changed": 3,
+      "stable": 1
+    },
+    "3": {
+      "changed": 3,
+      "stable": 1
+    },
+    "4": {
+      "changed": 4,
+      "stable": 2
+    },
+    "None": {
+      "changed": 0,
+      "stable": 23
+    }
+  },
+  "omit_md": {
+    "all": {
+      "fn": 0,
+      "fp": 3,
+      "tn": 21,
+      "tp": 12
+    },
+    "depth1": {
+      "fn": 8,
+      "fp": 1,
+      "tn": 23,
+      "tp": 4
+    },
+    "depth2": {
+      "fn": 5,
+      "fp": 2,
+      "tn": 22,
+      "tp": 7
+    },
+    "depth3": {
+      "fn": 3,
+      "fp": 2,
+      "tn": 22,
+      "tp": 9
+    },
+    "direct": {
+      "fn": 12,
+      "fp": 0,
+      "tn": 24,
+      "tp": 0
+    },
+    "file": {
+      "fn": 6,
+      "fp": 3,
+      "tn": 21,
+      "tp": 6
+    },
+    "fixed": {
+      "fn": 10,
+      "fp": 1,
+      "tn": 23,
+      "tp": 2
+    },
+    "reachable_file": {
+      "fn": 0,
+      "fp": 6,
+      "tn": 18,
+      "tp": 12
+    }
+  },
+  "rows": [
+    {
+      "all": true,
+      "case": "pe",
+      "change": true,
+      "depth": 1,
+      "depth1": true,
+      "depth2": true,
+      "depth3": true,
+      "direct": false,
+      "file": true,
+      "fixed": false,
+      "id": "R1",
+      "reachable_file": true,
+      "step": 1
+    },
+    {
+      "all": true,
+      "case": "pe",
+      "change": true,
+      "depth": 2,
+      "depth1": false,
+      "depth2": true,
+      "depth3": true,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R2",
+      "reachable_file": true,
+      "step": 1
+    },
+    {
+      "all": false,
+      "case": "pe",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R3",
+      "reachable_file": false,
+      "step": 1
+    },
+    {
+      "all": false,
+      "case": "pe",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R4",
+      "reachable_file": false,
+      "step": 1
+    },
+    {
+      "all": false,
+      "case": "pe",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R5",
+      "reachable_file": true,
+      "step": 1
+    },
+    {
+      "all": false,
+      "case": "pe",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R6",
+      "reachable_file": false,
+      "step": 1
+    },
+    {
+      "all": false,
+      "case": "pe",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R1",
+      "reachable_file": false,
+      "step": 2
+    },
+    {
+      "all": false,
+      "case": "pe",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R2",
+      "reachable_file": false,
+      "step": 2
+    },
+    {
+      "all": true,
+      "case": "pe",
+      "change": true,
+      "depth": 3,
+      "depth1": false,
+      "depth2": false,
+      "depth3": true,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R3",
+      "reachable_file": true,
+      "step": 2
+    },
+    {
+      "all": true,
+      "case": "pe",
+      "change": true,
+      "depth": 2,
+      "depth1": false,
+      "depth2": true,
+      "depth3": true,
+      "direct": false,
+      "file": true,
+      "fixed": false,
+      "id": "R4",
+      "reachable_file": true,
+      "step": 2
+    },
+    {
+      "all": false,
+      "case": "pe",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R5",
+      "reachable_file": false,
+      "step": 2
+    },
+    {
+      "all": false,
+      "case": "pe",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R6",
+      "reachable_file": false,
+      "step": 2
+    },
+    {
+      "all": false,
+      "case": "pe",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": true,
+      "fixed": false,
+      "id": "R1",
+      "reachable_file": true,
+      "step": 3
+    },
+    {
+      "all": false,
+      "case": "pe",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R2",
+      "reachable_file": true,
+      "step": 3
+    },
+    {
+      "all": false,
+      "case": "pe",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R3",
+      "reachable_file": false,
+      "step": 3
+    },
+    {
+      "all": false,
+      "case": "pe",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R4",
+      "reachable_file": false,
+      "step": 3
+    },
+    {
+      "all": true,
+      "case": "pe",
+      "change": true,
+      "depth": 1,
+      "depth1": true,
+      "depth2": true,
+      "depth3": true,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R5",
+      "reachable_file": true,
+      "step": 3
+    },
+    {
+      "all": true,
+      "case": "pe",
+      "change": true,
+      "depth": 4,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R6",
+      "reachable_file": true,
+      "step": 3
+    },
+    {
+      "all": true,
+      "case": "md",
+      "change": true,
+      "depth": 4,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R1",
+      "reachable_file": true,
+      "step": 1
+    },
+    {
+      "all": true,
+      "case": "md",
+      "change": true,
+      "depth": 3,
+      "depth1": false,
+      "depth2": false,
+      "depth3": true,
+      "direct": false,
+      "file": true,
+      "fixed": true,
+      "id": "R2",
+      "reachable_file": true,
+      "step": 1
+    },
+    {
+      "all": false,
+      "case": "md",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R3",
+      "reachable_file": false,
+      "step": 1
+    },
+    {
+      "all": true,
+      "case": "md",
+      "change": false,
+      "depth": 3,
+      "depth1": false,
+      "depth2": false,
+      "depth3": true,
+      "direct": false,
+      "file": true,
+      "fixed": true,
+      "id": "R4",
+      "reachable_file": true,
+      "step": 1
+    },
+    {
+      "all": false,
+      "case": "md",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R5",
+      "reachable_file": false,
+      "step": 1
+    },
+    {
+      "all": true,
+      "case": "md",
+      "change": false,
+      "depth": 4,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R6",
+      "reachable_file": true,
+      "step": 1
+    },
+    {
+      "all": true,
+      "case": "md",
+      "change": true,
+      "depth": 0,
+      "depth1": true,
+      "depth2": true,
+      "depth3": true,
+      "direct": true,
+      "file": true,
+      "fixed": true,
+      "id": "R1",
+      "reachable_file": true,
+      "step": 2
+    },
+    {
+      "all": true,
+      "case": "md",
+      "change": false,
+      "depth": 0,
+      "depth1": true,
+      "depth2": true,
+      "depth3": true,
+      "direct": true,
+      "file": true,
+      "fixed": true,
+      "id": "R2",
+      "reachable_file": true,
+      "step": 2
+    },
+    {
+      "all": true,
+      "case": "md",
+      "change": true,
+      "depth": 1,
+      "depth1": true,
+      "depth2": true,
+      "depth3": true,
+      "direct": false,
+      "file": true,
+      "fixed": false,
+      "id": "R3",
+      "reachable_file": true,
+      "step": 2
+    },
+    {
+      "all": true,
+      "case": "md",
+      "change": true,
+      "depth": 0,
+      "depth1": true,
+      "depth2": true,
+      "depth3": true,
+      "direct": true,
+      "file": true,
+      "fixed": true,
+      "id": "R4",
+      "reachable_file": true,
+      "step": 2
+    },
+    {
+      "all": true,
+      "case": "md",
+      "change": false,
+      "depth": 1,
+      "depth1": true,
+      "depth2": true,
+      "depth3": true,
+      "direct": false,
+      "file": true,
+      "fixed": false,
+      "id": "R5",
+      "reachable_file": true,
+      "step": 2
+    },
+    {
+      "all": true,
+      "case": "md",
+      "change": true,
+      "depth": 0,
+      "depth1": true,
+      "depth2": true,
+      "depth3": true,
+      "direct": true,
+      "file": true,
+      "fixed": true,
+      "id": "R6",
+      "reachable_file": true,
+      "step": 2
+    },
+    {
+      "all": true,
+      "case": "ts",
+      "change": true,
+      "depth": 1,
+      "depth1": true,
+      "depth2": true,
+      "depth3": true,
+      "direct": false,
+      "file": true,
+      "fixed": true,
+      "id": "R1",
+      "reachable_file": true,
+      "step": 1
+    },
+    {
+      "all": false,
+      "case": "ts",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R2",
+      "reachable_file": false,
+      "step": 1
+    },
+    {
+      "all": true,
+      "case": "ts",
+      "change": false,
+      "depth": 1,
+      "depth1": true,
+      "depth2": true,
+      "depth3": true,
+      "direct": false,
+      "file": true,
+      "fixed": true,
+      "id": "R3",
+      "reachable_file": true,
+      "step": 1
+    },
+    {
+      "all": false,
+      "case": "ts",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R4",
+      "reachable_file": false,
+      "step": 1
+    },
+    {
+      "all": true,
+      "case": "ts",
+      "change": true,
+      "depth": 1,
+      "depth1": true,
+      "depth2": true,
+      "depth3": true,
+      "direct": false,
+      "file": true,
+      "fixed": true,
+      "id": "R5",
+      "reachable_file": true,
+      "step": 1
+    },
+    {
+      "all": false,
+      "case": "ts",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R6",
+      "reachable_file": false,
+      "step": 1
+    },
+    {
+      "all": true,
+      "case": "ts",
+      "change": true,
+      "depth": 2,
+      "depth1": false,
+      "depth2": true,
+      "depth3": true,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R1",
+      "reachable_file": true,
+      "step": 2
+    },
+    {
+      "all": false,
+      "case": "ts",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R2",
+      "reachable_file": false,
+      "step": 2
+    },
+    {
+      "all": true,
+      "case": "ts",
+      "change": true,
+      "depth": 3,
+      "depth1": false,
+      "depth2": false,
+      "depth3": true,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R3",
+      "reachable_file": true,
+      "step": 2
+    },
+    {
+      "all": false,
+      "case": "ts",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R4",
+      "reachable_file": false,
+      "step": 2
+    },
+    {
+      "all": true,
+      "case": "ts",
+      "change": false,
+      "depth": 2,
+      "depth1": false,
+      "depth2": true,
+      "depth3": true,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R5",
+      "reachable_file": true,
+      "step": 2
+    },
+    {
+      "all": false,
+      "case": "ts",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R6",
+      "reachable_file": false,
+      "step": 2
+    },
+    {
+      "all": false,
+      "case": "ts",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R1",
+      "reachable_file": false,
+      "step": 3
+    },
+    {
+      "all": true,
+      "case": "ts",
+      "change": true,
+      "depth": 4,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": true,
+      "fixed": false,
+      "id": "R2",
+      "reachable_file": true,
+      "step": 3
+    },
+    {
+      "all": false,
+      "case": "ts",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R3",
+      "reachable_file": false,
+      "step": 3
+    },
+    {
+      "all": true,
+      "case": "ts",
+      "change": false,
+      "depth": 4,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": true,
+      "fixed": false,
+      "id": "R4",
+      "reachable_file": true,
+      "step": 3
+    },
+    {
+      "all": false,
+      "case": "ts",
+      "change": false,
+      "depth": null,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": false,
+      "fixed": false,
+      "id": "R5",
+      "reachable_file": false,
+      "step": 3
+    },
+    {
+      "all": true,
+      "case": "ts",
+      "change": true,
+      "depth": 4,
+      "depth1": false,
+      "depth2": false,
+      "depth3": false,
+      "direct": false,
+      "file": true,
+      "fixed": false,
+      "id": "R6",
+      "reachable_file": true,
+      "step": 3
+    }
+  ],
+  "total": {
+    "all": {
+      "fn": 0,
+      "fp": 7,
+      "tn": 23,
+      "tp": 18
+    },
+    "depth1": {
+      "fn": 10,
+      "fp": 3,
+      "tn": 27,
+      "tp": 8
+    },
+    "depth2": {
+      "fn": 7,
+      "fp": 4,
+      "tn": 26,
+      "tp": 11
+    },
+    "depth3": {
+      "fn": 4,
+      "fp": 5,
+      "tn": 25,
+      "tp": 14
+    },
+    "direct": {
+      "fn": 15,
+      "fp": 1,
+      "tn": 29,
+      "tp": 3
+    },
+    "file": {
+      "fn": 7,
+      "fp": 6,
+      "tn": 24,
+      "tp": 11
+    },
+    "fixed": {
+      "fn": 12,
+      "fp": 3,
+      "tn": 27,
+      "tp": 6
+    },
+    "reachable_file": {
+      "fn": 0,
+      "fp": 10,
+      "tn": 20,
+      "tp": 18
+    }
+  }
+}

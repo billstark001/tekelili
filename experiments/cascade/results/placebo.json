@@ -1,0 +1,187 @@
+{
+  "by_repo": {
+    "md": {
+      "changed": 6,
+      "edge_change_rate": 0.7682,
+      "equal_alerts": {
+        "alerts": 10.0,
+        "fp": 4.6667,
+        "fpr": 0.7778,
+        "recall": 0.8889,
+        "tp": 5.3333
+      },
+      "original": {
+        "alerts": 10,
+        "fp": 4,
+        "fpr": 0.6667,
+        "recall": 1.0,
+        "tp": 6
+      },
+      "records": 12,
+      "rewired": {
+        "alerts": 10.4043,
+        "fp": 4.6406,
+        "fpr": 0.7734,
+        "recall": 0.9606,
+        "tp": 5.7637
+      },
+      "steps": 2,
+      "unchanged": 6
+    },
+    "pe": {
+      "changed": 6,
+      "edge_change_rate": 0.9198,
+      "equal_alerts": {
+        "alerts": 6.0,
+        "fp": 4.0,
+        "fpr": 0.3333,
+        "recall": 0.3333,
+        "tp": 2.0
+      },
+      "original": {
+        "alerts": 6,
+        "fp": 0,
+        "fpr": 0.0,
+        "recall": 1.0,
+        "tp": 6
+      },
+      "records": 18,
+      "rewired": {
+        "alerts": 6.0,
+        "fp": 4.0093,
+        "fpr": 0.3341,
+        "recall": 0.3318,
+        "tp": 1.9907
+      },
+      "steps": 3,
+      "unchanged": 12
+    },
+    "ts": {
+      "changed": 6,
+      "edge_change_rate": 0.8561,
+      "equal_alerts": {
+        "alerts": 9.0,
+        "fp": 6.0,
+        "fpr": 0.5,
+        "recall": 0.5,
+        "tp": 3.0
+      },
+      "original": {
+        "alerts": 9,
+        "fp": 3,
+        "fpr": 0.25,
+        "recall": 1.0,
+        "tp": 6
+      },
+      "records": 18,
+      "rewired": {
+        "alerts": 11.0161,
+        "fp": 7.147,
+        "fpr": 0.5956,
+        "recall": 0.6449,
+        "tp": 3.8691
+      },
+      "steps": 3,
+      "unchanged": 12
+    }
+  },
+  "method": {
+    "draws_per_step": 2048,
+    "equal_alerts": "Exact expectation for uniform record sampling without replacement at each original step's alert count.",
+    "limits": "Post-hoc detector comparison. Counts describe sampled graphs and alert sets only. Shared entries and direct drift can leave few alert sets even after many edge changes. If no alternative is accepted within the total attempt budget (100 times the requested draw count), the estimate is unavailable.",
+    "rewired": "Shuffle provider endpoints independently per transition. Reject original graph, loops, cycles and duplicate edges. Keep nodes, in/out degrees, drift, entries and reachability algorithm fixed. Mean counts over accepted draws with replacement.",
+    "seed": "cascade-placebo-v1"
+  },
+  "overall": {
+    "changed": 18,
+    "edge_change_rate": 0.8578,
+    "equal_alerts": {
+      "alerts": 25.0,
+      "fp": 14.6667,
+      "fpr": 0.4889,
+      "recall": 0.5741,
+      "tp": 10.3333
+    },
+    "original": {
+      "alerts": 25,
+      "fp": 7,
+      "fpr": 0.2333,
+      "recall": 1.0,
+      "tp": 18
+    },
+    "records": 48,
+    "rewired": {
+      "alerts": 27.4204,
+      "fp": 15.7969,
+      "fpr": 0.5266,
+      "recall": 0.6458,
+      "tp": 11.6235
+    },
+    "steps": 8,
+    "unchanged": 30
+  },
+  "support": {
+    "md": [
+      {
+        "alert_set_change_rate": 0.5698,
+        "distinct_alert_sets": 4,
+        "distinct_graphs": 2048,
+        "draws": 2048,
+        "edge_change_rate": 0.7663
+      },
+      {
+        "alert_set_change_rate": 0.082,
+        "distinct_alert_sets": 2,
+        "distinct_graphs": 2047,
+        "draws": 2048,
+        "edge_change_rate": 0.7701
+      }
+    ],
+    "pe": [
+      {
+        "alert_set_change_rate": 0.9346,
+        "distinct_alert_sets": 15,
+        "distinct_graphs": 2048,
+        "draws": 2048,
+        "edge_change_rate": 0.9177
+      },
+      {
+        "alert_set_change_rate": 0.9414,
+        "distinct_alert_sets": 15,
+        "distinct_graphs": 2048,
+        "draws": 2048,
+        "edge_change_rate": 0.9212
+      },
+      {
+        "alert_set_change_rate": 0.9282,
+        "distinct_alert_sets": 15,
+        "distinct_graphs": 2048,
+        "draws": 2048,
+        "edge_change_rate": 0.9204
+      }
+    ],
+    "ts": [
+      {
+        "alert_set_change_rate": 0.998,
+        "distinct_alert_sets": 10,
+        "distinct_graphs": 2048,
+        "draws": 2048,
+        "edge_change_rate": 0.8463
+      },
+      {
+        "alert_set_change_rate": 0.9951,
+        "distinct_alert_sets": 14,
+        "distinct_graphs": 2048,
+        "draws": 2048,
+        "edge_change_rate": 0.8587
+      },
+      {
+        "alert_set_change_rate": 0.9243,
+        "distinct_alert_sets": 14,
+        "distinct_graphs": 2048,
+        "draws": 2048,
+        "edge_change_rate": 0.8608
+      }
+    ]
+  }
+}

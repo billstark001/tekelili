@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>沿旧依赖追踪证据失效 · Tekelili</title>
+<style>
+:root{--ink:#172f39;--muted:#546b75;--line:#d8e1df;--paper:#f4f6f3;--teal:#007568;--tint:#e2f4ee;--warn:#a25b07;--miss:#be4140;--neutral:#667881;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1350px;margin:auto;padding:26px clamp(18px,3vw,40px)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,2.4vw,33px);letter-spacing:-.035em;line-height:1.3}
+h2{font-size:18px}
+small,.muted,footer{color:var(--muted);font-size:13px}
+code,.mono{font:inherit;font-family:var(--mono);overflow-wrap:anywhere}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:white;border-radius:8px}
+button{padding:7px 12px}
+button:hover,select:hover{border-color:var(--teal)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #358ecc;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.brand{font:600 11px/1.4 var(--mono);letter-spacing:.15em;color:var(--teal);margin-bottom:7px}
+.top{gap:20px;align-items:end}
+.top p{max-width:600px;font-size:14px;color:var(--muted)}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 24px}
+.modes button{padding:13px 17px;text-align:left;border-radius:11px}
+.modes button[aria-pressed=true]{background:white;border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);color:var(--ink)}
+.modes strong{font-size:16px;display:flex;align-items:center;gap:8px}
+.modes strong::before{content:'';border:1px solid #819697;width:11px;height:11px;border-radius:50%}
+.modes [aria-pressed=true] strong::before{border-color:var(--teal);background:var(--teal);box-shadow:inset 0 0 0 2px white}
+.bar{display:flex;gap:2px;height:9px;border-radius:4px;overflow:hidden;margin:11px 0}
+.bar i{background:var(--tone)}
+.tp{--tone:var(--teal);--wash:var(--tint)}
+.fn{--tone:var(--miss);--wash:#ffebe8}
+.fp{--tone:var(--warn);--wash:#fff0d7}
+.tn{--tone:var(--neutral);--wash:#eef1f3}
+.bar i.tn{background:#d4dedd}
+.stats{display:flex;justify-content:space-between;gap:4px;font-size:13px;flex-wrap:wrap}
+.stats span{color:var(--tone);white-space:nowrap}
+.controls{padding-top:17px;border-top:1px solid var(--line);margin-bottom:14px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{font-size:14px}
+#versions button{font:13px/1.6 var(--mono)}
+#versions button[aria-pressed=true]{background:var(--tint);border-color:var(--teal);color:var(--teal)}
+.grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;min-width:0}
+aside{padding:15px}
+aside .row{margin:0 4px 10px}
+#records{display:grid;gap:5px}
+#records button{display:grid;grid-template-columns:auto 1fr auto;gap:0 9px;text-align:left;align-items:center;padding:10px;border-color:transparent;border-bottom-color:#edf0ef}
+#records button:hover{background:#f7f9fa}
+#records button[aria-pressed=true]{color:var(--ink);background:#f0f8f6;border-color:#71ac9f}
+#records b{font-size:15px}
+#records code{font-size:13px;color:var(--muted)}
+#records small{grid-column:2;font-size:12px;margin-top:2px}
+.tag{font-size:13px;font-weight:600;padding:3px 8px;background:var(--wash);color:var(--tone);border-radius:5px;white-space:nowrap}
+#records .tag{grid-area:1/3/3/4}
+article{padding:18px 22px}
+article h2{font-size:20px}
+#results{font:600 15px/1.5 var(--mono);color:var(--ink);min-width:0;overflow-wrap:anywhere}
+#results em{font-style:normal;margin:0 8px;color:var(--teal)}
+#probe{font-size:14px;color:var(--muted);margin-top:6px}
+#note{font-size:14px;background:#eff5f3;border-radius:6px;padding:10px 12px;margin:12px 0 15px}
+#note button{font-weight:600;color:var(--teal);background:none;border:none;padding:0 2px;text-decoration:underline;text-underline-offset:3px}
+select{padding:4px 7px;font-size:13px;max-width:100%}
+.pathTitle{font-weight:600;font-size:14px}
+#chain{display:flex;gap:17px;margin:10px 0 12px}
+#chain button{position:relative;flex:1;min-width:0;text-align:left;padding:8px 10px;line-height:1.35;background:#fff;color:var(--ink);border:1px solid #cad6d8}
+#chain button+button::before{content:'→';position:absolute;left:-17px;top:calc(50% - 10px);font:15px/20px var(--mono);width:16px;text-align:center;color:#607781}
+#chain button.outside{border-style:dashed;background:#f5f6f7}
+#chain button.broken{background:#fff4e4;border-color:#d49a4d}
+#chain button:hover,#chain button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+#chain small{display:block;font-size:12px}
+#chain b{display:block;font-size:14px;margin:4px 0}
+#chain code{display:block;font-size:11.5px}
+#chain .broken small{color:var(--warn)}
+.location{border-top:1px solid var(--line);padding-top:12px}
+.location b{font-size:14px;overflow-wrap:anywhere}
+.location .mono{font-size:12px;display:block;margin:2px 0 9px;color:var(--muted)}
+.panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.source{border:1px solid var(--line);border-radius:7px;overflow:hidden;padding-bottom:6px;align-self:start}
+.source header{font-size:12px;background:#eff2f2;padding:5px 9px;margin-bottom:6px;font-weight:600}
+.line{display:flex;align-items:baseline;font:12px/1.5 var(--mono);padding-right:6px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.line i{user-select:none;color:#6b8389;text-align:right;flex:0 0 4ch;margin-right:1ch;font-size:11px;font-style:normal}
+.line.add{background:#d7f5e9}
+.line.del{background:#ffe3de}
+details{font-size:13px;color:var(--muted);margin-top:12px;overflow-wrap:anywhere}
+summary{cursor:pointer;width:fit-content}
+details p{margin:6px 0}
+footer{margin-top:16px}
+@media(max-width:1100px){
+ .grid{grid-template-columns:272px minmax(0,1fr)}
+ aside{padding:10px}
+ article{padding:16px}
+ .top{gap:7px}
+ .modes button{padding:12px}
+ #chain button{padding:8px 6px}
+}
+@media(max-width:880px){
+ .grid{grid-template-columns:1fr}
+ #records{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #records button{padding:7px}
+ .modes{gap:7px;margin:15px 0}
+ .stats{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+ main{padding:20px 12px}
+ .modes{grid-template-columns:1fr}
+ .modes button{padding:9px 12px}
+ .modes strong{font-size:14px}
+ .stats{display:flex;font-size:12px}
+ .bar{height:6px;margin:6px 0}
+ nav{gap:4px}
+ nav button,#versions button{font-size:12px;padding:6px 7px}
+ #records button{grid-template-columns:1fr auto;gap:1px;min-width:0;padding:5px}
+ #records code{display:none}
+ #records small::before{content:attr(data-id) " · "}
+ #records b{font-size:13px}
+ #records .tag{grid-area:1/2;align-self:start;font-size:11px;padding:1px 3px}
+ #records small{grid-column:1/3;font-size:11px}
+ .grid{gap:10px}
+ article{padding:14px}
+ #chain{flex-direction:column;gap:12px}
+ #chain button{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 8px}
+ #chain button+button::before{content:'↓';top:-15px;left:12px;font-size:12px;line-height:14px}
+ #chain code{margin-left:auto}
+ #chain b{margin:0;font-size:13px}
+ .panes{grid-template-columns:1fr}
+}
+</style>
+<main>
+  <div class="row between top">
+    <div><div class="brand">TEKELILI · CASCADE</div><h1>沿旧依赖追踪证据失效</h1></div>
+    <p id="summary"></p>
+  </div>
+  <div class="modes" aria-label="全部升级的检测范围" id="modes"></div>
+  <div class="row between controls">
+    <nav aria-label="仓库" id="repos"></nav>
+    <nav aria-label="升级版本" id="versions"></nav>
+  </div>
+  <div class="grid">
+    <aside class="panel">
+      <div class="row between"><h2>本次升级</h2><small id="totals"></small></div>
+      <div id="records"></div>
+    </aside>
+    <article class="panel">
+      <div class="row between"><div class="row"><h2 id="name"></h2><span id="badge"></span></div><div id="results"></div></div>
+      <p id="probe"></p>
+      <div id="note" aria-live="polite"></div>
+      <div class="row between">
+        <span class="pathTitle">旧版依赖路径 <small>　点击节点查看源码</small></span>
+        <select aria-label="选择旧版失配路径" id="paths"></select>
+      </div>
+      <div id="chain"></div>
+      <div class="location" id="source"></div>
+      <details><summary>查看原始维护题与判定方法</summary>
+        <p class="mono" id="raw"></p>
+        <p>先在新版同一文件内搜索每段旧源码。只要完整行仍连续出现，就视为匹配，即使行号移动。再按旧版依赖边从入口向提供者搜索，每个失配节点保留一条最短路径。告警由所选深度内的任一失配触发。</p>
+        <p>实测变化以两个版本在同一维护输入上的返回结果为准。失配路径只指出复核位置，无法证明输入执行过该分支或行为变化由该处造成。源码节选来自本地 Git 对象，新版候选片段按行对齐，大幅重写可能无法对应。</p>
+      </details>
+    </article>
+  </div>
+  <footer>计数单位为每次升级的一条维护题。命中和漏报对应实测有变化的输入，误报和排除对应结果相同的输入。这里衡量的是自动告警覆盖面，独立于模型作答。</footer>
+</main>
+<script>
+const data = __TRANSITIONS__;
+const get = (id) => document.getElementById(id);
+const escapeText = (value) =>
+  String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+const repositories = [...new Set(data.map((t) => t.repo))];
+const modes = [
+  ['仅查入口', '0 跳', 0],
+  ['追踪一跳', '含入口', 1],
+  ['追踪多跳', '全部可达节点', Infinity],
+];
+const verdicts = { tp: '命中', fn: '漏报', fp: '误报', tn: '排除' };
+const all = data.flatMap((t) => t.records);
+let current = 0,
+  item = 0,
+  mode = 2,
+  pathIndex = 0,
+  nodeIndex = 0;
+const selected = () => data[current].records[item];
+const route = () => selected().paths[pathIndex];
+const status = (r, m = mode) =>
+  r.depth !== null && r.depth <= modes[m][2] ? (r.changed ? 'tp' : 'fp') : r.changed ? 'fn' : 'tn';
+const badge = (r) => '<span class="tag ' + status(r) + '">' + verdicts[status(r)] + '</span>';
+const tab = (i, active, text) =>
+  '<button data-i="' + i + '" aria-pressed="' + (i === active) + '">' + text + '</button>';
+function bind(id, handler) {
+  get(id).addEventListener('click', (event) => {
+    const b = event.target.closest('button[data-i]');
+    if (b) handler(Number(b.dataset.i));
+  });
+}
+function choose(index) {
+  item = index;
+  pathIndex = 0;
+  nodeIndex = route().length - 1;
+  render();
+}
+function navigate(index) {
+  current = index;
+  choose(
+    Math.max(
+      0,
+      data[current].records.findIndex((r) => r.changed),
+    ),
+  );
+}
+function focusAfter(id, index) {
+  get(id)
+    .querySelector('[data-i="' + index + '"]')
+    ?.focus({ preventScroll: true });
+}
+bind('modes', (i) => {
+  mode = i;
+  render();
+  focusAfter('modes', i);
+});
+bind('repos', (i) => {
+  navigate(data.findIndex((t) => t.repo === repositories[i]));
+  focusAfter('repos', i);
+});
+bind('versions', (i) => {
+  navigate(i);
+  focusAfter('versions', i);
+});
+bind('records', (i) => {
+  choose(i);
+  focusAfter('records', i);
+});
+bind('chain', (i) => {
+  nodeIndex = i;
+  drawPath();
+  focusAfter('chain', i);
+});
+bind('note', (i) => {
+  choose(i);
+  get('note').querySelector('button')?.focus({ preventScroll: true });
+});
+get('paths').onchange = (event) => {
+  pathIndex = Number(event.target.value);
+  nodeIndex = route().length - 1;
+  drawPath();
+};
+get('summary').textContent =
+  repositories.length +
+  ' 个仓库 · ' +
+  data.length +
+  ' 次升级 · ' +
+  all.length +
+  ' 项检查，其中 ' +
+  all.filter((r) => r.changed).length +
+  ' 项实测发生变化。选择检测范围，比较漏报与误报。';
+function drawModes() {
+  get('modes').innerHTML = modes
+    .map(([name, caption], i) => {
+      const counts = Object.keys(verdicts).map((k) => [k, all.filter((r) => status(r, i) === k).length]);
+      const segments = counts
+        .filter(([, v]) => v)
+        .map(([k, v]) => '<i class="' + k + '" style="flex:' + v + '"></i>')
+        .join('');
+      const stats = counts
+        .map(([k, v]) => '<span class="' + k + '">' + verdicts[k] + ' <b>' + v + '</b></span>')
+        .join('');
+      return tab(
+        i,
+        mode,
+        '<div class="row between"><strong>' +
+          name +
+          '</strong><small>' +
+          caption +
+          '</small></div><div class="bar">' +
+          segments +
+          '</div><div class="stats">' +
+          stats +
+          '</div>',
+      );
+    })
+    .join('');
+}
+function note(t, r) {
+  let s;
+  if (r.depth === null)
+    s = '检查了旧图中可达的 ' + r.reachable + ' 个节点，所有旧片段仍能在原文件找到。下方展示入口。';
+  else if (r.depth === 0) s = '入口片段已无法在原文件中找到，三个范围都会告警。';
+  else
+    s =
+      '入口片段仍在。沿旧依赖走 ' +
+      r.depth +
+      ' 跳才遇到第一处失配，' +
+      (r.depth > modes[mode][2] ? '超出当前检测范围。' : '当前范围可以发现它。');
+  if (t.repo === 'md-unzip' && t.old === 'b6d459d') {
+    if (r.id === 'R1') s += ' 新版为 Vue 增加了 HTML 注释规则，注释路径优先于元数据。';
+    if (r.id === 'R6') s += ' 元数据先给出 demo.ts，无需读取注释。此处即使告警，输出也保持不变。';
+  }
+  const sibling = t.records.findIndex(
+    (other) =>
+      other.changed !== r.changed &&
+      other.depth !== null &&
+      JSON.stringify(other.paths) === JSON.stringify(r.paths),
+  );
+  if (sibling >= 0)
+    s += '<button data-i="' + sibling + '">对照同路径的 ' + t.records[sibling].id + ' →</button>';
+  return s;
+}
+function render() {
+  const t = data[current],
+    r = selected();
+  drawModes();
+  get('repos').innerHTML = repositories
+    .map((repo, i) => tab(i, repositories.indexOf(t.repo), escapeText(repo)))
+    .join('');
+  get('versions').innerHTML = data
+    .map((v, i) => (v.repo === t.repo ? tab(i, current, v.old + ' → ' + v.new) : ''))
+    .join('');
+  get('totals').textContent =
+    t.records.filter((x) => x.changed).length +
+    ' 项变化 · ' +
+    t.records.filter((x) => ['tp', 'fp'].includes(status(x))).length +
+    ' 项告警';
+  get('records').innerHTML = t.records
+    .map((x, i) =>
+      tab(
+        i,
+        item,
+        '<code>' +
+          x.id +
+          '</code><b>' +
+          escapeText(x.title) +
+          '</b><small data-id="' +
+          x.id +
+          '">' +
+          (x.changed ? '实测变化' : '实测相同') +
+          ' · ' +
+          (x.depth === null ? '均匹配' : x.depth === 0 ? '入口失配' : x.depth + ' 跳失配') +
+          '</small>' +
+          badge(x),
+      ),
+    )
+    .join('');
+  get('name').textContent = r.id + '  ' + r.title;
+  get('badge').innerHTML = badge(r);
+  get('results').innerHTML = r.values.map(escapeText).join('<em>→</em>');
+  get('probe').textContent = r.probe;
+  get('note').innerHTML = note(t, r);
+  get('raw').textContent = r.claim;
+  get('paths').hidden = r.paths.length < 2;
+  get('paths').innerHTML = r.paths
+    .map(
+      (p, i) =>
+        '<option value="' +
+        i +
+        '">' +
+        (i + 1) +
+        ' / ' +
+        r.paths.length +
+        '　' +
+        p.join(' → ') +
+        '</option>',
+    )
+    .join('');
+  get('paths').value = pathIndex;
+  drawPath();
+}
+function pane(title, lines, first, marks, kind) {
+  const list = lines
+    .map(
+      (line, i) =>
+        '<div class="line ' +
+        (marks.includes(first + i) ? kind : '') +
+        '"><i>' +
+        (first + i) +
+        '</i><span>' +
+        escapeText(line) +
+        '</span></div>',
+    )
+    .join('');
+  return (
+    '<section class="source"><header>' +
+    title +
+    '</header>' +
+    (list || '<small>　对应行已删除</small>') +
+    '</section>'
+  );
+}
+function drawPath() {
+  const t = data[current],
+    p = route();
+  get('chain').innerHTML = p
+    .map((id, i) => {
+      const node = t.nodes[id],
+        outside = i > modes[mode][2],
+        broken = !node.hits.length;
+      const text = broken ? '片段失配' : node.hits.includes(node.ref[1]) ? '原位匹配' : '移位匹配';
+      const symbol = node.name.split(/[ :]/)[0].split('.').at(-1);
+      return (
+        '<button class="' +
+        (outside ? 'outside ' : '') +
+        (broken ? 'broken' : '') +
+        '" data-i="' +
+        i +
+        '" aria-pressed="' +
+        (i === nodeIndex) +
+        '"><small>' +
+        (i ? i + ' 跳' : '入口') +
+        (outside ? ' · 范围外' : '') +
+        '</small><b>' +
+        text +
+        '</b><code>' +
+        escapeText(symbol) +
+        '</code></button>'
+      );
+    })
+    .join('');
+  const id = p[nodeIndex],
+    node = t.nodes[id],
+    [file, lo, hi] = node.ref,
+    c = node.code;
+  let html =
+    '<b>' +
+    id +
+    '　' +
+    escapeText(node.name) +
+    '</b><span class="mono">' +
+    escapeText(file) +
+    ':' +
+    lo +
+    '–' +
+    hi +
+    '</span>';
+  if (!c) html += '<small>生成时未找到对应的 Git 对象，仅显示协议中的位置。</small>';
+  else if (node.hits.length) {
+    html += pane(
+      '旧版第 ' + lo + ' 行起 · 新版匹配于第 ' + node.hits.join('、') + ' 行',
+      c.old,
+      lo,
+      [],
+      '',
+    );
+  } else {
+    html +=
+      '<div class="panes">' +
+      pane('旧版锚点 · ' + t.old, c.old, lo, c.removed, 'del') +
+      pane('新版候选片段 · ' + t.new, c.new, c.pos, c.added, 'add') +
+      '</div>';
+  }
+  get('source').innerHTML = html;
+}
+navigate(0);
+</script>
+</html>

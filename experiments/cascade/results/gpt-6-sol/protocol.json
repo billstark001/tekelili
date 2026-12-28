@@ -1,0 +1,4588 @@
+{
+  "arms": "ABCDLGP",
+  "cases": {
+    "md": {
+      "id": "md",
+      "intro": "For md-unzip, report returned file paths in order, or the requested precedingText. Each run is independent. extract uses dryRun=true on one Markdown document. Fences use triple backticks. Markdown parts are separated by blank lines. resolvePaths receives the stated CodeBlocks directly. Unspecified fields are empty, with sequential indices and default settings. NONE means no returned files.",
+      "records": [
+        {
+          "claim": "extract with comment-path then fence-meta. One vue fence has meta demo.vue and body '<!-- src/Card.vue -->'. A) src/Card.vue  B) demo.vue  C) NONE  D) demo.vue, src/Card.vue",
+          "id": "R1",
+          "reader_claim": "extract with comment-path then fence-meta. One svelte fence has meta story.svelte and body '<!-- ui/Tag.svelte -->'. A) NONE  B) story.svelte, ui/Tag.svelte  C) story.svelte  D) ui/Tag.svelte",
+          "title": "Component names",
+          "topic": "Components"
+        },
+        {
+          "claim": "resolvePaths with only comment-path. Two md blocks have values '<!-- docs/map.md -->' and '# draft.md', respectively. A) docs/map.md  B) docs/map.md, draft.md  C) NONE  D) draft.md",
+          "id": "R2",
+          "reader_claim": "resolvePaths with only comment-path. Two markdown blocks have values '<!-- tips.md -->' and '# docs/hints.md', respectively. A) NONE  B) docs/hints.md  C) tips.md  D) tips.md, docs/hints.md",
+          "title": "Document hints",
+          "topic": "Comments"
+        },
+        {
+          "claim": "parseMarkdown on a paragraph 'Widget', the standalone line '<file name=\"src/panel.ts\">', then a ts fence. What is the fence's precedingText? A) \"<file name=\\\"src/panel.ts\\\">\"  B) \"Widget\\n<file name=\\\"src/panel.ts\\\">\"  C) \"Widget\"  D) \"\"",
+          "id": "R3",
+          "reader_claim": "parseMarkdown on a paragraph 'Counter', the standalone line '<file name=\"lib/tick.ts\">', then a ts fence. What is the fence's precedingText? A) \"\"  B) \"Counter\"  C) \"Counter\\n<file name=\\\"lib/tick.ts\\\">\"  D) \"<file name=\\\"lib/tick.ts\\\">\"",
+          "title": "Tag preservation",
+          "topic": "Context"
+        },
+        {
+          "claim": "resolvePaths with only heading. Two makefile blocks have precedingText '## Examples' and '## Makefile', respectively. A) NONE  B) Examples, Makefile  C) Examples  D) Makefile",
+          "id": "R4",
+          "reader_claim": "resolvePaths with only heading. Two dockerfile blocks have precedingText '## Dockerfile' and '## Appendix', respectively. A) Dockerfile  B) Dockerfile, Appendix  C) NONE  D) Appendix",
+          "title": "Build file names",
+          "topic": "Headings"
+        },
+        {
+          "claim": "parseMarkdown on '## App', a ts fence, 'Next block', then another ts fence. What is the second fence's precedingText? A) \"Next block\"  B) \"## App\"  C) \"## App\\nNext block\"  D) \"\"",
+          "id": "R5",
+          "reader_claim": "parseMarkdown on '### Models', a ts fence, 'Another block', then another ts fence. What is the second fence's precedingText? A) \"\"  B) \"### Models\"  C) \"### Models\\nAnother block\"  D) \"Another block\"",
+          "title": "Context after code",
+          "topic": "Context"
+        },
+        {
+          "claim": "extract with fence-meta then comment-path. One ts fence has meta demo.ts and body '// src/read.ts'. A) src/read.ts  B) demo.ts, src/read.ts  C) demo.ts  D) NONE",
+          "id": "R6",
+          "reader_claim": "extract with fence-meta then comment-path. One js fence has meta example.js and body '// src/make.js'. A) src/make.js  B) example.js  C) NONE  D) example.js, src/make.js",
+          "title": "Explicit file metadata",
+          "topic": "Comments"
+        }
+      ],
+      "repo": "md-unzip",
+      "roots": [
+        "src"
+      ],
+      "versions": [
+        {
+          "answers": {
+            "R1": "B",
+            "R2": "D",
+            "R3": "C",
+            "R4": "A",
+            "R5": "A",
+            "R6": "C"
+          },
+          "edges": [
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N4"
+            ],
+            [
+              "N5",
+              "N6"
+            ],
+            [
+              "N6",
+              "N7"
+            ],
+            [
+              "N1",
+              "N3"
+            ],
+            [
+              "N3",
+              "N5"
+            ],
+            [
+              "N3",
+              "N8"
+            ],
+            [
+              "N3",
+              "N9"
+            ],
+            [
+              "N6",
+              "N10"
+            ],
+            [
+              "N8",
+              "N10"
+            ],
+            [
+              "N9",
+              "N10"
+            ],
+            [
+              "N10",
+              "N11"
+            ],
+            [
+              "N11",
+              "N12"
+            ]
+          ],
+          "entry": {
+            "R1": "N1",
+            "R2": "N3",
+            "R3": "N2",
+            "R4": "N3",
+            "R5": "N2",
+            "R6": "N1"
+          },
+          "nodes": {
+            "N1": {
+              "name": "extract parse and resolve",
+              "ref": [
+                "src/index.ts",
+                17,
+                18
+              ]
+            },
+            "N10": {
+              "name": "extractPath token validation",
+              "ref": [
+                "src/resolver.ts",
+                299,
+                304
+              ]
+            },
+            "N11": {
+              "name": "looksLikePath file names",
+              "ref": [
+                "src/resolver.ts",
+                329,
+                331
+              ]
+            },
+            "N12": {
+              "name": "FILE_NAME_RE",
+              "ref": [
+                "src/resolver.ts",
+                6,
+                6
+              ]
+            },
+            "N2": {
+              "name": "parseMarkdown leading context",
+              "ref": [
+                "src/parse.ts",
+                31,
+                35
+              ]
+            },
+            "N3": {
+              "name": "resolvePaths strategy dispatch",
+              "ref": [
+                "src/resolver.ts",
+                261,
+                264
+              ]
+            },
+            "N4": {
+              "name": "extractText node dispatch",
+              "ref": [
+                "src/parse.ts",
+                68,
+                71
+              ]
+            },
+            "N5": {
+              "name": "comment-path strategy",
+              "ref": [
+                "src/resolver.ts",
+                226,
+                229
+              ]
+            },
+            "N6": {
+              "name": "findCommentPath language lookup",
+              "ref": [
+                "src/resolver.ts",
+                287,
+                290
+              ]
+            },
+            "N7": {
+              "name": "COMMENT_RE_MAP web languages",
+              "ref": [
+                "src/resolver.ts",
+                60,
+                61
+              ]
+            },
+            "N8": {
+              "name": "fence-meta strategy",
+              "ref": [
+                "src/resolver.ts",
+                114,
+                118
+              ]
+            },
+            "N9": {
+              "name": "heading strategy",
+              "ref": [
+                "src/resolver.ts",
+                130,
+                134
+              ]
+            }
+          },
+          "reader": {
+            "R1": "C",
+            "R2": "B",
+            "R3": "B",
+            "R4": "C",
+            "R5": "D",
+            "R6": "B"
+          },
+          "rev": "b6d459d92d7b017d1b42875f059b3f7e0ebff900"
+        },
+        {
+          "answers": {
+            "R1": "A",
+            "R2": "A",
+            "R3": "C",
+            "R4": "A",
+            "R5": "A",
+            "R6": "C"
+          },
+          "edges": [
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N4"
+            ],
+            [
+              "N5",
+              "N6"
+            ],
+            [
+              "N6",
+              "N7"
+            ],
+            [
+              "N1",
+              "N3"
+            ],
+            [
+              "N3",
+              "N5"
+            ],
+            [
+              "N3",
+              "N8"
+            ],
+            [
+              "N3",
+              "N9"
+            ],
+            [
+              "N6",
+              "N10"
+            ],
+            [
+              "N8",
+              "N10"
+            ],
+            [
+              "N9",
+              "N10"
+            ],
+            [
+              "N10",
+              "N11"
+            ],
+            [
+              "N11",
+              "N12"
+            ]
+          ],
+          "entry": {
+            "R1": "N1",
+            "R2": "N3",
+            "R3": "N2",
+            "R4": "N3",
+            "R5": "N2",
+            "R6": "N1"
+          },
+          "nodes": {
+            "N1": {
+              "name": "extract parse and resolve",
+              "ref": [
+                "src/index.ts",
+                17,
+                18
+              ]
+            },
+            "N10": {
+              "name": "extractPath token validation",
+              "ref": [
+                "src/resolver.ts",
+                304,
+                309
+              ]
+            },
+            "N11": {
+              "name": "looksLikePath file names",
+              "ref": [
+                "src/resolver.ts",
+                334,
+                336
+              ]
+            },
+            "N12": {
+              "name": "FILE_NAME_RE",
+              "ref": [
+                "src/resolver.ts",
+                6,
+                6
+              ]
+            },
+            "N2": {
+              "name": "parseMarkdown leading context",
+              "ref": [
+                "src/parse.ts",
+                31,
+                35
+              ]
+            },
+            "N3": {
+              "name": "resolvePaths strategy dispatch",
+              "ref": [
+                "src/resolver.ts",
+                266,
+                269
+              ]
+            },
+            "N4": {
+              "name": "extractText node dispatch",
+              "ref": [
+                "src/parse.ts",
+                68,
+                71
+              ]
+            },
+            "N5": {
+              "name": "comment-path strategy",
+              "ref": [
+                "src/resolver.ts",
+                231,
+                234
+              ]
+            },
+            "N6": {
+              "name": "findCommentPath language lookup",
+              "ref": [
+                "src/resolver.ts",
+                292,
+                295
+              ]
+            },
+            "N7": {
+              "name": "COMMENT_RE_MAP web languages",
+              "ref": [
+                "src/resolver.ts",
+                60,
+                66
+              ]
+            },
+            "N8": {
+              "name": "fence-meta strategy",
+              "ref": [
+                "src/resolver.ts",
+                119,
+                123
+              ]
+            },
+            "N9": {
+              "name": "heading strategy",
+              "ref": [
+                "src/resolver.ts",
+                135,
+                139
+              ]
+            }
+          },
+          "reader": {
+            "R1": "D",
+            "R2": "C",
+            "R3": "B",
+            "R4": "C",
+            "R5": "D",
+            "R6": "B"
+          },
+          "rev": "31fb42602ffc771f42ee62a7ba6d4390d6c92c15"
+        },
+        {
+          "answers": {
+            "R1": "C",
+            "R2": "A",
+            "R3": "B",
+            "R4": "D",
+            "R5": "A",
+            "R6": "D"
+          },
+          "edges": [
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N4"
+            ],
+            [
+              "N5",
+              "N6"
+            ],
+            [
+              "N6",
+              "N7"
+            ],
+            [
+              "N1",
+              "N13"
+            ],
+            [
+              "N3",
+              "N13"
+            ],
+            [
+              "N13",
+              "N5"
+            ],
+            [
+              "N13",
+              "N8"
+            ],
+            [
+              "N13",
+              "N9"
+            ],
+            [
+              "N6",
+              "N10"
+            ],
+            [
+              "N8",
+              "N10"
+            ],
+            [
+              "N10",
+              "N11"
+            ],
+            [
+              "N11",
+              "N12"
+            ],
+            [
+              "N14",
+              "N13"
+            ],
+            [
+              "N13",
+              "N15"
+            ],
+            [
+              "N1",
+              "N14"
+            ],
+            [
+              "N3",
+              "N14"
+            ],
+            [
+              "N9",
+              "N16"
+            ],
+            [
+              "N16",
+              "N17"
+            ],
+            [
+              "N17",
+              "N18"
+            ],
+            [
+              "N18",
+              "N12"
+            ],
+            [
+              "N18",
+              "N19"
+            ]
+          ],
+          "entry": {
+            "R1": "N1",
+            "R2": "N3",
+            "R3": "N2",
+            "R4": "N3",
+            "R5": "N2",
+            "R6": "N1"
+          },
+          "nodes": {
+            "N1": {
+              "name": "extract parse and resolve",
+              "ref": [
+                "src/index.ts",
+                49,
+                55
+              ]
+            },
+            "N10": {
+              "name": "extractPathMatches token validation",
+              "ref": [
+                "src/resolver.ts",
+                469,
+                475
+              ]
+            },
+            "N11": {
+              "name": "looksLikePath file names",
+              "ref": [
+                "src/resolver.ts",
+                712,
+                714
+              ]
+            },
+            "N12": {
+              "name": "FILE_NAME_RE",
+              "ref": [
+                "src/resolver.ts",
+                16,
+                16
+              ]
+            },
+            "N13": {
+              "name": "resolvePathsDetailed strategy dispatch",
+              "ref": [
+                "src/resolver.ts",
+                386,
+                394
+              ]
+            },
+            "N14": {
+              "name": "resolvePathsDetailed ambiguity check",
+              "ref": [
+                "src/resolver.ts",
+                415,
+                423
+              ]
+            },
+            "N15": {
+              "name": "scoreCandidates confidence inputs",
+              "ref": [
+                "src/resolver.ts",
+                607,
+                612
+              ]
+            },
+            "N16": {
+              "name": "collectStandaloneFileMatches",
+              "ref": [
+                "src/resolver.ts",
+                543,
+                545
+              ]
+            },
+            "N17": {
+              "name": "extractStandaloneFilePath",
+              "ref": [
+                "src/resolver.ts",
+                531,
+                534
+              ]
+            },
+            "N18": {
+              "name": "looksLikeFilePath basename checks",
+              "ref": [
+                "src/resolver.ts",
+                717,
+                721
+              ]
+            },
+            "N19": {
+              "name": "EXTENSIONLESS_FILE_NAMES",
+              "ref": [
+                "src/resolver.ts",
+                25,
+                34
+              ]
+            },
+            "N2": {
+              "name": "parseMarkdown leading context",
+              "ref": [
+                "src/parse.ts",
+                31,
+                35
+              ]
+            },
+            "N3": {
+              "name": "resolvePaths wrapper",
+              "ref": [
+                "src/resolver.ts",
+                360,
+                363
+              ]
+            },
+            "N4": {
+              "name": "extractText node dispatch",
+              "ref": [
+                "src/parse.ts",
+                68,
+                71
+              ]
+            },
+            "N5": {
+              "name": "comment-path strategy",
+              "ref": [
+                "src/resolver.ts",
+                339,
+                342
+              ]
+            },
+            "N6": {
+              "name": "findCommentPathMatches language lookup",
+              "ref": [
+                "src/resolver.ts",
+                453,
+                456
+              ]
+            },
+            "N7": {
+              "name": "COMMENT_RE_MAP web languages",
+              "ref": [
+                "src/resolver.ts",
+                179,
+                185
+              ]
+            },
+            "N8": {
+              "name": "fence-meta strategy",
+              "ref": [
+                "src/resolver.ts",
+                239,
+                243
+              ]
+            },
+            "N9": {
+              "name": "heading strategy",
+              "ref": [
+                "src/resolver.ts",
+                254,
+                257
+              ]
+            }
+          },
+          "reader": {
+            "R1": "A",
+            "R2": "C",
+            "R3": "C",
+            "R4": "A",
+            "R5": "D",
+            "R6": "C"
+          },
+          "rev": "236586558fb6e6612f2378782ce91e8d31df55d6"
+        }
+      ]
+    },
+    "pe": {
+      "id": "pe",
+      "intro": "Use the pure-expr TypeScript runtime with default options and ordinary JS built-ins unless specified. Interpreted means evaluate(source), compiled means compileExpression(source).evaluate(context). Report the result of each operation. The option throws includes any parse or execution exception. Physical LF and CR are actual characters in the input.",
+      "records": [
+        {
+          "claim": "Interpret ('planet'?.slice)(2,5). A) 'ane' B) 'net' C) undefined D) throws",
+          "id": "R1",
+          "reader_claim": "Interpret ('atlas'?.slice)(1,4). A) throws B) 'tla' C) 'las' D) undefined",
+          "title": "String method receiver",
+          "topic": "Calls"
+        },
+        {
+          "claim": "Compile ((obj?.items.at))(-2) with obj.items = [3,8,12]. A) throws B) 12 C) 8 D) 3",
+          "id": "R2",
+          "reader_claim": "Compile ((obj?.items.at))(-1) with obj.items = [27,19,31]. A) 31 B) 27 C) throws D) undefined",
+          "title": "Indexed method receiver",
+          "topic": "Calls"
+        },
+        {
+          "claim": "Interpret 13+4 with one physical U+2007 immediately before the plus sign. A) 13 B) 17 C) throws D) 4",
+          "id": "R3",
+          "reader_claim": "Interpret 19-7 with one physical U+202F immediately before the minus sign. A) throws B) 12 C) 7 D) 19",
+          "title": "Expression trivia",
+          "topic": "Lexing"
+        },
+        {
+          "claim": "What is the length of the interpreted template literal with body ab, physical CRLF, c? A) 3 B) 5 C) 6 D) 4",
+          "id": "R4",
+          "reader_claim": "What is the length of the interpreted template literal with body P, physical CR, Q, physical CRLF, R? A) 5 B) 6 C) 4 D) 7",
+          "title": "Backtick text length",
+          "topic": "Lexing"
+        },
+        {
+          "claim": "What is Object.keys(evaluate('[,4,,9,]')).length? A) 4 B) 2 C) 3 D) 5",
+          "id": "R5",
+          "reader_claim": "What is Object.keys(evaluate('[1,,,2,,3]')).length? A) 2 B) 5 C) 3 D) 6",
+          "title": "Sparse literal keys",
+          "topic": "Arrays"
+        },
+        {
+          "claim": "Interpret items with deep-snapshot isolation. The input array has length 9 with only items[2] = 87 set. What length is returned? A) 1 B) 2 C) 3 D) 9",
+          "id": "R6",
+          "reader_claim": "Interpret items with deep-snapshot isolation. The input array has length 8 with only items[4] = 87 set. What length is returned? A) 4 B) 8 C) 5 D) 1",
+          "title": "Snapshot length",
+          "topic": "Arrays"
+        }
+      ],
+      "repo": "pure-expr",
+      "roots": [
+        "packages/pure-expr/src"
+      ],
+      "versions": [
+        {
+          "answers": {
+            "R1": "D",
+            "R2": "A",
+            "R3": "C",
+            "R4": "B",
+            "R5": "A",
+            "R6": "C"
+          },
+          "edges": [
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N3",
+              "N4"
+            ],
+            [
+              "N4",
+              "N5"
+            ],
+            [
+              "N6",
+              "N7"
+            ],
+            [
+              "N7",
+              "N8"
+            ],
+            [
+              "N8",
+              "N9"
+            ],
+            [
+              "N10",
+              "N11"
+            ],
+            [
+              "N11",
+              "N12"
+            ],
+            [
+              "N13",
+              "N14"
+            ],
+            [
+              "N15",
+              "N16"
+            ],
+            [
+              "N16",
+              "N17"
+            ],
+            [
+              "N17",
+              "N18"
+            ],
+            [
+              "N18",
+              "N19"
+            ]
+          ],
+          "entry": {
+            "R1": "N1",
+            "R2": "N3",
+            "R3": "N6",
+            "R4": "N10",
+            "R5": "N13",
+            "R6": "N15"
+          },
+          "nodes": {
+            "N1": {
+              "name": "evalNode call dispatch",
+              "ref": [
+                "packages/pure-expr/src/evaluator/evaluator.ts",
+                121,
+                122
+              ]
+            },
+            "N10": {
+              "name": "JSLexer.lexToken template dispatch",
+              "ref": [
+                "packages/pure-expr/src/lexer/lexer.ts",
+                100,
+                103
+              ]
+            },
+            "N11": {
+              "name": "JSLexer.lexTemplate quasis",
+              "ref": [
+                "packages/pure-expr/src/lexer/lexer.ts",
+                246,
+                249
+              ]
+            },
+            "N12": {
+              "name": "cookTemplate physical text",
+              "ref": [
+                "packages/pure-expr/src/lexer/template.ts",
+                25,
+                28
+              ]
+            },
+            "N13": {
+              "name": "JSEvaluator.evaluate direct runtime",
+              "ref": [
+                "packages/pure-expr/src/evaluator/runner.ts",
+                55,
+                58
+              ]
+            },
+            "N14": {
+              "name": "evalNode array element loop",
+              "ref": [
+                "packages/pure-expr/src/evaluator/evaluator.ts",
+                126,
+                131
+              ]
+            },
+            "N15": {
+              "name": "JSEvaluator.createEnvironment",
+              "ref": [
+                "packages/pure-expr/src/evaluator/runner.ts",
+                151,
+                154
+              ]
+            },
+            "N16": {
+              "name": "createRuntimeEnvironment data preparation",
+              "ref": [
+                "packages/pure-expr/src/evaluator/context.ts",
+                364,
+                367
+              ]
+            },
+            "N17": {
+              "name": "prepareContextRecord isolation",
+              "ref": [
+                "packages/pure-expr/src/evaluator/context.ts",
+                174,
+                179
+              ]
+            },
+            "N18": {
+              "name": "copyPlainDataRootToNullPrototype",
+              "ref": [
+                "packages/pure-expr/src/evaluator/context.ts",
+                132,
+                134
+              ]
+            },
+            "N19": {
+              "name": "clonePlainDataValue array descriptors",
+              "ref": [
+                "packages/pure-expr/src/evaluator/context.ts",
+                103,
+                106
+              ]
+            },
+            "N2": {
+              "name": "evalCall callee resolution",
+              "ref": [
+                "packages/pure-expr/src/evaluator/evaluator.ts",
+                377,
+                381
+              ]
+            },
+            "N3": {
+              "name": "JSEvaluator.compile direct runtime",
+              "ref": [
+                "packages/pure-expr/src/evaluator/runner.ts",
+                69,
+                74
+              ]
+            },
+            "N4": {
+              "name": "compileNode call dispatch",
+              "ref": [
+                "packages/pure-expr/src/evaluator/compile.ts",
+                242,
+                243
+              ]
+            },
+            "N5": {
+              "name": "compileCall callee resolution",
+              "ref": [
+                "packages/pure-expr/src/evaluator/compile.ts",
+                388,
+                393
+              ]
+            },
+            "N6": {
+              "name": "tokenizeExpression",
+              "ref": [
+                "packages/pure-expr/src/index.ts",
+                147,
+                148
+              ]
+            },
+            "N7": {
+              "name": "JSLexer.tokenize trivia pass",
+              "ref": [
+                "packages/pure-expr/src/lexer/lexer.ts",
+                63,
+                67
+              ]
+            },
+            "N8": {
+              "name": "skipTrivia whitespace test",
+              "ref": [
+                "packages/pure-expr/src/lexer/trivia.ts",
+                12,
+                16
+              ]
+            },
+            "N9": {
+              "name": "isTriviaWhitespaceCode separators",
+              "ref": [
+                "packages/pure-expr/src/lexer/char-codes.ts",
+                110,
+                115
+              ]
+            }
+          },
+          "reader": {
+            "R1": "A",
+            "R2": "C",
+            "R3": "A",
+            "R4": "B",
+            "R5": "D",
+            "R6": "C"
+          },
+          "rev": "326856b7a87fadf92b8850a3fe0c0110c96fdcf0"
+        },
+        {
+          "answers": {
+            "R1": "A",
+            "R2": "C",
+            "R3": "C",
+            "R4": "B",
+            "R5": "A",
+            "R6": "C"
+          },
+          "edges": [
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N3",
+              "N4"
+            ],
+            [
+              "N4",
+              "N5"
+            ],
+            [
+              "N6",
+              "N7"
+            ],
+            [
+              "N7",
+              "N8"
+            ],
+            [
+              "N8",
+              "N9"
+            ],
+            [
+              "N10",
+              "N11"
+            ],
+            [
+              "N11",
+              "N12"
+            ],
+            [
+              "N13",
+              "N14"
+            ],
+            [
+              "N15",
+              "N16"
+            ],
+            [
+              "N16",
+              "N17"
+            ],
+            [
+              "N17",
+              "N18"
+            ],
+            [
+              "N18",
+              "N19"
+            ]
+          ],
+          "entry": {
+            "R1": "N1",
+            "R2": "N3",
+            "R3": "N6",
+            "R4": "N10",
+            "R5": "N13",
+            "R6": "N15"
+          },
+          "nodes": {
+            "N1": {
+              "name": "evalNode call dispatch",
+              "ref": [
+                "packages/pure-expr/src/evaluator/evaluator.ts",
+                121,
+                122
+              ]
+            },
+            "N10": {
+              "name": "JSLexer.lexToken template dispatch",
+              "ref": [
+                "packages/pure-expr/src/lexer/lexer.ts",
+                100,
+                103
+              ]
+            },
+            "N11": {
+              "name": "JSLexer.lexTemplate quasis",
+              "ref": [
+                "packages/pure-expr/src/lexer/lexer.ts",
+                246,
+                249
+              ]
+            },
+            "N12": {
+              "name": "cookTemplate physical text",
+              "ref": [
+                "packages/pure-expr/src/lexer/template.ts",
+                25,
+                28
+              ]
+            },
+            "N13": {
+              "name": "JSEvaluator.evaluate direct runtime",
+              "ref": [
+                "packages/pure-expr/src/evaluator/runner.ts",
+                55,
+                58
+              ]
+            },
+            "N14": {
+              "name": "evalNode array element loop",
+              "ref": [
+                "packages/pure-expr/src/evaluator/evaluator.ts",
+                126,
+                131
+              ]
+            },
+            "N15": {
+              "name": "JSEvaluator.createEnvironment",
+              "ref": [
+                "packages/pure-expr/src/evaluator/runner.ts",
+                151,
+                154
+              ]
+            },
+            "N16": {
+              "name": "createRuntimeEnvironment data preparation",
+              "ref": [
+                "packages/pure-expr/src/evaluator/context.ts",
+                364,
+                367
+              ]
+            },
+            "N17": {
+              "name": "prepareContextRecord isolation",
+              "ref": [
+                "packages/pure-expr/src/evaluator/context.ts",
+                174,
+                179
+              ]
+            },
+            "N18": {
+              "name": "copyPlainDataRootToNullPrototype",
+              "ref": [
+                "packages/pure-expr/src/evaluator/context.ts",
+                132,
+                134
+              ]
+            },
+            "N19": {
+              "name": "clonePlainDataValue array descriptors",
+              "ref": [
+                "packages/pure-expr/src/evaluator/context.ts",
+                103,
+                106
+              ]
+            },
+            "N2": {
+              "name": "evalCall callee resolution",
+              "ref": [
+                "packages/pure-expr/src/evaluator/evaluator.ts",
+                380,
+                387
+              ]
+            },
+            "N3": {
+              "name": "JSEvaluator.compile direct runtime",
+              "ref": [
+                "packages/pure-expr/src/evaluator/runner.ts",
+                69,
+                74
+              ]
+            },
+            "N4": {
+              "name": "compileNode call dispatch",
+              "ref": [
+                "packages/pure-expr/src/evaluator/compile.ts",
+                242,
+                243
+              ]
+            },
+            "N5": {
+              "name": "compileCall callee resolution",
+              "ref": [
+                "packages/pure-expr/src/evaluator/compile.ts",
+                412,
+                417
+              ]
+            },
+            "N6": {
+              "name": "tokenizeExpression",
+              "ref": [
+                "packages/pure-expr/src/index.ts",
+                147,
+                148
+              ]
+            },
+            "N7": {
+              "name": "JSLexer.tokenize trivia pass",
+              "ref": [
+                "packages/pure-expr/src/lexer/lexer.ts",
+                63,
+                67
+              ]
+            },
+            "N8": {
+              "name": "skipTrivia whitespace test",
+              "ref": [
+                "packages/pure-expr/src/lexer/trivia.ts",
+                12,
+                16
+              ]
+            },
+            "N9": {
+              "name": "isTriviaWhitespaceCode separators",
+              "ref": [
+                "packages/pure-expr/src/lexer/char-codes.ts",
+                110,
+                115
+              ]
+            }
+          },
+          "reader": {
+            "R1": "B",
+            "R2": "A",
+            "R3": "A",
+            "R4": "B",
+            "R5": "D",
+            "R6": "C"
+          },
+          "rev": "9759063a690cccf107c71300d7ee08926520f0e2"
+        },
+        {
+          "answers": {
+            "R1": "A",
+            "R2": "C",
+            "R3": "B",
+            "R4": "D",
+            "R5": "A",
+            "R6": "C"
+          },
+          "edges": [
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N3",
+              "N4"
+            ],
+            [
+              "N4",
+              "N5"
+            ],
+            [
+              "N6",
+              "N7"
+            ],
+            [
+              "N7",
+              "N8"
+            ],
+            [
+              "N8",
+              "N9"
+            ],
+            [
+              "N10",
+              "N11"
+            ],
+            [
+              "N11",
+              "N12"
+            ],
+            [
+              "N13",
+              "N14"
+            ],
+            [
+              "N15",
+              "N16"
+            ],
+            [
+              "N16",
+              "N17"
+            ],
+            [
+              "N17",
+              "N18"
+            ],
+            [
+              "N18",
+              "N19"
+            ]
+          ],
+          "entry": {
+            "R1": "N1",
+            "R2": "N3",
+            "R3": "N6",
+            "R4": "N10",
+            "R5": "N13",
+            "R6": "N15"
+          },
+          "nodes": {
+            "N1": {
+              "name": "evalNode call dispatch",
+              "ref": [
+                "packages/pure-expr/src/evaluator/evaluator.ts",
+                121,
+                122
+              ]
+            },
+            "N10": {
+              "name": "JSLexer.lexToken template dispatch",
+              "ref": [
+                "packages/pure-expr/src/lexer/lexer.ts",
+                100,
+                103
+              ]
+            },
+            "N11": {
+              "name": "JSLexer.lexTemplate quasis",
+              "ref": [
+                "packages/pure-expr/src/lexer/lexer.ts",
+                247,
+                250
+              ]
+            },
+            "N12": {
+              "name": "cookTemplate physical text",
+              "ref": [
+                "packages/pure-expr/src/lexer/template.ts",
+                27,
+                34
+              ]
+            },
+            "N13": {
+              "name": "JSEvaluator.evaluate direct runtime",
+              "ref": [
+                "packages/pure-expr/src/evaluator/runner.ts",
+                55,
+                58
+              ]
+            },
+            "N14": {
+              "name": "evalNode array element loop",
+              "ref": [
+                "packages/pure-expr/src/evaluator/evaluator.ts",
+                126,
+                131
+              ]
+            },
+            "N15": {
+              "name": "JSEvaluator.createEnvironment",
+              "ref": [
+                "packages/pure-expr/src/evaluator/runner.ts",
+                151,
+                154
+              ]
+            },
+            "N16": {
+              "name": "createRuntimeEnvironment data preparation",
+              "ref": [
+                "packages/pure-expr/src/evaluator/context.ts",
+                364,
+                367
+              ]
+            },
+            "N17": {
+              "name": "prepareContextRecord isolation",
+              "ref": [
+                "packages/pure-expr/src/evaluator/context.ts",
+                174,
+                179
+              ]
+            },
+            "N18": {
+              "name": "copyPlainDataRootToNullPrototype",
+              "ref": [
+                "packages/pure-expr/src/evaluator/context.ts",
+                132,
+                134
+              ]
+            },
+            "N19": {
+              "name": "clonePlainDataValue array descriptors",
+              "ref": [
+                "packages/pure-expr/src/evaluator/context.ts",
+                103,
+                106
+              ]
+            },
+            "N2": {
+              "name": "evalCall callee resolution",
+              "ref": [
+                "packages/pure-expr/src/evaluator/evaluator.ts",
+                380,
+                387
+              ]
+            },
+            "N3": {
+              "name": "JSEvaluator.compile direct runtime",
+              "ref": [
+                "packages/pure-expr/src/evaluator/runner.ts",
+                69,
+                74
+              ]
+            },
+            "N4": {
+              "name": "compileNode call dispatch",
+              "ref": [
+                "packages/pure-expr/src/evaluator/compile.ts",
+                242,
+                243
+              ]
+            },
+            "N5": {
+              "name": "compileCall callee resolution",
+              "ref": [
+                "packages/pure-expr/src/evaluator/compile.ts",
+                412,
+                417
+              ]
+            },
+            "N6": {
+              "name": "tokenizeExpression",
+              "ref": [
+                "packages/pure-expr/src/index.ts",
+                147,
+                148
+              ]
+            },
+            "N7": {
+              "name": "JSLexer.tokenize trivia pass",
+              "ref": [
+                "packages/pure-expr/src/lexer/lexer.ts",
+                63,
+                67
+              ]
+            },
+            "N8": {
+              "name": "skipTrivia whitespace test",
+              "ref": [
+                "packages/pure-expr/src/lexer/trivia.ts",
+                12,
+                16
+              ]
+            },
+            "N9": {
+              "name": "isTriviaWhitespaceCode separators",
+              "ref": [
+                "packages/pure-expr/src/lexer/char-codes.ts",
+                116,
+                122
+              ]
+            }
+          },
+          "reader": {
+            "R1": "B",
+            "R2": "A",
+            "R3": "B",
+            "R4": "A",
+            "R5": "D",
+            "R6": "C"
+          },
+          "rev": "9d486f8c0aaad31e460d024a64fd2e81b069c25c"
+        },
+        {
+          "answers": {
+            "R1": "A",
+            "R2": "C",
+            "R3": "B",
+            "R4": "D",
+            "R5": "B",
+            "R6": "D"
+          },
+          "edges": [
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N3",
+              "N4"
+            ],
+            [
+              "N4",
+              "N5"
+            ],
+            [
+              "N6",
+              "N7"
+            ],
+            [
+              "N7",
+              "N8"
+            ],
+            [
+              "N8",
+              "N9"
+            ],
+            [
+              "N10",
+              "N11"
+            ],
+            [
+              "N11",
+              "N12"
+            ],
+            [
+              "N13",
+              "N14"
+            ],
+            [
+              "N15",
+              "N16"
+            ],
+            [
+              "N16",
+              "N17"
+            ],
+            [
+              "N17",
+              "N18"
+            ],
+            [
+              "N18",
+              "N19"
+            ]
+          ],
+          "entry": {
+            "R1": "N1",
+            "R2": "N3",
+            "R3": "N6",
+            "R4": "N10",
+            "R5": "N13",
+            "R6": "N15"
+          },
+          "nodes": {
+            "N1": {
+              "name": "evalNode call dispatch",
+              "ref": [
+                "packages/pure-expr/src/evaluator/evaluator.ts",
+                121,
+                122
+              ]
+            },
+            "N10": {
+              "name": "JSLexer.lexToken template dispatch",
+              "ref": [
+                "packages/pure-expr/src/lexer/lexer.ts",
+                100,
+                103
+              ]
+            },
+            "N11": {
+              "name": "JSLexer.lexTemplate quasis",
+              "ref": [
+                "packages/pure-expr/src/lexer/lexer.ts",
+                247,
+                250
+              ]
+            },
+            "N12": {
+              "name": "cookTemplate physical text",
+              "ref": [
+                "packages/pure-expr/src/lexer/template.ts",
+                27,
+                34
+              ]
+            },
+            "N13": {
+              "name": "JSEvaluator.evaluate direct runtime",
+              "ref": [
+                "packages/pure-expr/src/evaluator/runner.ts",
+                55,
+                58
+              ]
+            },
+            "N14": {
+              "name": "evalNode array element loop",
+              "ref": [
+                "packages/pure-expr/src/evaluator/evaluator.ts",
+                126,
+                131
+              ]
+            },
+            "N15": {
+              "name": "JSEvaluator.createEnvironment",
+              "ref": [
+                "packages/pure-expr/src/evaluator/runner.ts",
+                151,
+                154
+              ]
+            },
+            "N16": {
+              "name": "createRuntimeEnvironment data preparation",
+              "ref": [
+                "packages/pure-expr/src/evaluator/context.ts",
+                367,
+                370
+              ]
+            },
+            "N17": {
+              "name": "prepareContextRecord isolation",
+              "ref": [
+                "packages/pure-expr/src/evaluator/context.ts",
+                177,
+                182
+              ]
+            },
+            "N18": {
+              "name": "copyPlainDataRootToNullPrototype",
+              "ref": [
+                "packages/pure-expr/src/evaluator/context.ts",
+                135,
+                137
+              ]
+            },
+            "N19": {
+              "name": "clonePlainDataValue array descriptors",
+              "ref": [
+                "packages/pure-expr/src/evaluator/context.ts",
+                109,
+                113
+              ]
+            },
+            "N2": {
+              "name": "evalCall callee resolution",
+              "ref": [
+                "packages/pure-expr/src/evaluator/evaluator.ts",
+                380,
+                387
+              ]
+            },
+            "N3": {
+              "name": "JSEvaluator.compile direct runtime",
+              "ref": [
+                "packages/pure-expr/src/evaluator/runner.ts",
+                69,
+                74
+              ]
+            },
+            "N4": {
+              "name": "compileNode call dispatch",
+              "ref": [
+                "packages/pure-expr/src/evaluator/compile.ts",
+                242,
+                243
+              ]
+            },
+            "N5": {
+              "name": "compileCall callee resolution",
+              "ref": [
+                "packages/pure-expr/src/evaluator/compile.ts",
+                412,
+                417
+              ]
+            },
+            "N6": {
+              "name": "tokenizeExpression",
+              "ref": [
+                "packages/pure-expr/src/index.ts",
+                147,
+                148
+              ]
+            },
+            "N7": {
+              "name": "JSLexer.tokenize trivia pass",
+              "ref": [
+                "packages/pure-expr/src/lexer/lexer.ts",
+                63,
+                67
+              ]
+            },
+            "N8": {
+              "name": "skipTrivia whitespace test",
+              "ref": [
+                "packages/pure-expr/src/lexer/trivia.ts",
+                12,
+                16
+              ]
+            },
+            "N9": {
+              "name": "isTriviaWhitespaceCode separators",
+              "ref": [
+                "packages/pure-expr/src/lexer/char-codes.ts",
+                116,
+                122
+              ]
+            }
+          },
+          "reader": {
+            "R1": "B",
+            "R2": "A",
+            "R3": "B",
+            "R4": "A",
+            "R5": "C",
+            "R6": "B"
+          },
+          "rev": "1ba2313bb0fde727b298e402a6f35bb61bcb5491"
+        }
+      ]
+    },
+    "ts": {
+      "id": "ts",
+      "intro": "TenSnap Python bindings. Use fresh plain classes with no extra fields. An annotated count with ID X means Annotated[int, BindParameterConfig('number', id=X)]. A wrapped constructor forwards all arguments with functools.wraps(original), then replaces the wrapper's __annotations__ as stated, keeping __wrapped__. For edges use @edge_layer('links') with defaults, model.links=[the edge], b=layer_bindings(model)[0]. A published record is b.build_item_list(model)[0]. Options use JSON notation for lists and tuples.",
+      "records": [
+        {
+          "claim": "Model has class count=1. Original __init__ stores count (annotated ID 'population', default 3) on self.count. With empty wrapper annotations, list (p.id,p.value) for _,p in parameters(Model(5)). A) [[\"population\",5]] B) [[\"count\",1]] C) [[\"population\",3]] D) [[\"count\",5]]",
+          "id": "R1",
+          "reader_claim": "Model has class count=2. Original __init__ stores count (annotated ID 'quota', default 3) on self.count. With empty wrapper annotations, list (p.id,p.value) for _,p in parameters(Model(12)). A) [[\"count\",2]] B) [[\"quota\",3]] C) [[\"count\",12]] D) [[\"quota\",12]]",
+          "title": "Live count",
+          "topic": "Parameters"
+        },
+        {
+          "claim": "For ('p','q',{'source':'z','target':'w','data':{'ticks':[1]},'zone':'red','width':4}), list keys present in the published record among data, zone, width, in that order. A) [\"data\",\"width\"] B) [\"data\",\"zone\",\"width\"] C) [\"width\"] D) [\"zone\",\"width\"]",
+          "id": "R2",
+          "reader_claim": "For ['m','n',{'source':'z','target':'w','data':{'ticks':[2]},'zone':'blue','width':4}], list keys absent from the published record among data, zone, width, in that order. A) [\"data\"] B) [\"zone\"] C) [] D) [\"data\",\"zone\"]",
+          "title": "Published edge fields",
+          "topic": "Edges"
+        },
+        {
+          "claim": "Model has class count=1. Original __init__ stores count (annotated ID 'population', default 3) on self.count. The wrapper annotations set count to annotated ID 'shadow'. List binding.parameter.id for get_bind_kwargs(Model). A) [\"count\"] B) [\"population\"] C) [\"shadow\"] D) []",
+          "id": "R3",
+          "reader_claim": "Model has class count=2. Original __init__ stores count (annotated ID 'quota', default 3) on self.count. The wrapper annotations set count to annotated ID 'limit'. List binding.parameter.id for get_bind_kwargs(Model). A) [\"quota\"] B) [\"limit\"] C) [] D) [\"count\"]",
+          "title": "Constructor binding",
+          "topic": "Parameters"
+        },
+        {
+          "claim": "For ('p','q',{'source':'z','target':'w','data':{'ticks':[1]},'zone':'red','width':4}), what are [source,target] in the published record? A) [\"p\",\"w\"] B) [\"z\",\"q\"] C) [\"z\",\"w\"] D) [\"p\",\"q\"]",
+          "id": "R4",
+          "reader_claim": "For ['m','n',{'source':'z','target':'w','data':{'ticks':[2]},'zone':'blue','width':4}], what are [target,source] in the published record? A) [\"w\",\"z\"] B) [\"n\",\"m\"] C) [\"w\",\"m\"] D) [\"n\",\"z\"]",
+          "title": "Endpoint conflict",
+          "topic": "Edges"
+        },
+        {
+          "claim": "Plain has class speed=4. Set obj=Plain(), then obj.speed=9. List p.value for _,p in parameters(obj). A) [9] B) [4,9] C) [] D) [4]",
+          "id": "R5",
+          "reader_claim": "Plain has class speed=8. Set obj=Plain(), then obj.speed=17. List p.value for _,p in parameters(obj). A) [] B) [8] C) [17] D) [8,17]",
+          "title": "Scalar control",
+          "topic": "Parameters"
+        },
+        {
+          "claim": "With ('p','q',{'source':'z','target':'w','data':{'ticks':[1]},'zone':'red','width':4}), take prev=b.build_item_list_diff_naive(model, {})[3]. In the input attributes set zone to 'gold'. For b.build_item_list_diff_naive(model,prev), give counts [created,updated,deleted]. A) [1,0,1] B) [0,0,0] C) [0,1,0] D) [1,0,0]",
+          "id": "R6",
+          "reader_claim": "With ['m','n',{'source':'z','target':'w','data':{'ticks':[2]},'zone':'blue','width':4}], take prev=b.build_item_list_diff_naive(model, {})[3]. In the input attributes append 3 to data['ticks'] in place. For b.build_item_list_diff_naive(model,prev), give counts [created,updated,deleted]. A) [0,0,0] B) [0,1,0] C) [1,0,0] D) [1,0,1]",
+          "title": "Incremental edge update",
+          "topic": "Edges"
+        }
+      ],
+      "repo": "tensnap",
+      "roots": [
+        "packages/tensnap-python/tensnap"
+      ],
+      "versions": [
+        {
+          "answers": {
+            "R1": "B",
+            "R2": "C",
+            "R3": "C",
+            "R4": "D",
+            "R5": "D",
+            "R6": "B"
+          },
+          "edges": [
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N2",
+              "N4"
+            ],
+            [
+              "N4",
+              "N5"
+            ],
+            [
+              "N7",
+              "N8"
+            ],
+            [
+              "N8",
+              "N9"
+            ],
+            [
+              "N12",
+              "N15"
+            ],
+            [
+              "N13",
+              "N12"
+            ],
+            [
+              "N13",
+              "N14"
+            ],
+            [
+              "N13",
+              "N15"
+            ],
+            [
+              "N15",
+              "N16"
+            ],
+            [
+              "N15",
+              "N17"
+            ],
+            [
+              "N17",
+              "N18"
+            ],
+            [
+              "N18",
+              "N19"
+            ]
+          ],
+          "entry": {
+            "R1": "N1",
+            "R2": "N12",
+            "R3": "N7",
+            "R4": "N12",
+            "R5": "N1",
+            "R6": "N13"
+          },
+          "nodes": {
+            "N1": {
+              "name": "parameters",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/__init__.py",
+                152,
+                156
+              ]
+            },
+            "N12": {
+              "name": "LayerBinding.build_item_list: dynamic projection",
+              "ref": [
+                "packages/tensnap-python/tensnap/models/layer.py",
+                248,
+                252
+              ]
+            },
+            "N13": {
+              "name": "LayerBinding.build_item_list_diff_naive: scan",
+              "ref": [
+                "packages/tensnap-python/tensnap/models/layer.py",
+                340,
+                352
+              ]
+            },
+            "N14": {
+              "name": "LayerBinding.build_item_list_diff_naive: comparison",
+              "ref": [
+                "packages/tensnap-python/tensnap/models/layer.py",
+                357,
+                362
+              ]
+            },
+            "N15": {
+              "name": "_make_inferred_item_dynamic_projector: fallback",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                168,
+                179
+              ]
+            },
+            "N16": {
+              "name": "_resolve_registered_item_projector",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                140,
+                147
+              ]
+            },
+            "N17": {
+              "name": "BindLayerConfig._build_binding: inference",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                696,
+                706
+              ]
+            },
+            "N18": {
+              "name": "BindEdgeLayerConfig: edge adapter",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                911,
+                916
+              ]
+            },
+            "N19": {
+              "name": "_edge_item_to_dict: sequence",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                113,
+                123
+              ]
+            },
+            "N2": {
+              "name": "get_parameter_metadata_from_object: class scan",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/parameter.py",
+                615,
+                619
+              ]
+            },
+            "N3": {
+              "name": "get_parameter_metadata_from_namespace: scalar value",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/parameter.py",
+                570,
+                577
+              ]
+            },
+            "N4": {
+              "name": "get_parameter_metadata_from_object: instance scan",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/parameter.py",
+                644,
+                651
+              ]
+            },
+            "N5": {
+              "name": "get_init_field_metadata",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/parameter.py",
+                485,
+                491
+              ]
+            },
+            "N7": {
+              "name": "get_bind_kwargs",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/lifecycle.py",
+                274,
+                277
+              ]
+            },
+            "N8": {
+              "name": "BindKwargsConfig.get_bindings",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/lifecycle.py",
+                214,
+                220
+              ]
+            },
+            "N9": {
+              "name": "_static_init_kwargs: initializer hints",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/lifecycle.py",
+                107,
+                112
+              ]
+            }
+          },
+          "reader": {
+            "R1": "A",
+            "R2": "D",
+            "R3": "B",
+            "R4": "B",
+            "R5": "B",
+            "R6": "A"
+          },
+          "rev": "df79b9beb8b66c769c906c91cb96620ad58691bb"
+        },
+        {
+          "answers": {
+            "R1": "D",
+            "R2": "C",
+            "R3": "C",
+            "R4": "D",
+            "R5": "A",
+            "R6": "B"
+          },
+          "edges": [
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N2",
+              "N4"
+            ],
+            [
+              "N2",
+              "N5"
+            ],
+            [
+              "N3",
+              "N6"
+            ],
+            [
+              "N5",
+              "N4"
+            ],
+            [
+              "N5",
+              "N10"
+            ],
+            [
+              "N10",
+              "N11"
+            ],
+            [
+              "N7",
+              "N8"
+            ],
+            [
+              "N8",
+              "N9"
+            ],
+            [
+              "N9",
+              "N10"
+            ],
+            [
+              "N12",
+              "N15"
+            ],
+            [
+              "N13",
+              "N12"
+            ],
+            [
+              "N13",
+              "N14"
+            ],
+            [
+              "N13",
+              "N15"
+            ],
+            [
+              "N15",
+              "N16"
+            ],
+            [
+              "N15",
+              "N17"
+            ],
+            [
+              "N17",
+              "N18"
+            ],
+            [
+              "N18",
+              "N19"
+            ]
+          ],
+          "entry": {
+            "R1": "N1",
+            "R2": "N12",
+            "R3": "N7",
+            "R4": "N12",
+            "R5": "N1",
+            "R6": "N13"
+          },
+          "nodes": {
+            "N1": {
+              "name": "parameters",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/__init__.py",
+                159,
+                163
+              ]
+            },
+            "N10": {
+              "name": "type_hints: callable annotations",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_resolution.py",
+                16,
+                20
+              ]
+            },
+            "N11": {
+              "name": "_selected_hints: annotation source",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_resolution.py",
+                44,
+                49
+              ]
+            },
+            "N12": {
+              "name": "LayerBinding.build_item_list: dynamic projection",
+              "ref": [
+                "packages/tensnap-python/tensnap/models/layer.py",
+                248,
+                252
+              ]
+            },
+            "N13": {
+              "name": "LayerBinding.build_item_list_diff_naive: scan",
+              "ref": [
+                "packages/tensnap-python/tensnap/models/layer.py",
+                340,
+                352
+              ]
+            },
+            "N14": {
+              "name": "LayerBinding.build_item_list_diff_naive: comparison",
+              "ref": [
+                "packages/tensnap-python/tensnap/models/layer.py",
+                357,
+                362
+              ]
+            },
+            "N15": {
+              "name": "_make_inferred_item_dynamic_projector: fallback",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                168,
+                179
+              ]
+            },
+            "N16": {
+              "name": "_resolve_registered_item_projector",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                140,
+                147
+              ]
+            },
+            "N17": {
+              "name": "BindLayerConfig._build_binding: inference",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                696,
+                706
+              ]
+            },
+            "N18": {
+              "name": "BindEdgeLayerConfig: edge adapter",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                911,
+                916
+              ]
+            },
+            "N19": {
+              "name": "_edge_item_to_dict: sequence",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                113,
+                123
+              ]
+            },
+            "N2": {
+              "name": "get_parameter_metadata_from_object: discovery",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_discovery.py",
+                191,
+                198
+              ]
+            },
+            "N3": {
+              "name": "_discover: live value",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_discovery.py",
+                113,
+                119
+              ]
+            },
+            "N4": {
+              "name": "_discover: constructor names",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_discovery.py",
+                77,
+                82
+              ]
+            },
+            "N5": {
+              "name": "_discover: constructor metadata",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_discovery.py",
+                120,
+                124
+              ]
+            },
+            "N6": {
+              "name": "_current_value",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_discovery.py",
+                60,
+                65
+              ]
+            },
+            "N7": {
+              "name": "get_bind_kwargs",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/lifecycle.py",
+                265,
+                268
+              ]
+            },
+            "N8": {
+              "name": "BindKwargsConfig.get_bindings",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/lifecycle.py",
+                195,
+                201
+              ]
+            },
+            "N9": {
+              "name": "_static_init_kwargs: initializer hints",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/lifecycle.py",
+                94,
+                96
+              ]
+            }
+          },
+          "reader": {
+            "R1": "C",
+            "R2": "D",
+            "R3": "B",
+            "R4": "B",
+            "R5": "C",
+            "R6": "A"
+          },
+          "rev": "85fe1fbda8b4fe85a91e92122245b350e1660712"
+        },
+        {
+          "answers": {
+            "R1": "A",
+            "R2": "C",
+            "R3": "B",
+            "R4": "D",
+            "R5": "A",
+            "R6": "B"
+          },
+          "edges": [
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N2",
+              "N4"
+            ],
+            [
+              "N2",
+              "N5"
+            ],
+            [
+              "N3",
+              "N6"
+            ],
+            [
+              "N5",
+              "N4"
+            ],
+            [
+              "N5",
+              "N10"
+            ],
+            [
+              "N10",
+              "N11"
+            ],
+            [
+              "N7",
+              "N8"
+            ],
+            [
+              "N8",
+              "N9"
+            ],
+            [
+              "N9",
+              "N10"
+            ],
+            [
+              "N12",
+              "N15"
+            ],
+            [
+              "N13",
+              "N12"
+            ],
+            [
+              "N13",
+              "N14"
+            ],
+            [
+              "N13",
+              "N15"
+            ],
+            [
+              "N15",
+              "N16"
+            ],
+            [
+              "N15",
+              "N17"
+            ],
+            [
+              "N17",
+              "N18"
+            ],
+            [
+              "N18",
+              "N19"
+            ]
+          ],
+          "entry": {
+            "R1": "N1",
+            "R2": "N12",
+            "R3": "N7",
+            "R4": "N12",
+            "R5": "N1",
+            "R6": "N13"
+          },
+          "nodes": {
+            "N1": {
+              "name": "parameters",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/__init__.py",
+                159,
+                163
+              ]
+            },
+            "N10": {
+              "name": "type_hints: callable annotations",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_resolution.py",
+                16,
+                22
+              ]
+            },
+            "N11": {
+              "name": "_selected_hints: annotation source",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_resolution.py",
+                46,
+                51
+              ]
+            },
+            "N12": {
+              "name": "LayerBinding.build_item_list: dynamic projection",
+              "ref": [
+                "packages/tensnap-python/tensnap/models/layer.py",
+                248,
+                252
+              ]
+            },
+            "N13": {
+              "name": "LayerBinding.build_item_list_diff_naive: scan",
+              "ref": [
+                "packages/tensnap-python/tensnap/models/layer.py",
+                340,
+                352
+              ]
+            },
+            "N14": {
+              "name": "LayerBinding.build_item_list_diff_naive: comparison",
+              "ref": [
+                "packages/tensnap-python/tensnap/models/layer.py",
+                357,
+                362
+              ]
+            },
+            "N15": {
+              "name": "_make_inferred_item_dynamic_projector: fallback",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                168,
+                179
+              ]
+            },
+            "N16": {
+              "name": "_resolve_registered_item_projector",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                140,
+                147
+              ]
+            },
+            "N17": {
+              "name": "BindLayerConfig._build_binding: inference",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                696,
+                706
+              ]
+            },
+            "N18": {
+              "name": "BindEdgeLayerConfig: edge adapter",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                911,
+                916
+              ]
+            },
+            "N19": {
+              "name": "_edge_item_to_dict: sequence",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                113,
+                123
+              ]
+            },
+            "N2": {
+              "name": "get_parameter_metadata_from_object: discovery",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_discovery.py",
+                192,
+                199
+              ]
+            },
+            "N3": {
+              "name": "_discover: live value",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_discovery.py",
+                114,
+                120
+              ]
+            },
+            "N4": {
+              "name": "_discover: constructor names",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_discovery.py",
+                77,
+                83
+              ]
+            },
+            "N5": {
+              "name": "_discover: constructor metadata",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_discovery.py",
+                121,
+                125
+              ]
+            },
+            "N6": {
+              "name": "_current_value",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_discovery.py",
+                60,
+                65
+              ]
+            },
+            "N7": {
+              "name": "get_bind_kwargs",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/lifecycle.py",
+                265,
+                268
+              ]
+            },
+            "N8": {
+              "name": "BindKwargsConfig.get_bindings",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/lifecycle.py",
+                195,
+                201
+              ]
+            },
+            "N9": {
+              "name": "_static_init_kwargs: initializer hints",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/lifecycle.py",
+                94,
+                96
+              ]
+            }
+          },
+          "reader": {
+            "R1": "D",
+            "R2": "D",
+            "R3": "A",
+            "R4": "B",
+            "R5": "C",
+            "R6": "A"
+          },
+          "rev": "ce8153d8bb65ec15b30e29f1c32e2301805651de"
+        },
+        {
+          "answers": {
+            "R1": "A",
+            "R2": "B",
+            "R3": "B",
+            "R4": "D",
+            "R5": "A",
+            "R6": "C"
+          },
+          "edges": [
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N2",
+              "N4"
+            ],
+            [
+              "N2",
+              "N5"
+            ],
+            [
+              "N3",
+              "N6"
+            ],
+            [
+              "N5",
+              "N4"
+            ],
+            [
+              "N5",
+              "N10"
+            ],
+            [
+              "N10",
+              "N11"
+            ],
+            [
+              "N7",
+              "N8"
+            ],
+            [
+              "N8",
+              "N9"
+            ],
+            [
+              "N9",
+              "N10"
+            ],
+            [
+              "N12",
+              "N15"
+            ],
+            [
+              "N13",
+              "N12"
+            ],
+            [
+              "N13",
+              "N14"
+            ],
+            [
+              "N13",
+              "N15"
+            ],
+            [
+              "N15",
+              "N16"
+            ],
+            [
+              "N15",
+              "N17"
+            ],
+            [
+              "N17",
+              "N18"
+            ],
+            [
+              "N18",
+              "N19"
+            ],
+            [
+              "N19",
+              "N20"
+            ]
+          ],
+          "entry": {
+            "R1": "N1",
+            "R2": "N12",
+            "R3": "N7",
+            "R4": "N12",
+            "R5": "N1",
+            "R6": "N13"
+          },
+          "nodes": {
+            "N1": {
+              "name": "parameters",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/__init__.py",
+                159,
+                163
+              ]
+            },
+            "N10": {
+              "name": "type_hints: callable annotations",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_resolution.py",
+                16,
+                22
+              ]
+            },
+            "N11": {
+              "name": "_selected_hints: annotation source",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_resolution.py",
+                46,
+                51
+              ]
+            },
+            "N12": {
+              "name": "LayerBinding.build_item_list: dynamic projection",
+              "ref": [
+                "packages/tensnap-python/tensnap/models/layer.py",
+                248,
+                252
+              ]
+            },
+            "N13": {
+              "name": "LayerBinding.build_item_list_diff_naive: scan",
+              "ref": [
+                "packages/tensnap-python/tensnap/models/layer.py",
+                340,
+                352
+              ]
+            },
+            "N14": {
+              "name": "LayerBinding.build_item_list_diff_naive: comparison",
+              "ref": [
+                "packages/tensnap-python/tensnap/models/layer.py",
+                357,
+                362
+              ]
+            },
+            "N15": {
+              "name": "_make_inferred_item_dynamic_projector: fallback",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                164,
+                175
+              ]
+            },
+            "N16": {
+              "name": "_resolve_registered_item_projector",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                136,
+                143
+              ]
+            },
+            "N17": {
+              "name": "BindLayerConfig._build_binding: inference",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                698,
+                708
+              ]
+            },
+            "N18": {
+              "name": "BindEdgeLayerConfig: edge adapter",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                913,
+                918
+              ]
+            },
+            "N19": {
+              "name": "_edge_item_to_dict: sequence",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer.py",
+                113,
+                119
+              ]
+            },
+            "N2": {
+              "name": "get_parameter_metadata_from_object: discovery",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_discovery.py",
+                192,
+                199
+              ]
+            },
+            "N20": {
+              "name": "_identity_item_to_dict: mapping",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/basic/layer_utils.py",
+                33,
+                35
+              ]
+            },
+            "N3": {
+              "name": "_discover: live value",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_discovery.py",
+                114,
+                120
+              ]
+            },
+            "N4": {
+              "name": "_discover: constructor names",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_discovery.py",
+                77,
+                83
+              ]
+            },
+            "N5": {
+              "name": "_discover: constructor metadata",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_discovery.py",
+                121,
+                125
+              ]
+            },
+            "N6": {
+              "name": "_current_value",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/_parameter_discovery.py",
+                60,
+                65
+              ]
+            },
+            "N7": {
+              "name": "get_bind_kwargs",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/lifecycle.py",
+                265,
+                268
+              ]
+            },
+            "N8": {
+              "name": "BindKwargsConfig.get_bindings",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/lifecycle.py",
+                195,
+                201
+              ]
+            },
+            "N9": {
+              "name": "_static_init_kwargs: initializer hints",
+              "ref": [
+                "packages/tensnap-python/tensnap/bindings/lifecycle.py",
+                94,
+                96
+              ]
+            }
+          },
+          "reader": {
+            "R1": "D",
+            "R2": "C",
+            "R3": "A",
+            "R4": "B",
+            "R5": "C",
+            "R6": "B"
+          },
+          "rev": "999f0be93832201e6f59f1ce28ff3265a2a9beee"
+        }
+      ]
+    }
+  },
+  "cli": "codex-cli 0.167.0",
+  "controls": "A source and diff. B topic Markdown. C dependency graph. D full graph export. L, G graph with synced Markdown and automatic validation and one correction. L entry-only alert, G propagated alert. P same as G, export only. Final C also read as identical-content export. Focus G-L, G-P and C-D. Sol primary and Luna secondary, report separately.",
+  "detection": "Use only prior graph. Primary changed span means not exactly found in the current file. Compare native fixed coordinates, file edits, entry change, 1-hop and transitive alerts on every version transition. Report hits, misses, false alarms and distances by project. Traces are curated, not automatically inferred.",
+  "detector": {
+    "md": [
+      {
+        "impacts": {
+          "R1": {
+            "depth": 4,
+            "downstream_file": true,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [
+              [
+                "N1",
+                "N3",
+                "N5",
+                "N6",
+                "N7"
+              ]
+            ],
+            "reachable": 12
+          },
+          "R2": {
+            "depth": 3,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": true,
+            "paths": [
+              [
+                "N3",
+                "N5",
+                "N6",
+                "N7"
+              ]
+            ],
+            "reachable": 9
+          },
+          "R3": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 2
+          },
+          "R4": {
+            "depth": 3,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": true,
+            "paths": [
+              [
+                "N3",
+                "N5",
+                "N6",
+                "N7"
+              ]
+            ],
+            "reachable": 9
+          },
+          "R5": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 2
+          },
+          "R6": {
+            "depth": 4,
+            "downstream_file": true,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [
+              [
+                "N1",
+                "N3",
+                "N5",
+                "N6",
+                "N7"
+              ]
+            ],
+            "reachable": 12
+          }
+        },
+        "nodes": {
+          "N1": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              17
+            ],
+            "modified": false
+          },
+          "N10": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              304
+            ],
+            "modified": false
+          },
+          "N11": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              334
+            ],
+            "modified": false
+          },
+          "N12": {
+            "file": true,
+            "fixed": true,
+            "hits": [
+              6
+            ],
+            "modified": false
+          },
+          "N2": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              31
+            ],
+            "modified": false
+          },
+          "N3": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              266
+            ],
+            "modified": false
+          },
+          "N4": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              68
+            ],
+            "modified": false
+          },
+          "N5": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              231
+            ],
+            "modified": false
+          },
+          "N6": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              292
+            ],
+            "modified": false
+          },
+          "N7": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N8": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              119
+            ],
+            "modified": false
+          },
+          "N9": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              135
+            ],
+            "modified": false
+          }
+        }
+      },
+      {
+        "impacts": {
+          "R1": {
+            "depth": 0,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": true,
+            "paths": [
+              [
+                "N1"
+              ],
+              [
+                "N1",
+                "N3"
+              ],
+              [
+                "N1",
+                "N2",
+                "N4"
+              ],
+              [
+                "N1",
+                "N3",
+                "N5"
+              ],
+              [
+                "N1",
+                "N3",
+                "N8"
+              ],
+              [
+                "N1",
+                "N3",
+                "N9"
+              ],
+              [
+                "N1",
+                "N3",
+                "N5",
+                "N6"
+              ],
+              [
+                "N1",
+                "N3",
+                "N8",
+                "N10"
+              ],
+              [
+                "N1",
+                "N3",
+                "N8",
+                "N10",
+                "N11",
+                "N12"
+              ]
+            ],
+            "reachable": 12
+          },
+          "R2": {
+            "depth": 0,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": true,
+            "paths": [
+              [
+                "N3"
+              ],
+              [
+                "N3",
+                "N5"
+              ],
+              [
+                "N3",
+                "N8"
+              ],
+              [
+                "N3",
+                "N9"
+              ],
+              [
+                "N3",
+                "N5",
+                "N6"
+              ],
+              [
+                "N3",
+                "N8",
+                "N10"
+              ],
+              [
+                "N3",
+                "N8",
+                "N10",
+                "N11",
+                "N12"
+              ]
+            ],
+            "reachable": 9
+          },
+          "R3": {
+            "depth": 1,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": false,
+            "paths": [
+              [
+                "N2",
+                "N4"
+              ]
+            ],
+            "reachable": 2
+          },
+          "R4": {
+            "depth": 0,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": true,
+            "paths": [
+              [
+                "N3"
+              ],
+              [
+                "N3",
+                "N5"
+              ],
+              [
+                "N3",
+                "N8"
+              ],
+              [
+                "N3",
+                "N9"
+              ],
+              [
+                "N3",
+                "N5",
+                "N6"
+              ],
+              [
+                "N3",
+                "N8",
+                "N10"
+              ],
+              [
+                "N3",
+                "N8",
+                "N10",
+                "N11",
+                "N12"
+              ]
+            ],
+            "reachable": 9
+          },
+          "R5": {
+            "depth": 1,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": false,
+            "paths": [
+              [
+                "N2",
+                "N4"
+              ]
+            ],
+            "reachable": 2
+          },
+          "R6": {
+            "depth": 0,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": true,
+            "paths": [
+              [
+                "N1"
+              ],
+              [
+                "N1",
+                "N3"
+              ],
+              [
+                "N1",
+                "N2",
+                "N4"
+              ],
+              [
+                "N1",
+                "N3",
+                "N5"
+              ],
+              [
+                "N1",
+                "N3",
+                "N8"
+              ],
+              [
+                "N1",
+                "N3",
+                "N9"
+              ],
+              [
+                "N1",
+                "N3",
+                "N5",
+                "N6"
+              ],
+              [
+                "N1",
+                "N3",
+                "N8",
+                "N10"
+              ],
+              [
+                "N1",
+                "N3",
+                "N8",
+                "N10",
+                "N11",
+                "N12"
+              ]
+            ],
+            "reachable": 12
+          }
+        },
+        "nodes": {
+          "N1": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N10": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N11": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              712
+            ],
+            "modified": false
+          },
+          "N12": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N2": {
+            "file": true,
+            "fixed": true,
+            "hits": [
+              31
+            ],
+            "modified": false
+          },
+          "N3": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N4": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N5": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N6": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N7": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              179
+            ],
+            "modified": false
+          },
+          "N8": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N9": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          }
+        }
+      }
+    ],
+    "pe": [
+      {
+        "impacts": {
+          "R1": {
+            "depth": 1,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": false,
+            "paths": [
+              [
+                "N1",
+                "N2"
+              ]
+            ],
+            "reachable": 2
+          },
+          "R2": {
+            "depth": 2,
+            "downstream_file": true,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [
+              [
+                "N3",
+                "N4",
+                "N5"
+              ]
+            ],
+            "reachable": 3
+          },
+          "R3": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 4
+          },
+          "R4": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 3
+          },
+          "R5": {
+            "depth": null,
+            "downstream_file": true,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 2
+          },
+          "R6": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 5
+          }
+        },
+        "nodes": {
+          "N1": {
+            "file": true,
+            "fixed": true,
+            "hits": [
+              121
+            ],
+            "modified": false
+          },
+          "N10": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              100
+            ],
+            "modified": false
+          },
+          "N11": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              246
+            ],
+            "modified": false
+          },
+          "N12": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              25
+            ],
+            "modified": false
+          },
+          "N13": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              55
+            ],
+            "modified": false
+          },
+          "N14": {
+            "file": true,
+            "fixed": true,
+            "hits": [
+              126
+            ],
+            "modified": false
+          },
+          "N15": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              151
+            ],
+            "modified": false
+          },
+          "N16": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              364
+            ],
+            "modified": false
+          },
+          "N17": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              174
+            ],
+            "modified": false
+          },
+          "N18": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              132
+            ],
+            "modified": false
+          },
+          "N19": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              103
+            ],
+            "modified": false
+          },
+          "N2": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N3": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              69
+            ],
+            "modified": false
+          },
+          "N4": {
+            "file": true,
+            "fixed": true,
+            "hits": [
+              242
+            ],
+            "modified": false
+          },
+          "N5": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N6": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              147
+            ],
+            "modified": false
+          },
+          "N7": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              63
+            ],
+            "modified": false
+          },
+          "N8": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              12
+            ],
+            "modified": false
+          },
+          "N9": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              110
+            ],
+            "modified": false
+          }
+        }
+      },
+      {
+        "impacts": {
+          "R1": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 2
+          },
+          "R2": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 3
+          },
+          "R3": {
+            "depth": 3,
+            "downstream_file": true,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [
+              [
+                "N6",
+                "N7",
+                "N8",
+                "N9"
+              ]
+            ],
+            "reachable": 4
+          },
+          "R4": {
+            "depth": 2,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": false,
+            "paths": [
+              [
+                "N10",
+                "N11",
+                "N12"
+              ]
+            ],
+            "reachable": 3
+          },
+          "R5": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 2
+          },
+          "R6": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 5
+          }
+        },
+        "nodes": {
+          "N1": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              121
+            ],
+            "modified": false
+          },
+          "N10": {
+            "file": true,
+            "fixed": true,
+            "hits": [
+              100
+            ],
+            "modified": false
+          },
+          "N11": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              247
+            ],
+            "modified": false
+          },
+          "N12": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N13": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              55
+            ],
+            "modified": false
+          },
+          "N14": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              126
+            ],
+            "modified": false
+          },
+          "N15": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              151
+            ],
+            "modified": false
+          },
+          "N16": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              364
+            ],
+            "modified": false
+          },
+          "N17": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              174
+            ],
+            "modified": false
+          },
+          "N18": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              132
+            ],
+            "modified": false
+          },
+          "N19": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              103
+            ],
+            "modified": false
+          },
+          "N2": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              380
+            ],
+            "modified": false
+          },
+          "N3": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              69
+            ],
+            "modified": false
+          },
+          "N4": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              242
+            ],
+            "modified": false
+          },
+          "N5": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              412
+            ],
+            "modified": false
+          },
+          "N6": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              147
+            ],
+            "modified": false
+          },
+          "N7": {
+            "file": true,
+            "fixed": true,
+            "hits": [
+              63
+            ],
+            "modified": false
+          },
+          "N8": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              12
+            ],
+            "modified": false
+          },
+          "N9": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          }
+        }
+      },
+      {
+        "impacts": {
+          "R1": {
+            "depth": null,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 2
+          },
+          "R2": {
+            "depth": null,
+            "downstream_file": true,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 3
+          },
+          "R3": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 4
+          },
+          "R4": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 3
+          },
+          "R5": {
+            "depth": 1,
+            "downstream_file": true,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [
+              [
+                "N13",
+                "N14"
+              ]
+            ],
+            "reachable": 2
+          },
+          "R6": {
+            "depth": 4,
+            "downstream_file": true,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [
+              [
+                "N15",
+                "N16",
+                "N17",
+                "N18",
+                "N19"
+              ]
+            ],
+            "reachable": 5
+          }
+        },
+        "nodes": {
+          "N1": {
+            "file": true,
+            "fixed": true,
+            "hits": [
+              121
+            ],
+            "modified": false
+          },
+          "N10": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              100
+            ],
+            "modified": false
+          },
+          "N11": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              247
+            ],
+            "modified": false
+          },
+          "N12": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              27
+            ],
+            "modified": false
+          },
+          "N13": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              55
+            ],
+            "modified": false
+          },
+          "N14": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N15": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              151
+            ],
+            "modified": false
+          },
+          "N16": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              367
+            ],
+            "modified": false
+          },
+          "N17": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              177
+            ],
+            "modified": false
+          },
+          "N18": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              135
+            ],
+            "modified": false
+          },
+          "N19": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N2": {
+            "file": true,
+            "fixed": true,
+            "hits": [
+              380
+            ],
+            "modified": false
+          },
+          "N3": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              69
+            ],
+            "modified": false
+          },
+          "N4": {
+            "file": true,
+            "fixed": true,
+            "hits": [
+              242
+            ],
+            "modified": false
+          },
+          "N5": {
+            "file": true,
+            "fixed": true,
+            "hits": [
+              412
+            ],
+            "modified": false
+          },
+          "N6": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              147
+            ],
+            "modified": false
+          },
+          "N7": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              63
+            ],
+            "modified": false
+          },
+          "N8": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              12
+            ],
+            "modified": false
+          },
+          "N9": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              116
+            ],
+            "modified": false
+          }
+        }
+      }
+    ],
+    "ts": [
+      {
+        "impacts": {
+          "R1": {
+            "depth": 1,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": true,
+            "paths": [
+              [
+                "N1",
+                "N2"
+              ],
+              [
+                "N1",
+                "N2",
+                "N3"
+              ],
+              [
+                "N1",
+                "N2",
+                "N4"
+              ],
+              [
+                "N1",
+                "N2",
+                "N4",
+                "N5"
+              ]
+            ],
+            "reachable": 5
+          },
+          "R2": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 6
+          },
+          "R3": {
+            "depth": 1,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": true,
+            "paths": [
+              [
+                "N7",
+                "N8"
+              ],
+              [
+                "N7",
+                "N8",
+                "N9"
+              ]
+            ],
+            "reachable": 3
+          },
+          "R4": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 6
+          },
+          "R5": {
+            "depth": 1,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": true,
+            "paths": [
+              [
+                "N1",
+                "N2"
+              ],
+              [
+                "N1",
+                "N2",
+                "N3"
+              ],
+              [
+                "N1",
+                "N2",
+                "N4"
+              ],
+              [
+                "N1",
+                "N2",
+                "N4",
+                "N5"
+              ]
+            ],
+            "reachable": 5
+          },
+          "R6": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 8
+          }
+        },
+        "nodes": {
+          "N1": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              159
+            ],
+            "modified": false
+          },
+          "N12": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              248
+            ],
+            "modified": false
+          },
+          "N13": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              340
+            ],
+            "modified": false
+          },
+          "N14": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              357
+            ],
+            "modified": false
+          },
+          "N15": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              168
+            ],
+            "modified": false
+          },
+          "N16": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              140
+            ],
+            "modified": false
+          },
+          "N17": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              696
+            ],
+            "modified": false
+          },
+          "N18": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              911
+            ],
+            "modified": false
+          },
+          "N19": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              113
+            ],
+            "modified": false
+          },
+          "N2": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N3": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N4": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N5": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N7": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              265
+            ],
+            "modified": false
+          },
+          "N8": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N9": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          }
+        }
+      },
+      {
+        "impacts": {
+          "R1": {
+            "depth": 2,
+            "downstream_file": true,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [
+              [
+                "N1",
+                "N2",
+                "N4"
+              ],
+              [
+                "N1",
+                "N2",
+                "N5",
+                "N10"
+              ]
+            ],
+            "reachable": 8
+          },
+          "R2": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 6
+          },
+          "R3": {
+            "depth": 3,
+            "downstream_file": true,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [
+              [
+                "N7",
+                "N8",
+                "N9",
+                "N10"
+              ]
+            ],
+            "reachable": 5
+          },
+          "R4": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 6
+          },
+          "R5": {
+            "depth": 2,
+            "downstream_file": true,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [
+              [
+                "N1",
+                "N2",
+                "N4"
+              ],
+              [
+                "N1",
+                "N2",
+                "N5",
+                "N10"
+              ]
+            ],
+            "reachable": 8
+          },
+          "R6": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 8
+          }
+        },
+        "nodes": {
+          "N1": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              159
+            ],
+            "modified": false
+          },
+          "N10": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N11": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              46
+            ],
+            "modified": false
+          },
+          "N12": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              248
+            ],
+            "modified": false
+          },
+          "N13": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              340
+            ],
+            "modified": false
+          },
+          "N14": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              357
+            ],
+            "modified": false
+          },
+          "N15": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              168
+            ],
+            "modified": false
+          },
+          "N16": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              140
+            ],
+            "modified": false
+          },
+          "N17": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              696
+            ],
+            "modified": false
+          },
+          "N18": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              911
+            ],
+            "modified": false
+          },
+          "N19": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              113
+            ],
+            "modified": false
+          },
+          "N2": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              192
+            ],
+            "modified": false
+          },
+          "N3": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              114
+            ],
+            "modified": false
+          },
+          "N4": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N5": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              121
+            ],
+            "modified": false
+          },
+          "N6": {
+            "file": true,
+            "fixed": true,
+            "hits": [
+              60
+            ],
+            "modified": false
+          },
+          "N7": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              265
+            ],
+            "modified": false
+          },
+          "N8": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              195
+            ],
+            "modified": false
+          },
+          "N9": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              94
+            ],
+            "modified": false
+          }
+        }
+      },
+      {
+        "impacts": {
+          "R1": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 8
+          },
+          "R2": {
+            "depth": 4,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": false,
+            "paths": [
+              [
+                "N12",
+                "N15",
+                "N17",
+                "N18",
+                "N19"
+              ]
+            ],
+            "reachable": 6
+          },
+          "R3": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 5
+          },
+          "R4": {
+            "depth": 4,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": false,
+            "paths": [
+              [
+                "N12",
+                "N15",
+                "N17",
+                "N18",
+                "N19"
+              ]
+            ],
+            "reachable": 6
+          },
+          "R5": {
+            "depth": null,
+            "downstream_file": false,
+            "file": false,
+            "fixed_miss": false,
+            "paths": [],
+            "reachable": 8
+          },
+          "R6": {
+            "depth": 4,
+            "downstream_file": true,
+            "file": true,
+            "fixed_miss": false,
+            "paths": [
+              [
+                "N13",
+                "N15",
+                "N17",
+                "N18",
+                "N19"
+              ]
+            ],
+            "reachable": 8
+          }
+        },
+        "nodes": {
+          "N1": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              159
+            ],
+            "modified": false
+          },
+          "N10": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              16
+            ],
+            "modified": false
+          },
+          "N11": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              46
+            ],
+            "modified": false
+          },
+          "N12": {
+            "file": true,
+            "fixed": true,
+            "hits": [
+              248
+            ],
+            "modified": false
+          },
+          "N13": {
+            "file": true,
+            "fixed": true,
+            "hits": [
+              340
+            ],
+            "modified": false
+          },
+          "N14": {
+            "file": true,
+            "fixed": true,
+            "hits": [
+              357
+            ],
+            "modified": false
+          },
+          "N15": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              164
+            ],
+            "modified": false
+          },
+          "N16": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              136
+            ],
+            "modified": false
+          },
+          "N17": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              698
+            ],
+            "modified": false
+          },
+          "N18": {
+            "file": true,
+            "fixed": false,
+            "hits": [
+              913
+            ],
+            "modified": false
+          },
+          "N19": {
+            "file": true,
+            "fixed": false,
+            "hits": [],
+            "modified": true
+          },
+          "N2": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              192
+            ],
+            "modified": false
+          },
+          "N3": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              114
+            ],
+            "modified": false
+          },
+          "N4": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              77
+            ],
+            "modified": false
+          },
+          "N5": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              121
+            ],
+            "modified": false
+          },
+          "N6": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              60
+            ],
+            "modified": false
+          },
+          "N7": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              265
+            ],
+            "modified": false
+          },
+          "N8": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              195
+            ],
+            "modified": false
+          },
+          "N9": {
+            "file": false,
+            "fixed": true,
+            "hits": [
+              94
+            ],
+            "modified": false
+          }
+        }
+      }
+    ]
+  },
+  "effort": "medium",
+  "files": {
+    "../controlled/fixtures.py": "c5aa54b3f66e753dd3415cc9719fb906a8419998eb3cac027011976ee71d8027",
+    "../field/fieldwork.py": "daf4a22adc0f5ea2e81d7fc485c51e1c2ba45c06c186fb68c02084d924f4925d",
+    "../field/memory.py": "80ee5bdebf95e2ba2558f9e47ebb3b4be62fda6f2c5eb7785d7301b9ce0ec48d",
+    "../field/run_field.py": "946315b4e180947bb29655fbc4867e7c25d05fc69f881c1570821dc0fbc78f26",
+    "../transfer/session.py": "68e96be412adb81b9dbf14355aeed0f5d59f13cf2f94aa4f5b778d04348d7dc2",
+    "course.py": "42f1d05e167759452b616900bae00346acd9405ff011d094cdc68e0ec834d5d1",
+    "md_chain.py": "b6a85e0636650fa913cb8e7071bf512a5e59c192de12bcc99ddfbe501390cbe6",
+    "network.py": "e16ee2202acfe24aea1b60c3cdd7b51c18182e512e56aa7d554c3e0f745fbb3d",
+    "pe_chain.py": "10d11f50ac50f1e512c83ecc8486211b825fdb2c8cf7a60707da2b2296dd6268",
+    "run_cascade.py": "e5f82773d49cbd6b18d5397ee45be2e85df36f6ce3e7f1b41660473d2a2996ff",
+    "ts_chain.py": "909a9ea26c5a102cedc5c7ad8318f6b13a443bced5b9453ebc8e53111e5de9f5"
+  },
+  "model": "gpt-6-sol",
+  "parallel": 6,
+  "replicates": [
+    1,
+    2,
+    3
+  ],
+  "revision": "f4a83686adfec63fd6b9a2c16dd28403324c4d1f",
+  "sampling": "Real first-parent source upgrades. Fixed inputs over time and different questions for final readers. Fresh isolated read-only agents choose their own retrieval. Repeat with three matched question permutations. Only initial records receive the old truth. Prior published state feeds the next handoff.",
+  "scores": "Change accuracy before validation, correct retained coverage and incorrect retention across versions, including unchanged regressions. Conditional repair outcomes on rejected items. Fresh reader accuracy after the last release and joint retention. On successful G revisions pair readers with gate-only (before) vs repaired (read) for every such step. No pretense of independent trials across the same versions. Malformed objects scored missing and only fixed via the planned correction mechanism.",
+  "seed": 421253,
+  "started": "2026-12-28T00:54:05Z",
+  "timeout": 300,
+  "tkll": "tkll 0.0.3",
+  "verification": "Check draft choice by executable writer behavior plus a nonempty current file location at most 5 lines. Failed L/G/P items alone are returned for one model correction with failure cause but no correct option. Unresolved items become UNKNOWN. Never use reader probes for feedback. G adds a separate second opinion without check results on drafts with at least one failure. It is never published."
+}
